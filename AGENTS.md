@@ -57,3 +57,14 @@
 - No afirmar compatibilidad con proveedores, compilación ni pruebas reales sin haberlas realizado. La configuración de Microsoft Entra es una condición de activación de Outlook/Hotmail.
 
 - Gmail: Google Identity Services y Gmail API con gmail.send e identificación mínima de la cuenta. No introducir contraseñas de aplicación, no guardar tokens Google ni implantar OAuth de servidor en el APK. Los trabajos locales piden autorización sin interfaz; si Google exige consentimiento, conservar la solicitud y solicitar reconexión explícita.
+
+
+## Documentos maestros permanentes — lectura obligatoria
+
+Antes de iniciar cualquier tarea de Market Sales, leer completas las últimas versiones de:
+- `docs/MARKET_SALES_PLAN_MAESTRO.md`
+- `docs/MARKET_SALES_ESTADO_APP.md`
+
+Fuente canónica única: repositorio `NuskySoft/Market_Sales_Good`, rama fija `docs/maestros`. Leer esa rama explícitamente aunque el trabajo se haga en otra rama o en el repositorio de la web. Las copias heredadas en otras ramas no son autoritativas. Si no hay acceso, indicar bloqueo y no inventar estado.
+
+Respetar prioridades, decisiones aprobadas, alcance mínimo y siguiente tarea. Al concluir cualquier modificación, decisión, prueba o incidencia que afecte al contenido de uno o ambos maestros, volver a leer su HEAD, actualizar solo los afectados, mantener exactamente nombre/ruta/rama, incrementar la versión **interna** del documento, actualizar fecha e historial y registrar evidencia/commit, pendientes y siguiente paso. No crear duplicados con sufijos de versión ni sustituir documentos por resúmenes en el chat. Verificar el guardado en GitHub y comunicar la versión actual. No sobrescribir cambios concurrentes ni dar por validado lo que no se probó. Si el guardado falla, explicar y conservar el cambio propuesto. No confundir versión documental con versión de aplicación. Mantener las reglas de negocio cerradas y los comentarios de código en castellano.

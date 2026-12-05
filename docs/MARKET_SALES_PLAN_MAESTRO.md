@@ -1,0 +1,92 @@
+# MARKET SALES — PLAN MAESTRO
+
+**Versión del documento: 1.0**  
+**Última actualización: 2026-12-05**  
+**Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
+**Documento complementario: MARKET_SALES_ESTADO_APP.md**  
+**Fuente canónica de ambos: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
+
+## 1. Misión y decisiones vigentes
+
+Publicar una primera versión estable y segura de Market Sales antes de Navidad de 2026, aprovechando los mercadillos navideños. Objetivo de planificación: 16 de diciembre, propuesto, no comprometido. No esperar a Google Play: primera distribución directa desde la web propia mediante APK Release firmado y HTTPS. Google Play avanza en paralelo. Se sustituye el planteamiento anterior de lanzamiento exclusivamente mediante Play; no se cambian las reglas de negocio ya aprobadas.
+
+Orden obligatorio aprobado por el usuario:
+1. Terminar una aplicación estable.
+2. Terminar la web definitiva.
+3. Poner en producción la actividad comercial y la publicidad.
+4. En paralelo, crear la nueva cuenta de desarrollador y avanzar hacia Google Play, sin bloquear 1–3.
+
+Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persistencia, precisión de las cuentas o privacidad por una fecha; no dar por hecho algo no probado. No contratar servicios, gastar dinero, activar anuncios de pago, cambiar precios ni publicar en producción sin autorización correspondiente. Distinguir publicidad dentro de la app (AdMob) de promoción comercial externa. No prometer resultados comerciales.
+
+## 2. Fases y dependencias
+
+| ID | Entrega | Estado inicial | Criterio de cierre |
+|---|---|---|---|
+| G01 | Congelar alcance mínimo y resolver decisiones abiertas | En curso | Alcance del documento ESTADO_APP aceptado; pendientes ordenados; sin ampliaciones innecesarias |
+| G02 | Aplicación estable | En curso | Todos los bloqueos P0 del estado app cerrados, módulos mínimos validados, APK firmado y aceptación del usuario |
+| G03 | Web definitiva | Parcial | Contenido coherente con la versión real; descarga segura, actualización, capturas, textos legales y soporte |
+| G04 | Lanzamiento web y promoción | Pendiente | Autorización del usuario, APK/web publicados y comprobados, campaña activa y comunicación veraz |
+| G05 | Google Play (paralelo) | Bloqueado por nueva cuenta | Registro y verificación, pruebas requeridas, ficha y AAB firmados, aprobación, continuidad de datos |
+| G06 | Monetización posterior a promoción | Pendiente de decisión | Precios, obligaciones, mecanismo de pago y autorización Premium verificados antes de cobrar |
+
+### G01–G02. Desarrollo y estabilidad
+
+La referencia de ejecución es MARKET_SALES_ESTADO_APP.md: contiene mínimos, estado, bloqueos, criterios de aceptación y siguiente paso. No inventar un porcentaje de avance a partir de archivos de código. Cerrar primero seguridad y datos, luego funcionalidades mínimas y pruebas de producción. No hacer migraciones destructivas. No borrar datos para resolver errores. Mantener backups de código y conservar firma Release. Los recibos y sus envíos no deben bloquear una venta. No presentar como disponibles proveedores de correo no preparados.
+
+### G03. Web definitiva
+
+Repositorio: NuskySoft/marketsales-web, rama main. URL prevista: https://marketsales.tokamadera.es. Base verificada: commit cadb6086a1cff5abf2598a28cd6753338ff16c3d, web 1.0; despliegue público no verificado en la auditoría.
+
+| ID | Elemento | Estado inicial |
+|---|---|---|
+| W01 | Portada, funciones, modalidades, FAQ, novedades y manual | Implementados en código; actualizar a la versión que salga |
+| W02 | Diseño definitivo, móvil, accesibilidad, capturas reales | Pendiente de aceptación |
+| W03 | Política de privacidad, aviso legal, condiciones de promoción y contratación cuando proceda | Pendiente; validar identidad del responsable y obligaciones aplicables |
+| W04 | Correo/canal oficial de soporte y solicitud de eliminación de cuenta | Pendiente |
+| W05 | APK Release servido por HTTPS, versión, integridad, instrucciones de instalación y actualización | Pendiente |
+| W06 | SEO técnico, metadatos, sitemap, robots, enlaces y rendimiento | Parcial; sitemap/robots existen; revisar publicación |
+| W07 | Verificación de despliegue, descarga, navegación y soporte | Pendiente |
+
+No afirmar que el sitio es un sistema fiscal de facturación ni que cumple VERI*FACTU sin validación específica. No publicar datos privados ni precios no aprobados. No activar rastreadores o formularios sin revisar privacidad. La contratación no es requisito para entregar el APK gratuito inicial.
+
+### G04. Comercialización y publicidad
+
+Oferta de lanzamiento aceptada en principio: Premium gratuito durante Navidad, sin tarjeta ni renovación de pago automática; retorno automático a Free. Fecha exacta pendiente: se propuso hasta el 6 de enero de 2027 inclusive, no aprobada todavía. Separar promoción de la futura prueba comercial de 15 días. Confirmar condiciones antes de anunciarlas.
+
+- Preparar propuesta de valor: registro de ventas, gastos, caja y catálogo de vendedores de mercadillos, también sin conexión.
+- Preparar perfiles/canales de negocio, calendario orgánico, capturas, demostraciones y publicaciones. Coordinar con Dot solo cuando exista acceso y autorización aplicable. No afirmar delegación o ejecución sin evidencia.
+- Definir público, mensajes, enlaces y medición de descargas, instalaciones, registros, uso, incidencias y conversiones cuando exista pago. No fabricar testimonios o cifras.
+- Verificar AdMob y consentimiento antes de mostrar anuncios reales; Premium no muestra publicidad. Si no está listo, mantener anuncios desactivados hasta validarlo; no introducir publicidad invasiva.
+- Cualquier presupuesto de publicidad de pago requiere autorización expresa. Activar cobros solo tras acordar precio, proveedor, seguridad, obligaciones fiscales y condiciones. La gratuidad inicial no autoriza cobros futuros automáticos.
+
+### G05. Google Play en paralelo
+
+La cuenta anterior fue cerrada por inactividad el 8 de noviembre de 2026; el usuario actúa como particular. Crear nueva cuenta personal con autorización del coste, verificar identidad y requisitos que muestre Play Console, organizar participantes y canal cerrado (requisito de 12 participantes durante 14 días consecutivos si aplica), preparar ficha, privacidad, seguridad de datos, eliminación de cuenta y AAB. Revalidar reglas actuales cuando se ejecute. No confundir cierre de Play con cierre de Firebase. Mantener identificador de paquete y plan de firma compatible entre distribución web y futura Play App Signing; comprobarlo antes de publicar el APK. No depender de una fecha de aprobación de Google.
+
+### G06. Contratación posterior
+
+Modelo acordado de futuro: mensual renovable, anual con descuento, prueba de 15 días una vez por cuenta, cancelación conserva vigencia, sin permanencia, restauración al reactivar. Precios no acordados (10/100 EUR era ejemplo). Mecanismo de pago web/Play y obligaciones de venta pendientes de decidir; diseñar autorización de plan desacoplada de proveedor. No activar compras hasta validar servidor, cobros, bajas y soporte.
+
+## 3. Calendario objetivo (no garantía)
+
+| Fecha orientativa | Hito |
+|---|---|
+| 5–12 diciembre | Aplicación estable y validación Release |
+| 13–15 diciembre | Web definitiva y comprobación de descarga |
+| 16 diciembre | Objetivo de lanzamiento web, sujeto a aceptación |
+| 16–24 diciembre | Difusión navideña y soporte |
+| Desde el 5 diciembre | Preparación de Google Play en paralelo |
+
+Si falla un criterio crítico, aplazar publicación, no ocultar el riesgo. No asumir fechas de aprobaciones externas. Revisar calendario con evidencia de avance.
+
+## 4. Control de cambios y continuidad
+
+Los dos documentos maestros conservan exactamente nombre, ruta y rama canónica. La versión interna es independiente de Android y de la web. Aumentar 1.0 → 1.1 → 1.2, etc., en cada actualización efectiva del documento correspondiente; aumentar mayor solo si se acuerda una revisión estructural. Actualizar fecha y una entrada de historial (decisión, cambio, evidencia y tarea siguiente). No crear archivos con sufijos de fecha o versión. No incrementar el documento que no cambió. Antes de editar, volver a leer ambos en su HEAD canónico para evitar sobreescribir cambios de otro chat; resolver conflictos sin perder decisiones. Guardar y verificar el commit y la nueva versión. Referenciar rama/commit de código afectado, no confundir documentación con código publicado. Si no hay acceso, declarar bloqueo y entregar cambios para su incorporación, no fingir actualización.
+
+Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FREE_PREMIUM.md, docs/IMPLEMENTACION_2_7.md, auditoría de repositorios del 05/12. Las notas históricas se conservan; este plan determina prioridades actuales y no sustituye especificaciones de negocio. Cualquier cambio de una decisión cerrada requiere aprobación.
+
+## 5. Historial del documento
+
+| Versión | Fecha | Cambio |
+|---|---|---|
+| 1.0 | 2026-12-05 | Creación del plan maestro permanente: prioridades aprobadas, lanzamiento web, campaña, Google Play paralelo y criterios de cierre. |

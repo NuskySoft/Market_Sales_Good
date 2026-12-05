@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.0**  
+**Versión del documento: 1.1**  
 **Última actualización: 2026-12-05**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -60,6 +60,8 @@ Leyenda: **I** = implementado en código, requiere aceptación final; **V** = va
 | A25 | Diagnóstico y pruebas de producción | P | P0: pruebas automatizadas y físicas, errores sin secretos, soporte, operación real simulada/comprobada |
 | A26 | Contratación Premium | N | P2: no bloquea la campaña gratuita; no cobrar antes de implementar autorización y legal |
 | A27 | Integraciones, multiempresa, colaboradores, módulos idioma, iOS y correo Market Sales de pago | N | P2: fuera de lanzamiento inicial |
+
+**Criterio restrictivo confirmado el 05/12/2026:** conservar únicamente lo estrictamente necesario para el funcionamiento estable, seguro y utilizable de la primera versión. Antes de ejecutar cualquier tarea P1, justificar por qué es imprescindible; si no lo es, trasladarla a versiones posteriores, respetando la conformidad necesaria para recortar prestaciones previamente acordadas. No ampliar módulos existentes por perfeccionismo ni introducir variantes, automatizaciones o mejoras estéticas prescindibles. P0 de seguridad, integridad, privacidad y validación siguen siendo obligatorios. Esta decisión general no significa que se hayan aprobado recortes concretos de inventario, informes o correo, ni que se haya validado código.
 
 ## 4. Cola de trabajo ordenada (prioridades y dependencias)
 
@@ -126,3 +128,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 1.0 | 2026-12-05 | Estado inicial verificado en repositorio 2.7, alcance mínimo propuesto, cola de prioridades, pruebas y decisiones pendientes. No se ha modificado código funcional. |
+| 1.1 | 2026-12-05 | Política restrictiva confirmada: revisar necesidad de P1 antes de ejecutar; no se modifican funcionalidades ni estados de pruebas. T01/T02 siguen siendo el siguiente paso. |

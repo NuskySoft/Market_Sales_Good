@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.1**  
+**Versión del documento: 1.2**  
 **Última actualización: 2026-12-05**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -11,7 +11,7 @@
 - Android: repositorio NuskySoft/Market_Sales_Good, rama feature/v2.7-recibos-pdf. Último commit funcional localizado: 041d1e9968c6bd043de0663365330eb82471d927. El commit 02c39e8e4deecdcbe366c5711c9fc6622bdfac5c registra el plan navideño, sin cambios funcionales. master conserva 2.2. Respaldo 2.6: backup/v2.6-validada. No asumir que una versión local posterior está en GitHub: si existe, reconciliar antes de modificar código.
 - Android versionName 2.7, versionCode 11, Room 22; minSdk 26, targetSdk 36. 172 archivos Kotlin principales y 16 archivos de pruebas localizados en auditoría. El número de archivos no demuestra estabilidad.
 - Firebase Debug: market-sales-2168b; Release: market-sales-release. Existen configuraciones de ambas variantes. Consolas, reglas realmente desplegadas, índices, cuotas y firma Release no verificados.
-- 2.6 aceptada por el usuario tras pruebas parciales. Gmail OAuth y envío real de recibos PDF confirmados por el usuario en emulador para 2.7; autorización pública pendiente. SMTP: error de negociación TLS en Android (SSLHandshakeException); conexión desde Windows comprobada con excepción de revocación no disponible. No consta resultado de pruebas posteriores con servidor alternativo/587. Outlook: cliente Entra pendiente de activación. No afirmar que fallan todos los SMTP ni desactivar verificación TLS.
+- 2.6 aceptada por el usuario tras pruebas parciales. Gmail OAuth y envío real de recibos PDF confirmados por el usuario en emulador para 2.7; autorización pública pendiente. SMTP: error de negociación TLS en Android (SSLHandshakeException); conexión desde Windows comprobada con excepción de revocación no disponible. No consta resultado de pruebas posteriores con servidor alternativo/587. Outlook: cliente Entra pendiente de activación. No afirmar que fallan todos los SMTP ni desactivar verificación TLS. Por decisión del 05/12/2026, SMTP se aplaza: la incidencia se conserva como antecedente y no bloquea la primera publicación. Retirada de la opción aún pendiente de programación.
 - 16 comprobaciones SQLite ejecutadas durante 2.7 y pruebas Kotlin aisladas de fecha comunicadas como superadas; pruebas instrumentadas añadidas, ejecución integral no acreditada. No se ha compilado Release en este entorno. El usuario ha ejecutado Debug en emulador. No exigir copia manual al cliente para actualizar; migración conservadora obligatoria.
 - Fuentes técnicas: AGENTS.md, CHANGELOG.md, docs/MATRIZ_FREE_PREMIUM.md, docs/IMPLEMENTACION_2_4.md, docs/IMPLEMENTACION_2_6.md, docs/IMPLEMENTACION_2_7.md, docs/RECIBOS_2_6.md y revisión del 05/12. Las tablas de documentos históricos describen su versión de origen.
 
@@ -45,9 +45,9 @@ Leyenda: **I** = implementado en código, requiere aceptación final; **V** = va
 | A10 | Listados básicos e informes Premium | N pantalla vacía | P1: listado de mercados y filtros por fechas, ventas/gastos/resultado, artículos vendidos, desglose básico; evitar llamar beneficio neto a un saldo |
 | A11 | Empresa, PDF original, visor y consulta | I/V PDF enviado por Gmail | P0: PDF generado sin bloquear venta, abonos, histórico, usuario correcto, multipágina |
 | A12 | Compartir PDF por WhatsApp y apps instaladas | P | P1: validar WhatsApp; valorar selector genérico de correo/compartición como alternativa, no afirmar implementado si no se verifica |
-| A13 | Gmail OAuth | V Debug; B verificación pública | P1: habilitar Release y verificar OAuth público antes de ofrecer envío directo; si no, ocultar canal y utilizar alternativa aprobada |
-| A14 | SMTP propio | B TLS | P1: diagnosticar cadena/protocolo de Android, probar proveedores válidos; no rebajar TLS; si no se cierra, ocultar opción con aprobación |
-| A15 | Outlook/Hotmail | P activación | P1: registro Microsoft y pruebas si se incluye; de lo contrario aplazar y ocultar |
+| A13 | Gmail OAuth | V Debug; B verificación pública | P1: incluido en alcance de lanzamiento; habilitar Release y verificar OAuth público, autorización, envío y renovación antes de ofrecerlo |
+| A14 | SMTP propio | Aplazado por decisión del usuario; retirada pendiente | P2 para reintroducción: excluir SMTP de la primera versión. T08 debe retirar selección, configuración y nuevos envíos SMTP, conservando ventas, PDF y solicitudes anteriores sin reenviarlas por otro proveedor automáticamente. Mantener el código histórico recuperable; no continuar diagnóstico TLS ahora |
+| A15 | Outlook/Hotmail | P activación | P1: incluido en alcance de lanzamiento; registrar Microsoft Entra, configurar cliente público y comprobar autorización, envío real y renovación |
 | A16 | Cola de correo, copias PDF y restauración | I/P | P0 para canales ofrecidos: cola offline, reintento sin duplicados, incertidumbre manual, recuperación/exportación, pérdida de permisos |
 | A17 | Room y migraciones | I/P | P0: actualizar conservando datos de versión anterior; probar reinicio/cierre forzado |
 | A18 | Sincronización/recuperación Firebase | I/P | P0: offline, dos dispositivos, cuenta ajena denegada, preservación de registros y coste controlado |
@@ -61,7 +61,7 @@ Leyenda: **I** = implementado en código, requiere aceptación final; **V** = va
 | A26 | Contratación Premium | N | P2: no bloquea la campaña gratuita; no cobrar antes de implementar autorización y legal |
 | A27 | Integraciones, multiempresa, colaboradores, módulos idioma, iOS y correo Market Sales de pago | N | P2: fuera de lanzamiento inicial |
 
-**Criterio restrictivo confirmado el 05/12/2026:** conservar únicamente lo estrictamente necesario para el funcionamiento estable, seguro y utilizable de la primera versión. Antes de ejecutar cualquier tarea P1, justificar por qué es imprescindible; si no lo es, trasladarla a versiones posteriores, respetando la conformidad necesaria para recortar prestaciones previamente acordadas. No ampliar módulos existentes por perfeccionismo ni introducir variantes, automatizaciones o mejoras estéticas prescindibles. P0 de seguridad, integridad, privacidad y validación siguen siendo obligatorios. Esta decisión general no significa que se hayan aprobado recortes concretos de inventario, informes o correo, ni que se haya validado código.
+**Criterio restrictivo confirmado el 05/12/2026:** conservar únicamente lo estrictamente necesario para el funcionamiento estable, seguro y utilizable de la primera versión. Antes de ejecutar cualquier tarea P1, justificar por qué es imprescindible; si no lo es, trasladarla a versiones posteriores, respetando la conformidad necesaria para recortar prestaciones previamente acordadas. No ampliar módulos existentes por perfeccionismo ni introducir variantes, automatizaciones o mejoras estéticas prescindibles. P0 de seguridad, integridad, privacidad y validación siguen siendo obligatorios. Esta decisión general no significa que se hayan aprobado recortes concretos de inventario o informes ni que se haya validado código. El recorte de SMTP sí queda aprobado expresamente el 05/12/2026: Gmail y Outlook/Hotmail mediante OAuth serán los únicos proveedores de envío directo por email del lanzamiento.
 
 ## 4. Cola de trabajo ordenada (prioridades y dependencias)
 
@@ -76,12 +76,12 @@ No cambiar el orden sin una dependencia técnica real o decisión del usuario. P
 | 05 T05 | P0 | Pendiente | Ejecutar regresión de núcleo A01–A08 y A17–A18, incluida fecha de hoy y Room 21→22. Corregir fallos reales con pruebas; no reescribir todo ni modificar acuerdos cerrados. Verificar recuperación y cambio de cuenta. |
 | 06 T06 | P1 | Pendiente | Inventario mínimo: listado real, filtro/búsqueda, entradas y ajustes con coherencia en stock, valoración fiable. Historial avanzado/alertas y mejoras fuera del mínimo si el usuario acepta. Evitar dobles movimientos y pérdida de trazabilidad. |
 | 07 T07 | P1 | Pendiente | Listados básicos Free y estadísticas Premium mínimas: intervalos, totales, resultado, métodos de pago, artículos más vendidos; distinguir ingresos/gastos/resultado de beneficio calculable. Gráficos, comparativas y exportaciones avanzadas pueden aplazarse con aprobación. |
-| 08 T08 | P0/P1 | Parcial | Cerrar recibos: PDF y abono; compartir mediante canal funcional, cola/copia/reenvío. SMTP TLS, Gmail público y Outlook pueden aplazarse con aprobación si se ofrece alternativa; ocultar opciones no operativas, no dejar pantallas vacías ni anuncios de compatibilidad sin probar. |
+| 08 T08 | P0/P1 | Parcial | Cerrar recibos: PDF y abono; compartir mediante canal funcional, cola/copia/reenvío. Alcance aprobado: retirar SMTP de la configuración y del envío directo, sin nuevas solicitudes SMTP ni reintentos SMTP de la candidata pública; conservar datos y estados pendientes, informar de que deben configurar Gmail u Outlook/Hotmail y permitir reenvío explícito con el proveedor autorizado. No convertir solicitudes automáticamente ni borrar PDF. Activar y validar Gmail Release y Outlook/Hotmail mediante OAuth, sin añadir proveedores. Mantener WhatsApp y PDF; no anunciar compatibilidad sin probar. |
 | 09 T09 | P0 | Pendiente | Recuperación de contraseña y eliminación segura de cuenta y datos, con reautenticación y coordinación de borrado remoto/local, sin resucitar registros por sincronización; enlace web de soporte/borrado. |
 | 10 T10 | P1 | Pendiente | Pulir interfaz solo si impide uso, revisar ES/EN, estados, navegación, publicidad/consentimiento, eliminar accesos de prueba. Verificar anuncios fuera de cobro y Premium sin ads; sin gasto no autorizado. |
 | 11 T11 | P0 | Pendiente | Preparar producción: verificar proyecto Release, Google login/firmas, reglas, cuotas, claves privadas fuera repo, compilar APK firmado. Resolver compatibilidad de clave/paquete futura Play. Verificar instalación y actualización desde web; metadatos de versión y SHA-256, flujo de actualización seguro sin instalar silenciosamente. |
 | 12 T12 | P0 | Pendiente | Pruebas finales sobre APK Release: escenarios del apartado 5, dispositivos físicos y emulador, registro de incidencias, monitorización de errores y costes, documentación de versión. Usuario acepta candidata y autoriza publicación. |
-| 13 T13 | P2 | Aplazado | Facturación web/Play, renovación, prueba 15 días y otros módulos; seguir PLAN_MAESTRO. |
+| 13 T13 | P2 | Aplazado | Facturación web/Play, renovación, prueba 15 días, eventual reintroducción de SMTP y otros módulos; seguir PLAN_MAESTRO. |
 
 T02–T04 pueden diseñarse conjuntamente; no implantar T03 antes de definir la autoridad y reglas de T02. T09 debe cerrarse aunque se trabaje en otra secuencia. Los canales externos no pueden bloquear T05 ni una venta. Los cambios de alcance P1 requieren conformidad del usuario; si se aplazan, actualizar web/marketing y ocultar funciones no listas.
 
@@ -101,7 +101,7 @@ Registrar versión Android/Room, variante, commit, dispositivo, datos de prueba,
 | V08 | Recuperación Premium / decisión Free instalación vacía | Respeta permisos, sin borrado accidental ni resubida de generación antigua | Pendiente |
 | V09 | Caducidad promoción, reloj y reinicio offline | Free automático según política, sin pérdida ni bloqueo de venta manual | Pendiente |
 | V10 | Stock/ajustes/abonos y cálculo de informes | Totales comprobados con datos conocidos | Pendiente |
-| V11 | PDF y envío, copia/visor y fallo de proveedor | Original correcto; venta no afectada; envío no duplicado | Gmail Debug validado; resto pendiente |
+| V11 | PDF y envío, copia/visor y fallo de proveedor | Original correcto; venta no afectada; envío no duplicado; Gmail y Outlook/Hotmail comprobados; SMTP no disponible y solicitudes anteriores conservadas sin reenvío automático | Gmail Debug validado; resto pendiente |
 | V12 | Contraseña olvidada y eliminar cuenta | Recuperar acceso, borrar lo procedente con confirmación y sin resurrección | Pendiente |
 | V13 | Ads/consentimiento y navegación | No interrumpir venta; Premium sin anuncios; si ads desactivados, no solicitudes | Pendiente |
 | V14 | APK firmado descargado e instalado/actualizado en físico | Firma válida, datos conservados, Release correcto, APK verificable | Pendiente |
@@ -113,7 +113,7 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 
 - D01: confirmar fecha exacta de final de promoción y elegibilidad; propuesta: usuarios registrados hasta 6 de enero de 2027 inclusive, volver a Free el 7.
 - D02: política de vigencia offline: duración de autorización, reinicios y protección de reloj, sin bloquear ventas manuales. Propuesta previa de pasar provisionalmente a Free sin verificar, pendiente de aprobación; considerar no perjudicar al comerciante durante una jornada válida.
-- D03: confirmar mínimo de inventario/informes y si se permite aplazar canales de correo no listos. No retirar prestaciones acordadas unilateralmente.
+- D03: confirmar mínimo de inventario/informes. En correo, decisión cerrada: excluir SMTP temporalmente y mantener Gmail y Outlook/Hotmail mediante OAuth. Si un proveedor incluido no puede validarse a tiempo, cualquier recorte adicional requiere aprobación del usuario.
 - D04: precio y contratación posterior a campaña, coste/infraestructura y publicidad de pago: fuera de publicación gratuita inicial, pendientes.
 - D05: verificar si existe versión local posterior a GitHub y actualizar referencia de código; no asumir que 2.7 es la instalada actual.
 
@@ -129,3 +129,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 |---|---|---|
 | 1.0 | 2026-12-05 | Estado inicial verificado en repositorio 2.7, alcance mínimo propuesto, cola de prioridades, pruebas y decisiones pendientes. No se ha modificado código funcional. |
 | 1.1 | 2026-12-05 | Política restrictiva confirmada: revisar necesidad de P1 antes de ejecutar; no se modifican funcionalidades ni estados de pruebas. T01/T02 siguen siendo el siguiente paso. |
+| 1.2 | 2026-12-05 | SMTP aplazado y retirada programática pendiente en T08; Gmail y Outlook/Hotmail incluidos. Actualizadas A13–A15, T08/T13, V11 y D03. Sin cambios de código ni pruebas nuevas; T01/T02 siguen siendo el siguiente paso. |

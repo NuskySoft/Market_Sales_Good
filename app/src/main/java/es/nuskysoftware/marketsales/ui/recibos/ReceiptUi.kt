@@ -265,7 +265,23 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
                 authorized?.let{Text(it.address)}
                 code?.let{c->
                     Text(t(en,"Código de autorización: ","Authorization code: ")+c.code,style=MaterialTheme.typography.titleMedium)
-                    OutlinedButton(onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(c.url)))}){Text(t(en,"Abrir Microsoft","Open Microsoft"))}
+                    OutlinedButton(onClick={
+                        val clipboard=context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                        val clip=android.content.ClipData.newPlainText(t(en,"Código de Microsoft","Microsoft code"),c.code)
+                        if(android.os.Build.VERSION.SDK_INT>=33) {
+                            clip.description.extras=android.os.PersistableBundle().apply {
+                                putBoolean("android.content.extra.IS_SENSITIVE",true)
+                            }
+                        }
+                        clipboard.setPrimaryClip(clip)
+                        message=t(en,"Código copiado. Pégalo en Microsoft.","Code copied. Paste it in Microsoft.")
+                    }){Text(t(en,"Copiar código","Copy code"))}
+                    OutlinedButton(onClick={
+                        try { context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(c.url))) }
+                        catch(e:android.content.ActivityNotFoundException) {
+                            mailError=true;message=t(en,"No hay navegador disponible.","No browser available.")
+                        }
+                    }){Text(t(en,"Abrir Microsoft","Open Microsoft"))}
                     TextButton(onClick={authJob?.cancel();code=null;busy=false}){Text(t(en,"Cancelar","Cancel"))}
                 }
                 Button(enabled=!busy && MicrosoftMail.available,onClick={

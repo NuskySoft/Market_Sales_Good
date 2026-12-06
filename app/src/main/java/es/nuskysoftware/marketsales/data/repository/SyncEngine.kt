@@ -121,13 +121,26 @@ class SyncEngine(context: Context) {
             preservingCreation + ("pdfOriginal" to true) else preservingCreation
         write(t, preservingPdf + ("sincronizadoFirebase" to true))
     }
+    // Registra exclusivamente etapa y código de error, sin datos personales ni documentos.
+    private suspend fun <T> diagnosticPhase(phase: String, block: suspend () -> T): T {
+        try { return block() }
+        catch (e: kotlinx.coroutines.CancellationException) { throw e }
+        catch (e: Exception) {
+            val code = (e as? com.google.firebase.firestore.FirebaseFirestoreException)?.code?.name ?: e.javaClass.simpleName
+            android.util.Log.w("MarketSalesSync", phase+" / "+code)
+            throw e
+        }
+    }
     // Concilia un propietario en IO bajo exclusión mutua, incluidas bajas y cambios pendientes.
     suspend fun sync(uid: String) = withContext(Dispatchers.IO) { mutex.withLock {
         // Verifica la sesión antes de cualquier red. El perfil se concilia antes de resolver el acceso a datos.
         if (!DemoAccess.canSync(uid)) return@withLock
-        syncProfile(uid)
+        diagnosticPhase("profile") { syncProfile(uid) }
         // Una generación no autorizada, reservada o en reinicio detiene la conciliación sin borrar pendientes.
-        val generation = RecoveryGate(app).prepare(uid) ?: return@withLock
+        val generation = diagnosticPhase("recovery") { RecoveryGate(app).prepare(uid) } ?: run {
+            android.util.Log.w("MarketSalesSync", "Sync paused: recovery state")
+            return@withLock
+        }
         for (t in tables) {
             if (!DemoAccess.canSync(uid)) return@withLock
             // La subida parte únicamente de las filas marcadas como pendientes en Room.
@@ -135,7 +148,7 @@ class SyncEngine(context: Context) {
                 if (!DemoAccess.canSync(uid)) return@withLock
                 val ref = fs.collection(t.remote).document(id(t, row))
                 // Firebase compara y escribe la revisión ganadora de forma transaccional.
-                val winner = fs.runTransaction { tx ->
+                val winner = diagnosticPhase("upload:"+t.remote) { fs.runTransaction { tx ->
                     check(DemoAccess.canSync(uid))
                     // El control de generación impide que una instalación antigua vuelva a subir datos borrados.
                     val control = tx.get(fs.collection("account_data_state").document(uid))
@@ -155,13 +168,13 @@ class SyncEngine(context: Context) {
                     }
                     tx.set(ref, winner + mapOf("_generation" to generation, "sincronizadoFirebase" to true))
                     if (t.name == "articulos" && winner["stockBase"] == null) winner + ("stockBase" to winner["stock"]) else winner
-                }.await()
+                }.await() }
                 // La confirmación local incluye la instantánea enviada; protege ediciones posteriores.
                 apply(t, uid, winner, row)
             }
             // Descarga revisiones individuales, incluidas las bajas. Contar registros no detecta modificaciones.
             if (RecoveryGate(app).canPull(uid)) {
-                val docs = fs.collection(t.remote).whereEqualTo(t.owner, uid).get(Source.SERVER).await()
+                val docs = diagnosticPhase("download:"+t.remote) { fs.collection(t.remote).whereEqualTo(t.owner, uid).get(Source.SERVER).await() }
                 for (doc in docs.documents) {
                     if (!DemoAccess.canSync(uid)) return@withLock
                     val raw = doc.data ?: continue
@@ -188,7 +201,7 @@ class SyncEngine(context: Context) {
                 }
             }
         }
-        syncStock(uid, generation)
+        diagnosticPhase("stock") { syncStock(uid, generation) }
         // Solo revisar duplicados futuros después de descargar todas las operaciones del propietario.
         // La baja lógica se sincroniza como cualquier edición; nunca borra filas ni tickets.
         if (RecoveryGate(app).canPull(uid) && DemoAccess.canSync(uid)) {

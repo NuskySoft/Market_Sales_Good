@@ -9,8 +9,37 @@ import es.nuskysoftware.marketsales.data.repository.SyncEngine
 import es.nuskysoftware.marketsales.utils.ConfigurationManager
 import es.nuskysoftware.marketsales.utils.DemoAccess
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 object BusinessSyncScheduler {
+    // Impulso inmediato independiente de la cadena persistente de WorkManager.
+    // Un trabajo anterior en backoff no debe retrasar una nueva modificación local.
+    private val foregroundScope = kotlinx.coroutines.CoroutineScope(
+        kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO
+    )
+    private val signals = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+    private var immediateStarted = false
+    @Synchronized private fun immediate(context: Context) {
+        if (!immediateStarted) {
+            immediateStarted = true
+            val app = context.applicationContext
+            foregroundScope.launch {
+                for (signal in signals) {
+                    val uid = ConfigurationManager.getCurrentUserId()
+                    if (uid == null || !DemoAccess.canSync(uid)) continue
+                    try {
+                        SyncEngine(app).sync(uid)
+                    } catch (e: CancellationException) { throw e }
+                    catch (e: Exception) {
+                        val code = (e as? com.google.firebase.firestore.FirebaseFirestoreException)?.code?.name ?: e.javaClass.simpleName
+                        android.util.Log.w("MarketSalesSync", "Immediate sync failed: "+code)
+                        // Room conserva pendientes y WorkManager mantiene el reintento persistente.
+                    }
+                }
+            }
+        }
+        signals.trySend(Unit)
+    }
     private fun constraints() = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
     fun start(context: Context) {
         WorkManager.getInstance(context).enqueueUniquePeriodicWork("business_sync_periodic", ExistingPeriodicWorkPolicy.KEEP,
@@ -18,8 +47,11 @@ object BusinessSyncScheduler {
         request(context)
     }
     fun request(context: Context) {
+        immediate(context)
         runCatching { WorkManager.getInstance(context).enqueueUniqueWork("business_sync", ExistingWorkPolicy.APPEND_OR_REPLACE,
-            OneTimeWorkRequestBuilder<BusinessSyncWorker>().setConstraints(constraints()).setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 10, TimeUnit.SECONDS).build()) }
+            OneTimeWorkRequestBuilder<BusinessSyncWorker>().setConstraints(constraints()).setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 10, TimeUnit.SECONDS).build()) }.onFailure {
+            android.util.Log.w("MarketSalesSync", "Could not schedule persistent sync: "+it.javaClass.simpleName)
+        }
     }
 }
 class BusinessSyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {

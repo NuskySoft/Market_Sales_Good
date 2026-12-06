@@ -111,7 +111,7 @@ class UserRepository(
                 email = email,
                 displayName = displayName,
                 photoUrl = photoUrl,
-                esPremium = esPremium
+                esPremium = es.nuskysoftware.marketsales.BuildConfig.DEBUG && esPremium
             )
 
             userDao.insertOrUpdate(newUser)
@@ -126,7 +126,7 @@ class UserRepository(
                 email = email,
                 displayName = displayName,
                 photoUrl = photoUrl,
-                esPremium = esPremium
+                esPremium = es.nuskysoftware.marketsales.BuildConfig.DEBUG && esPremium
             )
             userDao.insertOrUpdate(fallbackUser)
             return@withContext fallbackUser
@@ -146,6 +146,8 @@ class UserRepository(
     suspend fun updateUserPremium(uid: String, esPremium: Boolean) = withContext(Dispatchers.IO) {
         DemoAccess.requireOwner(uid)
         check(DemoAccess.canSync(uid))
+        // Solo Debug conserva el cambio de plan para pruebas; Release no concede permisos.
+        check(es.nuskysoftware.marketsales.BuildConfig.DEBUG) { "El plan lo administra el servidor" }
         firestore.collection("usuarios").document(uid).update("esPremium", esPremium).await()
         DemoAccess.requireOwner(uid)
         userDao.updateUserPremium(uid, esPremium)

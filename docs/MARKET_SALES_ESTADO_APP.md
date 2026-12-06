@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.42**  
+**Versión del documento: 1.43**  
 **Última actualización: 2026-12-06**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -88,6 +88,8 @@ No cambiar el orden sin una dependencia técnica real o decisión del usuario. P
 T02–T04 pueden diseñarse conjuntamente; no implantar T03 antes de definir la autoridad y reglas de T02. T09 debe cerrarse aunque se trabaje en otra secuencia. Los canales externos no pueden bloquear T05 ni una venta. Los cambios de alcance P1 requieren conformidad del usuario; si se aplazan, actualizar web/marketing y ocultar funciones no listas.
 
 ## 5. Pruebas de aceptación (sobre candidata real)
+
+**SAL-01 (06/12):** captura Debug muestra mercadillo cerrado estado 6 y arqueoCaja=100, sin colección visible saldosGuardados. Se detecta solicitud de sincronización dentro de transacción exterior de AsignarSaldoViewModel, antes del commit definitivo; además SyncEngine intenta instanciar SaldoGuardadoEntity mediante constructor sin argumentos inexistente (riesgo de fallo al descargar). Corregido: solicitud explícita poscommit en AsignarSaldoViewModel.kt (8c0dafe5f176793807b74828f74395451e6e3bf1) y SaldoGuardadoRepository.kt (e9817bb4e5b4b94fa760feabf966653eaba562cf); construcción explícita de valores por defecto y diagnóstico Debug de saldos locales/pendientes/remotos en SyncEngine.kt (9d299a5172b032259c1337919e9f0fa8cb0a4214). Verificados por relectura GitHub; causa de ausencia no confirmada, pendiente compilar y ejecutar conservando datos, revisar Logcat tag:MarketSalesSync y colección. No repetir arqueo cerrado ni borrar datos; Release y reglas intactos.
 
 **ARQ-01 (06/12):** usuario observa saldo final 0 al guardar saldo tras arqueo de mercadillo con saldo inicial 100 EUR, ventas Bizum 10 EUR, gastos efectivo 6,50 EUR. Beneficio 3,50 EUR; efectivo teórico 93,50 EUR si gastos descontados de caja (100 si no), distinto de saldo inicial más beneficio 103,50 EUR. Usuario indica que probablemente dejó vacíos billetes y monedas; solicita impedir cierre sin recuento explícito. Revisión confirma parseo de vacío como cero y botón habilitado. PantallaArqueoCaja.kt modificada (commit a01af223342eea66bc06f48ca15795cdd68735d8): exige al menos un campo explícito válido, permite cero explícito, mantiene aviso de descuadre, deshabilita confirmación inicial y final si recuento no válido. Verificado por relectura GitHub; pendiente compilación y prueba con mercadillo nuevo (no modificar arqueo definitivo previo). Probar ambos vacíos, solo monedas, solo billetes, cero explícito, importes válidos y descuadre. Después comprobar saldo contado en asignación y colección saldosGuardados. No se altera fórmula ni persistencia, no se modifica Release.
 
@@ -180,3 +182,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.40 | 2026-12-06 | Logcat aportado por usuario confirma gasto individual en Room como pendiente y subida automática a Firebase Debug, recuento remoto de 1 a 2. Incidencia de ausencia de gastos no reproducida en esta prueba; causa anterior no confirmada. Pendientes confirmación local final, lote/reconexión específicos y restantes pruebas. Sin cambios de código ni Release. |
 | 1.41 | 2026-12-06 | Usuario confirma aparición de la colección de gastos en consola Firestore Debug, complementando evidencia Logcat de subida individual. Pendiente comprobar saldosGuardados y demás pruebas restantes. Sin cambios de código ni Release. |
 | 1.42 | 2026-12-06 | ARQ-01: se detecta confirmación de arqueo con campos de efectivo vacíos y saldo final cero. Usuario solicita validación; programada exigencia de recuento explícito (commit a01af223342eea66bc06f48ca15795cdd68735d8). Pendiente compilación y pruebas de arqueo/asignación. Release intacto. |
+| 1.43 | 2026-12-06 | SAL-01: no aparece saldosGuardados en Firebase Debug tras cierre de mercadillo. Corregidas solicitud poscommit y construcción de valores por defecto; diagnóstico añadido. Pendiente compilación y prueba con datos existentes. Release intacto. |

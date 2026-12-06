@@ -27,6 +27,7 @@ object StockMovementScheduler {
 
     // Encola un trabajo de subida condicionado por la disponibilidad de red.
     fun requestUpload(context: Context) {
+        BusinessSyncScheduler.request(context)
         WorkManager.getInstance(context).enqueueUniqueWork(
             "stock-pending-upload", ExistingWorkPolicy.APPEND_OR_REPLACE,
             OneTimeWorkRequest.Builder(StockUploadWorker::class.java)

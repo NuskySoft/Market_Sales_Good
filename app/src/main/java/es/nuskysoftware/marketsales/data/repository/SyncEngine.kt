@@ -12,6 +12,7 @@ import es.nuskysoftware.marketsales.data.local.database.AppDatabase
 import es.nuskysoftware.marketsales.data.local.entity.*
 import es.nuskysoftware.marketsales.utils.*
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
@@ -54,7 +55,7 @@ class SyncEngine(context: Context) {
     // Obtiene valores de referencia de la entidad para completar campos compatibles.
     private fun defaults(t: Table): Map<String, Any?> {
         // Los constructores sin argumentos proporcionan valores compatibles con documentos antiguos.
-        val obj = t.type.getDeclaredConstructor().newInstance()
+        val obj = if (t.type == SaldoGuardadoEntity::class.java) SaldoGuardadoEntity(idRegistro = "") else t.type.getDeclaredConstructor().newInstance()
         return fields(t).associate { it.isAccessible = true; it.name to it.get(obj) }
     }
     // Lee las filas del propietario; dirtyOnly limita la consulta a los cambios pendientes.
@@ -141,6 +142,8 @@ class SyncEngine(context: Context) {
         // Verifica la sesión antes de cualquier red. El perfil se concilia antes de resolver el acceso a datos.
         if (!DemoAccess.canSync(uid)) return@withLock
         if (es.nuskysoftware.marketsales.BuildConfig.DEBUG) {
+            val saldos = db.saldoGuardadoDao()
+            android.util.Log.i("MarketSalesSync", "Saldos Room: total="+saldos.getAllByUser(uid).first().size+", pendientes="+saldos.getNoSincronizados(uid).size)
             val gastos = db.lineasGastosDao()
             android.util.Log.i("MarketSalesSync", "Gastos Room: total="+gastos.contarPorUsuario(uid)+", pendientes="+gastos.getPendientesSync(uid).size)
         }
@@ -154,7 +157,7 @@ class SyncEngine(context: Context) {
             if (!DemoAccess.canSync(uid)) return@withLock
             // La subida parte únicamente de las filas marcadas como pendientes en Room.
             val pendingRows = diagnosticPhase("read:"+t.remote) { rows(t, uid, true) }
-            if (es.nuskysoftware.marketsales.BuildConfig.DEBUG && t.name == "LineasGastos") android.util.Log.i("MarketSalesSync", "LineasGastos: pendientes="+pendingRows.size)
+            if (es.nuskysoftware.marketsales.BuildConfig.DEBUG && t.name in setOf("LineasGastos", "saldos_guardados")) android.util.Log.i("MarketSalesSync", t.remote+": pendientes="+pendingRows.size)
             for (row in pendingRows) {
                 if (!DemoAccess.canSync(uid)) return@withLock
                 val ref = fs.collection(t.remote).document(id(t, row))
@@ -182,12 +185,12 @@ class SyncEngine(context: Context) {
                 }.await() }
                 // La confirmación local incluye la instantánea enviada; protege ediciones posteriores.
                 diagnosticPhase("confirm:"+t.remote) { apply(t, uid, winner, row) }
-                if (es.nuskysoftware.marketsales.BuildConfig.DEBUG && t.name == "LineasGastos") android.util.Log.i("MarketSalesSync", "LineasGastos: subida confirmada por Firebase")
+                if (es.nuskysoftware.marketsales.BuildConfig.DEBUG && t.name in setOf("LineasGastos", "saldos_guardados")) android.util.Log.i("MarketSalesSync", t.remote+": subida confirmada por Firebase")
             }
             // Descarga revisiones individuales, incluidas las bajas. Contar registros no detecta modificaciones.
             if (RecoveryGate(app).canPull(uid)) {
                 val docs = diagnosticPhase("download:"+t.remote) { fs.collection(t.remote).whereEqualTo(t.owner, uid).get(Source.SERVER).await() }
-                if (es.nuskysoftware.marketsales.BuildConfig.DEBUG && t.name == "LineasGastos") android.util.Log.i("MarketSalesSync", "LineasGastos: documentos remotos="+docs.size())
+                if (es.nuskysoftware.marketsales.BuildConfig.DEBUG && t.name in setOf("LineasGastos", "saldos_guardados")) android.util.Log.i("MarketSalesSync", t.remote+": documentos remotos="+docs.size())
                 for (doc in docs.documents) {
                     if (!DemoAccess.canSync(uid)) return@withLock
                     val raw = doc.data ?: continue

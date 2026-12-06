@@ -133,7 +133,7 @@ class ArticuloRepository(
             Log.d(TAG, "✅ Artículo guardado en Room: ${nuevoArticulo.nombre}")
 
             // 2. INTENTAR SINCRONIZAR CON FIREBASE
-            repositoryScope.launch { sincronizarArticuloConFirebase(nuevoArticulo) }
+            sincronizarArticuloConFirebase(nuevoArticulo)
 
             return@withContext nuevoArticulo.idArticulo
 
@@ -174,7 +174,7 @@ class ArticuloRepository(
             Log.d(TAG, "✅ Artículo actualizado en Room: ${articuloActualizado.nombre}")
 
             // 2. INTENTAR SINCRONIZAR CON FIREBASE
-            repositoryScope.launch { sincronizarArticuloConFirebase(articuloActualizado) }
+            sincronizarArticuloConFirebase(articuloActualizado)
 
             true
         } catch (e: Exception) {

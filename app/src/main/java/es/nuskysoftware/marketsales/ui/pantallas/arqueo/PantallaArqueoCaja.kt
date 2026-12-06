@@ -140,7 +140,11 @@ fun PantallaArqueoCaja(
                 val totalMonedas = parseImporte(totalMonedasInput)
                 val totalContado = totalBilletes + totalMonedas
                 val diferencia = totalContado - resultadoEsperado
-                val puedeConfirmar = (m.estado == 4 || es.nuskysoftware.marketsales.utils.DemoAccess.isDemo()) && !guardando
+                // Un campo vacío no equivale a un recuento de cero. Basta introducir uno de los
+                // dos importes explícitamente; si no hay efectivo, se debe introducir 0.
+                val recuentoIntroducido = listOf(totalBilletesInput, totalMonedasInput).any { it.isNotBlank() } &&
+                    listOf(totalBilletesInput, totalMonedasInput).all { it.isBlank() || it.replace(",", ".").toDoubleOrNull()?.let { n -> n.isFinite() && n >= 0.0 } == true }
+                val puedeConfirmar = (m.estado == 4 || es.nuskysoftware.marketsales.utils.DemoAccess.isDemo()) && !guardando && recuentoIntroducido
 
                 val estadoCajaTexto = when {
                     abs(diferencia) < 0.009 -> {
@@ -242,8 +246,15 @@ fun PantallaArqueoCaja(
                         }
                     }
 
+                    if (!recuentoIntroducido) {
+                        Text(
+                            if (currentLanguage == "en") "Enter the counted cash in notes or coins. Enter 0 if there is no cash." else "Introduce el efectivo contado en billetes o monedas. Si no hay efectivo, introduce 0.",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
                     Button(
-                        onClick = { mostrarDialogo = true },
+                        onClick = { if (puedeConfirmar) mostrarDialogo = true },
                         enabled = puedeConfirmar,
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -281,6 +292,7 @@ fun PantallaArqueoCaja(
                         },
                         confirmButton = {
                             TextButton(
+                                enabled = puedeConfirmar,
                                 onClick = {
                                     mostrarDialogo = false
                                     scope.launch {

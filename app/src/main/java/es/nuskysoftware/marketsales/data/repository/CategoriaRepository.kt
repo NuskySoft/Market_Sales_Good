@@ -91,7 +91,15 @@ class CategoriaRepository(
                 DemoAccess.requireOwner(userId)
                 CatalogDefaults.ensure(database, userId)
                 DemoAccess.checkLimit("categorias", categoriaDao.contarDemo(userId))
-                categoriaDao.insertCategoria(nuevaCategoria)
+                // Elegir dentro de la transacción para evitar repetir colores en altas simultáneas.
+                val used = categoriaDao.getCategoriasByUser(userId).first().map { it.colorHex.uppercase(java.util.Locale.ROOT) }.toSet()
+                val palette = listOf("#FFAB91", "#80CBC4", "#90CAF9", "#CE93D8", "#FFE082", "#A5D6A7", "#F48FB1", "#9FA8DA", "#BCAAA4", "#80DEEA", "#FFCC80", "#C5E1A5", "#B39DDB", "#EF9A9A", "#81D4FA", "#FFF59D")
+                val chosen = if (colorHex.isNotBlank()) colorHex else {
+                    (palette.filterNot { it in used }.randomOrNull() ?: generateSequence {
+                        String.format(java.util.Locale.ROOT, "#%02X%02X%02X", (128..245).random(), (128..245).random(), (128..245).random())
+                    }.take(256).firstOrNull { it !in used } ?: palette.random())
+                }
+                categoriaDao.insertCategoria(nuevaCategoria.copy(colorHex = chosen))
             }
             Log.d(TAG, "✅ Categoría guardada en Room: ${nuevaCategoria.nombre}")
 

@@ -214,12 +214,17 @@ class SyncEngine(context: Context) {
             val raw = snap.data
             val remote = raw?.let { defaults(t) + it + mapOf("uid" to uid, "lastModified" to ((it["lastModified"] as? Number)?.toLong() ?: 0L)) }
             val selected = if (local != null && (remote == null || newer(local, remote))) local else remote ?: return@runTransaction null
-            val result = selected + mapOf("sincronizadoFirebase" to true)
+            // El plan remoto es autoridad: una revisión local del perfil nunca puede cambiarlo.
+            val serverPremium = raw?.get("esPremium") as? Boolean ?: false
+            val result = selected + mapOf("sincronizadoFirebase" to true, "esPremium" to serverPremium)
             tx.set(ref, result)
             result
         }.await() ?: return
         if (!DemoAccess.canSync(uid)) return
         apply(t, uid, winner, local)
+        // El plan del servidor prevalece incluso si hay una edición local de perfil más reciente.
+        if (!DemoAccess.canSync(uid)) return
+        db.userDao().updateUserPremium(uid, winner["esPremium"] == true)
         // apply() puede descartar una instantánea antigua; publica el perfil realmente guardado, no el resultado remoto.
         db.userDao().getUserById(uid)?.let { account ->
             ConfigurationManager.applyAccountFromRoom(uid, account.esPremium, account.email, account.displayName)

@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function self(uid) { return signedIn() && request.auth.uid == uid; }
+    function business(c) {
+      return c in ['categorias','articulos','mercadillos','empresa','recibos','lineas_venta','LineasGastos','saldosGuardados','stock_movements'];
+    }
+    function ownerField(c) {
+      return c in ['categorias','articulos','mercadillos','empresa'] ? 'userId' : 'idUsuario';
+    }
+    function owns(data,c) { return signedIn() && data[ownerField(c)] == request.auth.uid; }
+    function controlPath() { return /databases/$(database)/documents/account_data_state/$(request.auth.uid); }
+    function generation() { return exists(controlPath()) ? get(controlPath()).data.get('generation','legacy') : 'legacy'; }
+    function deleting() { return exists(controlPath()) && get(controlPath()).data.get('deleting',null) != null; }
+    function validGeneration() { return !deleting() && request.resource.data.get('_generation','legacy') == generation(); }
+    match /usuarios/{uid} {
+      allow get: if self(uid);
+      allow create: if self(uid) && request.resource.data.uid == uid && request.resource.data.esPremium == false;
+      allow update: if self(uid) && request.resource.data.uid == uid &&
+        request.resource.data.esPremium == resource.data.get('esPremium',false);
+      allow delete, list: if false;
+    }
+    match /account_data_state/{uid} {
+      function validState() {
+        return request.resource.data.keys().hasOnly(['userId','generation','deleting']) &&
+          request.resource.data.userId == uid && request.resource.data.generation is string &&
+          request.resource.data.generation.size() > 0;
+      }
+      allow get: if self(uid);
+      allow create: if self(uid) && validState() &&
+        request.resource.data.generation == 'legacy' &&
+        request.resource.data.get('deleting',null) is string &&
+        request.resource.data.deleting != 'legacy';
+      allow update: if self(uid) && validState() && (
+        (resource.data.get('deleting',null) == null &&
+         request.resource.data.generation == resource.data.generation &&
+         request.resource.data.get('deleting',null) is string &&
+         request.resource.data.deleting != resource.data.generation) ||
+        (resource.data.get('deleting',null) is string &&
+         request.resource.data.generation == resource.data.deleting &&
+         request.resource.data.get('deleting',null) == null)
+      );
+      allow delete, list: if false;
+    }
+    match /{collection}/{id} {
+      // La transacción de alta necesita leer una referencia aún inexistente.
+      allow get: if business(collection) && signedIn() &&
+        (resource == null || owns(resource.data,collection));
+      allow list: if business(collection) && owns(resource.data,collection);
+      allow create: if business(collection) && owns(request.resource.data,collection) && validGeneration();
+      allow update: if business(collection) && owns(resource.data,collection) &&
+        owns(request.resource.data,collection) && validGeneration();
+      allow delete: if business(collection) && owns(resource.data,collection) &&
+        deleting() && resource.data.get('_generation','legacy') == generation();
+    }
+  }
+}

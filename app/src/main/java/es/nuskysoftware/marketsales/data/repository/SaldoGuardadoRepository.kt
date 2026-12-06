@@ -14,6 +14,8 @@ class SaldoGuardadoRepository(context: Context) {
     private val app = context.applicationContext
     private val db = AppDatabase.getDatabase(app)
     private val dao = db.saldoGuardadoDao()
+    // Solicita conciliación tras una transacción compuesta iniciada por el llamador.
+    internal fun requestSyncAfterCommit() = BusinessSyncScheduler.request(app)
     // Expone un flujo de saldos disponibles que cambia con el propietario activo.
     fun pendientes(): Flow<List<SaldoGuardadoEntity>> = combine(
         ConfigurationManager.usuarioLogueado, ConfigurationManager.esPremium, ConfigurationManager.esPremiumReady

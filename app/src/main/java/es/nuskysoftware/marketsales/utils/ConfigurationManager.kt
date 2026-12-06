@@ -73,6 +73,7 @@ object ConfigurationManager {
      * Toggle Premium para desarrollo - SIMPLIFICADO SIN PROTECCIONES
      */
     fun togglePremiumForDevelopment() {
+        if (!BuildConfig.DEBUG) return
         val newValue = !_esPremium.value
 
         Log.d("ConfigurationManager", "🔧 TOGGLE PREMIUM (Development):")
@@ -90,6 +91,7 @@ object ConfigurationManager {
      * Establece estado premium directamente (para desarrollo)
      */
     fun setPremiumForDevelopment(isPremium: Boolean) {
+        if (!BuildConfig.DEBUG) return
         Log.d("ConfigurationManager", "🔧 SET PREMIUM (Development): ${_esPremium.value} → $isPremium")
 
         _esPremium.value = isPremium

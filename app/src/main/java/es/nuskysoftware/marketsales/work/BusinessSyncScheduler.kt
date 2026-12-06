@@ -61,7 +61,7 @@ object BusinessSyncScheduler {
     }
     fun start(context: Context) {
         observeReconnect(context)
-        WorkManager.getInstance(context).enqueueUniquePeriodicWork("business_sync_periodic", ExistingPeriodicWorkPolicy.KEEP,
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork("business_sync_periodic", ExistingPeriodicWorkPolicy.UPDATE,
             PeriodicWorkRequestBuilder<BusinessSyncWorker>(15, TimeUnit.MINUTES).addTag("business_periodic_refresh").setConstraints(constraints()).build())
         request(context)
     }

@@ -269,7 +269,7 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
                     TextButton(onClick={authJob?.cancel();code=null;busy=false}){Text(t(en,"Cancelar","Cancel"))}
                 }
                 Button(enabled=!busy && MicrosoftMail.available,onClick={
-                    busy=true;message="";authorized=null
+                    busy=true;message="";mailError=false;authorized=null
                     authJob=scope.launch {
                         try {
                             val request=withContext(Dispatchers.IO){MicrosoftMail.begin()};code=request
@@ -277,7 +277,13 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
                             if(service.allowed(owner))authorized=auth
                             message=t(en,"Autorizado. Pulsa comprobar y guardar.","Authorized. Test and save.")
                         }catch(e:CancellationException){throw e}
-                        catch(e:Exception){message=t(en,"No se completó la autorización.","Authorization was not completed.")}
+                        catch(e:Exception){
+                             mailError=true
+                             val diagnostic=(e as? MicrosoftMail.AuthorizationFailure)?.diagnostic
+                                 ?: e.javaClass.simpleName
+                             message=t(en,"No se completó la autorización.","Authorization was not completed.")+" ("+diagnostic+")"
+                             android.util.Log.w("MarketSalesMail","Outlook authorization: "+diagnostic)
+                         }
                         finally{code=null;busy=false}
                     }
                 }){Text(t(en,"Autorizar Outlook","Authorize Outlook"))}

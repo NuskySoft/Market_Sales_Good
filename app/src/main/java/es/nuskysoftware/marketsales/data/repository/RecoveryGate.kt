@@ -122,8 +122,11 @@ class RecoveryGate(context: Context, private val db: AppDatabase = AppDatabase.g
         requireDebugReset(uid)
         val control = fs.collection("account_data_state").document(uid).get(Source.SERVER).await()
         requireDebugReset(uid)
-        val pending = prefs.getString("$uid:delete", null)
-        val generation = if (pending != null) prefs.getString("$uid:generation", null) ?: (control.getString("generation") ?: "legacy") else control.getString("generation") ?: "legacy"
+        val serverGeneration = control.getString("generation") ?: "legacy"
+        val previous = prefs.getString("$uid:delete", null)
+        // Si un intento anterior ya finalizó en servidor, un nuevo clic inicia otra generación.
+        val pending = previous?.takeUnless { it == serverGeneration && control.getString("deleting") == null }
+        val generation = if (pending != null) prefs.getString("$uid:generation", null) ?: serverGeneration else serverGeneration
         check(control.getString("deleting") == null || control.getString("deleting") == pending)
         // Persistir la intención antes de limpiar: si hay una interrupción, se reanuda el mismo reinicio.
         check(prefs.edit().putString("$uid:generation", generation)
@@ -151,7 +154,8 @@ class RecoveryGate(context: Context, private val db: AppDatabase = AppDatabase.g
             check(generation == old || generation == next) { "Another reset already completed" }
             if (generation == old) tx.set(ref, mapOf("generation" to old, "deleting" to next, "userId" to uid))
         }.await()
-        for ((collection, owner) in collections) {
+        val finalized = debugReset && ref.get(Source.SERVER).await().let { it.getString("generation") == next && it.getString("deleting") == null }
+        if (!finalized) for ((collection, owner) in collections) {
             if (debugReset) android.util.Log.i("MarketSalesReset", "Checking "+collection)
             val docs = fs.collection(collection).whereEqualTo(owner, uid).get(Source.SERVER).await()
             // Revalida propietario y generación dentro de la transacción que elimina cada documento.
@@ -165,7 +169,7 @@ class RecoveryGate(context: Context, private val db: AppDatabase = AppDatabase.g
                 }.await()
             }
         }
-        if (debugReset) for ((collection, owner) in collections) {
+        if (debugReset && !finalized) for ((collection, owner) in collections) {
             check(fs.collection(collection).whereEqualTo(owner, uid).limit(1).get(Source.SERVER).await().isEmpty) { "Remaining data in $collection" }
         }
         fs.runTransaction { tx ->

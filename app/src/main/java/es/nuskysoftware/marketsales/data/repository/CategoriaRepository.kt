@@ -96,7 +96,7 @@ class CategoriaRepository(
             Log.d(TAG, "✅ Categoría guardada en Room: ${nuevaCategoria.nombre}")
 
             // 2. INTENTAR SINCRONIZAR CON FIREBASE
-            repositoryScope.launch { sincronizarCategoriaConFirebase(nuevaCategoria) }
+            sincronizarCategoriaConFirebase(nuevaCategoria)
 
             return@withContext nuevaCategoria.idCategoria
 
@@ -123,7 +123,7 @@ class CategoriaRepository(
             Log.d(TAG, "✅ Categoría actualizada en Room: ${categoriaActualizada.nombre}")
 
             // 2. INTENTAR SINCRONIZAR CON FIREBASE
-            repositoryScope.launch { sincronizarCategoriaConFirebase(categoriaActualizada) }
+            sincronizarCategoriaConFirebase(categoriaActualizada)
 
             true
         } catch (e: Exception) {

@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.59**  
+**Versión del documento: 1.60**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -201,3 +201,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.57 | 2026-12-07 | SEC-01.8: creación simulada de perfil con esPremium=true rechazada en Debug, evidencia visual. Pendiente control diferencial de creación gratuita con false. Sin cambios de código ni reglas; Release intacto. |
 | 1.58 | 2026-12-07 | SEC-01.9: simulación de alta gratuita inconclusa por campo uid ausente en documento de prueba. Repetir ambos casos con uid explícito; no implica fallo de la app ni cambio de reglas. Release intacto. |
 | 1.59 | 2026-12-07 | SEC-01.9: simulador Debug autoriza create de perfil con esPremium=false y uid presente, coincidente con ruta de perfil de cuenta de pruebas (UID real de Debug en vez del ficticio). Valida evaluación de regla create, no alta efectiva de cuenta nueva. Siguiente: repetir misma simulación cambiando exclusivamente esPremium=true para control diferencial. Sin cambios de código ni reglas; Release intacto. |
+| 1.60 | 2026-12-07 | SEC-01.8/9: control diferencial de create en Debug: captura previa autoriza perfil con uid presente y esPremium=false; nueva captura rechaza create sobre misma ruta tras instrucción de cambiar únicamente esPremium=true (cuerpo y UID autenticado no visibles en última captura). Resultado esperado según procedimiento; no es alta real de cuenta. Pendiente completar update ajeno con cuerpo válido y control positivo de propietario, pruebas de generación y compatibilidad Release. Sin cambios de código ni reglas. |

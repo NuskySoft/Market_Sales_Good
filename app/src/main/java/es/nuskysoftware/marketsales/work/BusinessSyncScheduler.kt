@@ -28,5 +28,10 @@ class BusinessSyncWorker(context: Context, params: WorkerParameters) : Coroutine
         val uid = ConfigurationManager.getCurrentUserId()
         if (uid != null && DemoAccess.canSync(uid)) SyncEngine(applicationContext).sync(uid)
         Result.success()
-    } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { Result.retry() }
+    } catch (cancelled: CancellationException) { throw cancelled } catch (e: Exception) {
+        // Diagnóstico sin datos de negocio, identificadores de usuario ni cuerpos de respuesta.
+        val code = (e as? com.google.firebase.firestore.FirebaseFirestoreException)?.code?.name ?: e.javaClass.simpleName
+        android.util.Log.w("MarketSalesSync", "Sync failed: "+code)
+        Result.retry()
+    }
 }

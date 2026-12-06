@@ -19,7 +19,8 @@ import es.nuskysoftware.marketsales.utils.StringResourceManager
 fun CampoDescripcion(
     descripcion: String,
     onDescripcionChange: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    placeholderText: String? = null
 ) {
     val currentLanguage by ConfigurationManager.idioma.collectAsState()
 
@@ -27,7 +28,7 @@ fun CampoDescripcion(
         value = descripcion,
         onValueChange = onDescripcionChange,
         label = { Text(StringResourceManager.getString("descripcion_label", currentLanguage)) },
-        placeholder = { Text(StringResourceManager.getString("descripcion_placeholder", currentLanguage)) },
+        placeholder = { Text(placeholderText ?: StringResourceManager.getString("descripcion_placeholder", currentLanguage)) },
         modifier = modifier.fillMaxWidth(),
         singleLine = true,
         isError = descripcion.isBlank(),

@@ -220,6 +220,9 @@ class VentasRepository(
         }
 
         // A partir de aquí la venta es definitiva: un fallo de stock, red o planificación no puede invalidarla.
+        // La sincronización no depende del callback de la pantalla ni del procesamiento del stock.
+        runCatching { es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext) }
+            .onFailure { Log.w(TAG, "Sale saved; business sync remains pending", it) }
         try {
             if (onLocalSaleCommitted != null) {
                 onLocalSaleCommitted.invoke(idRecibo)

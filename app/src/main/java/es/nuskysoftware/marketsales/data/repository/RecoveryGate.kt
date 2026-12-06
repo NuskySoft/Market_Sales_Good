@@ -87,6 +87,7 @@ class RecoveryGate(context: Context, private val db: AppDatabase = AppDatabase.g
     fun beforeWrite(uid: String) {
         DemoAccess.requireOwner(uid)
         if (AppModePolicy.isLocalOnly(uid)) return
+        check(!prefs.getBoolean("$uid:debugReset", false)) { "Debug reset pending" }
         val state = prefs.getString("$uid:state", null)
         // Una instalación con datos locales puede escribir sin conexión. Una instalación vacía debe resolver
         // primero la recuperación para no mezclar ni eliminar por error el historial remoto.
@@ -108,10 +109,36 @@ class RecoveryGate(context: Context, private val db: AppDatabase = AppDatabase.g
         dismiss(uid)
         es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(app)
     }
+    // Herramienta de pruebas: doble protección de variante y proyecto, nunca actúa sobre Release.
+    internal fun requireDebugReset(uid: String) {
+        check(es.nuskysoftware.marketsales.BuildConfig.DEBUG &&
+            fs.app.options.projectId == "market-sales-2168b")
+        DemoAccess.requireOwner(uid)
+        check(DemoAccess.canSync(uid))
+    }
+
+    // Se llama bajo el mutex común de sincronización, con conexión al servidor.
+    internal suspend fun resetDebugData(uid: String) {
+        requireDebugReset(uid)
+        val control = fs.collection("account_data_state").document(uid).get(Source.SERVER).await()
+        requireDebugReset(uid)
+        val generation = control.getString("generation") ?: "legacy"
+        val pending = prefs.getString("$uid:delete", null)
+        check(control.getString("deleting") == null || control.getString("deleting") == pending)
+        // Persistir la intención antes de limpiar: si hay una interrupción, se reanuda el mismo reinicio.
+        check(prefs.edit().putString("$uid:generation", generation)
+            .putString("$uid:delete", pending ?: UUID.randomUUID().toString())
+            .putBoolean("$uid:debugReset", true).commit())
+        finishDeletion(uid)
+        dismiss(uid)
+    }
+
     // Completa el reinicio pendiente y coordina la eliminación con el servidor.
     private suspend fun finishDeletion(uid: String) {
         check(DemoAccess.canSync(uid))
         val next = prefs.getString("$uid:delete", null) ?: return
+        val debugReset = prefs.getBoolean("$uid:debugReset", false)
+        if (debugReset) requireDebugReset(uid)
         val ref = fs.collection("account_data_state").document(uid)
         // Recupera la generación anterior, necesaria para distinguir qué documentos se deben retirar.
         val old = prefs.getString("$uid:generation", null) ?: (ref.get(Source.SERVER).await().getString("generation") ?: "legacy").also {
@@ -142,7 +169,15 @@ class RecoveryGate(context: Context, private val db: AppDatabase = AppDatabase.g
             if (current.getString("deleting") == next) tx.set(ref, mapOf("generation" to next, "userId" to uid))
         }.await()
         // La marca de eliminación pendiente solo se retira después de confirmar el nuevo estado en Firebase.
-        prefs.edit().putString("$uid:generation", next).remove("$uid:delete").commit()
+        if (debugReset) {
+            requireDebugReset(uid)
+            clearLocal(uid)
+            check(prefs.edit().putString("$uid:generation", next).putString("$uid:state", "active")
+                .remove("$uid:delete").remove("$uid:debugReset").commit())
+            db.invalidationTracker.refreshVersionsAsync()
+        } else {
+            prefs.edit().putString("$uid:generation", next).remove("$uid:delete").commit()
+        }
     }
     // Limpia los datos locales de ese propietario en una transacción.
     private suspend fun clearLocal(uid: String) = db.withTransaction {

@@ -12,6 +12,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 
 object BusinessSyncScheduler {
     // Impulso inmediato independiente de la cadena persistente de WorkManager.
@@ -52,16 +53,16 @@ object BusinessSyncScheduler {
         observing = true
         foregroundScope.launch {
             combine(connection.isConnected, ConfigurationManager.usuarioLogueado) { online, uid ->
-                online && DemoAccess.canSync(uid)
-            }.collect { ready ->
-                if (ready) request(app)
+                if (online && DemoAccess.canSync(uid)) uid else null
+            }.distinctUntilChanged().collect { uid ->
+                if (uid != null) request(app)
             }
         }
     }
     fun start(context: Context) {
         observeReconnect(context)
         WorkManager.getInstance(context).enqueueUniquePeriodicWork("business_sync_periodic", ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<BusinessSyncWorker>(15, TimeUnit.MINUTES).setConstraints(constraints()).build())
+            PeriodicWorkRequestBuilder<BusinessSyncWorker>(15, TimeUnit.MINUTES).addTag("business_periodic_refresh").setConstraints(constraints()).build())
         request(context)
     }
     fun request(context: Context) {
@@ -76,7 +77,7 @@ class BusinessSyncWorker(context: Context, params: WorkerParameters) : Coroutine
     // Ejecuta el trabajo programado; el resultado determina si WorkManager debe reintentar.
     override suspend fun doWork(): Result = try {
         val uid = ConfigurationManager.getCurrentUserId()
-        if (uid != null && DemoAccess.canSync(uid)) SyncEngine(applicationContext).sync(uid)
+        if (uid != null && DemoAccess.canSync(uid)) SyncEngine(applicationContext).sync(uid, forceRefresh = tags.contains("business_periodic_refresh"))
         Result.success()
     } catch (cancelled: CancellationException) { throw cancelled } catch (e: Exception) {
         // Diagnóstico sin datos de negocio, identificadores de usuario ni cuerpos de respuesta.

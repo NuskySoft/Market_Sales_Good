@@ -30,11 +30,20 @@ class SyncEngine(context: Context) {
     private val db = AppDatabase.getDatabase(app)
     private val fs = FirebaseFirestore.getInstance()
     // Exclusión mutua compartida por todas las instancias: evita dos conciliaciones simultáneas.
-    companion object { private val mutex = Mutex() }
+    companion object {
+        private val mutex = Mutex()
+        // Exclusivamente bajo mutex: no se conserva entre procesos ni se comparte entre cuentas.
+        private var lastCompletedUid: String? = null
+        private var lastCompletedAt = 0L
+        private const val REDUNDANT_WINDOW_MS = 10_000L
+    }
 
     // Comparte la exclusión mutua de la sincronización para no resubir filas durante el reinicio.
     suspend fun resetDebugData(uid: String) = withContext(Dispatchers.IO) {
-        mutex.withLock { RecoveryGate(app).resetDebugData(uid) }
+        mutex.withLock {
+            lastCompletedUid = null
+            RecoveryGate(app).resetDebugData(uid)
+        }
     }
 
     // Describe la correspondencia tabla Room ↔ colección Firebase, campo de propietario y clave primaria.
@@ -125,7 +134,9 @@ class SyncEngine(context: Context) {
         // La elegibilidad PDF es inmutable; clientes anteriores pueden no conocerla.
         val preservingPdf = if (t.name == "recibos" && local?.get("pdfOriginal") == true)
             preservingCreation + ("pdfOriginal" to true) else preservingCreation
-        write(t, preservingPdf + ("sincronizadoFirebase" to true))
+        val confirmed = preservingPdf + ("sincronizadoFirebase" to true)
+        // Evita invalidar observadores Room con una fila idéntica (puede provocar otro ciclo).
+        if (local == null || fields(t).any { local[it.name] != confirmed[it.name] }) write(t, confirmed)
     }
     // Registra exclusivamente etapa y código de error, sin datos personales ni documentos.
     private suspend fun <T> diagnosticPhase(phase: String, block: suspend () -> T): T {
@@ -137,10 +148,35 @@ class SyncEngine(context: Context) {
             throw e
         }
     }
+    // Consulta solo Room: no consume lecturas remotas. Incluye perfil y obligaciones de stock.
+    private fun hasPending(uid: String): Boolean {
+        val checks = tables.map { it.name to it.owner } + listOf("usuarios" to "uid", "stock_movements" to "idUsuario")
+        return checks.any { (table, owner) ->
+            db.openHelper.readableDatabase.query(
+                "SELECT 1 FROM `$table` WHERE `$owner` = ? AND sincronizadoFirebase = 0 LIMIT 1",
+                arrayOf(uid)
+            ).use { it.moveToFirst() }
+        }
+    }
+
     // Concilia un propietario en IO bajo exclusión mutua, incluidas bajas y cambios pendientes.
-    suspend fun sync(uid: String) = withContext(Dispatchers.IO) { mutex.withLock {
+    suspend fun sync(uid: String, forceRefresh: Boolean = false) = withContext(Dispatchers.IO) { mutex.withLock {
         // Verifica la sesión antes de cualquier red. El perfil se concilia antes de resolver el acceso a datos.
         if (!DemoAccess.canSync(uid)) return@withLock
+        val gate = RecoveryGate(app)
+        // Un ciclo exitoso reciente cubre peticiones duplicadas, nunca modificaciones pendientes
+        // ni recuperación pendiente. Los ciclos periódicos siguen forzando lectura del servidor.
+        if (!forceRefresh && lastCompletedUid == uid &&
+            android.os.SystemClock.elapsedRealtime() - lastCompletedAt < REDUNDANT_WINDOW_MS &&
+            gate.canPull(uid) && !hasPending(uid)) {
+            if (es.nuskysoftware.marketsales.BuildConfig.DEBUG)
+                android.util.Log.i("MarketSalesSync", "Redundant sync skipped: no pending rows")
+            return@withLock
+        }
+        // Un fallo o salida anticipada no debe habilitar el filtro de duplicados.
+        lastCompletedUid = null
+        if (es.nuskysoftware.marketsales.BuildConfig.DEBUG)
+            android.util.Log.i("MarketSalesSync", "Sync started")
         if (es.nuskysoftware.marketsales.BuildConfig.DEBUG) {
             val saldos = db.saldoGuardadoDao()
             android.util.Log.i("MarketSalesSync", "Saldos Room: total="+saldos.getAllByUser(uid).first().size+", pendientes="+saldos.getNoSincronizados(uid).size)
@@ -227,10 +263,16 @@ class SyncEngine(context: Context) {
         // Recalcula las existencias con la misma base y unión de movimientos en todos los dispositivos.
         db.withTransaction {
             val sql = db.openHelper.writableDatabase
-            sql.execSQL("UPDATE articulos SET stock = stockBase - COALESCE((SELECT SUM(cantidad) FROM stock_movements m WHERE m.idUsuario = articulos.userId AND m.idArticulo = articulos.idArticulo AND m.aplicado = 1 AND m.incorporadoEnBase = 0),0) WHERE userId = ? AND stockBase IS NOT NULL", arrayOf(uid))
+            sql.execSQL("UPDATE articulos SET stock = stockBase - COALESCE((SELECT SUM(cantidad) FROM stock_movements m WHERE m.idUsuario = articulos.userId AND m.idArticulo = articulos.idArticulo AND m.aplicado = 1 AND m.incorporadoEnBase = 0),0) WHERE userId = ? AND stockBase IS NOT NULL AND stock IS NOT (stockBase - COALESCE((SELECT SUM(cantidad) FROM stock_movements m WHERE m.idUsuario = articulos.userId AND m.idArticulo = articulos.idArticulo AND m.aplicado = 1 AND m.incorporadoEnBase = 0),0))", arrayOf(uid))
         }
         // Notifica las escrituras SQL directas a los observadores de Room para refrescar la interfaz.
         db.invalidationTracker.refreshVersionsAsync()
+        if (DemoAccess.canSync(uid)) {
+            lastCompletedUid = uid
+            lastCompletedAt = android.os.SystemClock.elapsedRealtime()
+            if (es.nuskysoftware.marketsales.BuildConfig.DEBUG)
+                android.util.Log.i("MarketSalesSync", "Sync completed")
+        }
     } }
     // Concilia el perfil y publica el estado de la fila realmente guardada.
     private suspend fun syncProfile(uid: String) {
@@ -246,14 +288,17 @@ class SyncEngine(context: Context) {
             // El plan remoto es autoridad: una revisión local del perfil nunca puede cambiarlo.
             val serverPremium = raw?.get("esPremium") as? Boolean ?: false
             val result = selected + mapOf("sincronizadoFirebase" to true, "esPremium" to serverPremium)
-            tx.set(ref, result)
+            // No facturar una escritura si todos los campos que enviamos ya coinciden.
+            // La comparación usa los valores Firestore originales, no los defaults inventados.
+            if (raw == null || result.any { (key, value) -> !raw.containsKey(key) || raw[key] != value }) tx.set(ref, result)
             result
         }.await() ?: return
         if (!DemoAccess.canSync(uid)) return
         apply(t, uid, winner, local)
         // El plan del servidor prevalece incluso si hay una edición local de perfil más reciente.
         if (!DemoAccess.canSync(uid)) return
-        db.userDao().updateUserPremium(uid, winner["esPremium"] == true)
+        if (db.userDao().isPremium(uid) != (winner["esPremium"] == true))
+            db.userDao().updateUserPremium(uid, winner["esPremium"] == true)
         // apply() puede descartar una instantánea antigua; publica el perfil realmente guardado, no el resultado remoto.
         db.userDao().getUserById(uid)?.let { account ->
             ConfigurationManager.applyAccountFromRoom(uid, account.esPremium, account.email, account.displayName)

@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.8**  
+**Versión del documento: 1.9**  
 **Última actualización: 2026-12-06**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -19,6 +19,8 @@ Orden obligatorio aprobado por el usuario:
 Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persistencia, precisión de las cuentas o privacidad por una fecha; no dar por hecho algo no probado. No contratar servicios, gastar dinero, activar anuncios de pago, cambiar precios ni publicar en producción sin autorización correspondiente. Distinguir publicidad dentro de la app (AdMob) de promoción comercial externa. No prometer resultados comerciales.
 
 **Criterio restrictivo de lanzamiento — confirmado por el usuario el 05/12/2026:** se aplaza a versiones posteriores todo lo que no sea estrictamente necesario para que la primera versión funcione de forma estable, segura y utilizable. Ante cada propuesta, demostrar su necesidad para el lanzamiento; si no es imprescindible, registrarla como mejora futura sin desarrollarla ahora. Aplicar también a la web y la preparación comercial. No confundir reducción de alcance con renuncia a seguridad, integridad de datos, obligaciones aplicables o pruebas esenciales. Mantener el orden de prioridades aprobado y no reabrir decisiones cerradas; concretar recortes de prestaciones previamente acordadas antes de modificar el código o la oferta pública.
+
+**Norma arquitectónica obligatoria, reafirmada por el usuario el 06/12/2026 (P0):** toda alta, edición y baja de datos de negocio sincronizables se confirma primero en Room, dejando pendiente persistente; tras la confirmación local se solicita automáticamente la subida a Firebase si existe conectividad. Sin red o ante fallo no se pierde el pendiente; al recuperar conexión se reintenta automáticamente, sin reiniciar la app, pulsar botones ni exigir intervención o avisos rutinarios. Solo la confirmación del servidor permite marcar una revisión como sincronizada; preservar cambios concurrentes, aislamiento de cuentas y bajas. Demo, credenciales, preferencias exclusivamente locales y autoridad de suscripción no se convierten en datos de escritura remota por esta norma. La auditoría y prueba de todas las tablas y rutas de escritura es condición de lanzamiento, no una mejora posterior. No intervenir en Release hasta validar la transición.
 
 ## 2. Fases y dependencias
 
@@ -102,3 +104,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.6 | 2026-12-06 | Usuario confirma funcionamiento de Outlook/Hotmail tras las correcciones OAuth; COR-02 cerrada en escenario probado. Ambos proveedores tienen pruebas funcionales positivas; validación Release y restantes pruebas pendientes. Sin cambios de alcance ni prioridades. |
 | 1.7 | 2026-12-06 | SEC-01: reglas Firestore Release aportadas por usuario permiten lectura pública y escritura a cualquier autenticado; bloqueo crítico confirmado. Contención recomendada y revisión de reglas/código antes de producción. Sin cambios de alcance ni despliegue. |
 | 1.8 | 2026-12-06 | Usuario confirma uso habitual de Release y rechaza cierre de Firestore. Sustituida recomendación de contención por transición compatible y probada en Debug/emulador, preservando acceso legítimo, datos y sincronización. SEC-01 sigue siendo crítica. |
+| 1.9 | 2026-12-06 | Usuario reafirma como requisito P0 universal Room primero, subida automática con conexión y reintento transparente al reconectar. Auditoría y pruebas de todas las rutas de escritura obligatorias antes del lanzamiento. |

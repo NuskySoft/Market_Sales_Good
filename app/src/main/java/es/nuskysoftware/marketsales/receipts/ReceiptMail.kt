@@ -63,7 +63,7 @@ object MicrosoftMail {
         } finally { connection.disconnect() }
     }
     /** Solo códigos técnicos permitidos; nunca cuerpos OAuth, tokens ni datos de cuenta. */
-    class AuthorizationFailure(val diagnostic:String): Exception(diagnostic)
+    class AuthorizationFailure(val diagnostic:String, val dnsFailure:Boolean=false): Exception(diagnostic)
     private fun failure(phase:String,r:Reply):Nothing {
         val raw=r.body.optString("error")
         val oauth=raw.takeIf { it.matches(Regex("[a-z_]{1,48}")) } ?: "unknown"
@@ -74,7 +74,7 @@ object MicrosoftMail {
     private fun authRequest(phase:String,url:String,method:String,body:String?=null,token:String?=null):Reply {
         return try { request(url,method,body,token) }
         catch(e:java.io.IOException) {
-            throw AuthorizationFailure(phase+" / "+URL(url).host+" / "+e.javaClass.simpleName)
+            throw AuthorizationFailure(phase+" / "+URL(url).host+" / "+e.javaClass.simpleName, e is java.net.UnknownHostException)
         }
     }
     private fun form(vararg fields:Pair<String,String>)=fields.joinToString("&"){URLEncoder.encode(it.first,"UTF-8")+"="+URLEncoder.encode(it.second,"UTF-8")}
@@ -92,10 +92,28 @@ object MicrosoftMail {
     }
     /** Espera únicamente durante la sesión explícita de autorización, respetando el intervalo del proveedor. */
     suspend fun authorize(code:DeviceCode):MailConfig {
-        val end=System.currentTimeMillis()+code.seconds*1000L;var interval=code.interval.coerceAtLeast(5)
-        while(System.currentTimeMillis()<end) {
-            delay(interval*1000L)
-            val r=authRequest("token",BASE+"token","POST",form("client_id" to BuildConfig.MS_MAIL_CLIENT_ID,"grant_type" to "urn:ietf:params:oauth:grant-type:device_code","device_code" to code.device))
+        // El reloj monotónico evita que los cambios de hora prolonguen la autorización.
+        val end=android.os.SystemClock.elapsedRealtime()+code.seconds*1000L
+        var interval=code.interval.coerceAtLeast(5).toLong()
+        var dnsBackoff=interval
+        var lastDns:AuthorizationFailure?=null
+        while(android.os.SystemClock.elapsedRealtime()<end) {
+            val remaining=end-android.os.SystemClock.elapsedRealtime()
+            if(remaining<=0) break
+            delay(minOf(maxOf(interval,dnsBackoff)*1000L,remaining))
+            if(android.os.SystemClock.elapsedRealtime()>=end) break
+            // Un fallo DNS previo a la conexión no consume el código de dispositivo.
+            // No reintentar otros errores de transporte que podrían haber consumido el código.
+            val r=try {
+                authRequest("token",BASE+"token","POST",form("client_id" to BuildConfig.MS_MAIL_CLIENT_ID,"grant_type" to "urn:ietf:params:oauth:grant-type:device_code","device_code" to code.device))
+            } catch(e:AuthorizationFailure) {
+                if(!e.dnsFailure) throw e
+                lastDns=e
+                dnsBackoff=maxOf(interval,minOf(dnsBackoff*2,60L))
+                continue
+            }
+            lastDns=null
+            dnsBackoff=interval
             if(r.status==200) {
                 val me=authRequest("profile","https://graph.microsoft.com/v1.0/me","GET",token=r.body.getString("access_token"))
                 if(me.status!=200) failure("profile",me)
@@ -105,7 +123,7 @@ object MicrosoftMail {
             }
             when(r.body.optString("error")){"authorization_pending"->Unit;"slow_down"->interval+=5;else->failure("token",r)}
         }
-        throw AuthorizationFailure("token / expired_token")
+        throw AuthorizationFailure(lastDns?.let { it.diagnostic+" / expired_token" } ?: "token / expired_token")
     }
     fun send(config:MailConfig,recipient:String,file:File?,settings:ReceiptSettings,english:Boolean,persistRefresh:Boolean):MailConfig {
         val r=try { request(BASE+"token","POST",form("client_id" to BuildConfig.MS_MAIL_CLIENT_ID,"grant_type" to "refresh_token","refresh_token" to config.secret,"scope" to SCOPES)) }

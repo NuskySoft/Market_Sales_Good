@@ -122,8 +122,8 @@ class RecoveryGate(context: Context, private val db: AppDatabase = AppDatabase.g
         requireDebugReset(uid)
         val control = fs.collection("account_data_state").document(uid).get(Source.SERVER).await()
         requireDebugReset(uid)
-        val generation = control.getString("generation") ?: "legacy"
         val pending = prefs.getString("$uid:delete", null)
+        val generation = if (pending != null) prefs.getString("$uid:generation", null) ?: (control.getString("generation") ?: "legacy") else control.getString("generation") ?: "legacy"
         check(control.getString("deleting") == null || control.getString("deleting") == pending)
         // Persistir la intención antes de limpiar: si hay una interrupción, se reanuda el mismo reinicio.
         check(prefs.edit().putString("$uid:generation", generation)
@@ -152,17 +152,21 @@ class RecoveryGate(context: Context, private val db: AppDatabase = AppDatabase.g
             if (generation == old) tx.set(ref, mapOf("generation" to old, "deleting" to next, "userId" to uid))
         }.await()
         for ((collection, owner) in collections) {
+            if (debugReset) android.util.Log.i("MarketSalesReset", "Checking "+collection)
             val docs = fs.collection(collection).whereEqualTo(owner, uid).get(Source.SERVER).await()
             // Revalida propietario y generación dentro de la transacción que elimina cada documento.
             for (doc in docs.documents) {
-                if ((doc.getString("_generation") ?: "legacy") != old) continue
+                if (!debugReset && (doc.getString("_generation") ?: "legacy") != old) continue
                 fs.runTransaction { tx ->
                     val control = tx.get(ref)
                     check(control.getString("deleting") == next)
                     val current = tx.get(doc.reference)
-                    if (current.getString(owner) == uid && (current.getString("_generation") ?: "legacy") == old) tx.delete(doc.reference)
+                    if (current.getString(owner) == uid && (debugReset || (current.getString("_generation") ?: "legacy") == old)) tx.delete(doc.reference)
                 }.await()
             }
+        }
+        if (debugReset) for ((collection, owner) in collections) {
+            check(fs.collection(collection).whereEqualTo(owner, uid).limit(1).get(Source.SERVER).await().isEmpty) { "Remaining data in $collection" }
         }
         fs.runTransaction { tx ->
             val current = tx.get(ref)

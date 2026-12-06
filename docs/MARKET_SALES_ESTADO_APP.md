@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.34**  
+**Versión del documento: 1.35**  
 **Última actualización: 2026-12-06**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -168,3 +168,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.32 | 2026-12-06 | Usuario confirma compilación y funcionamiento inicial Debug después de siete correcciones de sincronización. Pruebas específicas por tabla y reconexión pendientes; continuar auditoría. Sin cambios de código ni despliegue Release. |
 | 1.33 | 2026-12-06 | Usuario aprueba opción A: reinicio de datos de negocio del usuario logado en Room y Firebase Debug desde Utilidades, conservando cuenta y plan. Programado y verificado en GitHub; pendiente compilación y pruebas de borrado/reanudación/aislamiento. No se ha borrado ningún dato ni tocado Release. |
 | 1.34 | 2026-12-06 | Usuario informa de dos intentos de reinicio sin borrado visible. Corregida limitación de generaciones históricas y añadido diagnóstico/verificación; archivo de reglas separado firestore.debug.rules. Pendiente publicación Debug, compilación y prueba; no se ha modificado Release ni ejecutado borrado. |
+| 1.35 | 2026-12-06 | Captura del usuario confirma PERMISSION_DENIED al reiniciar datos Debug. Pendiente identificar etapa exacta con Logcat MarketSalesReset y comprobar reglas Debug publicadas; no ampliar permisos sin diagnóstico. Release intacto. |

@@ -332,6 +332,8 @@ class AsignarSaldoViewModel(
                     }
 
                 }
+                // Solicitar la subida una vez confirmada la transacción exterior de saldo y cierre.
+                saldoRepo.requestSyncAfterCommit()
                 withContext(Dispatchers.Main) {
                     // limpiar diálogos y volver a home
                     _ui.value = _ui.value.copy(confirm = ConfirmState(), dialogoIntermedio = IntermediaState())

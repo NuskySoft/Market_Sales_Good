@@ -1,7 +1,7 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.2**  
-**Última actualización: 2026-12-05**  
+**Versión del documento: 1.3**  
+**Última actualización: 2026-12-06**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
 **Fuente canónica de ambos: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
@@ -35,7 +35,7 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 
 La referencia de ejecución es MARKET_SALES_ESTADO_APP.md: contiene mínimos, estado, bloqueos, criterios de aceptación y siguiente paso. No inventar un porcentaje de avance a partir de archivos de código. Cerrar primero seguridad y datos, luego funcionalidades mínimas y pruebas de producción. No hacer migraciones destructivas. No borrar datos para resolver errores. Mantener backups de código y conservar firma Release. Los recibos y sus envíos no deben bloquear una venta. No presentar como disponibles proveedores de correo no preparados.
 
-**Recorte de alcance aprobado el 05/12/2026:** los únicos proveedores de envío directo de recibos por email para la primera versión serán Gmail y Outlook/Hotmail mediante OAuth. SMTP de dominio propio se aplaza a versiones posteriores; queda fuera del camino crítico. Adaptar la aplicación en T08 y posteriormente la web, el manual y la promoción, sin anunciar SMTP. La generación de PDF y WhatsApp no cambian. Gmail está probado en Debug, no en producción; Outlook/Hotmail requiere activación y pruebas.
+**Recorte de alcance aprobado el 05/12/2026:** los únicos proveedores de envío directo de recibos por email para la primera versión serán Gmail y Outlook/Hotmail mediante OAuth. SMTP de dominio propio se aplaza a versiones posteriores; queda fuera del camino crítico. Retirada de SMTP programada el 06/12/2026 en la candidata 2.7 (T08; commit 8d896f40ad25e7b4b26e040cd91c2ef9b4e1c8c6), pendiente de compilar y validar en Android. Adaptar posteriormente la web, el manual y la promoción, sin anunciar SMTP. La generación de PDF y WhatsApp no cambian. Gmail está probado en Debug, no en producción; Outlook/Hotmail requiere activación y pruebas.
 
 ### G03. Web definitiva
 
@@ -96,3 +96,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.0 | 2026-12-05 | Creación del plan maestro permanente: prioridades aprobadas, lanzamiento web, campaña, Google Play paralelo y criterios de cierre. |
 | 1.1 | 2026-12-05 | Política restrictiva de lanzamiento confirmada: aplazar lo no imprescindible, preservar requisitos críticos y prioridades. |
 | 1.2 | 2026-12-05 | Alcance inicial de email limitado por decisión del usuario a Gmail y Outlook/Hotmail mediante OAuth; SMTP aplazado, adaptar web a prestaciones validadas. |
+| 1.3 | 2026-12-06 | Retirada SMTP programada en candidata 2.7; queda validación Android y adecuación web posterior. |

@@ -75,7 +75,13 @@ object MicrosoftMail {
         check(available){"Outlook pendiente de registrar en Microsoft"}
         val r=request(BASE+"devicecode","POST",form("client_id" to BuildConfig.MS_MAIL_CLIENT_ID,"scope" to SCOPES))
         if(r.status!=200) failure("devicecode",r)
-        return DeviceCode(r.body.getString("user_code"),r.body.getString("device_code"),"https://microsoft.com/devicelogin",r.body.getInt("expires_in"),r.body.optInt("interval",5))
+        // Abrir exactamente la URI de verificación devuelta para esta solicitud.
+        val verificationUri=runCatching { java.net.URI(r.body.getString("verification_uri")) }.getOrNull()
+        if(verificationUri==null || !verificationUri.scheme.equals("https",true) ||
+            verificationUri.userInfo!=null || verificationUri.port !in listOf(-1,443) ||
+            verificationUri.host?.lowercase(java.util.Locale.ROOT) !in setOf("microsoft.com","www.microsoft.com","login.microsoftonline.com","login.live.com","aka.ms"))
+            throw AuthorizationFailure("devicecode / invalid_verification_uri")
+        return DeviceCode(r.body.getString("user_code"),r.body.getString("device_code"),verificationUri.toString(),r.body.getInt("expires_in"),r.body.optInt("interval",5))
     }
     /** Espera únicamente durante la sesión explícita de autorización, respetando el intervalo del proveedor. */
     suspend fun authorize(code:DeviceCode):MailConfig {

@@ -140,6 +140,10 @@ class SyncEngine(context: Context) {
     suspend fun sync(uid: String) = withContext(Dispatchers.IO) { mutex.withLock {
         // Verifica la sesión antes de cualquier red. El perfil se concilia antes de resolver el acceso a datos.
         if (!DemoAccess.canSync(uid)) return@withLock
+        if (es.nuskysoftware.marketsales.BuildConfig.DEBUG) {
+            val gastos = db.lineasGastosDao()
+            android.util.Log.i("MarketSalesSync", "Gastos Room: total="+gastos.contarPorUsuario(uid)+", pendientes="+gastos.getPendientesSync(uid).size)
+        }
         diagnosticPhase("profile") { syncProfile(uid) }
         // Una generación no autorizada, reservada o en reinicio detiene la conciliación sin borrar pendientes.
         val generation = diagnosticPhase("recovery") { RecoveryGate(app).prepare(uid) } ?: run {
@@ -149,7 +153,9 @@ class SyncEngine(context: Context) {
         for (t in tables) {
             if (!DemoAccess.canSync(uid)) return@withLock
             // La subida parte únicamente de las filas marcadas como pendientes en Room.
-            for (row in rows(t, uid, true)) {
+            val pendingRows = diagnosticPhase("read:"+t.remote) { rows(t, uid, true) }
+            if (es.nuskysoftware.marketsales.BuildConfig.DEBUG && t.name == "LineasGastos") android.util.Log.i("MarketSalesSync", "LineasGastos: pendientes="+pendingRows.size)
+            for (row in pendingRows) {
                 if (!DemoAccess.canSync(uid)) return@withLock
                 val ref = fs.collection(t.remote).document(id(t, row))
                 // Firebase compara y escribe la revisión ganadora de forma transaccional.
@@ -175,11 +181,13 @@ class SyncEngine(context: Context) {
                     if (t.name == "articulos" && winner["stockBase"] == null) winner + ("stockBase" to winner["stock"]) else winner
                 }.await() }
                 // La confirmación local incluye la instantánea enviada; protege ediciones posteriores.
-                apply(t, uid, winner, row)
+                diagnosticPhase("confirm:"+t.remote) { apply(t, uid, winner, row) }
+                if (es.nuskysoftware.marketsales.BuildConfig.DEBUG && t.name == "LineasGastos") android.util.Log.i("MarketSalesSync", "LineasGastos: subida confirmada por Firebase")
             }
             // Descarga revisiones individuales, incluidas las bajas. Contar registros no detecta modificaciones.
             if (RecoveryGate(app).canPull(uid)) {
                 val docs = diagnosticPhase("download:"+t.remote) { fs.collection(t.remote).whereEqualTo(t.owner, uid).get(Source.SERVER).await() }
+                if (es.nuskysoftware.marketsales.BuildConfig.DEBUG && t.name == "LineasGastos") android.util.Log.i("MarketSalesSync", "LineasGastos: documentos remotos="+docs.size())
                 for (doc in docs.documents) {
                     if (!DemoAccess.canSync(uid)) return@withLock
                     val raw = doc.data ?: continue
@@ -202,7 +210,7 @@ class SyncEngine(context: Context) {
                         row["fechaEpochDay"] = day
                         if (day != null) row["fechaMercadillo"] = CalendarDates.display(day)
                     }
-                    apply(t, uid, row)
+                    diagnosticPhase("apply:"+t.remote) { apply(t, uid, row) }
                 }
             }
         }

@@ -70,10 +70,17 @@ object MicrosoftMail {
         val aad=Regex("AADSTS[0-9]{4,10}").find(r.body.optString("error_description"))?.value
         throw AuthorizationFailure(listOfNotNull(phase,"HTTP ${r.status}",oauth,aad).joinToString(" / "))
     }
+    /** Identifica fase y servidor fijo sin revelar URL completa, códigos ni credenciales. */
+    private fun authRequest(phase:String,url:String,method:String,body:String?=null,token:String?=null):Reply {
+        return try { request(url,method,body,token) }
+        catch(e:java.io.IOException) {
+            throw AuthorizationFailure(phase+" / "+URL(url).host+" / "+e.javaClass.simpleName)
+        }
+    }
     private fun form(vararg fields:Pair<String,String>)=fields.joinToString("&"){URLEncoder.encode(it.first,"UTF-8")+"="+URLEncoder.encode(it.second,"UTF-8")}
     fun begin():DeviceCode {
         check(available){"Outlook pendiente de registrar en Microsoft"}
-        val r=request(BASE+"devicecode","POST",form("client_id" to BuildConfig.MS_MAIL_CLIENT_ID,"scope" to SCOPES))
+        val r=authRequest("devicecode",BASE+"devicecode","POST",form("client_id" to BuildConfig.MS_MAIL_CLIENT_ID,"scope" to SCOPES))
         if(r.status!=200) failure("devicecode",r)
         // Abrir exactamente la URI de verificación devuelta para esta solicitud.
         val verificationUri=runCatching { java.net.URI(r.body.getString("verification_uri")) }.getOrNull()
@@ -88,9 +95,9 @@ object MicrosoftMail {
         val end=System.currentTimeMillis()+code.seconds*1000L;var interval=code.interval.coerceAtLeast(5)
         while(System.currentTimeMillis()<end) {
             delay(interval*1000L)
-            val r=request(BASE+"token","POST",form("client_id" to BuildConfig.MS_MAIL_CLIENT_ID,"grant_type" to "urn:ietf:params:oauth:grant-type:device_code","device_code" to code.device))
+            val r=authRequest("token",BASE+"token","POST",form("client_id" to BuildConfig.MS_MAIL_CLIENT_ID,"grant_type" to "urn:ietf:params:oauth:grant-type:device_code","device_code" to code.device))
             if(r.status==200) {
-                val me=request("https://graph.microsoft.com/v1.0/me","GET",token=r.body.getString("access_token"))
+                val me=authRequest("profile","https://graph.microsoft.com/v1.0/me","GET",token=r.body.getString("access_token"))
                 if(me.status!=200) failure("profile",me)
                 val address=me.body.optString("mail").ifBlank { me.body.getString("userPrincipalName") }
                 check(ReceiptMail.validAddress(address))

@@ -31,6 +31,11 @@ class SyncEngine(context: Context) {
     // Exclusión mutua compartida por todas las instancias: evita dos conciliaciones simultáneas.
     companion object { private val mutex = Mutex() }
 
+    // Comparte la exclusión mutua de la sincronización para no resubir filas durante el reinicio.
+    suspend fun resetDebugData(uid: String) = withContext(Dispatchers.IO) {
+        mutex.withLock { RecoveryGate(app).resetDebugData(uid) }
+    }
+
     // Describe la correspondencia tabla Room ↔ colección Firebase, campo de propietario y clave primaria.
     internal data class Table(val name: String, val remote: String, val owner: String, val keys: List<String>, val type: Class<*>)
     // Se recorren también las filas inactivas; son necesarias para propagar una baja a otro dispositivo.

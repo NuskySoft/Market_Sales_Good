@@ -62,11 +62,19 @@ object MicrosoftMail {
             return Reply(status,runCatching{JSONObject(text)}.getOrDefault(JSONObject()))
         } finally { connection.disconnect() }
     }
+    /** Solo códigos técnicos permitidos; nunca cuerpos OAuth, tokens ni datos de cuenta. */
+    class AuthorizationFailure(val diagnostic:String): Exception(diagnostic)
+    private fun failure(phase:String,r:Reply):Nothing {
+        val raw=r.body.optString("error")
+        val oauth=raw.takeIf { it.matches(Regex("[a-z_]{1,48}")) } ?: "unknown"
+        val aad=Regex("AADSTS[0-9]{4,10}").find(r.body.optString("error_description"))?.value
+        throw AuthorizationFailure(listOfNotNull(phase,"HTTP ${r.status}",oauth,aad).joinToString(" / "))
+    }
     private fun form(vararg fields:Pair<String,String>)=fields.joinToString("&"){URLEncoder.encode(it.first,"UTF-8")+"="+URLEncoder.encode(it.second,"UTF-8")}
     fun begin():DeviceCode {
         check(available){"Outlook pendiente de registrar en Microsoft"}
         val r=request(BASE+"devicecode","POST",form("client_id" to BuildConfig.MS_MAIL_CLIENT_ID,"scope" to SCOPES))
-        check(r.status==200){"No se pudo iniciar autorización"}
+        if(r.status!=200) failure("devicecode",r)
         return DeviceCode(r.body.getString("user_code"),r.body.getString("device_code"),"https://microsoft.com/devicelogin",r.body.getInt("expires_in"),r.body.optInt("interval",5))
     }
     /** Espera únicamente durante la sesión explícita de autorización, respetando el intervalo del proveedor. */
@@ -77,14 +85,14 @@ object MicrosoftMail {
             val r=request(BASE+"token","POST",form("client_id" to BuildConfig.MS_MAIL_CLIENT_ID,"grant_type" to "urn:ietf:params:oauth:grant-type:device_code","device_code" to code.device))
             if(r.status==200) {
                 val me=request("https://graph.microsoft.com/v1.0/me","GET",token=r.body.getString("access_token"))
-                check(me.status==200)
+                if(me.status!=200) failure("profile",me)
                 val address=me.body.optString("mail").ifBlank { me.body.getString("userPrincipalName") }
                 check(ReceiptMail.validAddress(address))
                 return MailConfig("outlook",me.body.optString("displayName"),address,"",0,"",address,r.body.getString("refresh_token"))
             }
-            when(r.body.optString("error")){"authorization_pending"->Unit;"slow_down"->interval+=5;else->error("Autorización no completada")}
+            when(r.body.optString("error")){"authorization_pending"->Unit;"slow_down"->interval+=5;else->failure("token",r)}
         }
-        error("Autorización caducada")
+        throw AuthorizationFailure("token / expired_token")
     }
     fun send(config:MailConfig,recipient:String,file:File?,settings:ReceiptSettings,english:Boolean,persistRefresh:Boolean):MailConfig {
         val r=try { request(BASE+"token","POST",form("client_id" to BuildConfig.MS_MAIL_CLIENT_ID,"grant_type" to "refresh_token","refresh_token" to config.secret,"scope" to SCOPES)) }

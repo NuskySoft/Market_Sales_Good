@@ -33,11 +33,12 @@ interface ReceiptDocumentDao {
     // Compare-and-set: solo un trabajador puede reclamar o cancelar una solicitud.
     @Query("UPDATE receipt_mail SET state=:next, detail=:detail WHERE owner=:owner AND id=:id AND state=:expected")
     suspend fun transition(owner: String, id: String, expected: String, next: String, detail: String): Int
-    // Un proceso muerto durante SMTP deja resultado incierto: nunca reenviar a ciegas.
+    // Un proceso muerto durante el envío deja resultado incierto: nunca reenviar a ciegas.
     @Query("UPDATE receipt_mail SET state='UNCERTAIN', detail='Envío interrumpido' WHERE owner=:owner AND device=:device AND state='SENDING'")
     suspend fun recoverInterrupted(owner: String, device: String)
-    @Query("UPDATE receipt_mail SET recipient=:recipient,state='PENDING',detail='' WHERE owner=:owner AND id=:id AND state IN ('ERROR','UNCERTAIN')")
-    suspend fun retry(owner:String,id:String,recipient:String):Int
+    // Una nueva autorización expresa permite cambiar de proveedor/remitente, sin duplicar solicitudes activas.
+    @Query("UPDATE receipt_mail SET recipient=:recipient,sender=:sender,provider=:provider,state='PENDING',detail='' WHERE owner=:owner AND device=:device AND id=:id AND :provider IN ('gmail_oauth','outlook') AND state IN ('ERROR','UNCERTAIN') AND NOT EXISTS (SELECT 1 FROM receipt_mail AS other WHERE other.owner=:owner AND other.device=:device AND other.receiptId=receipt_mail.receiptId AND other.id!=:id AND other.recipient=:recipient COLLATE NOCASE AND other.state IN ('PENDING','SENDING','UNCERTAIN'))")
+    suspend fun retry(owner:String,device:String,id:String,recipient:String,sender:String,provider:String):Int
     @Query("DELETE FROM receipt_documents WHERE owner=:owner")
     suspend fun deleteDocuments(owner: String)
     @Query("DELETE FROM receipt_mail WHERE owner=:owner")

@@ -9,159 +9,32 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
-import java.util.Properties
-import javax.mail.*
-import javax.mail.internet.*
-import javax.activation.DataHandler
-import javax.activation.FileDataSource
-import javax.activation.MailcapCommandMap
-import javax.mail.util.ByteArrayDataSource
-import com.sun.mail.smtp.SMTPTransport
-import com.sun.mail.smtp.SMTPAddressFailedException
-import com.sun.mail.smtp.SMTPSendFailedException
-import java.io.OutputStream
-import java.net.UnknownHostException
-import java.net.ConnectException
-import java.net.SocketTimeoutException
-import javax.net.ssl.SSLException
-import javax.activation.UnsupportedDataTypeException
+import javax.mail.internet.InternetAddress
 
 /** Resultado de transporte: solo se repite automáticamente un fallo inequívocamente anterior a la aceptación. */
 class MailFailure(val state:String, message:String): Exception(message)
 
-/** Selecciona Gmail API, SMTP TLS o Microsoft Graph, directamente desde el dispositivo. */
+/** Valida direcciones y selecciona Gmail API o Microsoft Graph, directamente desde el dispositivo. */
 object ReceiptMail {
     fun validAddress(value:String):Boolean = runCatching {
         val a=InternetAddress(value,true); a.validate()
         a.address==value && value.contains("@") && !value.contains('\n') && !value.contains('\r')
     }.getOrDefault(false)
 
-    /** Recorre también nextException de JavaMail: el error de red suele estar anidado ahí. */
-    private fun causes(error:Throwable):List<Throwable> {
-        val result=mutableListOf<Throwable>()
-        val pending=java.util.ArrayDeque<Throwable>()
-        pending.add(error)
-        while(pending.isNotEmpty() && result.size<20) {
-            val current=pending.removeFirst()
-            if(result.any{it===current})continue
-            result.add(current)
-            current.cause?.let{pending.add(it)}
-            (current as? MessagingException)?.nextException?.let{pending.add(it)}
-        }
-        return result
-    }
-
-    /** Diagnóstico seguro: solo etiquetas y códigos numéricos SMTP, nunca respuestas crudas ni secretos. */
-    private fun connectFailure(error:Exception,config:MailConfig,code:Int):MailFailure {
-        val chain=causes(error)
-        val suffix=if(code in 400..599) " (SMTP $code)" else ""
-        return when {
-            chain.any{it is AuthenticationFailedException} || code==535 || code==534 ->
-                MailFailure("ERROR",if(config.provider=="gmail") "Gmail rechazó la autenticación. Comprueba la contraseña de aplicación y la cuenta." + suffix else "El servidor rechazó el usuario o la contraseña." + suffix)
-            chain.any{it is SSLException || it is java.security.cert.CertificateException} ->
-                MailFailure("ERROR","No se pudo verificar TLS. Comprueba el servidor, certificado, puerto y cifrado.")
-            chain.any{it is UnknownHostException} -> MailFailure("PENDING","No se pudo resolver el nombre del servidor SMTP. Comprueba el servidor y DNS.")
-            chain.any{it is SocketTimeoutException} -> MailFailure("PENDING","Tiempo de conexión SMTP agotado. Comprueba puerto, cifrado y acceso a Internet.")
-            chain.any{it is ConnectException} -> MailFailure("PENDING","Conexión SMTP rechazada. Comprueba el puerto y si la red permite SMTP.")
-            code in 500..599 -> MailFailure("ERROR","El servidor rechazó la conexión SMTP." + suffix)
-            else -> MailFailure("PENDING","No se pudo establecer la conexión SMTP." + suffix)
-        }
-    }
-
-    /** Registrar los manejadores MIME de forma explícita para no depender de META-INF en el APK. */
-    private fun mimeHandlers() = MailcapCommandMap().apply {
-        addMailcap("text/plain;; x-java-content-handler=com.sun.mail.handlers.text_plain")
-        addMailcap("multipart/*;; x-java-content-handler=com.sun.mail.handlers.multipart_mixed; x-java-fallback-entry=true")
-    }
-
+    /** Solo Gmail API y Microsoft Graph. No hay transporte alternativo ni fallback SMTP. */
     suspend fun send(config:MailConfig, recipient:String, file:File?, settings:ReceiptSettings, english:Boolean=false, persistRefresh:Boolean=true):MailConfig {
+        if(!config.usable)throw MailFailure("ERROR","Conecta Gmail u Outlook/Hotmail en Configuración de correo.")
         require(validAddress(recipient) && validAddress(config.address))
-        // El correo de confirmación sin PDF solo se puede dirigir a la propia cuenta.
+        // La confirmación de configuración sin PDF se dirige solo a la cuenta propia.
         require(file!=null || recipient.equals(config.address,true))
         require(config.name.none { it=='\r' || it=='\n' })
-        if(config.provider==GmailMail.PROVIDER) return GmailMail.send(settings,config,recipient,file,english,persistRefresh)
-        if(config.provider=="gmail")throw MailFailure("ERROR","Conecta Gmail con Google en Configuración de correo. La contraseña de aplicación ya no se utiliza.")
-        if(config.provider=="outlook") return MicrosoftMail.send(config,recipient,file,settings,english,persistRefresh)
-        if(config.port !in 1..65535 || config.host.isBlank() || config.tls !in listOf("SSL","STARTTLS"))
-            throw MailFailure("ERROR","Configuración SMTP incompleta.")
-        if((config.port==465 && config.tls!="SSL") || (config.port==587 && config.tls!="STARTTLS"))
-            throw MailFailure("ERROR","El puerto 465 requiere SSL/TLS y el 587 utiliza STARTTLS.")
-        // Las corrutinas de Android pueden ejecutar JavaMail con un cargador de clases ajeno a la app.
-        // Se limita el cambio al hilo de esta operación y se restaura siempre.
-        val thread=Thread.currentThread()
-        val previousLoader=thread.contextClassLoader
-        try {
-            thread.contextClassLoader=ReceiptMail::class.java.classLoader
-            val props=Properties().apply {
-                put("mail.smtp.auth","true"); put("mail.smtp.host",config.host); put("mail.smtp.port",config.port.toString())
-                put("mail.smtp.ssl.checkserveridentity","true")
-                put("mail.smtp.connectiontimeout","15000"); put("mail.smtp.timeout","30000"); put("mail.smtp.writetimeout","30000")
-                // Nunca registrar diálogo SMTP: podría contener datos privados de autenticación.
-                put("mail.debug","false")
-                if(config.tls=="SSL") put("mail.smtp.ssl.enable","true")
-                else { put("mail.smtp.starttls.enable","true"); put("mail.smtp.starttls.required","true") }
-            }
-            val session=Session.getInstance(props)
-            val message=try {
-                val handlers=mimeHandlers()
-                // ByteArrayDataSource evita depender de un manejador de objetos String para texto plano.
-                val body=ReceiptMailText.body(file!=null,english)
-                fun textHandler()=DataHandler(ByteArrayDataSource(body.toByteArray(Charsets.UTF_8),"text/plain; charset=UTF-8")).apply { setCommandMap(handlers) }
-                MimeMessage(session).apply {
-                    setFrom(InternetAddress(config.address,config.name,"UTF-8"))
-                    setRecipient(Message.RecipientType.TO,InternetAddress(recipient,true))
-                    subject=ReceiptMailText.subject(file!=null,english)
-                    if(file==null) dataHandler=textHandler() else {
-                        val text=MimeBodyPart().apply { dataHandler=textHandler() }
-                        val attachment=MimeBodyPart().apply {
-                            dataHandler=DataHandler(object:FileDataSource(file){override fun getContentType()="application/pdf"})
-                            fileName="recibo.pdf"
-                        }
-                        setContent(MimeMultipart().apply { addBodyPart(text);addBodyPart(attachment) })
-                        dataHandler.setCommandMap(handlers)
-                    }
-                    saveChanges()
-                    // Verificar la serialización antes de conectar: un fallo MIME nunca se confunde con un envío incierto.
-                    writeTo(object:OutputStream(){override fun write(b:Int)=Unit;override fun write(b:ByteArray,off:Int,len:Int)=Unit})
-                }
-            } catch(e:Exception) {
-                val mime=causes(e).any{it is UnsupportedDataTypeException || it is ClassNotFoundException}
-                throw MailFailure("ERROR",if(mime) "Error interno al preparar el formato MIME del correo." else "Error interno al preparar el mensaje de correo.")
-            }
-            // Instanciar el proveedor SMTP conocido evita depender del descubrimiento de proveedores del APK.
-            val transport=SMTPTransport(session,URLName("smtp",config.host,config.port,null,null,null))
-            try {
-                try { transport.connect(config.host,config.port,config.username,config.secret) }
-                catch(e:Exception){
-                    val code=transport.lastReturnCode
-                    val failure=connectFailure(e,config,code)
-                    // La clasificación genérica ocultaba la excepción original. Mostrar solo tipos y
-                    // código SMTP, nunca mensajes crudos que pudieran incluir información de cuenta.
-                    if(file==null){
-                        val types=causes(e).map{it.javaClass.simpleName}.filter{it.isNotBlank()}.distinct().take(6).joinToString(" > ")
-                        val diagnostic=if(config.tls=="SSL" && failure.state!="ERROR")
-                            SmtpConnectionProbe.check(config.host,config.port) else ""
-                        val details=listOf(failure.message.orEmpty(),
-                            "Diagnóstico JavaMail: $types; SMTP $code.",diagnostic)
-                            .filter{it.isNotBlank()}.joinToString("\n")
-                        throw MailFailure(failure.state,details)
-                    }
-                    throw failure
-                }
-                try { transport.sendMessage(message,message.allRecipients) }
-                catch(e:SendFailedException){
-                    if(e.validSentAddresses?.isNotEmpty()==true) return config
-                    val failures=causes(e)
-                    val rc=failures.filterIsInstance<SMTPAddressFailedException>().firstOrNull()?.returnCode
-                        ?: failures.filterIsInstance<SMTPSendFailedException>().firstOrNull()?.returnCode ?: transport.lastReturnCode
-                    if(e.invalidAddresses?.isNotEmpty()==true) throw MailFailure("ERROR","Destinatario rechazado" + if(rc in 400..599) " (SMTP $rc)" else "")
-                    // Un corte después de DATA puede haber entregado el mensaje: no reintentar automáticamente.
-                    throw MailFailure("UNCERTAIN","No se pudo confirmar la aceptación SMTP" + if(rc in 400..599) " (SMTP $rc)" else "")
-                }
-                catch(e:MessagingException){throw MailFailure("UNCERTAIN","No se pudo confirmar la aceptación SMTP")}
-            } finally { runCatching { transport.close() } }
-            return config
-        } finally { thread.contextClassLoader=previousLoader }
+        if(!settings.activeOwner() || (persistRefresh && settings.mail()!=config))
+            throw MailFailure("ERROR","La sesión o configuración de correo cambió. Revisa la solicitud.")
+        return when(config.provider){
+            ReceiptMailPolicy.GMAIL -> GmailMail.send(settings,config,recipient,file,english,persistRefresh)
+            ReceiptMailPolicy.OUTLOOK -> MicrosoftMail.send(config,recipient,file,settings,english,persistRefresh)
+            else -> throw MailFailure("ERROR","Proveedor de correo no disponible.")
+        }
     }
 }
 

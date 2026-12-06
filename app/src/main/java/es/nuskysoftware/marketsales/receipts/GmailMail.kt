@@ -24,7 +24,7 @@ import java.net.URL
  * Firebase de Market Sales. Google administra los tokens; no se guarda ningún refresh token.
  */
 object GmailMail {
-    const val PROVIDER = "gmail_oauth"
+    const val PROVIDER = ReceiptMailPolicy.GMAIL
     const val SEND_SCOPE = "https://www.googleapis.com/auth/gmail.send"
     private const val EMAIL_SCOPE = "https://www.googleapis.com/auth/userinfo.email"
 

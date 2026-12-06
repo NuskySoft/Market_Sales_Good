@@ -63,10 +63,27 @@ class ReceiptService(private val context: Context) {
             val local=ReceiptFiles.file(context,owner,id)
             check(dao.find(owner,id)!=null || local.isFile){"PDF no disponible"}
             // El identificador de una solicitud es independiente del recibo para permitir reenvíos voluntarios.
-            // Se conserva además la dirección autorizada para no enviar con otra cuenta tras una edición.
+            // Se conservan remitente y proveedor autorizados para no cambiar el transporte tras una edición.
             val device=ReceiptSettings.deviceId(context)
             check(dao.activeRequest(owner,device,id,recipient)==0) { "Ya existe una solicitud pendiente o incierta" }
-            dao.enqueue(ReceiptMailEntity(owner,UUID.randomUUID().toString(),id,recipient,System.currentTimeMillis(),sender=config.address,device=device))
+            dao.enqueue(ReceiptMailEntity(owner,UUID.randomUUID().toString(),id,recipient,System.currentTimeMillis(),sender=config.address,device=device,provider=config.provider))
+        }
+        runCatching { ReceiptWorker.requestMail(context) }
+    }
+
+    /** Reautoriza una solicitud revisada por el usuario con el remitente y proveedor que ha confirmado. */
+    suspend fun retryMail(owner:String,id:String,recipient:String,provider:String,sender:String) {
+        DemoAccess.requireOwner(owner); DemoAccess.requirePremium()
+        require(ReceiptMail.validAddress(recipient))
+        db.withTransaction {
+            DemoAccess.requireOwner(owner); DemoAccess.requirePremium()
+            val config=settings(owner).mail() ?: error("Correo no configurado")
+            check(ReceiptMailPolicy.matches(provider,sender,config.provider,config.address)) {
+                "La configuración de correo ha cambiado"
+            }
+            check(dao.retry(owner,ReceiptSettings.deviceId(context),id,recipient,config.address,config.provider)==1) {
+                "La solicitud ya no se puede reintentar o existe otra activa"
+            }
         }
         runCatching { ReceiptWorker.requestMail(context) }
     }

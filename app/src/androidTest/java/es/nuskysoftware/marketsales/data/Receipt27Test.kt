@@ -44,7 +44,7 @@ class Receipt27Test {
         val db=Room.inMemoryDatabaseBuilder(context,AppDatabase::class.java).build()
         try{
             val dao=db.receiptDocumentDao()
-            val request=ReceiptMailEntity("one","q","r","client@example.com",1,sender="shop@example.com",device="a")
+            val request=ReceiptMailEntity("one","q","r","client@example.com",1,sender="shop@example.com",device="a",provider=ReceiptMailPolicy.GMAIL)
             dao.enqueue(request)
             assertEquals(1,dao.pending("one","a").size)
             assertTrue(dao.pending("one","b").isEmpty())
@@ -55,12 +55,52 @@ class Receipt27Test {
             dao.recoverInterrupted("one","a")
             assertTrue(dao.pending("one","a").isEmpty())
             assertEquals(1,dao.activeRequest("one","a","r","client@example.com"))
-            assertEquals(1,dao.retry("one","q","client@example.com"))
+            assertEquals(1,dao.retry("one","a","q","client@example.com","shop@example.com",ReceiptMailPolicy.OUTLOOK))
+            val rebound=dao.pending("one","a").single()
+            assertEquals(ReceiptMailPolicy.OUTLOOK,rebound.provider)
+            assertFalse(ReceiptMailPolicy.matches(rebound.provider,rebound.sender,ReceiptMailPolicy.GMAIL,rebound.sender))
             assertEquals(1,dao.transition("one","q","PENDING","SENDING",""))
             assertEquals(1,dao.transition("one","q","SENDING","SENT",""))
             assertEquals(0,dao.activeRequest("one","a","r","client@example.com"))
-            assertEquals(0,dao.retry("one","q","other@example.com"))
+            assertEquals(0,dao.retry("one","a","q","other@example.com","shop@example.com",ReceiptMailPolicy.OUTLOOK))
         }finally{db.close()}
+    }
+
+    /** La cola anterior no conserva proveedor; nunca debe salir automáticamente tras actualizar. */
+    @Test fun migrationStopsUnidentifiedLegacyRequests(){
+        val helper=FrameworkSQLiteOpenHelperFactory().create(SupportSQLiteOpenHelper.Configuration.builder(context)
+            .name(null).callback(object:SupportSQLiteOpenHelper.Callback(21){
+                override fun onCreate(db:SupportSQLiteDatabase){
+                    db.execSQL("CREATE TABLE recibos(idRecibo TEXT PRIMARY KEY, totalTicket REAL NOT NULL)")
+                    db.execSQL("INSERT INTO recibos VALUES('r',12.50)")
+                }
+                override fun onUpgrade(db:SupportSQLiteDatabase,oldVersion:Int,newVersion:Int)=Unit
+            }).build())
+        try{
+            val db=helper.writableDatabase
+            AppDatabase.MIGRATION_21_22.migrate(db)
+            db.execSQL("INSERT INTO receipt_documents VALUES('one','r','snapshot',NULL)")
+            for(state in listOf("PENDING","SENDING","ERROR","UNCERTAIN","SENT","CANCELLED")){
+                db.execSQL("INSERT INTO receipt_mail VALUES('one',?,'r','client@example.com',1,?,'detalle','shop@example.com','a')",arrayOf(state,state))
+            }
+            AppDatabase.MIGRATION_22_23.migrate(db)
+            db.query("SELECT id,state,provider,sender,recipient FROM receipt_mail").use{cursor->
+                assertEquals(6,cursor.count)
+                while(cursor.moveToNext()){
+                    val old=cursor.getString(0)
+                    assertEquals(when(old){"PENDING"->"ERROR";"SENDING"->"UNCERTAIN";else->old},cursor.getString(1))
+                    assertEquals("",cursor.getString(2))
+                    assertEquals("shop@example.com",cursor.getString(3))
+                    assertEquals("client@example.com",cursor.getString(4))
+                }
+            }
+            db.query("SELECT snapshot FROM receipt_documents WHERE owner='one' AND receiptId='r'").use{
+                assertTrue(it.moveToFirst());assertEquals("snapshot",it.getString(0))
+            }
+            db.query("SELECT totalTicket FROM recibos WHERE idRecibo='r'").use{
+                assertTrue(it.moveToFirst());assertEquals(12.50,it.getDouble(0),0.0)
+            }
+        }finally{helper.close()}
     }
 
     @Test fun originalPdfIsImmutableAndPaged(){

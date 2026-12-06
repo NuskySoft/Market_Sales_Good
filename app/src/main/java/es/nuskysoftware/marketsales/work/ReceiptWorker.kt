@@ -82,7 +82,7 @@ class ReceiptWorker(context:Context,params:WorkerParameters):CoroutineWorker(con
             val dao=db.receiptDocumentDao()
             val device=ReceiptSettings.deviceId(applicationContext)
             var retry=false
-            // Un proceso muerto durante SMTP podría haber entregado el mensaje al servidor.
+            // Un proceso muerto durante el envío podría haber entregado el mensaje al servidor.
             dao.recoverInterrupted(owner,device)
             for(mail in dao.pending(owner,device)){
                 if(activeOwner(db)!=owner)break
@@ -90,8 +90,9 @@ class ReceiptWorker(context:Context,params:WorkerParameters):CoroutineWorker(con
                     dao.transition(owner,mail.id,"PENDING","CANCELLED","Recibo ya no disponible");continue
                 }
                 val config=settings.mail()
-                if(config==null || !config.address.equals(mail.sender,true)){
-                    dao.transition(owner,mail.id,"PENDING","ERROR","Configura la cuenta de correo original");continue
+                // Ni una dirección igual ni una configuración antigua autorizan otro proveedor.
+                if(config==null || !ReceiptMailPolicy.matches(mail.provider,mail.sender,config.provider,config.address)){
+                    dao.transition(owner,mail.id,"PENDING","ERROR","Revisa y reautoriza el envío con Gmail u Outlook/Hotmail");continue
                 }
                 // Los envíos previamente autorizados continúan tras bajar a Free.
                 val pdf=try{

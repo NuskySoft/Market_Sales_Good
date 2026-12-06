@@ -1,5 +1,7 @@
 # 2.7 — 27-11-2026 — recibos PDF (candidata para pruebas)
 
+- 06-12-2026: se retira la opción y el transporte directo SMTP, conservando su implementación en Git. Solo Gmail OAuth y Outlook/Hotmail mediante Microsoft Graph; WhatsApp y PDF intactos. Room 23: migración aditiva 22→23 para vincular cada solicitud a su proveedor y remitente. Las solicitudes anteriores sin proveedor requieren revisión expresa; no se borran ni se cambian automáticamente de cuenta. Pruebas Android pendientes.
+
 - Diagnóstico de conexión SMTP: en la comprobación inicial, mostrar clases de excepción y código SMTP sin exponer credenciales; para fallos de conexión SSL realizar una comprobación independiente TCP/TLS/saludo 220 desde Android, sin autenticar ni enviar correo. No se modifica la confianza TLS ni el transporte Gmail.
 
 - Configuración SMTP: el botón Comprobar y guardar permanece disponible salvo durante una operación en curso; las validaciones se muestran al pulsar con un mensaje específico. Usuario SMTP opcional. No se altera el transporte ni la autorización Gmail.

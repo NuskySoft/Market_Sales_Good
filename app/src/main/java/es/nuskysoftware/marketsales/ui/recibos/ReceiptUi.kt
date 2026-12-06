@@ -26,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import es.nuskysoftware.marketsales.data.local.database.AppDatabase
@@ -151,20 +150,15 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
     if(error.isNotBlank())Text(error,color=MaterialTheme.colorScheme.error)
 }
 
-/** Configuración SMTP: guardar únicamente después de enviar una prueba a la cuenta propia. */
+/** Configuración OAuth: guardar únicamente después de enviar una prueba a la cuenta propia. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun MailSettingsScreen(nav:NavController) {
     val context=LocalContext.current;val en=language();val scope=rememberCoroutineScope()
     val service=remember{ReceiptService(context)};val owner=service.owner();val settings=remember(owner){service.settings(owner)}
     var previous by remember(owner){mutableStateOf(settings.mail())}
-    var provider by rememberSaveable(owner){mutableStateOf(previous?.provider?.let{if(it==GmailMail.PROVIDER)"gmail" else it} ?: "gmail")}
-    var name by remember{mutableStateOf(previous?.name.orEmpty())}
-    var address by remember{mutableStateOf(previous?.address.orEmpty())}
-    var host by remember{mutableStateOf(previous?.host ?: "smtp.gmail.com")}
-    var port by remember{mutableStateOf(previous?.port?.takeIf{it>0}?.toString() ?: "465")}
-    var tls by remember{mutableStateOf(previous?.tls?.takeIf{it.isNotBlank()} ?: "SSL")}
-    var user by remember{mutableStateOf(previous?.username.orEmpty())}
-    var secret by remember{mutableStateOf("")}
+    // Solo dos opciones; si se restaura un valor antiguo, mostrar Gmail por defecto.
+    var provider by rememberSaveable(owner,"oauth_only"){mutableStateOf(if(previous?.provider==ReceiptMailPolicy.OUTLOOK)"outlook" else "gmail")}
+    val selectedProvider=if(provider=="outlook")"outlook" else "gmail"
     var message by remember{mutableStateOf("")};var busy by remember{mutableStateOf(false)}
     var mailError by remember{mutableStateOf(false)}
     var code by remember{mutableStateOf<MicrosoftMail.DeviceCode?>(null)}
@@ -174,7 +168,7 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
     var chosenGoogle by rememberSaveable(owner){mutableStateOf("")}
     fun saveTest(config:MailConfig) {
         busy=true;message="";mailError=false
-        // Separar aceptación SMTP del guardado cifrado: un fallo de Keystore no es un fallo de conexión.
+        // Separar la aceptación del proveedor del guardado cifrado: un fallo de Keystore no es un fallo de conexión.
         var accepted=false
         var phase="session"
         scope.launch {
@@ -188,7 +182,7 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
                     settings.save(result);result
                 }
                 if(tested.provider=="outlook")authorized=tested
-                previous=tested;secret="";message=t(en,"Correo configurado correctamente.","Email configured successfully.")
+                previous=tested;message=t(en,"Correo configurado correctamente.","Email configured successfully.")
                 runCatching { ReceiptWorker.requestMail(context) }
             }catch(e:CancellationException){throw e}
             catch(e:Exception){
@@ -199,7 +193,7 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
                     phase=="session" -> t(en,"La sesión Premium no está disponible. Vuelve a abrir la pantalla.","Premium session unavailable. Reopen this screen.")
                     else -> t(en,"Error interno de correo (","Internal mail error (")+e.javaClass.simpleName+")."
                 }
-                // Solo fase y tipo: no imprimir excepciones, direcciones, respuestas SMTP ni credenciales.
+                // Solo fase y tipo: no imprimir excepciones, direcciones, respuestas del proveedor ni credenciales.
                 android.util.Log.w("MarketSalesMail","Test phase="+phase+" type="+e.javaClass.simpleName)
             }
             finally{busy=false}
@@ -250,13 +244,14 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
         colors=TopAppBarDefaults.topAppBarColors(containerColor=MaterialTheme.colorScheme.primary,titleContentColor=MaterialTheme.colorScheme.onPrimary,navigationIconContentColor=MaterialTheme.colorScheme.onPrimary))}){padding->
         Column(Modifier.fillMaxSize().padding(padding).padding(16.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(10.dp)){
             previous?.takeIf{it.usable}?.let { saved -> Text(t(en,"Cuenta configurada en este dispositivo: ","Configured account on this device: ")+saved.address,style=MaterialTheme.typography.bodySmall) }
-            listOf("gmail" to "Gmail","outlook" to "Outlook / Hotmail","smtp" to t(en,"Otro proveedor SMTP","Other SMTP provider")).forEach{(value,label)->
+            if(previous?.usable==false)Text(t(en,"La configuración anterior ya no está disponible. Conecta Gmail u Outlook/Hotmail para enviar recibos.","The previous mail configuration is no longer available. Connect Gmail or Outlook/Hotmail to send receipts."),style=MaterialTheme.typography.bodySmall)
+            listOf("gmail" to "Gmail","outlook" to "Outlook / Hotmail").forEach{(value,label)->
                 Row(verticalAlignment=Alignment.CenterVertically){
-                    RadioButton(provider==value,{provider=value;secret="";message="";mailError=false;if(value=="smtp"){host="";port="465";tls="SSL";user=""}},enabled=!busy)
+                    RadioButton(selectedProvider==value,{provider=value;message="";mailError=false},enabled=!busy)
                     Text(label)
                 }
             }
-            if(provider=="gmail"){
+            if(selectedProvider=="gmail"){
                 Text(t(en,"Conecta Google para enviar recibos. Market Sales no necesita tu contraseña ni permiso para leer tus correos.","Connect Google to send receipts. Market Sales does not need your password or permission to read mail."))
                 if(previous?.provider=="gmail")Text(t(en,"Conecta de nuevo tu cuenta: la contraseña de aplicación ya no se utiliza.","Reconnect your account: app passwords are no longer used."),style=MaterialTheme.typography.bodySmall)
                 Button(enabled=!busy,onClick={
@@ -264,7 +259,7 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
                     try{googlePicker.launch(AccountManager.newChooseAccountIntent(null,null,arrayOf("com.google"),null,null,null,null))}
                     catch(e:Exception){busy=false;mailError=true;message=t(en,"No se pudo abrir el selector de cuentas Google.","Could not open the Google account picker.")}
                 }){Text(t(en,"Conectar con Google","Connect with Google"))}
-            }else if(provider=="outlook"){
+            }else{
                 Text(t(en,"Autoriza la cuenta en Microsoft. No se solicita tu contraseña.","Authorize your account with Microsoft. Your password is not requested."))
                 if(!MicrosoftMail.available)Text(t(en,"Outlook todavía requiere registrar el cliente Microsoft de Market Sales.","Outlook still requires Market Sales Microsoft client registration."),color=MaterialTheme.colorScheme.error)
                 authorized?.let{Text(it.address)}
@@ -287,44 +282,11 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
                     }
                 }){Text(t(en,"Autorizar Outlook","Authorize Outlook"))}
                 Button(enabled=!busy && authorized!=null,onClick={authorized?.let{saveTest(it)}}){Text(t(en,"Comprobar y guardar","Test and save"))}
-            }else{
-                OutlinedTextField(name,{name=it},label={Text(t(en,"Nombre del remitente","Sender name"))},modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=!busy)
-                OutlinedTextField(address,{address=it},label={Text(t(en,"Correo de la empresa","Company email"))},modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=!busy)
-                OutlinedTextField(host,{host=it},label={Text("SMTP")},modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=!busy)
-                OutlinedTextField(port,{port=it.filter{ch->ch.isDigit()}.take(5);if(port=="465")tls="SSL";if(port=="587")tls="STARTTLS"},label={Text(t(en,"Puerto","Port"))},modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=!busy)
-                Row(verticalAlignment=Alignment.CenterVertically){listOf("STARTTLS","SSL").forEach{v->RadioButton(tls==v,{tls=v;if(port in listOf("465","587"))port=if(v=="SSL")"465" else "587"},enabled=!busy);Text(v)}}
-                OutlinedTextField(user,{user=it},label={Text(t(en,"Usuario (opcional si coincide con el correo)","User (optional if same as email)"))},modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=!busy)
-                OutlinedTextField(secret,{secret=it},label={Text(t(en,"Contraseña del correo SMTP","SMTP email password"))},visualTransformation=PasswordVisualTransformation(),singleLine=true,modifier=Modifier.fillMaxWidth(),enabled=!busy)
-                // El botón solo se bloquea mientras hay una operación en curso. Validar al pulsar
-                // permite indicar el campo concreto que impide continuar, incluso tras cambiar de proveedor.
-                Button(enabled=!busy,onClick={
-                    val email=address.trim()
-                    val server=host.trim()
-                    val parsedPort=port.toIntOrNull()
-                    val validation=when {
-                        email.isBlank() -> t(en,"Introduce el correo de la empresa.","Enter the company email.")
-                        !ReceiptMail.validAddress(email) -> t(en,"La dirección de correo no es válida. Revisa el formato y los espacios.","Invalid email address. Check the format and spaces.")
-                        server.isBlank() -> t(en,"Introduce el servidor SMTP.","Enter the SMTP server.")
-                        parsedPort==null || parsedPort !in 1..65535 -> t(en,"Introduce un puerto válido entre 1 y 65535.","Enter a valid port between 1 and 65535.")
-                        secret.isBlank() -> t(en,"Introduce la contraseña del buzón SMTP.","Enter the SMTP mailbox password.")
-                        (parsedPort==465 && tls!="SSL") || (parsedPort==587 && tls!="STARTTLS") -> t(en,"Usa SSL/TLS con el puerto 465 o STARTTLS con el 587.","Use SSL/TLS with port 465 or STARTTLS with 587.")
-                        else -> null
-                    }
-                    if(validation!=null){
-                        mailError=true
-                        message=validation
-                    }else if(parsedPort!=null){
-                        // El usuario SMTP es opcional: si está vacío, utilizar el correo del remitente.
-                        // La contraseña se transmite tal como se escribió; no se recorta ni se registra.
-                        saveTest(MailConfig("smtp",name.trim(),email,server,parsedPort,tls,user.trim().ifBlank{email},secret))
-                    }
-                }){Text(t(en,"Comprobar y guardar","Test and save"))}
             }
             if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
             if(message.isNotBlank())Text(message,style=MaterialTheme.typography.bodySmall,color=if(mailError)MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
             HorizontalDivider()
-            Text(t(en,"Correo Market Sales · servicio adicional de pago previsto, aún no disponible.","Market Sales mail · planned paid add-on, not yet available."),style=MaterialTheme.typography.bodySmall)
-            TextButton(enabled=!busy,onClick={if(service.allowed(owner)){settings.clearMail();previous=null;authorized=null;message=t(en,"Configuración eliminada. Puedes retirar el permiso de Gmail en tu cuenta de Google.","Settings removed. You can revoke Gmail access in your Google account.")}}){Text(t(en,"Desconectar correo","Disconnect mail"))}
+            TextButton(enabled=!busy,onClick={if(service.allowed(owner)){settings.clearMail();previous=null;authorized=null;message=t(en,"Configuración eliminada. Puedes retirar el permiso de acceso en tu cuenta de Google o Microsoft.","Settings removed. You can revoke access in your Google or Microsoft account.")}}){Text(t(en,"Desconectar correo","Disconnect mail"))}
         }
     }
 }
@@ -475,6 +437,10 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
     val premium by ConfigurationManager.esPremium.collectAsState()
     var retry by remember{mutableStateOf<es.nuskysoftware.marketsales.data.local.entity.ReceiptMailEntity?>(null)}
     var recipient by remember{mutableStateOf("")}
+    var retryProvider by remember(owner){mutableStateOf("")}
+    var retrySender by remember(owner){mutableStateOf("")}
+    var retryError by remember(owner){mutableStateOf("")}
+    var retryBusy by remember(owner){mutableStateOf(false)}
     Scaffold(topBar={TopAppBar(title={Text(t(en,"Envíos de recibos","Receipt deliveries"))},navigationIcon={TextButton(onClick={nav.safePopBackStack()}){Text("←")}})}){padding->
         LazyColumn(Modifier.fillMaxSize().padding(padding).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             if(rows.isEmpty())item{Text(t(en,"No hay solicitudes de envío.","No mail requests."))}
@@ -494,7 +460,11 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
                         if(mail.detail.isNotBlank() && mail.state!="SENT")Text(mail.detail,style=MaterialTheme.typography.bodySmall)
                         Row{
                             if(mail.state=="PENDING")TextButton(onClick={scope.launch{DemoAccess.requireOwner(owner);dao.transition(owner,mail.id,"PENDING","CANCELLED","")}}){Text(t(en,"Cancelar","Cancel"))}
-                            if(premium && mail.state in listOf("ERROR","UNCERTAIN"))TextButton(onClick={recipient=mail.recipient;retry=mail}){Text(t(en,"Revisar y reenviar","Review and resend"))}
+                            if(premium && mail.state in listOf("ERROR","UNCERTAIN"))TextButton(onClick={
+                                val config=service.settings(owner).mail()?.takeIf{it.usable}
+                                retryProvider=config?.provider.orEmpty();retrySender=config?.address.orEmpty()
+                                recipient=mail.recipient;retryError="";retry=mail
+                            }){Text(t(en,"Revisar y reenviar","Review and resend"))}
                         }
                     }
                 }
@@ -502,11 +472,25 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
         }
     }
     retry?.let{mail->
-        AlertDialog(onDismissRequest={retry=null},title={Text(t(en,"Reintentar envío","Retry sending"))},text={Column{
+        AlertDialog(onDismissRequest={if(!retryBusy)retry=null},title={Text(t(en,"Reintentar envío","Retry sending"))},text={Column{
+            if(retrySender.isBlank())Text(t(en,"Configura Gmail u Outlook/Hotmail en Utilidades antes de reenviar.","Configure Gmail or Outlook/Hotmail in Utilities before resending."))
+            else {
+                val label=if(retryProvider==ReceiptMailPolicy.GMAIL)"Gmail" else "Outlook / Hotmail"
+                Text(t(en,"Enviar desde: ","Send from: ")+label+" · "+retrySender)
+            }
             if(mail.state=="UNCERTAIN")Text(t(en,"El correo podría haberse enviado ya. Reintentar puede duplicarlo.","Mail may already have been sent. Retrying may duplicate it."))
-            OutlinedTextField(recipient,{recipient=it},label={Text(t(en,"Destinatario","Recipient"))},singleLine=true)
-        }},confirmButton={TextButton(enabled=premium && ReceiptMail.validAddress(recipient.trim()),onClick={
-            scope.launch{DemoAccess.requireOwner(owner);DemoAccess.requirePremium();dao.retry(owner,mail.id,recipient.trim());ReceiptWorker.requestMail(context);retry=null}
-        }){Text(t(en,"Reintentar","Retry"))}},dismissButton={TextButton(onClick={retry=null}){Text(t(en,"Cancelar","Cancel"))}})
+            OutlinedTextField(recipient,{recipient=it},label={Text(t(en,"Destinatario","Recipient"))},singleLine=true,enabled=!retryBusy)
+            if(retryError.isNotBlank())Text(retryError,color=MaterialTheme.colorScheme.error)
+        }},confirmButton={TextButton(enabled=premium && !retryBusy && retrySender.isNotBlank() && ReceiptMailPolicy.supported(retryProvider) && ReceiptMail.validAddress(recipient.trim()),onClick={
+            retryBusy=true;retryError=""
+            scope.launch{
+                try{
+                    service.retryMail(owner,mail.id,recipient.trim(),retryProvider,retrySender)
+                    retry=null
+                }catch(e:CancellationException){throw e}
+                catch(e:Exception){retryError=t(en,"No se pudo reautorizar el envío. Revisa la cuenta configurada y las solicitudes pendientes.","Could not reauthorize delivery. Check the configured account and pending requests.")}
+                finally{retryBusy=false}
+            }
+        }){Text(t(en,"Reintentar","Retry"))}},dismissButton={TextButton(enabled=!retryBusy,onClick={retry=null}){Text(t(en,"Cancelar","Cancel"))}})
     }
 }

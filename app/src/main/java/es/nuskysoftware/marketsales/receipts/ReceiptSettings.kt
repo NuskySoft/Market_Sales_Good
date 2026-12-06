@@ -64,6 +64,8 @@ class ReceiptSettings(private val context: Context, private val owner: String) {
     }.getOrNull()
 
     fun save(config: MailConfig) {
+        // No guardar nuevas configuraciones de proveedores aplazados o desconocidos.
+        require(config.usable) { "Proveedor de correo no disponible" }
         val cipher=Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.ENCRYPT_MODE,key())
         val bytes=cipher.doFinal(config.json().toString().toByteArray(Charsets.UTF_8))
@@ -75,8 +77,8 @@ class ReceiptSettings(private val context: Context, private val owner: String) {
 /** Cuenta autorizada: secret vacío para Gmail OAuth; otros proveedores conservan su credencial cifrada. */
 data class MailConfig(val provider:String,val name:String,val address:String,val host:String,
     val port:Int,val tls:String,val username:String,val secret:String) {
-    /** La configuración antigua Gmail SMTP no habilita nuevos envíos: requiere conectar Google. */
-    val usable:Boolean get()=provider!="gmail"
+    /** Las configuraciones antiguas se pueden reconocer y desconectar, pero no utilizar para enviar. */
+    val usable:Boolean get()=ReceiptMailPolicy.supported(provider)
     fun json()=JSONObject().put("provider",provider).put("name",name).put("address",address)
         .put("host",host).put("port",port).put("tls",tls).put("username",username).put("secret",secret)
     companion object {

@@ -27,7 +27,7 @@ import es.nuskysoftware.marketsales.data.local.entity.*
         StockMovementEntity::class, // v19
         ReceiptDocumentEntity::class, ReceiptMailEntity::class
     ],
-    version = 22,
+    version = 23,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -48,6 +48,17 @@ abstract class AppDatabase : RoomDatabase() {
 
     companion object {
         @Volatile private var INSTANCE: AppDatabase? = null
+
+        /** Vincula cada solicitud futura al proveedor autorizado, sin tocar ventas ni documentos PDF. */
+        val MIGRATION_22_23 = object : Migration(22, 23) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE receipt_mail ADD COLUMN provider TEXT NOT NULL DEFAULT ''")
+                // La versión anterior no identificaba el proveedor. No inferirlo por el dominio ni
+                // permitir que la primera conexión OAuth reenvíe automáticamente solicitudes antiguas.
+                db.execSQL("UPDATE receipt_mail SET state='ERROR', detail='Revisa el envío y autoriza Gmail u Outlook/Hotmail' WHERE state='PENDING'")
+                db.execSQL("UPDATE receipt_mail SET state='UNCERTAIN', detail='Envío anterior interrumpido; comprueba si llegó antes de reenviar' WHERE state='SENDING'")
+            }
+        }
 
         /** Añade únicamente tablas locales de documentos y correo; conserva las ventas previas. */
         val MIGRATION_21_22 = object : Migration(21, 22) {
@@ -178,7 +189,8 @@ abstract class AppDatabase : RoomDatabase() {
                         MIGRATION_18_19,
                         MIGRATION_19_20,
                         MIGRATION_20_21,
-                        MIGRATION_21_22
+                        MIGRATION_21_22,
+                        MIGRATION_22_23
                     )
                     .addCallback(BusinessStorageCallback())
                     .build()

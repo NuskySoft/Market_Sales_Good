@@ -93,7 +93,7 @@ android {
 }
 
 dependencies {
-    // SMTP autenticado desde Android, sin intermediario de Market Sales.
+    // JavaMail y Activation se mantienen para la validación de direcciones ya utilizada; no se usa el transporte SMTP.
     implementation("com.sun.mail:android-mail:1.6.8")
     implementation("com.sun.mail:android-activation:1.6.8")
     // ===== Compose BOM (versiona TODAS las libs de androidx.compose.*) =====

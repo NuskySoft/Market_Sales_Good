@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.46**  
+**Versión del documento: 1.47**  
 **Última actualización: 2026-12-06**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -187,4 +187,5 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.43 | 2026-12-06 | SAL-01: no aparece saldosGuardados en Firebase Debug tras cierre de mercadillo. Corregidas solicitud poscommit y construcción de valores por defecto; diagnóstico añadido. Pendiente compilación y prueba con datos existentes. Release intacto. |
 | 1.44 | 2026-12-06 | Usuario confirma aparición de saldosGuardados en Firebase Debug; Logcat última sesión muestra un saldo local sin pendientes. Excepción NoSuchMethodException anterior coherente con constructor corregido. SAL-01 no reproducida en escenario de saldo existente; pendiente alta/consumo/reconexión. Detectados ciclos repetidos de sincronización, incorporar investigación T04 de lecturas y solicitudes redundantes. Sin cambios de código ni Release. |
 | 1.45 | 2026-12-06 | Usuario valida asignación automática de saldo guardado al crear mercadillo. Captura confirma colección stock_movements visible, contenido y consumo remoto pendientes de comprobar. Corregido placeholder de gastos en dos archivos, pendiente compilación y prueba visual. Release intacto. |
-| 1.46 | 2026-12-06 | Usuario valida el nuevo placeholder de gastos. Corrección cerrada. Siguiente: verificar contenido de stock_movements, consumo remoto del saldo y restantes pruebas de sincronización y seguridad. Sin cambios de código ni Release. |
+| 1.46 | 2026-12-06 | Usuario valida el nuevo placeholder de gastos. Corrección cerrada. Siguiente: verificar contenido de stock_movements, consumo remoto del saldo y restantes pruebas de sincronización y seguridad. Posteriormente el usuario confirma haber comprobado el control de stock con ventas y abonos; no repetir esa prueba funcional. La colección remota ya se observó en captura, sin inspección independiente de cada movimiento. Sin cambios de código ni Release. |
+| 1.47 | 2026-12-06 | Usuario confirma control de stock comprobado con ventas y abonos. Validación funcional positiva; colección stock_movements visible previamente, detalle remoto no acreditado específicamente. Siguiente: perfil de usuario, consumo remoto de saldo y pruebas restantes de seguridad, concurrencia y coste de sincronización. Sin cambios de código ni Release. |

@@ -69,6 +69,7 @@ object AutoEstadoScheduler {
 
     // Encola un trabajo de subida condicionado por la disponibilidad de red.
     fun requestUpload(context: Context) {
+        BusinessSyncScheduler.request(context)
         val request = OneTimeWorkRequest.Builder(AutoEstadoUploadWorker::class.java)
             .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
             .build()

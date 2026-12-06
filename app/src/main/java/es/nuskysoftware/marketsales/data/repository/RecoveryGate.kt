@@ -120,7 +120,9 @@ class RecoveryGate(context: Context, private val db: AppDatabase = AppDatabase.g
     // Se llama bajo el mutex común de sincronización, con conexión al servidor.
     internal suspend fun resetDebugData(uid: String) {
         requireDebugReset(uid)
+        android.util.Log.i("MarketSalesReset", "Reading account control")
         val control = fs.collection("account_data_state").document(uid).get(Source.SERVER).await()
+        android.util.Log.i("MarketSalesReset", "Account control read")
         requireDebugReset(uid)
         val serverGeneration = control.getString("generation") ?: "legacy"
         val previous = prefs.getString("$uid:delete", null)
@@ -148,12 +150,23 @@ class RecoveryGate(context: Context, private val db: AppDatabase = AppDatabase.g
             prefs.edit().putString("$uid:generation", it).commit()
         }
         // Bloquea la generación anterior durante la eliminación; otros dispositivos no deben seguir subiendo.
+        if (debugReset) android.util.Log.i("MarketSalesReset", "Opening or resuming generation lock")
         fs.runTransaction { tx ->
             val current = tx.get(ref)
             val generation = current.getString("generation") ?: "legacy"
-            check(generation == old || generation == next) { "Another reset already completed" }
-            if (generation == old) tx.set(ref, mapOf("generation" to old, "deleting" to next, "userId" to uid))
+            val deleting = current.getString("deleting")
+            when {
+                // Reanudar sin reescribir: las reglas solo autorizan transiciones reales de estado.
+                generation == old && deleting == next -> Unit
+                generation == next && deleting == null -> Unit
+                generation == old && deleting == null -> {
+                    tx.set(ref, mapOf("generation" to old, "deleting" to next, "userId" to uid))
+                    Unit
+                }
+                else -> error("Another reset already in progress or completed")
+            }
         }.await()
+        if (debugReset) android.util.Log.i("MarketSalesReset", "Generation lock confirmed")
         val finalized = debugReset && ref.get(Source.SERVER).await().let { it.getString("generation") == next && it.getString("deleting") == null }
         if (!finalized) for ((collection, owner) in collections) {
             if (debugReset) android.util.Log.i("MarketSalesReset", "Checking "+collection)

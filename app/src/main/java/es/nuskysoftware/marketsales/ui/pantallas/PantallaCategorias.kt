@@ -69,6 +69,7 @@ fun PantallaCategorias(
     var mostrarFormulario by remember { mutableStateOf(false) }
     var nombreCategoria by remember { mutableStateOf("") }
     var colorSeleccionado by remember { mutableStateOf(Color(0xFFD1C4E9)) }
+    var colorElegido by remember { mutableStateOf(false) }
     var modoEdicion by remember { mutableStateOf<CategoriaEntity?>(null) }
 
     var mostrarColorPicker by remember { mutableStateOf(false) }
@@ -125,6 +126,7 @@ fun PantallaCategorias(
                         mostrarFormulario = true
                         nombreCategoria = ""
                         colorSeleccionado = Color(0xFFD1C4E9)
+                        colorElegido = false
                         modoEdicion = null
                     },
                     shape = CircleShape,
@@ -234,11 +236,7 @@ fun PantallaCategorias(
                                             return@launch
                                         }
 
-                                        val colorFinal = if (colorSeleccionado == Color(0xFFD1C4E9)) {
-                                            generarColorAleatorioPastel()
-                                        } else colorSeleccionado
-
-                                        val colorHex = String.format("#%06X", 0xFFFFFF and colorFinal.toArgb())
+                                        val colorHex = if (modoEdicion == null && !colorElegido) "" else String.format("#%06X", 0xFFFFFF and colorSeleccionado.toArgb())
 
                                         if (modoEdicion == null) {
                                             categoriaViewModel.crearCategoria(nombreCategoria, colorHex)
@@ -253,6 +251,7 @@ fun PantallaCategorias(
                                         // Limpiar formulario
                                         nombreCategoria = ""
                                         colorSeleccionado = Color(0xFFD1C4E9)
+                        colorElegido = false
                                         modoEdicion = null
                                         mostrarFormulario = false
                                     }
@@ -276,6 +275,7 @@ fun PantallaCategorias(
                                     mostrarFormulario = false
                                     nombreCategoria = ""
                                     colorSeleccionado = Color(0xFFD1C4E9)
+                        colorElegido = false
                                     modoEdicion = null
                                 },
                                 modifier = Modifier.weight(1f)
@@ -360,6 +360,7 @@ fun PantallaCategorias(
         ColorPickerDialog(
             onColorElegido = { color ->
                 colorSeleccionado = color
+                colorElegido = true
                 mostrarColorPicker = false
             },
             onCancelar = { mostrarColorPicker = false }

@@ -129,7 +129,11 @@ fun PantallaUtilidades(navController: NavController? = null) {
                             es.nuskysoftware.marketsales.data.repository.SyncEngine(context).resetDebugData(owner)
                             message = "Datos de prueba eliminados."
                         } catch (e: kotlinx.coroutines.CancellationException) { throw e }
-                        catch (e: Exception) { message = "Reinicio no confirmado. Comprueba la conexión; si quedó pendiente se reintentará." }
+                        catch (e: Exception) {
+                            val code = (e as? com.google.firebase.firestore.FirebaseFirestoreException)?.code?.name ?: e.javaClass.simpleName
+                            android.util.Log.w("MarketSalesReset", "Reset failed: "+code)
+                            message = "Reinicio no confirmado: $code. Si quedó pendiente se reintentará."
+                        }
                         finally { busy = false }
                     }
                 }

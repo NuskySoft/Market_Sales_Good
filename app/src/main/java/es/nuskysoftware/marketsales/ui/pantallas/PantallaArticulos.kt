@@ -92,6 +92,8 @@ fun PantallaArticulos(
     var nombreNuevaCategoria by remember { mutableStateOf("") }
     var colorNuevaCategoria by remember { mutableStateOf(Color(0xFFD1C4E9)) }
     var mostrarColorPicker by remember { mutableStateOf(false) }
+    var colorNuevaCategoriaElegido by remember { mutableStateOf(false) }
+    var articuloAEliminar by remember { mutableStateOf<ArticuloEntity?>(null) }
     var pendingSeleccionarCategoriaPorNombre by remember { mutableStateOf<String?>(null) }
 
     val snackbarHostState = remember { SnackbarHostState() }
@@ -109,6 +111,7 @@ fun PantallaArticulos(
         mostrarNuevaCategoriaInline = false
         nombreNuevaCategoria = ""
         colorNuevaCategoria = Color(0xFFD1C4E9)
+        colorNuevaCategoriaElegido = false
     }
 
     // Ejecuta este efecto al entrar en composición o cuando cambian sus claves (articuloUiState.message).
@@ -342,15 +345,14 @@ fun PantallaArticulos(
                                             enabled = nombreNuevaCategoria.isNotBlank(),
                                             onClick = {
                                                 scope.launch {
-                                                    val colorFinal = if (colorNuevaCategoria == Color(0xFFD1C4E9))
-                                                        generarColorAleatorioPastel()
-                                                    else colorNuevaCategoria
-                                                    val colorHex = String.format("#%06X", 0xFFFFFF and colorFinal.toArgb())
+                                                    val colorHex = if (colorNuevaCategoriaElegido) String.format("#%06X", 0xFFFFFF and colorNuevaCategoria.toArgb()) else ""
 
                                                     pendingSeleccionarCategoriaPorNombre = nombreNuevaCategoria
                                                     categoriaViewModel.crearCategoria(nombreNuevaCategoria, colorHex)
 
                                                     nombreNuevaCategoria = ""
+                                                    colorNuevaCategoriaElegido = false
+                                                    colorNuevaCategoria = Color(0xFFD1C4E9)
                                                 }
                                             }
                                         ) { Text(StringResourceManager.getString("crear", currentLanguage)) }
@@ -359,6 +361,7 @@ fun PantallaArticulos(
                                             mostrarNuevaCategoriaInline = false
                                             nombreNuevaCategoria = ""
                                             colorNuevaCategoria = Color(0xFFD1C4E9)
+        colorNuevaCategoriaElegido = false
                                         }) { Text(StringResourceManager.getString("cancelar", currentLanguage)) }
                                     }
                                 }
@@ -590,7 +593,7 @@ fun PantallaArticulos(
                                     mostrarNuevaCategoriaInline = false
                                 },
                                 onEliminar = {
-                                    scope.launch { articuloViewModel.eliminarArticulo(articulo) }
+                                    articuloAEliminar = articulo
                                 }
                             )
                         }
@@ -602,10 +605,23 @@ fun PantallaArticulos(
         }
     }
 
+    articuloAEliminar?.let { articulo ->
+        AlertDialog(
+            onDismissRequest = { articuloAEliminar = null },
+            title = { Text(if (currentLanguage == "en") "Delete item" else "Eliminar artículo") },
+            text = { Text(if (currentLanguage == "en") "Delete ${articulo.nombre}?" else "¿Quieres eliminar ${articulo.nombre}?") },
+            confirmButton = { Button(onClick = {
+                articuloAEliminar = null
+                articuloViewModel.eliminarArticulo(articulo)
+            }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)) { Text(StringResourceManager.getString("eliminar", currentLanguage)) } },
+            dismissButton = { OutlinedButton(onClick = { articuloAEliminar = null }) { Text(StringResourceManager.getString("cancelar", currentLanguage)) } }
+        )
+    }
     if (mostrarColorPicker) {
         DialogSelectorColor(
             onColorElegido = { c ->
                 colorNuevaCategoria = c
+                colorNuevaCategoriaElegido = true
                 mostrarColorPicker = false
             },
             onCancelar = { mostrarColorPicker = false }

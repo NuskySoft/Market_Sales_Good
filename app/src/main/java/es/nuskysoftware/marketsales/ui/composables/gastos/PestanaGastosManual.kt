@@ -52,7 +52,8 @@ fun PestanaGastosManual(
         CampoDescripcion(
             descripcion = ui.descripcionActual,
             onDescripcionChange = gastosViewModel::actualizarDescripcion,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            placeholderText = if (currentLanguage == "en") "Coffee / Water / Other" else "Café / Agua / Otros"
         )
 
         Spacer(Modifier.height(8.dp))

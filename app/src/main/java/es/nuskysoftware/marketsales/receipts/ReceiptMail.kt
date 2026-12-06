@@ -40,7 +40,7 @@ object ReceiptMail {
 
 /** Cliente público Microsoft: autorización en navegador, sin contraseña ni secreto de aplicación. */
 object MicrosoftMail {
-    private const val BASE="https://login.microsoftonline.com/common/oauth2/v2.0/"
+    private const val BASE="https://login.microsoftonline.com/consumers/oauth2/v2.0/"
     private const val SCOPES="https://graph.microsoft.com/Mail.Send https://graph.microsoft.com/User.Read offline_access"
     val available get()=BuildConfig.MS_MAIL_CLIENT_ID.isNotBlank()
     data class DeviceCode(val code:String,val device:String,val url:String,val seconds:Int,val interval:Int)

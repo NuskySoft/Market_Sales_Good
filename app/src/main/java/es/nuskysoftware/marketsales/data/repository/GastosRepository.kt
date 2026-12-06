@@ -111,6 +111,8 @@ class GastosRepository(context: Context) {
             db.withTransaction {
                 for ((descripcion, importe) in lineas) guardarGasto(idMercadillo, descripcion, importe, formaPago, descontarDeCaja).getOrThrow()
             }
+            // Solicitar también después del commit exterior del lote, no solo desde las operaciones internas.
+            es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
             Result.success(Unit)
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (failure: Exception) { Result.failure(failure) }

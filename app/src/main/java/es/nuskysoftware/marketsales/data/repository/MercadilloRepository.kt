@@ -130,7 +130,7 @@ class MercadilloRepository(
             }
             market
         }
-        repositoryScope.launch { sincronizarMercadilloConFirebase(nuevo) }
+        sincronizarMercadilloConFirebase(nuevo)
         nuevo.idMercadillo
     }
 
@@ -184,7 +184,7 @@ class MercadilloRepository(
             mercadilloDao.updateMercadillo(nuevo)
             nuevo
         }
-        repositoryScope.launch { sincronizarMercadilloConFirebase(actualizado) }
+        sincronizarMercadilloConFirebase(actualizado)
         true
     }
 

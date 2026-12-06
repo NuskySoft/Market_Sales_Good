@@ -10,6 +10,8 @@ import es.nuskysoftware.marketsales.utils.ConfigurationManager
 import es.nuskysoftware.marketsales.utils.DemoAccess
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.combine
 
 object BusinessSyncScheduler {
     // Impulso inmediato independiente de la cadena persistente de WorkManager.
@@ -27,6 +29,7 @@ object BusinessSyncScheduler {
                 for (signal in signals) {
                     val uid = ConfigurationManager.getCurrentUserId()
                     if (uid == null || !DemoAccess.canSync(uid)) continue
+                    if (!es.nuskysoftware.marketsales.utils.ConnectivityObserver(app).isConnected.value) continue
                     try {
                         SyncEngine(app).sync(uid)
                     } catch (e: CancellationException) { throw e }
@@ -41,7 +44,22 @@ object BusinessSyncScheduler {
         signals.trySend(Unit)
     }
     private fun constraints() = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
+    private var observing = false
+    @Synchronized private fun observeReconnect(context: Context) {
+        if (observing) return
+        val app = context.applicationContext
+        val connection = es.nuskysoftware.marketsales.utils.ConnectivityObserver(app)
+        observing = true
+        foregroundScope.launch {
+            combine(connection.isConnected, ConfigurationManager.usuarioLogueado) { online, uid ->
+                online && DemoAccess.canSync(uid)
+            }.collect { ready ->
+                if (ready) request(app)
+            }
+        }
+    }
     fun start(context: Context) {
+        observeReconnect(context)
         WorkManager.getInstance(context).enqueueUniquePeriodicWork("business_sync_periodic", ExistingPeriodicWorkPolicy.KEEP,
             PeriodicWorkRequestBuilder<BusinessSyncWorker>(15, TimeUnit.MINUTES).setConstraints(constraints()).build())
         request(context)

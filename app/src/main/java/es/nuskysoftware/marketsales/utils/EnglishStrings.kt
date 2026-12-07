@@ -201,6 +201,9 @@ internal object EnglishStrings {
         "password" -> "Password"
         "password_placeholder" -> "Minimum 6 characters"
         "password_invalid" -> "Minimum 6 characters required"
+        "password_forgot" -> "Forgot your password? Send a link"
+        "password_reset_generic_success" -> "If this email is linked to an account, you will receive a password reset link."
+        "password_reset_generic_error" -> "The request could not be sent. Check your connection and try again."
         "login_button" -> "Sign In"
         "register_button" -> "Create Account"
         "loading" -> "Loading..."
@@ -565,6 +568,17 @@ internal object EnglishStrings {
 
         // utils/EnglishStrings.kt — nuevas
         "aqui_listados_informes" -> "Reports and listings will live here."
+        "informe_este_ano" -> "This year {0}"
+        "informe_todos_los_anos" -> "All history"
+        "informe_resumen" -> "Period summary"
+        "informe_mercadillos" -> "Markets"
+        "informe_metodos_pago" -> "Sales by payment method"
+        "informe_articulos_mas_vendidos" -> "Best-selling items"
+        "informe_unidades" -> "units"
+        "informe_listado_mercadillos" -> "Market list"
+        "informe_sin_mercadillos" -> "There are no markets in this period."
+        "sin_datos" -> "No data for this period."
+        "mercadillo_sin_lugar" -> "Market without a location"
 
         // utils/EnglishStrings.kt — nuevas
         "logout_success" -> "Signed out successfully"

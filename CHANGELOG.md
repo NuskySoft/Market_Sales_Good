@@ -3,6 +3,7 @@
 - Añade en «Listados» las opciones Premium Gráficas, Comparativas entre mercadillos, Exportar PDF/CSV y Rentabilidad por artículo, visibles como «Próximamente» y sin acción.
 - Actualiza traducciones española e inglesa.
 - versionCode 19; Room permanece en 23. Pendiente compilación y aceptación Android.
+- Corrige los verificadores locales para cubrir varias entidades Room en un mismo archivo y evita un falso positivo al revisar el PDF bilingüe.
 
 # 2.14 — 07-12-2026 — actualización del permiso Premium en asignación de saldo
 

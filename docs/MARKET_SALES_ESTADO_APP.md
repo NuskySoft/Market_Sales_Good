@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.91**  
+**Versión del documento: 1.92**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -61,8 +61,8 @@ Leyenda: **I** = implementado en código, requiere aceptación final; **V** = va
 | A03 | Demo, Free, Premium y límites | Alcance 1.0 confirmado por el usuario; validación técnica parcial en 2.6 | P0: incluir las tres modalidades con el reparto vigente de la sección 2. La aceptación del alcance no equivale a validación integral del código. |
 | A04 | Calendario, altas, edición y estados | V (confirmado por usuario; funcionalidad general) | Incluido en 1.0. El usuario confirma Mercadillos y catálogo probados, también en entorno real; no se atribuye prueba individual a cada subcaso de aceptación. |
 | A05 | Categorías y catálogo | V (confirmado por usuario; funcionalidad general) | Incluido en 1.0. El usuario confirma Mercadillos y catálogo probados, también en entorno real; no se atribuye prueba individual a cada subcaso de aceptación. |
-| A06 | Ventas manuales y por catálogo, carrito y cobros | I | P0: efectivo/Bizum/tarjeta como registro, importes correctos, no doble ticket |
-| A07 | Gastos, abonos, arqueos, resultado y saldos | I | P0: operaciones coherentes, efectivo real/esperado, transferencia Premium |
+| A06 | Ventas manuales y por catálogo, carrito y cobros | V (confirmado por usuario en entorno real; funcionalidad general) | Imprescindible para 1.0; no se atribuye prueba individual a cada subcaso técnico enumerado. |
+| A07 | Gastos, abonos, arqueos, resultado y saldos | V (confirmado por usuario en entorno real; funcionalidad general) | Imprescindible para 1.0; no se atribuye prueba individual a cada subcaso técnico enumerado. |
 | A08 | Costes, stock y descuentos | I | P0: descuento/devolución correctos e idempotentes, cambios offline y conciliación |
 | A09 | Inventario | I/P, candidata 2.12 con acceso añadido; pendiente de validación | P1: lista y búsqueda de artículos inventariables, entradas/ajustes y valoración solo con coste unitario conocido; compilar y validar coherencia del stock en Android. Historial avanzado fuera del alcance implementado |
 | A10 | Listados básicos e informes Premium | N pantalla vacía | P1: listado de mercados y filtros por fechas, ventas/gastos/resultado, artículos vendidos, desglose básico; evitar llamar beneficio neto a un saldo |
@@ -273,3 +273,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.89 | 2026-12-07 | Durante el repaso conjunto, el usuario confirma que Cuenta y acceso es imprescindible para la 1.0 y que ya está completado y probado en su Release estable. A01 pasa a V según confirmación del usuario; no repetir validaciones sin una regresión concreta. No se modifica código. Próximo punto del repaso: Demo, Free y Premium; sin decisión aún sobre su alcance de lanzamiento. |
 | 1.90 | 2026-12-07 | El usuario confirma que Demo, Free y Premium con el reparto de la matriz Free/Premium forman parte del alcance de la 1.0. A03 refleja decisión de alcance; la implementación sigue con validación técnica parcial y no se marca como validación integral. El ciclo comercial de suscripción y precios no queda resuelto por este acuerdo. Sin cambios de código. |
 | 1.91 | 2026-12-07 | El usuario acuerda que Mercadillos y catálogo son imprescindibles para la 1.0 y están completados/probados, también en entorno real. A04 y A05 pasan a validación funcional según confirmación general del usuario; no se afirma que cada subcaso enumerado tenga prueba individual. Sin cambios de código. |
+| 1.92 | 2026-12-07 | El usuario confirma que Operaciones del comerciante es imprescindible para la 1.0 y está completado/probado en entorno real. A06 y A07 pasan a validación funcional según confirmación general; los subcasos técnicos no quedan certificados individualmente. No se extiende esta validación al inventario/costes/stock (A08/A09). Sin cambios de código. |

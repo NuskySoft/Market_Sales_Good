@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.64**  
+**Versión del documento: 1.65**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -212,3 +212,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.62 | 2026-12-07 | Logcat valida filtro de duplicados y revela barrido cada minuto. Eliminada solicitud incondicional del bucle de autoestados, se conserva comprobación local y envío de cambios. Pendiente compilación y prueba de reposo y cambios. Release intacto. |
 | 1.63 | 2026-12-07 | T04 fase 2: Logcat confirma dos conciliaciones iniciales y descartes de duplicados, sin nuevos ciclos por minuto ni errores en registro aportado. Prueba en reposo positiva; pendiente regresión online/offline y medición real. Sin cambios de código ni Release. |
 | 1.64 | 2026-12-07 | Usuario confirma regresión online/offline y reconexión automática tras optimización T04. Fase validada en escenarios probados; ahorro económico real no medido. Siguiente: preparar transición de seguridad compatible con Release y restantes bloqueos P0 antes de T03. Sin cambios de código ni Release. |
+| 1.65 | 2026-12-07 | SEC-01 transición Release: captura de datos reales muestra LineasGastos, articulos, categorias, configuraciones, lineas_venta, mercadillos, recibos y usuarios. Documento de gasto observado contiene idUsuario y carece de _generation visible; reglas candidatas admiten legacy por defecto. configuraciones no está autorizada por reglas candidatas ni pertenece al inventario del motor actual; comprobar dependencia de versión Release instalada antes de desplegar. Pendiente comprobar muestra de usuarios (uid, esPremium), propiedad en demás colecciones y versión instalada. Sin modificaciones de datos, código ni reglas. |

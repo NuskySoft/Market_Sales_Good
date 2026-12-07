@@ -54,7 +54,7 @@ object ReceiptFiles {
         if (output.isFile && output.length() > 0) return output
         val s = JSONObject(doc.snapshot)
         val en = s.optString("language") == "en"
-        fun tr(es: String, english: String) = if (en) english else es
+        fun localizeText(es: String, english: String) = if (en) english else es
         val money = s.getString("currency")
         fun amount(value: Double) = String.format(if (en) Locale.US else Locale("es", "ES"), "%.2f", value)
         val pdf = PdfDocument()
@@ -73,10 +73,10 @@ object ReceiptFiles {
             try { line(text,x,size,bold) } finally {paint.textAlign=Paint.Align.LEFT}
         }
         fun heading() {
-            line(tr("Concepto","Description"),size=10f,bold=true)
-            right(tr("Ud.","Qty"),365f,10f,true)
-            right(tr("Precio","Price"),455f,10f,true)
-            right(tr("Importe","Amount"),555f,10f,true)
+            line(localizeText("Concepto","Description"),size=10f,bold=true)
+            right(localizeText("Ud.","Qty"),365f,10f,true)
+            right(localizeText("Precio","Price"),455f,10f,true)
+            right(localizeText("Importe","Amount"),555f,10f,true)
             y+=8;paint.color=Color.LTGRAY;page!!.canvas.drawLine(40f,y,555f,y,paint);y+=17
         }
         fun finish() {
@@ -88,7 +88,7 @@ object ReceiptFiles {
             finish(); pageNumber++
             page = pdf.startPage(PdfDocument.PageInfo.Builder(595, 842, pageNumber).create())
             y = 45f
-            line(if (s.getBoolean("refund")) tr("RECIBO DE ABONO","REFUND RECEIPT") else tr("RECIBO DE VENTA","SALES RECEIPT"), size=19f,bold=true)
+            line(if (s.getBoolean("refund")) localizeText("RECIBO DE ABONO","REFUND RECEIPT") else localizeText("RECIBO DE VENTA","SALES RECEIPT"), size=19f,bold=true)
             y += 22; line(s.getString("id"), size=10f); y += 17; line(s.getString("date")); y += 20
             if(tableStarted) heading()
         }
@@ -120,7 +120,7 @@ object ReceiptFiles {
             val company = s.getJSONArray("company")
             for (i in 0 until company.length()) wrapped(company.getString(i))
             wrapped(s.getString("market"))
-            if (s.optString("original").isNotBlank()) wrapped(tr("Recibo original: ","Original receipt: ") + s.getString("original"))
+            if (s.optString("original").isNotBlank()) wrapped(localizeText("Recibo original: ","Original receipt: ") + s.getString("original"))
             y += 14
             ensure(50f);tableStarted=true;heading()
             val lines = s.getJSONArray("lines")
@@ -135,9 +135,9 @@ object ReceiptFiles {
                 y += 3
                 paint.color=Color.LTGRAY; page!!.canvas.drawLine(40f,y,555f,y,paint); y += 15
             }
-            tableStarted=false;ensure(92f); y+=10; line(tr("TOTAL ","TOTAL ") + amount(s.getDouble("total")) + " " + money, size=17f,bold=true)
-            y+=24; wrapped(tr("Método de pago: ","Payment method: ") + when(s.getString("method").uppercase(Locale.ROOT)) { "EFECTIVO"->tr("Efectivo","Cash");"TARJETA"->tr("Tarjeta","Card");else->s.getString("method") })
-            y+=15; wrapped(tr("Gracias por su compra","Thank you for your purchase"))
+            tableStarted=false;ensure(92f); y+=10; line(localizeText("TOTAL ","TOTAL ") + amount(s.getDouble("total")) + " " + money, size=17f,bold=true)
+            y+=24; wrapped(localizeText("Método de pago: ","Payment method: ") + when(s.getString("method").uppercase(Locale.ROOT)) { "EFECTIVO"->localizeText("Efectivo","Cash");"TARJETA"->localizeText("Tarjeta","Card");else->s.getString("method") })
+            y+=15; wrapped(localizeText("Gracias por su compra","Thank you for your purchase"))
             finish()
             val atomic = AtomicFile(output)
             val stream = atomic.startWrite()

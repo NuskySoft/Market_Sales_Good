@@ -1,12 +1,14 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.21**  
+**Versión del documento: 1.22**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
 **Fuente canónica de ambos: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
 
 ## 1. Misión y decisiones vigentes
+
+**Estado de candidata 07/12:** la rama `feature/v2.7-recibos-pdf` en GitHub contiene la candidata 2.15, versionCode 19 y Room 23 (último commit `57c207a901d92aedb20b3ee3f1d699054163bc3a`). En «Listados» ya aparecen las cuatro opciones Premium futuras con el rótulo «Próximamente». Se ejecutaron comprobaciones estáticas de traducciones, consultas Room, migraciones y movimientos de stock; la compilación Android no pudo ejecutarse en este entorno. La candidata no está validada ni publicada.
 
 **Ajuste de ejecución solicitado el 07/12:** el usuario pide implementar en una sola candidata todas las modificaciones de app que estén suficientemente definidas, dejando para después únicamente las que dependan de datos, decisiones o recursos ausentes. Se agrupan T06, T07 y la recuperación de contraseña en la candidata 2.13 y se cierra con validación integrada; no se afirma que esté probada o publicada. La eliminación segura de cuenta, fecha/promoción, firma Release y otros bloqueos externos permanecen aplazados. Esta instrucción modifica la pausa entre bloques, no reduce controles P0 ni autoriza publicar Release o tocar datos reales.
 
@@ -137,3 +139,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.19 | 2026-12-07 | El usuario confirma que Eliminar cuenta y datos es imprescindible para 1.0. Se fija la prioridad, sin dar por definidos los detalles del flujo o del alcance del borrado. |
 | 1.20 | 2026-12-07 | El usuario confirma anuncios activos en Free desde 1.0 y Premium sin anuncios. Consentimiento/configuración Release pendiente; no se amplía esta decisión a Demo ni a campañas de pago. |
 | 1.21 | 2026-12-07 | En Listados, se aplazan las gráficas, comparativas, exportaciones PDF/CSV y rentabilidad por artículo; se mostrarán en 1.0 como opciones Premium con el rótulo «Próximamente». |
+| 1.22 | 2026-12-07 | Se actualiza el estado de la candidata GitHub a 2.15/versionCode 19/Room 23: Listados ya muestra las cuatro opciones Premium «Próximamente». Comprobaciones estáticas positivas; sin compilación Android, APK firmado ni aceptación. Siguen bloqueando el lanzamiento la suscripción (proveedor/precios/servidor), el borrado seguro y la firma/distribución Release. |

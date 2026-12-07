@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.62**  
+**Versión del documento: 1.63**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -131,7 +131,7 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 - D04: precio y contratación posterior a campaña, coste/infraestructura y publicidad de pago: fuera de publicación gratuita inicial, pendientes.
 - D05: verificar si existe versión local posterior a GitHub y actualizar referencia de código; no asumir que 2.7 es la instalada actual.
 
-**Siguiente paso concreto: T04, validar eliminación de barrido por minuto en Debug.**
+**Siguiente paso concreto: T04, validar subida inmediata y reconexión después de optimizar.** Logcat del 07/12 aportado por usuario muestra dos ciclos completos entre 10:43:06 y 10:43:20, múltiples descartes sin pendientes hasta 10:43:23, ningún error registrado ni nuevos ciclos por minuto en el registro aportado a las 10:48. Validación positiva del comportamiento en reposo según registro; duración exacta de observación no acreditada por marcas posteriores al último mensaje. Pendiente comprobar una modificación online y otra offline con reconexión sin reiniciar, medir consumo facturado y verificar periodicidad de 15 minutos. No se declaran ahorros facturados ni auditoría integral cerrada.
 
 **T04 fase 2 (07/12):** Logcat aportado por usuario acredita compilación/ejecución de candidata fase 1, recuperación de gasto y saldo desde Room inicialmente vacío (ambos total 1 tras primera conciliación), múltiples descartes Redundant sync skipped y ciclos completos cada 60 s de 10:15:32 a 10:20:32 sin pendientes de gastos/saldos. No se conoce consumo facturado. Causa confirmada en MainActivity.iniciarAutoestados: request BusinessSyncScheduler incondicional dentro del bucle de 60 s. Corrección commit f3635ff31a4bad99250db5c7b5a32d21281bfe30: solicitar refresh al entrar en primer plano o cambiar cuenta; conservar comprobación local de autoestados cada minuto y subida si cambia algún registro. Mantener sincronización por modificaciones, reconexión y periodicidad WorkManager de 15 min. Relectura verificada, pendiente compilar y repetir prueba en reposo y modificación online/offline. No modificar Release ni reglas. Incidencia del PIN del emulador: ADB detectó dispositivo y locksettings verify indicó credencial configurada; causa no determinada, no consta cómo se resolvió ni borrado autorizado. Log posterior demuestra ejecución de app.
 
@@ -210,3 +210,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.60 | 2026-12-07 | SEC-01.8/9: control diferencial de create en Debug: captura previa autoriza perfil con uid presente y esPremium=false; nueva captura rechaza create sobre misma ruta tras instrucción de cambiar únicamente esPremium=true (cuerpo y UID autenticado no visibles en última captura). Resultado esperado según procedimiento; no es alta real de cuenta. Pendiente completar update ajeno con cuerpo válido y control positivo de propietario, pruebas de generación y compatibilidad Release. Sin cambios de código ni reglas. |
 | 1.61 | 2026-12-07 | Usuario autoriza pasar de simulaciones manuales a T04. Optimizadas conciliaciones duplicadas sin pendientes, escrituras idénticas de perfil/Room y observación de conexión/sesión. Periodicidad 15 min y cola durable conservadas. Pendiente compilar, validar y medir ahorro real. SEC-01 no cerrada, Release intacto. |
 | 1.62 | 2026-12-07 | Logcat valida filtro de duplicados y revela barrido cada minuto. Eliminada solicitud incondicional del bucle de autoestados, se conserva comprobación local y envío de cambios. Pendiente compilación y prueba de reposo y cambios. Release intacto. |
+| 1.63 | 2026-12-07 | T04 fase 2: Logcat confirma dos conciliaciones iniciales y descartes de duplicados, sin nuevos ciclos por minuto ni errores en registro aportado. Prueba en reposo positiva; pendiente regresión online/offline y medición real. Sin cambios de código ni Release. |

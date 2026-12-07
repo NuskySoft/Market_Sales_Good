@@ -5,16 +5,26 @@ base=root/'app/src/main/java/es/nuskysoftware/marketsales'
 db=sqlite3.connect(':memory:')
 tables={}
 for file in (base/'data/local/entity').glob('*.kt'):
- text=file.read_text();found=re.search(r'@Entity\([\s\S]*?tableName\s*=\s*"([^"]+)"',text)
- if not found: continue
- table=found.group(1);data=text[text.index('data class '):];data=data.split('// Constructor')[0]
- fields=[]
- for name,kind,nullable in re.findall(r'\bval\s+(\w+):\s*(String|Int|Long|Double|Boolean)(\?)?',data):
-  if name in [x[0] for x in fields]:continue
-  sqltype='TEXT' if kind=='String' else 'REAL' if kind=='Double' else 'INTEGER'
-  fields.append((name,sqltype,nullable,kind))
- tables[table]=fields
- db.execute('CREATE TABLE "'+table+'" ('+', '.join('"'+n+'" '+t for n,t,_,_ in fields)+')')
+ text=file.read_text()
+ # Una clase Kotlin puede declarar varias entidades Room en el mismo archivo.
+ pattern=r'@Entity\(([\s\S]*?)\)\s*data class\s+\w+\s*\('
+ for found in re.finditer(pattern,text):
+  table_match=re.search(r'tableName\s*=\s*"([^"]+)"',found.group(1))
+  if not table_match: continue
+  table=table_match.group(1)
+  opening=found.end()-1;depth=1;closing=opening+1
+  while depth and closing<len(text):
+   if text[closing]=='(': depth+=1
+   elif text[closing]==')': depth-=1
+   closing+=1
+  data=text[opening+1:closing-1]
+  fields=[]
+  for name,kind,nullable in re.findall(r'\bval\s+(\w+):\s*(String|Int|Long|Double|Boolean)(\?)?',data):
+   if name in [x[0] for x in fields]:continue
+   sqltype='TEXT' if kind=='String' else 'REAL' if kind=='Double' else 'INTEGER'
+   fields.append((name,sqltype,nullable,kind))
+  tables[table]=fields
+  db.execute('CREATE TABLE "'+table+'" ('+', '.join('"'+n+'" '+t for n,t,_,_ in fields)+')')
 # Extra private migration table isn't a managed entity.
 count=0;errors=[]
 for file in (base/'data/local/dao').glob('*.kt'):

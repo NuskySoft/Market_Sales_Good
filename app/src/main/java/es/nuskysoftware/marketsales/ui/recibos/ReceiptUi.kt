@@ -67,8 +67,12 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             Text(t(en,"Recibos PDF","PDF receipts"),style=MaterialTheme.typography.titleMedium)
             Row(verticalAlignment=Alignment.CenterVertically) {
-                Text(t(en,"Solicitar siempre envío de recibo","Always ask to send receipt"),Modifier.weight(1f))
+                Text(t(en,"Preguntar si envío el recibo al terminar cada venta","Ask whether to send the receipt after each sale"),Modifier.weight(1f))
                 Switch(ask,{if(service.allowed(uid)){ask=it;settings.ask=it}})
+            Text(
+                t(en,"Activado: aparecerá la pregunta al confirmar una venta. Desactivado: la venta terminará sin mostrarla.","On: the prompt appears after a sale is confirmed. Off: the sale finishes without showing it."),
+                style=MaterialTheme.typography.bodySmall
+            )
             }
             HorizontalDivider()
             Text(t(en,"Almacenamiento local siempre activo","Local storage always enabled"))
@@ -354,9 +358,6 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
         }
     }
     fun open(whatsapp:Boolean) {
-        if(whatsapp && !service.online()){
-            enterEmail=configured;message=if(configured)t(en,"Sin conexión. Introduce el correo para enviarlo después.","Offline. Enter email to send later.") else t(en,"Sin conexión y correo sin configurar. Puedes reenviar después.","Offline and no mail configured. You can resend later.");return
-        }
         busy=true
         scope.launch{
             try{val file=service.original(owner,id);if(whatsapp){service.open(owner,file,true);onDismiss()}else preview=file}

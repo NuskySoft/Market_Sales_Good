@@ -1,3 +1,9 @@
+# 2.15 — 07-12-2026 — opciones futuras en Listados
+
+- Añade en «Listados» las opciones Premium Gráficas, Comparativas entre mercadillos, Exportar PDF/CSV y Rentabilidad por artículo, visibles como «Próximamente» y sin acción.
+- Actualiza traducciones española e inglesa.
+- versionCode 19; Room permanece en 23. Pendiente compilación y aceptación Android.
+
 # 2.14 — 07-12-2026 — actualización del permiso Premium en asignación de saldo
 
 - La pantalla de asignación de saldo observa el estado Premium y espera a que el plan se resuelva antes de mostrar las opciones; refleja al instante los cambios de modalidad mientras permanece abierta.

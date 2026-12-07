@@ -66,14 +66,21 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             Text(t(en,"Recibos PDF","PDF receipts"),style=MaterialTheme.typography.titleMedium)
-            Row(verticalAlignment=Alignment.CenterVertically) {
-                Text(t(en,"Preguntar si envío el recibo al terminar cada venta","Ask whether to send the receipt after each sale"),Modifier.weight(1f))
+            // El título y el interruptor comparten una fila; la explicación ocupa el ancho completo debajo.
+            Row(
+                modifier=Modifier.fillMaxWidth(),
+                verticalAlignment=Alignment.CenterVertically
+            ) {
+                Text(
+                    t(en,"Preguntar si envío el recibo al terminar cada venta","Ask whether to send the receipt after each sale"),
+                    Modifier.weight(1f)
+                )
                 Switch(ask,{if(service.allowed(uid)){ask=it;settings.ask=it}})
+            }
             Text(
                 t(en,"Activado: aparecerá la pregunta al confirmar una venta. Desactivado: la venta terminará sin mostrarla.","On: the prompt appears after a sale is confirmed. Off: the sale finishes without showing it."),
                 style=MaterialTheme.typography.bodySmall
             )
-            }
             HorizontalDivider()
             Text(t(en,"Almacenamiento local siempre activo","Local storage always enabled"))
             Text(if(folder!=null)t(en,"Copia externa configurada","External copy configured") else t(en,"Sin copia externa. Si pierde el dispositivo o desinstala la app puede perder los PDF.","No external copy. PDF files may be lost if the device is lost or the app is uninstalled."),style=MaterialTheme.typography.bodySmall)

@@ -810,6 +810,16 @@ internal object EnglishStrings {
         "demo_limite_ventas" -> "You have reached the demo limit of 10 sales. Create a free account to continue."
         "demo_cuenta_nueva_titulo" -> "Demo data stays separate"
         "demo_cuenta_nueva_aviso" -> "A new account starts from scratch. Demo data is never transferred to an account, including Premium. Signing in to an existing account uses that account’s data."
+        "informes_premium_proximamente" -> "More Premium reports"
+        "premium_proximamente" -> "Premium · Coming soon"
+        "informes_graficas" -> "Charts"
+        "informes_graficas_descripcion" -> "View sales, expenses, and results over time."
+        "informes_comparativas" -> "Compare markets"
+        "informes_comparativas_descripcion" -> "Compare results across different markets."
+        "informes_exportar" -> "Export PDF/CSV"
+        "informes_exportar_descripcion" -> "Save or share reports as PDF or CSV."
+        "informes_rentabilidad" -> "Profitability by item"
+        "informes_rentabilidad_descripcion" -> "View revenue, costs, and profit for each item."
         else -> key
     }
 }

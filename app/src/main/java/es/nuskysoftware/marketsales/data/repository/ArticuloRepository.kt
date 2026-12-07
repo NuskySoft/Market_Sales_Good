@@ -184,6 +184,77 @@ class ArticuloRepository(
     }
 
     /**
+     * Registra una entrada aditiva o fija el recuento físico de un artículo Premium.
+     * El ajuste físico aplica primero las ventas locales aún pendientes para evitar que se descuenten
+     * otra vez después del recuento; todo se confirma en una transacción Room y se sincroniza al terminar.
+     *
+     * @param idArticulo Identificador estable del artículo que se modifica.
+     * @param owner Cuenta propietaria, que debe coincidir con la sesión actual.
+     * @param unidades Unidades que se añaden o nuevo recuento físico, según `esEntrada`.
+     * @param esEntrada `true` suma unidades; `false` sustituye la existencia por el recuento físico.
+     * @throws IllegalStateException Si la cuenta, modalidad o artículo no permite gestionar existencias.
+     * @throws IllegalArgumentException Si la cantidad queda fuera del intervalo admitido.
+     */
+    suspend fun actualizarStockInventario(
+        idArticulo: String,
+        owner: String,
+        unidades: Int,
+        esEntrada: Boolean
+    ) = withContext(Dispatchers.IO) {
+        DemoAccess.requireOwner(owner)
+        check(DemoAccess.mode() == es.nuskysoftware.marketsales.utils.AppMode.PREMIUM) {
+            "Inventory stock is available only in Premium"
+        }
+        require(if (esEntrada) unidades in 1..999999 else unidades in 0..999999) {
+            "Stock quantity is outside the allowed range"
+        }
+        RecoveryGate(appContext).beforeWrite(owner)
+
+        database.withTransaction {
+            DemoAccess.requireOwner(owner)
+            val articulo = articuloDao.getArticuloById(idArticulo, owner)
+                ?: error("Article not found")
+            check(articulo.userId == owner && articulo.activo && articulo.controlarStock && articulo.stock != null) {
+                "Article has no active stock tracking"
+            }
+            val movimientosDao = database.stockMovementDao()
+
+            // Un recuento físico ya incluye las ventas confirmadas conocidas por este dispositivo.
+            // Aplicar sus obligaciones antes del recuento impide que el trabajador las descuente después.
+            if (!esEntrada) {
+                movimientosDao.pending()
+                    .filter { it.idUsuario == owner && it.idArticulo == idArticulo }
+                    .forEach { movimiento ->
+                        check(movimientosDao.applyStock(idArticulo, owner, movimiento.cantidad) == 1) {
+                            "Article missing while applying stock movement ${movimiento.idMovimiento}"
+                        }
+                        movimientosDao.markApplied(movimiento.idMovimiento)
+                    }
+            }
+
+            val actual = articuloDao.getArticuloById(idArticulo, owner)
+                ?: error("Article not found")
+            val nuevoStock = if (esEntrada) actual.stock!! + unidades else unidades
+            require(nuevoStock in 0..999999) { "Stock quantity is outside the allowed range" }
+            val movimientosAplicadosNoIncorporados = movimientosDao.allForOwner(owner)
+                .asSequence()
+                .filter { it.idArticulo == idArticulo && it.aplicado && !it.incorporadoEnBase }
+                .sumOf { it.cantidad }
+            val actualizado = actual.copy(
+                stock = nuevoStock,
+                stockBase = nuevoStock + movimientosAplicadosNoIncorporados,
+                version = actual.version + 1,
+                lastModified = System.currentTimeMillis(),
+                sincronizadoFirebase = false
+            )
+            articuloDao.updateArticulo(actualizado)
+        }
+
+        // El trabajador procesa/sube obligaciones de stock persistidas; sincronizar no bloquea la venta ni la pantalla.
+        es.nuskysoftware.marketsales.work.StockMovementScheduler.request(appContext)
+    }
+
+    /**
      * Elimina un artículo - PATRÓN HÍBRIDO
      */
     suspend fun eliminarArticulo(articulo: ArticuloEntity): Boolean = withContext(Dispatchers.IO) {

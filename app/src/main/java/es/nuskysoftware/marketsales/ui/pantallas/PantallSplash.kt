@@ -1,9 +1,13 @@
-// app/src/main/java/es/nuskysoftware/marketsales/ui/pantallas/PantallaSplash.kt
 package es.nuskysoftware.marketsales.ui.pantallas
 
-// Responsabilidad: Pantalla inicial de carga e identidad visual de la aplicación.
+// Responsabilidad: Presenta la identidad de marca durante la carga inicial de Market Sales.
 
-import androidx.compose.animation.core.*
+import androidx.compose.animation.core.EaseInOutCubic
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -25,34 +29,35 @@ import es.nuskysoftware.marketsales.utils.ConfigurationManager
 import es.nuskysoftware.marketsales.utils.StringResourceManager
 import kotlinx.coroutines.launch
 
+/** Muestra el icono de la aplicación y prepara los datos iniciales en segundo plano. */
 @Composable
-// Presenta la animación de arranque y ejecuta la preparación asociada a esta pantalla.
 fun PantallaSplash() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val currentLanguage by ConfigurationManager.idioma.collectAsState()
 
-    // ✅ Autoestados al inicio + precarga de próximos mercadillos (desde hoy)
+    // Actualiza los estados automáticos y precarga los próximos mercadillos al entrar.
     LaunchedEffect(Unit) {
         scope.launch {
             val repo = MercadilloRepository(context)
-            val userId = ConfigurationManager.getCurrentUserId() ?: es.nuskysoftware.marketsales.utils.AppModePolicy.DEMO_USER_ID
-
-            // Estados automáticos primero
+            val userId = ConfigurationManager.getCurrentUserId()
+                ?: es.nuskysoftware.marketsales.utils.AppModePolicy.DEMO_USER_ID
             repo.actualizarEstadosAutomaticos(userId)
-
-            // ✅ Precalcular/precargar próximos mercadillos
-            try { repo.getProximosMercadillos(userId) } catch (_: Exception) {}
+            try {
+                repo.getProximosMercadillos(userId)
+            } catch (_: Exception) {
+                // La carga visual debe continuar aunque falle la precarga.
+            }
         }
     }
 
-    // Animación de escala (diseño original intacto)
+    // Mantiene un movimiento leve para que el icono no se recorte al animarse.
     val infiniteTransition = rememberInfiniteTransition(label = "splash_animation")
     val scale by infiniteTransition.animateFloat(
-        initialValue = 0.8f,
-        targetValue = 1.2f,
+        initialValue = 0.94f,
+        targetValue = 1.04f,
         animationSpec = infiniteRepeatable(
-            animation = tween(1000, easing = EaseInOutCubic),
+            animation = tween(1200, easing = EaseInOutCubic),
             repeatMode = RepeatMode.Reverse
         ),
         label = "scale_animation"
@@ -64,8 +69,9 @@ fun PantallaSplash() {
             .background(
                 brush = Brush.verticalGradient(
                     colors = listOf(
-                        MaterialTheme.colorScheme.primary,
-                        MaterialTheme.colorScheme.primaryContainer
+                        MaterialTheme.colorScheme.primaryContainer,
+                        MaterialTheme.colorScheme.background,
+                        MaterialTheme.colorScheme.secondaryContainer
                     )
                 )
             ),
@@ -75,54 +81,46 @@ fun PantallaSplash() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Logo animado
+            // Usa el mismo arte de mercado que compone el icono adaptativo de la aplicación.
             Card(
                 modifier = Modifier
-                    .size(120.dp)
+                    .size(168.dp)
                     .scale(scale),
-                shape = RoundedCornerShape(60.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+                shape = RoundedCornerShape(32.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surface
                 )
             ) {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_store),
-                        contentDescription = StringResourceManager.getString("app_name", currentLanguage),
-                        modifier = Modifier.size(80.dp)
-                    )
-                }
+                Image(
+                    painter = painterResource(id = R.drawable.market_sales_art),
+                    contentDescription = StringResourceManager.getString("app_name", currentLanguage),
+                    modifier = Modifier.fillMaxSize()
+                )
             }
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Título
             Text(
                 text = StringResourceManager.getString("app_name", currentLanguage),
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimary
+                color = MaterialTheme.colorScheme.onBackground
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Subtítulo
             Text(
                 text = StringResourceManager.getString("gestion_mercadillos", currentLanguage),
                 fontSize = 16.sp,
-                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Spacer(modifier = Modifier.height(48.dp))
 
-            // Indicador de carga
             CircularProgressIndicator(
                 modifier = Modifier.size(32.dp),
-                color = MaterialTheme.colorScheme.onPrimary,
+                color = MaterialTheme.colorScheme.primary,
                 strokeWidth = 3.dp
             )
         }

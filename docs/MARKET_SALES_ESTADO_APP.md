@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.79**  
+**Versión del documento: 1.80**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -17,6 +17,8 @@
 
 **Estado global actualizado el 07/12/2026:** el usuario confirma que dispone de una versión Release estable funcionando en su móvil. No se debe describir su instalación como una candidata sin validar. La auditoría de código se refiere al checkout de desarrollo y no demuestra por sí sola qué commit está incluido en ese APK. El alcance mínimo de la versión 1.0 debe partir de esa Release operativa y centrarse en brechas concretas, sin repetir validaciones funcionales ya superadas.
 
+
+**Cambio implementado en checkout, pendiente de compilación (07/12/2026):** en `ReceiptUi.kt`, la preferencia de Ajustes describe explícitamente el comportamiento activado/desactivado y la pregunta posterior a venta; al compartir PDF por WhatsApp ya no se exige conectividad detectada por Market Sales, permitiendo que WhatsApp gestione el envío pendiente. Se retiró de `ReceiptService` la consulta de red que quedó sin uso. El envío usa el `ACTION_SEND` dirigido a WhatsApp/WhatsApp Business y URI de lectura del PDF existente. No se modificó el almacenamiento de recibos ni el cierre de venta. `git diff --check` pasa. `assembleDebug` no pudo ejecutarse: el wrapper intenta descargar Gradle 9.5.0 y el entorno no tiene salida de red; por tanto la compilación, prueba en dispositivo y Release quedan sin validar.
 
 ### Corrección del inventario de lanzamiento (usuario, 07/12/2026)
 
@@ -242,3 +244,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.77 | 2026-12-07 | Usuario confirma Release estable en móvil y corrige el listado: cuenta/acceso y opciones 3, 4, 6, 7 y 8 ya probadas; opción 7 pasa a auditoría estática exhaustiva, sin repetir pruebas funcionales. El checkout f3635ff incluye código para preferencia de recibo y compartir por WhatsApp, no verificado en Release. Inventario sigue placeholder; no confundir ruta Listados placeholder con resúmenes ya validados. Hallazgo estático: asignación automática de saldo puede dejar pendiente el mercado origen sin nuevo impulso de sincronización. Continúa T02; sin build, test Android ni publicación. |
 | 1.78 | 2026-12-07 | Se completa el primer barrido estático por las rutas de escritura Room y disparadores de sincronización. Las rutas activas observadas solicitan sincronización poscommit o usan AutoEstadoWorker. Se precisa que `asignarSaldoInicialAutomatico()` no tiene llamadas en el checkout, por lo que su riesgo es latente y no un defecto del flujo Release usado. Sin build ni pruebas Android; se preservan las validaciones funcionales comunicadas por el usuario. |
 | 1.79 | 2026-12-07 | Auditoría estática de sincronización cerrada para el checkout tras revisar escritores Room/SQL, triggers, motor, stock, autoestados, recuperación, propiedad, generación, confirmación y reintentos. No se localizó un incumplimiento en las rutas activas; `asignarSaldoInicialAutomatico()` es un riesgo latente sin llamadas actuales. El usuario ya valida funcionalmente la sincronización en Release. No se ejecutó build ni pruebas Android. Siguiente paso: cerrar diferencias de recibos entre checkout y Release instalada, empezando por WhatsApp y la preferencia de pregunta posventa. |
+| 1.80 | 2026-12-07 | Usuario encarga envío de recibos por WhatsApp y opción de Ajustes para activar/desactivar la pregunta posventa. El checkout ya contenía el flujo base; se aclara el texto del interruptor y se retira la condición de conectividad previa al compartir, para dejar que WhatsApp gestione el envío. Eliminado método de conectividad ya sin uso. `git diff --check` pasa. `assembleDebug` bloqueado porque Gradle 9.5.0 no está instalado y no puede descargarse por red restringida. Sin prueba de dispositivo ni publicación; funciones pendientes de validar en candidata Release. |

@@ -1,3 +1,10 @@
+# 2.11 — 07-12-2026 — inventario mínimo Premium
+
+- Sustituye la pantalla vacía de Inventario por un listado de artículos con control de existencias y búsqueda por nombre.
+- Muestra unidades, coste total conocido calculado con el coste unitario registrado y avisa cuántos artículos no tienen coste para no incluirlos en la valoración.
+- Añade entradas de unidades y ajustes por recuento físico. Guarda mediante el flujo existente de artículos, conservando el tratamiento de movimientos de venta y la sincronización Room/Firebase.
+- versionCode 15; Room permanece en 23. Compilación y prueba en dispositivo pendientes.
+
 # 2.10 — 07-12-2026 — paleta de marca y splash
 
 - Sustituye la paleta rosa ciruela por tonos pastel de terracota, salvia, miel y crema tomados del icono actual.

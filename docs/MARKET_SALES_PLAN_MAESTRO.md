@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.17**  
+**Versión del documento: 1.18**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -21,6 +21,8 @@ Orden obligatorio aprobado por el usuario:
 4. En paralelo, crear la nueva cuenta de desarrollador y avanzar hacia Google Play, sin bloquear 1–3.
 
 Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persistencia, precisión de las cuentas o privacidad por una fecha; no dar por hecho algo no probado. No contratar servicios, gastar dinero, activar anuncios de pago, cambiar precios ni publicar en producción sin autorización correspondiente. Distinguir publicidad dentro de la app (AdMob) de promoción comercial externa. No prometer resultados comerciales.
+
+**Decisión del repaso del 07/12/2026 — control de suscripción Premium:** el usuario confirma que el control de suscripción no se aplaza y forma parte de la versión 1.0 junto con Demo, Free y Premium. El código actual solo lee `esPremium` y carece del ciclo de suscripción/provisión. El alcance se basa en las reglas ya acordadas para mensual/anual, prueba única de 15 días, cancelación con acceso hasta fin de vigencia y reactivación. Proveedor, precios y condiciones de cobro siguen pendientes; no se activarán cargos sin autorización. La campaña promocional T03 permanece temporalmente aplazada y se trata por separado.
 
 **Decisión del repaso del 07/12/2026 — punto 5:** el Inventario Premium se incluye en 1.0 con alcance mínimo: lista/búsqueda, entradas/ajustes y valoración con coste registrado. El historial independiente de movimientos y los avisos de stock mínimo se dejan para versiones posteriores. La candidata requiere validación Android antes de marcarse como probada.
 
@@ -81,9 +83,9 @@ Oferta de lanzamiento aceptada en principio: Premium gratuito durante Navidad, s
 
 La cuenta anterior fue cerrada por inactividad el 8 de noviembre de 2026; el usuario actúa como particular. Crear nueva cuenta personal con autorización del coste, verificar identidad y requisitos que muestre Play Console, organizar participantes y canal cerrado (requisito de 12 participantes durante 14 días consecutivos si aplica), preparar ficha, privacidad, seguridad de datos, eliminación de cuenta y AAB. Revalidar reglas actuales cuando se ejecute. No confundir cierre de Play con cierre de Firebase. Mantener identificador de paquete y plan de firma compatible entre distribución web y futura Play App Signing; comprobarlo antes de publicar el APK. No depender de una fecha de aprobación de Google.
 
-### G06. Contratación posterior
+### G06. Control de suscripción Premium y contratación
 
-Modelo acordado de futuro: mensual renovable, anual con descuento, prueba de 15 días una vez por cuenta, cancelación conserva vigencia, sin permanencia, restauración al reactivar. Precios no acordados (10/100 EUR era ejemplo). Mecanismo de pago web/Play y obligaciones de venta pendientes de decidir; diseñar autorización de plan desacoplada de proveedor. No activar compras hasta validar servidor, cobros, bajas y soporte.
+El control de suscripción Premium forma parte de 1.0. Modelo acordado: mensual renovable, anual con descuento, prueba única de 15 días por cuenta registrada, cancelación que conserva Premium hasta fin de vigencia, sin permanencia y restauración al reactivar. El código todavía no implementa ese ciclo ni la provisión administrativa; usa `esPremium` como derecho remoto. Precios no acordados (10/100 EUR era ejemplo), proveedor de pago y condiciones comerciales pendientes. Resolverlos antes de cobrar; no aplazar por ello la definición ni implementación del control de Premium en 1.0.
 
 ## 3. Calendario objetivo (no garantía)
 
@@ -125,3 +127,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.15 | 2026-12-07 | El usuario confirma Mercadillos y catálogo como imprescindibles y completados/probados en entorno real. Se registra validación funcional general, sin inventar cobertura de subcasos concretos. |
 | 1.16 | 2026-12-07 | El usuario confirma Operaciones del comerciante como imprescindible y completado/probado en entorno real. No se extiende a los bloques diferenciados de costes, stock o inventario. |
 | 1.17 | 2026-12-07 | El usuario acuerda Inventario Premium mínimo para 1.0 y aplaza historial independiente y avisos de stock mínimo. La validación en Android queda pendiente. |
+| 1.18 | 2026-12-07 | El usuario confirma que el control de suscripción Premium forma parte de 1.0. Se registra el ciclo ya acordado y que precios/proveedor/condiciones de cobro siguen pendientes; la campaña promocional aplazada se mantiene separada. |

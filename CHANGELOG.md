@@ -2,7 +2,7 @@
 
 - Sustituye la pantalla vacía de Inventario por un listado de artículos con control de existencias y búsqueda por nombre.
 - Muestra unidades, coste total conocido calculado con el coste unitario registrado y avisa cuántos artículos no tienen coste para no incluirlos en la valoración.
-- Añade entradas de unidades y ajustes por recuento físico. Guarda mediante el flujo existente de artículos, conservando el tratamiento de movimientos de venta y la sincronización Room/Firebase.
+- Añade entradas de unidades y ajustes por recuento físico. El ajuste aplica primero las ventas locales pendientes dentro de una transacción Room, evitando que el recuento se descuente otra vez; después se solicita la sincronización persistente.
 - versionCode 15; Room permanece en 23. Compilación y prueba en dispositivo pendientes.
 
 # 2.10 — 07-12-2026 — paleta de marca y splash

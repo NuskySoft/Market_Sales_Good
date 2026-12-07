@@ -199,6 +199,9 @@ internal object SpanishStrings {
         "password" -> "Contraseña"
         "password_placeholder" -> "Mínimo 6 caracteres"
         "password_invalid" -> "Mínimo 6 caracteres requeridos"
+        "password_forgot" -> "¿Has olvidado tu contraseña? Enviar enlace"
+        "password_reset_generic_success" -> "Si el correo está asociado a una cuenta, recibirás un enlace para restablecer la contraseña."
+        "password_reset_generic_error" -> "No se pudo enviar la solicitud. Comprueba la conexión e inténtalo de nuevo."
         "login_button" -> "Iniciar Sesión"
         "register_button" -> "Crear Cuenta"
         "loading" -> "Cargando..."
@@ -561,6 +564,17 @@ internal object SpanishStrings {
         "muy_pronto_gestionar_stock" -> "Muy pronto podrás gestionar existencias y stock."
 
         "aqui_listados_informes" -> "Aquí vivirán los listados e informes."
+        "informe_este_ano" -> "Este año {0}"
+        "informe_todos_los_anos" -> "Todo el historial"
+        "informe_resumen" -> "Resumen del periodo"
+        "informe_mercadillos" -> "Mercadillos"
+        "informe_metodos_pago" -> "Ventas por forma de pago"
+        "informe_articulos_mas_vendidos" -> "Artículos más vendidos"
+        "informe_unidades" -> "unidades"
+        "informe_listado_mercadillos" -> "Listado de mercadillos"
+        "informe_sin_mercadillos" -> "No hay mercadillos en este periodo."
+        "sin_datos" -> "Sin datos en este periodo."
+        "mercadillo_sin_lugar" -> "Mercadillo sin lugar indicado"
 
         // utils/SpanishStrings.kt — nuevas
         "logout_success" -> "Sesión cerrada correctamente"

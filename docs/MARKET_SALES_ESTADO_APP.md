@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.93**  
+**Versión del documento: 1.94**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -57,7 +57,7 @@ Leyenda: **I** = implementado en código, requiere aceptación final; **V** = va
 | ID | Módulo / requisito | Estado | Mínimo y aceptación |
 |---|---|---|---|
 | A01 | Registro/login correo y Google, sesión/perfil | V (confirmado por usuario) | Imprescindible para 1.0; cuenta y acceso ya probados en la Release estable del usuario. No repetir pruebas sin regresión concreta. |
-| A02 | Recuperación de contraseña | N/P | P0: verificar/implementar recuperación de acceso y mensajes de error |
+| A02 | Recuperar contraseña | Implementado en candidata 2.14; presencia y aceptación en la Release estable del usuario no verificadas | La rama candidata incluye recuperación por email. No contar como código pendiente en esa rama ni inferir que está en el APK Release del usuario. |
 | A03 | Demo, Free, Premium y límites | Alcance 1.0 confirmado por el usuario; validación técnica parcial en 2.6 | P0: incluir las tres modalidades con el reparto vigente de la sección 2. La aceptación del alcance no equivale a validación integral del código. |
 | A04 | Calendario, altas, edición y estados | V (confirmado por usuario; funcionalidad general) | Incluido en 1.0. El usuario confirma Mercadillos y catálogo probados, también en entorno real; no se atribuye prueba individual a cada subcaso de aceptación. |
 | A05 | Categorías y catálogo | V (confirmado por usuario; funcionalidad general) | Incluido en 1.0. El usuario confirma Mercadillos y catálogo probados, también en entorno real; no se atribuye prueba individual a cada subcaso de aceptación. |
@@ -65,7 +65,7 @@ Leyenda: **I** = implementado en código, requiere aceptación final; **V** = va
 | A07 | Gastos, abonos, arqueos, resultado y saldos | V (confirmado por usuario en entorno real; funcionalidad general) | Imprescindible para 1.0; no se atribuye prueba individual a cada subcaso técnico enumerado. |
 | A08 | Costes, stock y descuentos | I | P0: descuento/devolución correctos e idempotentes, cambios offline y conciliación |
 | A09 | Inventario Premium mínimo | Implementado en candidata; usuario aprueba inclusión en 1.0; pendiente validación Android | P0: lista y búsqueda de artículos, entradas/ajustes y valoración con coste registrado. Historial independiente de movimientos y avisos de stock mínimo quedan aplazados a versiones posteriores. |
-| A10 | Listados básicos e informes Premium | N pantalla vacía | P1: listado de mercados y filtros por fechas, ventas/gastos/resultado, artículos vendidos, desglose básico; evitar llamar beneficio neto a un saldo |
+| A10 | Listados | Parcial, implementado en candidata 2.14; no consta en la Release estable del usuario | Free: listado de mercadillos. Premium en candidata: filtro este año/todos los años, totales de mercadillos/ventas/gastos/resultado, ventas por método de pago y artículos más vendidos. No incluye gráficas, comparativas entre mercadillos, exportación PDF/CSV, rentabilidad por artículo ni evolución mensual detallada, incluidas en la matriz Premium. |
 | A11 | Empresa, PDF original, visor y consulta | I/V PDF enviado por Gmail | P0: PDF generado sin bloquear venta, abonos, histórico, usuario correcto, multipágina |
 | A12 | Compartir PDF por WhatsApp y apps instaladas | P | P1: validar WhatsApp; valorar selector genérico de correo/compartición como alternativa, no afirmar implementado si no se verifica |
 | A13 | Gmail OAuth | V Debug anterior; dos envíos posteriores correctos sin proveedor identificado; B verificación pública | P1: incluido en alcance de lanzamiento; habilitar Release y verificar OAuth público, autorización, envío y renovación antes de ofrecerlo |
@@ -275,3 +275,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.91 | 2026-12-07 | El usuario acuerda que Mercadillos y catálogo son imprescindibles para la 1.0 y están completados/probados, también en entorno real. A04 y A05 pasan a validación funcional según confirmación general del usuario; no se afirma que cada subcaso enumerado tenga prueba individual. Sin cambios de código. |
 | 1.92 | 2026-12-07 | El usuario confirma que Operaciones del comerciante es imprescindible para la 1.0 y está completado/probado en entorno real. A06 y A07 pasan a validación funcional según confirmación general; los subcasos técnicos no quedan certificados individualmente. No se extiende esta validación al inventario/costes/stock (A08/A09). Sin cambios de código. |
 | 1.93 | 2026-12-07 | El usuario acuerda incluir en 1.0 el Inventario Premium con alcance mínimo: lista/búsqueda, entradas y ajustes, valoración con coste registrado. Historial independiente y avisos de stock mínimo se aplazan. La candidata existe, pero sigue pendiente de validación Android; no se marca como probada. |
+| 1.94 | 2026-12-07 | Auditoría directa de la rama feature/v2.7-recibos-pdf corrige dos estados desactualizados: Recuperar contraseña está implementado en candidata 2.14; la pantalla Listados ya no está vacía y contiene listado Free e informes Premium limitados (este año/todos los años, totales, métodos de pago, artículos más vendidos). La matriz Premium contempla funciones adicionales aún no incluidas en esa pantalla. No se afirma que estas funciones estén en la Release estable ni que hayan sido aceptadas por el usuario. |

@@ -1,7 +1,7 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.32**  
-**Última actualización: 2026-12-07**  
+**Versión del documento: 1.33**  
+**Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
 **Fuente canónica de ambos: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
@@ -48,6 +48,14 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 **Criterio restrictivo de lanzamiento — confirmado por el usuario el 05/12/2026:** se aplaza a versiones posteriores todo lo que no sea estrictamente necesario para que la primera versión funcione de forma estable, segura y utilizable. Ante cada propuesta, demostrar su necesidad para el lanzamiento; si no es imprescindible, registrarla como mejora futura sin desarrollarla ahora. Aplicar también a la web y la preparación comercial. No confundir reducción de alcance con renuncia a seguridad, integridad de datos, obligaciones aplicables o pruebas esenciales. Mantener el orden de prioridades aprobado y no reabrir decisiones cerradas; concretar recortes de prestaciones previamente acordadas antes de modificar el código o la oferta pública.
 
 **Norma arquitectónica obligatoria, reafirmada por el usuario el 06/12/2026 (P0):** toda alta, edición y baja de datos de negocio sincronizables se confirma primero en Room, dejando pendiente persistente; tras la confirmación local se solicita automáticamente la subida a Firebase si existe conectividad. Sin red o ante fallo no se pierde el pendiente; al recuperar conexión se reintenta automáticamente, sin reiniciar la app, pulsar botones ni exigir intervención o avisos rutinarios. Solo la confirmación del servidor permite marcar una revisión como sincronizada; preservar cambios concurrentes, aislamiento de cuentas y bajas. Demo, credenciales, preferencias exclusivamente locales y autoridad de suscripción no se convierten en datos de escritura remota por esta norma. La auditoría y prueba de todas las tablas y rutas de escritura es condición de lanzamiento, no una mejora posterior. No intervenir en Release hasta validar la transición.
+
+**Decisión del usuario (08/12/2026) — revisión de Free antes de producción:** antes de publicar Market Sales 1.0, revisar si la modalidad Free debe tener límites más restrictivos. Presentar la propuesta concreta y sus efectos para que el usuario la apruebe. Hasta que se decida, conservar la matriz y límites actuales; no aplicar recortes por inferencia.
+
+**Mejoras posteriores a 1.0 solicitadas por el usuario (08/12/2026):**
+- **Multiempresa:** registrar como mejora futura Premium. Definir separación de empresas y datos, cambio entre empresas y alcance de perfiles antes de implementarla.
+- **Integración con un TPV SumUp:** investigar la integración de cobros desde la app y documentar requisitos técnicos, comerciales y experiencia del pago. La modalidad Free/Premium y el alcance se decidirán antes de desarrollarla.
+
+Estas dos mejoras futuras no amplían el alcance de la 1.0. La revisión de restricciones Free sí es un paso previo a su publicación, sin que implique de antemano reducir límites.
 
 ## 2. Fases y dependencias
 
@@ -164,3 +172,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.30 | 2026-12-07 | LucusHost publica automáticamente al integrar en `main`. Se comprueba en el dominio la portada y los manuales Inventario/Listados. No se usó Terminal ni se borraron/alteraron archivos de alojamiento; no hace falta despliegue manual. Persisten capturas reales, datos legales/soporte, APK firmado y página funcional de suscripción. |
 | 1.31 | 2026-12-07 | PR #2 integra enlaces directos a ciclo, Inventario y Listados en portada y menú global. La verificación pública con consulta de caché aún muestra el menú anterior; publicación de estos cambios no confirmada. Se corrige el supuesto de despliegue automático: mecanismo de LucusHost pendiente de comprobar. No se tocaron archivos del hosting. |
 | 1.32 | 2026-12-07 | Se rehace la web para clientes: identidad visual nueva, navegación simplificada, explicaciones detalladas y guías coherentes; se retiran estados internos de desarrollo. PR #3 y #4 están integrados. El rediseño se ve en público, pero el último copy de main aún no aparece en algunas páginas; queda ejecutar y verificar la publicación desde cPanel. Se confirma revisión estática sin enlaces internos rotos. Capturas auténticas, datos legales/canal oficial, APK firmado y suscripción siguen pendientes. |
+| 1.33 | 2026-12-08 | Se registran como trabajo posterior a 1.0 la gestión multiempresa Premium y la posible integración con TPV SumUp, pendiente de definir alcance y modalidad. Se añade como paso previo a producción revisar la restricción de Free; los límites actuales se mantienen hasta una decisión expresa. |

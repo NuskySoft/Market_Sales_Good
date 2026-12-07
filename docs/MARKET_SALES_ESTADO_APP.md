@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.81**  
+**Versión del documento: 1.82**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -20,7 +20,7 @@
 
 **Cambio de recibos en candidata 2.8 (07/12/2026):** en `ReceiptUi.kt`, la preferencia de Ajustes describe explícitamente el comportamiento activado/desactivado y la pregunta posterior a venta; al compartir PDF por WhatsApp ya no se exige conectividad detectada por Market Sales, permitiendo que WhatsApp gestione el envío pendiente. Se retiró de `ReceiptService` la consulta de red que quedó sin uso. El envío usa el `ACTION_SEND` dirigido a WhatsApp/WhatsApp Business y URI de lectura del PDF existente. No se modificó el almacenamiento de recibos ni el cierre de venta. `git diff --check` pasa. `assembleDebug` no pudo ejecutarse: el wrapper intenta descargar Gradle 9.5.0 y el entorno no tiene salida de red; por tanto la compilación, prueba en dispositivo y Release quedan sin validar.
 
-**Entrega de código en GitHub (07/12/2026):** commits `415b22fee2881d84deda2e40416f76a8149c6aa0` y `bbc54ea3e4a886a660e5e7293b84fc75d6680759` modifican la pregunta posventa y el intercambio WhatsApp; `1bd... ` versiona 2.8 (versionCode 12) y registra CHANGELOG. La lectura de GitHub confirma en `app/build.gradle.kts` 2.8/12, textos del interruptor, ausencia del bloqueo offline y entrada de CHANGELOG 2.8. El usuario actualizará su checkout con Ctrl+T y realizará pruebas de aceptación. No hay build local, APK Release ni validación Android del asistente.
+**Entrega de código en GitHub (07/12/2026):** commits `415b22fee2881d84deda2e40416f76a8149c6aa0` y `bbc54ea3e4a886a660e5e7293b84fc75d6680759` modifican la pregunta posventa y el intercambio WhatsApp; versiona 2.8 (versionCode 12) y registra CHANGELOG; ambos cambios constan en el commit final de la candidata `2287c2eb3a41ec830697ae40fd0694842ffe9f44`. La lectura de GitHub confirma en `app/build.gradle.kts` 2.8/12, textos del interruptor, ausencia del bloqueo offline y entrada de CHANGELOG 2.8. El usuario actualizará su checkout con Ctrl+T y realizará pruebas de aceptación. No hay build local, APK Release ni validación Android del asistente.
 
 ### Corrección del inventario de lanzamiento (usuario, 07/12/2026)
 
@@ -248,3 +248,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.79 | 2026-12-07 | Auditoría estática de sincronización cerrada para el checkout tras revisar escritores Room/SQL, triggers, motor, stock, autoestados, recuperación, propiedad, generación, confirmación y reintentos. No se localizó un incumplimiento en las rutas activas; `asignarSaldoInicialAutomatico()` es un riesgo latente sin llamadas actuales. El usuario ya valida funcionalmente la sincronización en Release. No se ejecutó build ni pruebas Android. Siguiente paso: cerrar diferencias de recibos entre checkout y Release instalada, empezando por WhatsApp y la preferencia de pregunta posventa. |
 | 1.80 | 2026-12-07 | Usuario encarga envío de recibos por WhatsApp y opción de Ajustes para activar/desactivar la pregunta posventa. El checkout ya contenía el flujo base; se aclara el texto del interruptor y se retira la condición de conectividad previa al compartir, para dejar que WhatsApp gestione el envío. Eliminado método de conectividad ya sin uso. `git diff --check` pasa. `assembleDebug` bloqueado porque Gradle 9.5.0 no está instalado y no puede descargarse por red restringida. Sin prueba de dispositivo ni publicación; funciones pendientes de validar en candidata Release. |
 | 1.81 | 2026-12-07 | Aclaración del usuario: modificar GitHub directamente y pedir actualización mediante Ctrl+T. Cambios aplicados en feature/v2.7-recibos-pdf; versión 2.8/versionCode 12 y CHANGELOG actualizados. Verificados por fetch en GitHub. Sin build/APK ni prueba Android local; pendiente actualización del checkout del usuario y pruebas de aceptación. Plan Maestro no cambia. |
+| 1.82 | 2026-12-07 | Se completa la referencia al commit exacto de la candidata 2.8 en la anotación de versionado. Documentación verificada con el HEAD canónico. No cambia el código ni el estado de validación. |

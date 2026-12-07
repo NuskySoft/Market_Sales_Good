@@ -479,6 +479,12 @@ class AuthRepository(
         AuthResult.Error(errorMessage)
     }
 
+    /** Envía el correo de restablecimiento sin revelar si la dirección está registrada. */
+    suspend fun enviarCorreoRestablecimiento(email: String) {
+        require(email.isNotBlank()) { "Email requerido" }
+        firebaseAuth.sendPasswordResetEmail(email.trim()).await()
+    }
+
     suspend fun signInWithGoogle(idToken: String): AuthResult = try {
         Log.d(TAG, "Iniciando Google Auth con idToken")
         _authState.value = AuthState.Loading

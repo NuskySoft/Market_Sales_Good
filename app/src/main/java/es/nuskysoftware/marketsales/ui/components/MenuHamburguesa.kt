@@ -149,6 +149,22 @@ fun MenuHamburguesa(
                     )
                 }
 
+                // Inventario queda visible junto al catálogo para que el acceso a la pantalla no dependa de conocer la ruta.
+                item {
+                    MenuOption(
+                        iconRes = R.drawable.ic_inventory,
+                        title = StringResourceManager.getString("inventario", currentLanguage),
+                        onClick = {
+                            scope.launch { drawerState.close() }
+                            if (es.nuskysoftware.marketsales.utils.DemoAccess.isDemo()) {
+                                es.nuskysoftware.marketsales.utils.DemoAccess.show("demo_solo_registrados")
+                            } else {
+                                navController.navigate("inventario")
+                            }
+                        }
+                    )
+                }
+
 //
 
                 item {

@@ -1,3 +1,8 @@
+# 2.14 — 07-12-2026 — actualización del permiso Premium en asignación de saldo
+
+- La pantalla de asignación de saldo observa el estado Premium y espera a que el plan se resuelva antes de mostrar las opciones; refleja al instante los cambios de modalidad mientras permanece abierta.
+- versionCode 18; Room permanece en 23. Pendientes compilación y prueba Android.
+
 # 2.13 — 07-12-2026 — listados e informes y recuperación de contraseña
 
 - Implementa el listado de mercadillos para cuentas registradas Free y Premium.

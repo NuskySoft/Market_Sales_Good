@@ -78,6 +78,14 @@ class AuthViewModel(
         }
     }
 
+    /** Solicita el restablecimiento de contraseña y entrega el resultado a la pantalla de acceso. */
+    fun enviarCorreoRestablecimiento(email: String, onResult: (Result<Unit>) -> Unit) {
+        viewModelScope.launch {
+            runCatching { authRepository.enviarCorreoRestablecimiento(email) }
+                .also(onResult)
+        }
+    }
+
     // ---------- AUTENTICACIÓN ----------
     fun registerWithEmail(email: String, password: String) {
         viewModelScope.launch {

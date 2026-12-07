@@ -165,6 +165,22 @@ fun MenuHamburguesa(
                     )
                 }
 
+                // Listados contiene el historial básico para Free y agrega estadísticas en Premium.
+                item {
+                    MenuOption(
+                        iconRes = R.drawable.ic_list,
+                        title = StringResourceManager.getString("listados", currentLanguage),
+                        onClick = {
+                            scope.launch { drawerState.close() }
+                            if (es.nuskysoftware.marketsales.utils.DemoAccess.isDemo()) {
+                                es.nuskysoftware.marketsales.utils.DemoAccess.show("demo_solo_registrados")
+                            } else {
+                                navController.navigate("listados")
+                            }
+                        }
+                    )
+                }
+
 //
 
                 item {

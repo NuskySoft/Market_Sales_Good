@@ -808,6 +808,16 @@ internal object SpanishStrings {
         "demo_limite_ventas" -> "Has alcanzado las 10 ventas de la Versión Demo. Crea una cuenta gratuita para continuar."
         "demo_cuenta_nueva_titulo" -> "Datos de la Demo separados"
         "demo_cuenta_nueva_aviso" -> "Si creas una cuenta, empezarás de cero. Los datos de la Demo no se trasladan a ninguna cuenta, tampoco con Premium. Si inicias sesión en una cuenta existente, usarás los datos de esa cuenta."
+        "informes_premium_proximamente" -> "Más opciones de Listados Premium"
+        "premium_proximamente" -> "Premium · Próximamente"
+        "informes_graficas" -> "Gráficas"
+        "informes_graficas_descripcion" -> "Visualiza la evolución de ventas, gastos y resultados."
+        "informes_comparativas" -> "Comparativas entre mercadillos"
+        "informes_comparativas_descripcion" -> "Compara los resultados de distintos mercadillos."
+        "informes_exportar" -> "Exportar PDF/CSV"
+        "informes_exportar_descripcion" -> "Guarda o comparte tus informes en PDF o CSV."
+        "informes_rentabilidad" -> "Rentabilidad por artículo"
+        "informes_rentabilidad_descripcion" -> "Consulta ingresos, costes y beneficio por artículo."
         else -> key
     }
 }

@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.27**  
+**Versión del documento: 1.28**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -82,7 +82,7 @@ Repositorio: NuskySoft/marketsales-web. La rama de producción/documental de la 
 
 La auditoría y actualización del contenido alcanza 22 archivos: portada, funciones, modalidades, novedades, FAQ, manuales existentes, dos capítulos nuevos (Inventario y Listados), sitemap y README. Se documenta el ciclo de vida de un mercadillo según los estados y transiciones del código, así como qué está implementado en la candidata y qué sigue sin publicar. Se corrigieron referencias obsoletas de inventario, informes, SMTP, Outlook/Hotmail y envío de recibos. Las comprobaciones estáticas de esta edición no localizaron enlaces HTML internos rotos y los conteos de etiquetas principales quedaron balanceados; no se hizo validación visual en navegador ni prueba del despliegue.
 
-Control de suscripción y página de gestión: se implementarán en una fase posterior de la web, antes de habilitar cobros. La primera contratación y gestión de Premium se hará desde la web propia; la página deberá mostrar estado, periodo, renovación/cancelación y reactivación. Google Play se incorporará después como canal de suscripción separado. Una suscripción web no se convertirá automáticamente en una suscripción de Play; se avisará y dará instrucciones a los usuarios antes de cualquier transición. No habilitar contratación ni cargos en esta revisión.
+Control de suscripción y página de gestión: forman parte de la versión 1.0, no de una fase posterior. La primera contratación y gestión de Premium se hará desde la web propia mediante una página autenticada que muestre estado y periodo, permita gestionar renovación/cancelación y reactivar. Proveedor, precios, obligaciones comerciales, condiciones y backend siguen pendientes de definición y aprobación; por ello no se habilitan cobros en esta revisión. Google Play se incorporará después como canal separado. Una suscripción web no se convertirá automáticamente en suscripción de Play; antes de cualquier transición se avisará a los usuarios de la cancelación, la vigencia restante y el proceso para contratar en Play.
 
 No afirmar que el sitio es un sistema fiscal de facturación ni que cumple VERI*FACTU sin validación específica. No publicar datos privados ni precios no aprobados. No activar rastreadores o formularios sin revisar privacidad. La contratación no es requisito para entregar un APK gratuito inicial.
 
@@ -158,3 +158,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.25 | 2026-12-07 | Se publica en la rama de desarrollo la candidata 2.16/versionCode 20 con las dos correcciones estáticas de T07/Listados. `git diff --check` pasa; la compilación no se pudo ejecutar porque el entorno no puede descargar Gradle 9.5.0. No APK, pruebas Android ni aceptación. T09/T13 siguen P0 sin implementación por dependencias de backend/proveedor y datos comerciales pendientes. |
 | 1.26 | 2026-12-07 | El usuario aplaza el borrado completo de cuenta y datos a versiones posteriores; deja de bloquear la 1.0. T13/control de suscripción Premium pasa a ser el único bloque funcional pendiente. La candidata 2.16 requiere aún compilación, aceptación y entrega firmada. |
 | 1.27 | 2026-12-07 | Revisión de la web en rama feature/web-1.0-content-review, commit 34e25aec: se corrigen estados obsoletos, se amplía el manual con Inventario/Listados y ciclo del mercadillo y se aclara la transición web→Google Play. No integrada ni desplegada. Capturas actuales, datos legales/soporte, APK firmado y página funcional de suscripción siguen pendientes; borrado de cuenta queda fuera de 1.0. |
+| 1.28 | 2026-12-07 | Se corrige una frase contradictoria en G03: la gestión y contratación Premium desde web es alcance de 1.0, no una fase posterior. Se precisan los campos requeridos de la página y se mantiene pendiente definir/aprobar proveedor, precios, condiciones y backend antes de habilitar cobros. Google Play será canal separado posterior sin migración automática. |

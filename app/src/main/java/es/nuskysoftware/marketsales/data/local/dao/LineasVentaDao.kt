@@ -113,4 +113,97 @@ interface LineasVentaDao {
     // Actualización local de filas del propietario indicado según el estado de sincronización. Los filtros y parámetros de la consulta definen su alcance.
     @Query("UPDATE lineas_venta SET sincronizadoFirebase = 0 WHERE idMercadillo = :mercadillo AND idLinea = :idLinea AND idUsuario = :sessionOwner ")
     suspend fun marcarPendiente(mercadillo: String, idLinea: String, sessionOwner: String = es.nuskysoftware.marketsales.utils.ConfigurationManager.getCurrentUserId().orEmpty())
+
+    /** Resume importes netos por forma de pago en los mercadillos del intervalo indicado. */
+    @Query("""
+        SELECT UPPER(r.metodoPago) AS metodoPago,
+               COALESCE(SUM(CAST(ROUND(lv.subtotal * 100, 0) AS INTEGER)) / 100.0, 0.0) AS total
+        FROM lineas_venta AS lv
+        INNER JOIN recibos AS r
+            ON r.idRecibo = lv.idRecibo
+           AND r.idMercadillo = lv.idMercadillo
+           AND r.idUsuario = lv.idUsuario
+        INNER JOIN mercadillos AS m
+            ON m.idMercadillo = lv.idMercadillo
+           AND m.userId = lv.idUsuario
+        WHERE lv.idUsuario = :uid
+          AND r.estado = 'COMPLETADO'
+          AND r.activo = 1
+          AND lv.activo = 1
+          AND m.activo = 1
+          AND m.fechaEpochDay >= :desde
+          AND m.fechaEpochDay < :hasta
+        GROUP BY UPPER(r.metodoPago)
+        ORDER BY metodoPago
+    """)
+    fun observarTotalesPorMetodo(uid: String, desde: Long, hasta: Long): Flow<List<MetodoPagoInforme>>
+
+    /** Resume mercadillos, ventas confirmadas y gastos del intervalo por fecha del mercadillo. */
+    @Query("""
+        SELECT COUNT(*) AS mercadillos,
+               COALESCE(SUM((
+                   SELECT COALESCE(SUM(CAST(ROUND(lv.subtotal * 100, 0) AS INTEGER)) / 100.0, 0.0)
+                   FROM lineas_venta AS lv
+                   INNER JOIN recibos AS r
+                       ON r.idRecibo = lv.idRecibo
+                      AND r.idMercadillo = lv.idMercadillo
+                      AND r.idUsuario = lv.idUsuario
+                   WHERE lv.idMercadillo = m.idMercadillo
+                     AND lv.idUsuario = m.userId
+                     AND lv.activo = 1
+                     AND r.activo = 1
+                     AND r.estado = 'COMPLETADO'
+               )), 0.0) AS ventas,
+               COALESCE(SUM((
+                   SELECT COALESCE(SUM(CAST(ROUND(g.importe * 100, 0) AS INTEGER)) / 100.0, 0.0)
+                   FROM LineasGastos AS g
+                   WHERE g.idMercadillo = m.idMercadillo
+                     AND g.idUsuario = m.userId
+                     AND g.activo = 1
+               )), 0.0) AS gastos
+        FROM mercadillos AS m
+        WHERE m.userId = :uid
+          AND m.activo = 1
+          AND m.fechaEpochDay >= :desde
+          AND m.fechaEpochDay < :hasta
+    """)
+    fun observarTotalesInforme(uid: String, desde: Long, hasta: Long): Flow<TotalesInforme>
+
+    /** Resume unidades netas por artículo, restando los abonos vinculados a sus líneas originales. */
+    @Query("""
+        SELECT COALESCE(lv.idProducto, lv.descripcion) AS clave,
+               lv.descripcion AS articulo,
+               SUM(lv.cantidad) AS unidades
+        FROM lineas_venta AS lv
+        INNER JOIN recibos AS r
+            ON r.idRecibo = lv.idRecibo
+           AND r.idMercadillo = lv.idMercadillo
+           AND r.idUsuario = lv.idUsuario
+        INNER JOIN mercadillos AS m
+            ON m.idMercadillo = lv.idMercadillo
+           AND m.userId = lv.idUsuario
+        WHERE lv.idUsuario = :uid
+          AND lv.activo = 1
+          AND r.activo = 1
+          AND r.estado = 'COMPLETADO'
+          AND m.activo = 1
+          AND m.fechaEpochDay >= :desde
+          AND m.fechaEpochDay < :hasta
+          AND lv.tipoLinea = 'PRODUCTO'
+          AND lv.cantidad != 0
+        GROUP BY COALESCE(lv.idProducto, lv.descripcion), lv.descripcion
+        HAVING SUM(lv.cantidad) > 0
+        ORDER BY unidades DESC, articulo COLLATE NOCASE
+        LIMIT 10
+    """)
+    fun observarArticulosMasVendidos(uid: String, desde: Long, hasta: Long): Flow<List<ArticuloMasVendidoInforme>>
 }
+
+/** Importe neto recibido por una forma de pago en el intervalo seleccionado. */
+data class MetodoPagoInforme(val metodoPago: String, val total: Double)
+
+/** Totales agregados por periodo; el resultado es ventas menos gastos, no beneficio neto. */
+data class TotalesInforme(val mercadillos: Int, val ventas: Double, val gastos: Double)
+
+/** Unidades netas vendidas de un artículo; los abonos reducen el total. */
+data class ArticuloMasVendidoInforme(val clave: String, val articulo: String, val unidades: Long)

@@ -247,11 +247,10 @@ fun PantallaInventario(navController: NavController? = null) {
                     enabled = cantidadValida && !estado.loading,
                     onClick = {
                         val unidades = cantidad ?: return@TextButton
-                        val nuevoStock = when (accion) {
-                            AccionStock.ENTRADA -> (articulo.stock ?: 0) + unidades
-                            AccionStock.AJUSTE -> unidades
+                        when (accion) {
+                            AccionStock.ENTRADA -> articuloViewModel.registrarEntradaStock(articulo.idArticulo, unidades)
+                            AccionStock.AJUSTE -> articuloViewModel.ajustarStockARecuento(articulo.idArticulo, unidades)
                         }
-                        articuloViewModel.actualizarArticulo(articulo.copy(stock = nuevoStock))
                         articuloEnEdicion = null
                         tipoAccion = null
                     }

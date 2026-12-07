@@ -1,3 +1,11 @@
+# 2.13 — 07-12-2026 — listados e informes y recuperación de contraseña
+
+- Implementa el listado de mercadillos para cuentas registradas Free y Premium.
+- Añade en Premium informes por año actual o historial completo: número de mercadillos, ventas netas, gastos, resultado, ventas por método de pago y diez artículos más vendidos con abonos restados.
+- Añade acceso a «Listados» en el menú lateral y recuperación de contraseña por correo desde el acceso, con respuesta genérica para no revelar si existe la cuenta.
+- Inventario, compartir recibos por WhatsApp y la preferencia de pregunta posventa quedan incluidos desde la candidata anterior.
+- versionCode 17; Room permanece en 23. Pendientes compilación y aceptación en Android.
+
 # 2.12 — 07-12-2026 — acceso al Inventario
 
 - Añade «Inventario» al menú lateral, junto a «Artículos», con su icono localizado.

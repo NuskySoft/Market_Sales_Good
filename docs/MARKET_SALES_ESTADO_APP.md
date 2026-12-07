@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.89**  
+**Versión del documento: 1.90**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -58,7 +58,7 @@ Leyenda: **I** = implementado en código, requiere aceptación final; **V** = va
 |---|---|---|---|
 | A01 | Registro/login correo y Google, sesión/perfil | V (confirmado por usuario) | Imprescindible para 1.0; cuenta y acceso ya probados en la Release estable del usuario. No repetir pruebas sin regresión concreta. |
 | A02 | Recuperación de contraseña | N/P | P0: verificar/implementar recuperación de acceso y mensajes de error |
-| A03 | Demo, Free, Premium y límites | I/V parcial 2.6 | P0: validar cuotas, abonos, acceso y permisos reales |
+| A03 | Demo, Free, Premium y límites | Alcance 1.0 confirmado por el usuario; validación técnica parcial en 2.6 | P0: incluir las tres modalidades con el reparto vigente de la sección 2. La aceptación del alcance no equivale a validación integral del código. |
 | A04 | Calendario, altas, edición y estados | I | P0: hoy/futuro, cancelación, cambio día, múltiples mercados Premium, cierre |
 | A05 | Categorías y catálogo | I | P0: alta/edición/baja, favoritos, categoría protegida |
 | A06 | Ventas manuales y por catálogo, carrito y cobros | I | P0: efectivo/Bizum/tarjeta como registro, importes correctos, no doble ticket |
@@ -271,3 +271,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.87 | 2026-12-07 | Por petición del usuario se implementan en una candidata única las modificaciones definidas de T06, T07 y recuperación de contraseña: Inventario accesible, Listados Free/Premium e informes con filtros, métodos de pago y artículos netos; flujo Firebase Auth de restablecimiento con respuesta genérica. Se añaden accesos/textos ES/EN y CHANGELOG. Código y documentación de versión quedan en GitHub; `git diff --check` local sin errores. No se compiló ni probó Android. T08 (WhatsApp/preferencia) y T10 (UMP/gating) están presentes en código; faltan pruebas Release. Borrado seguro de cuenta se difiere por reautenticación, borrado multi-almacén y URL de soporte. Siguiente: Ctrl+T, compilar/instalar sin borrar datos y ejecutar V10/V12 y regresiones breves; mantener firma Release, aceptación y publicación pendientes. |
 | 1.88 | 2026-12-07 | Se audita la diferencia entre autorización Premium y suscripción. `esPremium` remoto es la autoridad y el cliente no puede cambiarlo en Release; no existe ciclo de compra/cancelación/renovación/caducidad ni provisión administrativa integrada. Los gates de funciones Premium están localizados, con regresión aún pendiente. Se corrige en 2.14/versionCode 18 la lectura congelada del permiso Premium en PantallaAsignarSaldo. No compilado ni probado. T02/T03/T13 siguen abiertos. |
 | 1.89 | 2026-12-07 | Durante el repaso conjunto, el usuario confirma que Cuenta y acceso es imprescindible para la 1.0 y que ya está completado y probado en su Release estable. A01 pasa a V según confirmación del usuario; no repetir validaciones sin una regresión concreta. No se modifica código. Próximo punto del repaso: Demo, Free y Premium; sin decisión aún sobre su alcance de lanzamiento. |
+| 1.90 | 2026-12-07 | El usuario confirma que Demo, Free y Premium con el reparto de la matriz Free/Premium forman parte del alcance de la 1.0. A03 refleja decisión de alcance; la implementación sigue con validación técnica parcial y no se marca como validación integral. El ciclo comercial de suscripción y precios no queda resuelto por este acuerdo. Sin cambios de código. |

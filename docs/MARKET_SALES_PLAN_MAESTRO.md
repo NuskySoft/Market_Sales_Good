@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.29**  
+**Versión del documento: 1.30**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -68,7 +68,7 @@ La referencia de ejecución es MARKET_SALES_ESTADO_APP.md: contiene mínimos, es
 
 ### G03. Web definitiva
 
-Repositorio: NuskySoft/marketsales-web. La revisión de contenido de `feature/web-1.0-content-review` (commit `34e25aec8850ccfbad8271b923f9cbbfb0a0d7ed`) se integró en `main` mediante PR #1, commit de merge `ba7a9a92768d3189adace26d5e42a35db8477651`. La web aún no se ha desplegado en `https://marketsales.tokamadera.es`. Se intentó acceder a cPanel, pero el usuario no conoce las credenciales; no se modificaron ni borraron archivos del alojamiento. Para publicar falta recuperar/acceder al panel, confirmar la raíz del dominio y desplegar `public/` conservando una copia de la web anterior.
+Repositorio: NuskySoft/marketsales-web. La revisión `feature/web-1.0-content-review` (commit `34e25aec8850ccfbad8271b923f9cbbfb0a0d7ed`) se integró en `main` mediante PR #1, merge `ba7a9a92768d3189adace26d5e42a35db8477651`. LucusHost publicó la nueva versión automáticamente tras el merge. El 07/12 se verificó en el dominio la portada y los manuales nuevos de Inventario y Listados; cargan con sus contenidos actualizados. No se usó Terminal, no se borraron archivos ni se cambió la configuración del hosting.
 
 | ID | Elemento | Estado actualizado |
 |---|---|---|
@@ -77,8 +77,8 @@ Repositorio: NuskySoft/marketsales-web. La revisión de contenido de `feature/we
 | W03 | Política de privacidad, aviso legal y condiciones de promoción/contratación | Pendiente de identidad del responsable y datos legales/condiciones confirmados; no publicar precios ni contratación sin aprobación. |
 | W04 | Correo/canal oficial de soporte y eliminación de cuenta | Canal oficial de soporte pendiente. El borrado completo de cuenta se ha aplazado por decisión del usuario y no es requisito de la 1.0. |
 | W05 | APK Release servido por HTTPS, versión, integridad, instrucciones de instalación y actualización | Pendiente de APK 1.0 firmado y verificado, SHA-256, URL y pasos de actualización. No inventar enlace de descarga. |
-| W06 | SEO técnico, metadatos, sitemap, robots, enlaces y rendimiento | Sitemap ampliado para las dos nuevas páginas del manual; resto requiere verificación en el sitio desplegado. |
-| W07 | Verificación de despliegue, descarga, navegación y soporte | Pendiente de despliegue desde `main` a la raíz del subdominio. Acceso cPanel requiere recuperar credenciales; el alojamiento permanece intacto. |
+| W06 | SEO técnico, metadatos, sitemap, robots, enlaces y rendimiento | Sitemap ampliado; portada y dos nuevos capítulos accesibles en el sitio publicado. Verificación completa de SEO, rendimiento y navegación móvil pendiente. |
+| W07 | Verificación de despliegue, descarga, navegación y soporte | La nueva web se publicó automáticamente al integrar en `main`; portada y capítulos Inventario/Listados verificados en el dominio. Descarga APK, soporte y pruebas visuales/dispositivos siguen pendientes. |
 
 La auditoría y actualización del contenido alcanza 22 archivos: portada, funciones, modalidades, novedades, FAQ, manuales existentes, dos capítulos nuevos (Inventario y Listados), sitemap y README. Se documenta el ciclo de vida de un mercadillo según los estados y transiciones del código, así como qué está implementado en la candidata y qué sigue sin publicar. Se corrigieron referencias obsoletas de inventario, informes, SMTP, Outlook/Hotmail y envío de recibos. Las comprobaciones estáticas de esta edición no localizaron enlaces HTML internos rotos y los conteos de etiquetas principales quedaron balanceados; no se hizo validación visual en navegador ni prueba del despliegue.
 
@@ -160,3 +160,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.27 | 2026-12-07 | Revisión de la web en rama feature/web-1.0-content-review, commit 34e25aec: se corrigen estados obsoletos, se amplía el manual con Inventario/Listados y ciclo del mercadillo y se aclara la transición web→Google Play. No integrada ni desplegada. Capturas actuales, datos legales/soporte, APK firmado y página funcional de suscripción siguen pendientes; borrado de cuenta queda fuera de 1.0. |
 | 1.28 | 2026-12-07 | Se corrige una frase contradictoria en G03: la gestión y contratación Premium desde web es alcance de 1.0, no una fase posterior. Se precisan los campos requeridos de la página y se mantiene pendiente definir/aprobar proveedor, precios, condiciones y backend antes de habilitar cobros. Google Play será canal separado posterior sin migración automática. |
 | 1.29 | 2026-12-07 | La revisión web se integra en `main` mediante PR #1, merge `ba7a9a9`. No se publica en hosting: el acceso a cPanel requiere credenciales que el usuario no tiene localizadas; no se tocaron archivos. Siguiente: recuperar acceso, verificar document root, crear copia de seguridad y desplegar `public/`. |
+| 1.30 | 2026-12-07 | LucusHost publica automáticamente al integrar en `main`. Se comprueba en el dominio la portada y los manuales Inventario/Listados. No se usó Terminal ni se borraron/alteraron archivos de alojamiento; no hace falta despliegue manual. Persisten capturas reales, datos legales/soporte, APK firmado y página funcional de suscripción. |

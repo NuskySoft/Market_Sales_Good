@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.105**
+**Versión del documento: 1.106**
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -184,13 +184,13 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 - D04: control de suscripción Premium es P0 de 1.0. La gestión inicial será en una página web autenticada; Google Play será un canal separado posterior y la suscripción web no migrará automáticamente. Proveedor, precios, infraestructura y condiciones siguen por decidir antes de activar cobros.
 - D05: verificar si existe versión local posterior a GitHub y actualizar referencia de código; no asumir que 2.7 es la instalada actual.
 
-**Siguiente paso concreto de la web:** completar la rama de revisión con capturas reales actuales cuando el usuario pueda aportarlas y los datos legales/canal de soporte confirmados; después verificar descarga firmada y despliegue. La rama no está integrada en `main` ni publicada. La suscripción se abordará en su bloque posterior, sin activar cargos hasta acordar proveedor/precios y completar la página de gestión. Para Android, compilar y validar 2.16 cuando Gradle/SDK y firma estén disponibles; no llamarla Release.
+**Siguiente paso concreto de la web:** la revisión ya está integrada en `main`, pero no se ha publicado. Recuperar acceso al área de cliente/cPanel de LucusHost; después confirmar en cPanel la raíz de `marketsales.tokamadera.es`, respaldar la web anterior y copiar el contenido de `public/` de `main`. El usuario ha pedido reemplazar la web; ningún archivo del hosting se ha borrado ni sustituido todavía. Capturas actuales, datos legales/soporte, APK firmado y página funcional de suscripción siguen pendientes y deben resolverse antes de anunciar como definitiva la oferta de producción. Para Android, compilar y validar 2.16 cuando Gradle/SDK y firma estén disponibles; no llamarla Release.
 
 ### G03 Web definitiva (revisión 07/12/2026)
 
 - Repositorio `NuskySoft/marketsales-web`; rama `feature/web-1.0-content-review`; commit `34e25aec8850ccfbad8271b923f9cbbfb0a0d7ed`. La revisión abarca 22 archivos: copy de portada, funciones, modalidades, novedades y FAQ; manual de usuario, dos capítulos nuevos de Inventario/Listados, ciclo del mercadillo, correcciones de recibos, sitemap y README.
 - Las páginas separan el estado estable 2.7 de la candidata Android 2.16 y no presentan Inventario/Listados/recuperación/WhatsApp de la candidata como disponibles. Se corrigieron textos obsoletos de Gmail/Outlook/SMTP y opciones ya implementadas. Las comprobaciones estáticas de enlaces y balance de etiquetas HTML pasan.
-- La rama no está integrada en `main` ni desplegada. No se verificó el sitio público en este repaso. No se ejecutó validación visual del diseño.
+- PR #1 se integró en `main` con merge `ba7a9a92768d3189adace26d5e42a35db8477651`; la web aún no se ha desplegado ni se verificó visualmente en el dominio. El acceso a cPanel llegó a la pantalla de login; el usuario no conoce las credenciales y no se modificó ningún archivo del hosting.
 - El usuario confirma que no tiene capturas reales actuales por ahora. Las imágenes heredadas del repositorio no son capturas fiables de la candidata y no se usarán como tales. Faltan capturas auténticas de inicio, mercadillos, venta, arqueo/resultado, Inventario/Listados y recibos/configuración.
 - También siguen pendientes titular/datos para política legal, canal oficial de soporte, APK 1.0 firmado/enlace HTTPS y verificación del despliegue. La página de suscripción y la funcionalidad de compra/gestión no se implementaron; queda acordado que inicialmente se administrará en la web y después Google Play será un canal separado, con comunicación previa y sin traslado automático de suscripciones web.
 
@@ -318,3 +318,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.103 | 2026-12-07 | Candidata 2.16/versionCode 20 en GitHub: se corrige historial Free y se incluyen cuotas de inscripción en gastos/resultados de Listados. Diff check correcto; build bloqueado porque no se pudo descargar Gradle 9.5.0. Sin tests ni aceptación Android. T09/T13 siguen sin implementar por falta de backend/proveedor y datos comerciales. |
 | 1.104 | 2026-12-07 | Decisión nueva del usuario: el borrado completo de cuenta/datos se aplaza a versiones posteriores y deja de ser bloqueo de 1.0. T13/control de suscripción Premium queda como único bloque funcional P0; la candidata 2.16 sigue pendiente de compilación/aceptación y firma Release. |
 | 1.105 | 2026-12-07 | Estado actualizado a candidata Android 2.16/20 y web revisada en feature/web-1.0-content-review commit 34e25aec. Se añadieron manuales de Inventario/Listados, ciclo del mercadillo y estados de versión. Rama web no integrada ni desplegada; capturas reales, datos legales/soporte, APK firmado y verificación del sitio pendientes. Se registra página futura de gestión web de Premium y transición posterior a Google Play sin migración automática; el borrado de cuenta sigue aplazado. |
+| 1.106 | 2026-12-07 | La revisión web se integra en `main` mediante PR #1, merge `ba7a9a9`. El usuario solicita sustituir la web antigua. Se intenta acceder a cPanel pero el usuario no conoce las credenciales; no se borra ni modifica el alojamiento. Siguiente: recuperar acceso, confirmar raíz del subdominio, respaldar y desplegar `public/`. Capturas reales, datos legales/soporte, APK firmado y página de gestión Premium siguen pendientes. |

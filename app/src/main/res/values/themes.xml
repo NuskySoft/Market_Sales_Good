@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tema XML de Android que complementa el tema aplicado por Compose. -->
+<!-- Tema Android base con superficies crema y acentos de la paleta de marca. -->
 <resources>
-
-    <style name="Theme.MarketSales" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.MarketSales" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/market_primary</item>
+        <item name="android:windowBackground">@color/market_cream</item>
+        <item name="android:statusBarColor">@color/market_cream</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/market_cream</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
 </resources>

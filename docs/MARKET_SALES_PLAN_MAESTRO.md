@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.22**  
+**Versión del documento: 1.23**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -26,7 +26,7 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 
 **Decisión del repaso del 07/12/2026 — Listados Premium avanzados:** las gráficas, comparativas entre mercadillos, exportación PDF/CSV y rentabilidad por artículo se dejan para versiones posteriores. En la 1.0 deben aparecer dentro de Listados como opciones Premium desactivadas con el texto «Próximamente».
 
-**Decisión del repaso del 07/12/2026 — anuncios en Free:** el usuario confirma que los anuncios deben estar activos en Free desde la 1.0. Premium permanece sin anuncios. La confirmación no cambia por sí sola el tratamiento de Demo recogido previamente ni autoriza campañas publicitarias de pago. La configuración de consentimiento y Release debe quedar cerrada antes de activar anuncios.
+**Decisión del repaso del 07/12/2026 — anuncios en Free:** el usuario confirma que los anuncios deben estar activos en Free desde la 1.0. Premium permanece sin anuncios. La confirmación no cambia por sí sola el tratamiento de Demo recogido previamente ni autoriza campañas publicitarias de pago. El usuario aclara el 07/12 que la integración de anuncios de la aplicación está hecha y activa desde el verano de 2024; la revisión de la rama actual confirma UMP, banners, intersticiales, exclusión de Premium e IDs de prueba/Release. No volver a registrar AdMob/UMP como funcionalidad pendiente salvo incidencia o regresión concreta.
 
 **Decisión del repaso del 07/12/2026 — eliminar cuenta y datos:** el usuario confirma que esta función es imprescindible para la 1.0. No está implementada. La prioridad queda fijada; el flujo de confirmación, reautenticación y alcance de borrado requiere concretarse antes de codificar.
 
@@ -84,7 +84,7 @@ Oferta de lanzamiento aceptada en principio: Premium gratuito durante Navidad, s
 - Preparar propuesta de valor: registro de ventas, gastos, caja y catálogo de vendedores de mercadillos, también sin conexión.
 - Preparar perfiles/canales de negocio, calendario orgánico, capturas, demostraciones y publicaciones. Coordinar con Dot solo cuando exista acceso y autorización aplicable. No afirmar delegación o ejecución sin evidencia.
 - Definir público, mensajes, enlaces y medición de descargas, instalaciones, registros, uso, incidencias y conversiones cuando exista pago. No fabricar testimonios o cifras.
-- Verificar AdMob y consentimiento antes de mostrar anuncios reales; Premium no muestra publicidad. Si no está listo, mantener anuncios desactivados hasta validarlo; no introducir publicidad invasiva.
+- Anuncios dentro de la aplicación: AdMob/UMP implementados y activos desde verano de 2024 según confirma el usuario; la rama actual contiene consentimiento, banners/intersticiales y exclusión de Premium. No reabrir este bloque sin una regresión concreta. La publicidad comercial de pago sigue requiriendo autorización expresa.
 - Cualquier presupuesto de publicidad de pago requiere autorización expresa. Activar cobros solo tras acordar precio, proveedor, seguridad, obligaciones fiscales y condiciones. La gratuidad inicial no autoriza cobros futuros automáticos.
 
 ### G05. Google Play en paralelo
@@ -140,3 +140,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.20 | 2026-12-07 | El usuario confirma anuncios activos en Free desde 1.0 y Premium sin anuncios. Consentimiento/configuración Release pendiente; no se amplía esta decisión a Demo ni a campañas de pago. |
 | 1.21 | 2026-12-07 | En Listados, se aplazan las gráficas, comparativas, exportaciones PDF/CSV y rentabilidad por artículo; se mostrarán en 1.0 como opciones Premium con el rótulo «Próximamente». |
 | 1.22 | 2026-12-07 | Se actualiza el estado de la candidata GitHub a 2.15/versionCode 19/Room 23: Listados ya muestra las cuatro opciones Premium «Próximamente». Comprobaciones estáticas positivas; sin compilación Android, APK firmado ni aceptación. Siguen bloqueando el lanzamiento la suscripción (proveedor/precios/servidor), el borrado seguro y la firma/distribución Release. |
+| 1.23 | 2026-12-07 | El usuario aclara que los anuncios de la app están implementados y activos desde verano de 2024. Revisión de la rama actual confirma integración UMP/AdMob, banners e intersticiales, exclusión Premium e IDs Debug/Release. Se retiran anuncios/consentimiento de los pendientes de implementación y validación de 1.0; no reabrir sin incidencia concreta. No se recompiló candidata 2.15. |

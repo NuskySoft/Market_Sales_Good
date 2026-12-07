@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.15**  
+**Versión del documento: 1.16**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -21,6 +21,8 @@ Orden obligatorio aprobado por el usuario:
 4. En paralelo, crear la nueva cuenta de desarrollador y avanzar hacia Google Play, sin bloquear 1–3.
 
 Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persistencia, precisión de las cuentas o privacidad por una fecha; no dar por hecho algo no probado. No contratar servicios, gastar dinero, activar anuncios de pago, cambiar precios ni publicar en producción sin autorización correspondiente. Distinguir publicidad dentro de la app (AdMob) de promoción comercial externa. No prometer resultados comerciales.
+
+**Decisión del repaso del 07/12/2026 — punto 4:** Operaciones del comerciante es imprescindible para la 1.0 y está completado/probado en entorno real según confirmación del usuario. La validación no se extiende a costes, stock o inventario.
 
 **Decisión del repaso del 07/12/2026 — punto 3:** Mercadillos y catálogo son imprescindibles para la 1.0 y están completados/probados según confirmación del usuario, también en entorno real. El Estado de la app registra la validación general sin atribuir pruebas no comunicadas a cada subcaso.
 
@@ -119,3 +121,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.13 | 2026-12-07 | El usuario pide completar en una candidata única todas las modificaciones definidas de la app; se agrupan T06/T07 y recuperación de contraseña. Validación final integrada pendiente. Se mantienen bloqueos externos (borrado seguro de cuenta, fecha promocional, firma Release) y controles de producción. |
 | 1.14 | 2026-12-07 | En el repaso conjunto, el usuario confirma que Demo, Free y Premium con el reparto de la matriz forman parte del alcance 1.0. Se registra como decisión de producto, sin declarar validación técnica completa ni resolver el ciclo comercial de suscripción/precios. |
 | 1.15 | 2026-12-07 | El usuario confirma Mercadillos y catálogo como imprescindibles y completados/probados en entorno real. Se registra validación funcional general, sin inventar cobertura de subcasos concretos. |
+| 1.16 | 2026-12-07 | El usuario confirma Operaciones del comerciante como imprescindible y completado/probado en entorno real. No se extiende a los bloques diferenciados de costes, stock o inventario. |

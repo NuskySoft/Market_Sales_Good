@@ -1,3 +1,10 @@
+# 2.10 — 07-12-2026 — paleta de marca y splash
+
+- Sustituye la paleta rosa ciruela por tonos pastel de terracota, salvia, miel y crema tomados del icono actual.
+- Actualiza los temas claro y oscuro, los colores Android XML y los colores de las barras del sistema.
+- El splash Compose y el splash nativo Android 12+ usan el arte del icono de Market Sales y fondos coordinados con la paleta.
+- versionCode 14; Room permanece en 23. Compilación y revisión visual en Android pendientes.
+
 # 2.9 — 07-12-2026 — corrección visual de ajustes de recibos
 
 - Corrige la disposición del texto, el interruptor y la explicación de la preferencia posventa para evitar que el título se estreche letra por letra y se solape.

@@ -1,3 +1,9 @@
+# 2.8 — 07-12-2026 — compartir recibos por WhatsApp y preferencia posventa
+
+- Se permite abrir el intercambio del PDF por WhatsApp o WhatsApp Business aunque Market Sales no detecte conexión; el usuario elige el chat y confirma el envío desde WhatsApp.
+- En Ajustes, el interruptor explica que activado pregunta si se desea enviar el recibo al terminar cada venta y desactivado suprime esa pregunta.
+- versionCode 12; actualización de 2.7. Compilación y pruebas de dispositivo pendientes; no marcar como Release validada hasta completarlas.
+
 # 2.7 — 27-11-2026 — recibos PDF (candidata para pruebas)
 
 - 06-12-2026: se retira la opción y el transporte directo SMTP, conservando su implementación en Git. Solo Gmail OAuth y Outlook/Hotmail mediante Microsoft Graph; WhatsApp y PDF intactos. Room 23: migración aditiva 22→23 para vincular cada solicitud a su proveedor y remitente. Las solicitudes anteriores sin proveedor requieren revisión expresa; no se borran ni se cambian automáticamente de cuenta. Pruebas Android pendientes.

@@ -30,6 +30,7 @@ import es.nuskysoftware.marketsales.data.local.entity.MercadilloEntity
 import es.nuskysoftware.marketsales.ui.viewmodel.MercadilloViewModel
 import es.nuskysoftware.marketsales.ui.viewmodel.MercadilloViewModelFactory
 import es.nuskysoftware.marketsales.utils.ConfigurationManager
+import es.nuskysoftware.marketsales.utils.Money
 import es.nuskysoftware.marketsales.utils.StringResourceManager
 import es.nuskysoftware.marketsales.utils.safePopBackStack
 import java.text.NumberFormat
@@ -67,8 +68,9 @@ fun PantallaListados(navController: NavController? = null) {
     val bestItems by bestItemsFlow.collectAsState(initial = emptyList<ArticuloMasVendidoInforme>())
     val t: (String) -> String = { key -> StringResourceManager.getString(key, language) }
     val amount: (Double) -> String = { value -> formatAmount(value, currency, language) }
+    // La consulta del historial es común; solo Premium tiene el filtro de año y los totales agregados.
     val filteredMarkets = markets
-        .filter { showAllYears || (it.fechaEpochDay ?: Long.MIN_VALUE) >= startDay && (it.fechaEpochDay ?: Long.MIN_VALUE) < endDay }
+        .filter { !isPremium || showAllYears || ((it.fechaEpochDay ?: Long.MIN_VALUE) >= startDay && (it.fechaEpochDay ?: Long.MIN_VALUE) < endDay) }
         .sortedByDescending { it.fechaEpochDay ?: Long.MIN_VALUE }
 
     Scaffold(
@@ -204,14 +206,16 @@ private fun MarketListingCard(
     amount: (Double) -> String,
     includeTotals: Boolean
 ) {
+    // La cuota de participación es un gasto del mercadillo, aunque se almacene en su propia columna.
+    val gastosTotales = Money.sum(listOf(market.totalGastos, market.importeSuscripcion))
     Card {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(market.lugar.ifBlank { t("mercadillo_sin_lugar") }, fontWeight = FontWeight.SemiBold)
             Text(market.fecha, style = MaterialTheme.typography.bodyMedium)
             if (includeTotals) {
                 Text("${t("total_ventas")}: ${amount(market.totalVentas)}")
-                Text("${t("total_gastos")}: ${amount(market.totalGastos)}")
-                Text("${t("resultado_mercadillo")}: ${amount(market.totalVentas - market.totalGastos)}")
+                Text("${t("total_gastos")}: ${amount(gastosTotales)}")
+                Text("${t("resultado_mercadillo")}: ${amount(Money.round(market.totalVentas - gastosTotales))}")
             }
         }
     }

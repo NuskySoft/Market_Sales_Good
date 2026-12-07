@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.72**  
+**Versión del documento: 1.73**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -220,3 +220,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.70 | 2026-12-07 | Usuario confirma que una modificación de artículo en APK Release actualizada se refleja prácticamente en el acto en Firebase. Validación positiva de sincronización de edición con reglas anteriores. Pendiente comprobar permisos de reglas candidatas en simulador Release sin publicar, en particular lectura legítima y escritura con propietarios y generación legacy; publicación solo tras autorización expresa, sin borrar datos. SEC-01 permanece abierta. Sin cambios de código ni reglas. |
 | 1.71 | 2026-12-07 | Usuario confirma reglas antiguas permisivas Release y pega candidata firestore.rules sin publicar; captura muestra cambios pendientes. Simulación get autorizada según procedimiento de lectura de artículo propio, captura solo muestra resultado, no parámetros. Usuario solicita limitar pruebas manuales a las imprescindibles: rechazo de lectura anónima y control positivo de escritura legítima antes de publicación expresamente autorizada; después verificar app real. No repetir batería Debug. Pendientes de seguridad adicionales no se declaran superados. Sin cambios de reglas activas ni datos. |
 | 1.72 | 2026-12-07 | Simulador Release con reglas candidatas sin publicar: captura muestra rechazo de lectura, según procedimiento con autenticación desactivada. Resultado esperado. Pendiente control positivo de update de artículo propio con userId y generación compatibles, antes de publicación autorizada. No se modifican reglas activas, código ni datos. |
+| 1.73 | 2026-12-07 | Simulador Release: captura muestra autorización de escritura, según procedimiento update de artículo propio con userId y generación compatible. Completadas tres simulaciones mínimas acordadas (lectura propia, rechazo anónimo y escritura propia); capturas de resultados no muestran parámetros completos. Pendiente autorización expresa para publicar firestore.rules y comprobación real inmediata de acceso, Premium y sincronización. No se declaran cubiertas todas las pruebas de seguridad. Sin cambios de código, datos ni reglas activas. |

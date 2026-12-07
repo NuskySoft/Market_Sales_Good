@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.26**  
+**Versión del documento: 1.27**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -58,7 +58,7 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 | G03 | Web definitiva | Parcial | Contenido coherente con la versión real; descarga segura, actualización, capturas, textos legales y soporte |
 | G04 | Lanzamiento web y promoción | Pendiente | Autorización del usuario, APK/web publicados y comprobados, campaña activa y comunicación veraz |
 | G05 | Google Play (paralelo) | Bloqueado por nueva cuenta | Registro y verificación, pruebas requeridas, ficha y AAB firmados, aprobación, continuidad de datos |
-| G06 | Monetización posterior a promoción | Pendiente de decisión | Precios, obligaciones, mecanismo de pago y autorización Premium verificados antes de cobrar |
+| G06 | Control de suscripción Premium web | Pendiente de definición e implementación | Contratación y gestión autenticada desde la web; aprobar proveedor, precios, obligaciones y servidor antes de activar cobros; Google Play será un canal separado posterior |
 
 ### G01–G02. Desarrollo y estabilidad
 
@@ -68,19 +68,23 @@ La referencia de ejecución es MARKET_SALES_ESTADO_APP.md: contiene mínimos, es
 
 ### G03. Web definitiva
 
-Repositorio: NuskySoft/marketsales-web, rama main. URL prevista: https://marketsales.tokamadera.es. Base verificada: commit cadb6086a1cff5abf2598a28cd6753338ff16c3d, web 1.0; despliegue público no verificado en la auditoría.
+Repositorio: NuskySoft/marketsales-web. La rama de producción/documental de la web sigue siendo `main`; base revisada `cadb6086a1cff5abf2598a28cd6753338ff16c3d`. Revisión de contenido y manual en `feature/web-1.0-content-review`, commit `34e25aec8850ccfbad8271b923f9cbbfb0a0d7ed` (07/12/2026); aún no está integrada en `main` ni desplegada. URL prevista: https://marketsales.tokamadera.es. El despliegue público no se verificó en este repaso.
 
-| ID | Elemento | Estado inicial |
+| ID | Elemento | Estado actualizado |
 |---|---|---|
-| W01 | Portada, funciones, modalidades, FAQ, novedades y manual | Implementados en código; actualizar a la versión que salga |
-| W02 | Diseño definitivo, móvil, accesibilidad, capturas reales | Pendiente de aceptación |
-| W03 | Política de privacidad, aviso legal, condiciones de promoción y contratación cuando proceda | Pendiente; validar identidad del responsable y obligaciones aplicables |
-| W04 | Correo/canal oficial de soporte y solicitud de eliminación de cuenta | Pendiente |
-| W05 | APK Release servido por HTTPS, versión, integridad, instrucciones de instalación y actualización | Pendiente |
-| W06 | SEO técnico, metadatos, sitemap, robots, enlaces y rendimiento | Parcial; sitemap/robots existen; revisar publicación |
-| W07 | Verificación de despliegue, descarga, navegación y soporte | Pendiente |
+| W01 | Portada, funciones, modalidades, FAQ, novedades y manual | Base actualizada en rama de revisión para reflejar la Release estable 2.7 separada de la candidata 2.16; descripción de recibos, modalidades y funciones Premium revisada. |
+| W02 | Diseño definitivo, móvil, accesibilidad, capturas reales | Capturas reales de la app actual pendientes. El usuario confirma que no dispone de ellas ahora; los gráficos históricos del repositorio no son capturas fiables para publicar. No se han sustituido por imágenes inventadas. Falta revisión visual final con capturas actuales. |
+| W03 | Política de privacidad, aviso legal y condiciones de promoción/contratación | Pendiente de identidad del responsable y datos legales/condiciones confirmados; no publicar precios ni contratación sin aprobación. |
+| W04 | Correo/canal oficial de soporte y eliminación de cuenta | Canal oficial de soporte pendiente. El borrado completo de cuenta se ha aplazado por decisión del usuario y no es requisito de la 1.0. |
+| W05 | APK Release servido por HTTPS, versión, integridad, instrucciones de instalación y actualización | Pendiente de APK 1.0 firmado y verificado, SHA-256, URL y pasos de actualización. No inventar enlace de descarga. |
+| W06 | SEO técnico, metadatos, sitemap, robots, enlaces y rendimiento | Sitemap ampliado para las dos nuevas páginas del manual; resto requiere verificación en el sitio desplegado. |
+| W07 | Verificación de despliegue, descarga, navegación y soporte | Pendiente; la rama de revisión no está desplegada y no se verificó el alojamiento. |
 
-No afirmar que el sitio es un sistema fiscal de facturación ni que cumple VERI*FACTU sin validación específica. No publicar datos privados ni precios no aprobados. No activar rastreadores o formularios sin revisar privacidad. La contratación no es requisito para entregar el APK gratuito inicial.
+La auditoría y actualización del contenido alcanza 22 archivos: portada, funciones, modalidades, novedades, FAQ, manuales existentes, dos capítulos nuevos (Inventario y Listados), sitemap y README. Se documenta el ciclo de vida de un mercadillo según los estados y transiciones del código, así como qué está implementado en la candidata y qué sigue sin publicar. Se corrigieron referencias obsoletas de inventario, informes, SMTP, Outlook/Hotmail y envío de recibos. Las comprobaciones estáticas de esta edición no localizaron enlaces HTML internos rotos y los conteos de etiquetas principales quedaron balanceados; no se hizo validación visual en navegador ni prueba del despliegue.
+
+Control de suscripción y página de gestión: se implementarán en una fase posterior de la web, antes de habilitar cobros. La primera contratación y gestión de Premium se hará desde la web propia; la página deberá mostrar estado, periodo, renovación/cancelación y reactivación. Google Play se incorporará después como canal de suscripción separado. Una suscripción web no se convertirá automáticamente en una suscripción de Play; se avisará y dará instrucciones a los usuarios antes de cualquier transición. No habilitar contratación ni cargos en esta revisión.
+
+No afirmar que el sitio es un sistema fiscal de facturación ni que cumple VERI*FACTU sin validación específica. No publicar datos privados ni precios no aprobados. No activar rastreadores o formularios sin revisar privacidad. La contratación no es requisito para entregar un APK gratuito inicial.
 
 ### G04. Comercialización y publicidad
 
@@ -98,8 +102,12 @@ La cuenta anterior fue cerrada por inactividad el 8 de noviembre de 2026; el usu
 
 ### G06. Control de suscripción Premium y contratación
 
-El control de suscripción Premium forma parte de 1.0. Modelo acordado: mensual renovable, anual con descuento, prueba única de 15 días por cuenta registrada, cancelación que conserva Premium hasta fin de vigencia, sin permanencia y restauración al reactivar. El código todavía no implementa ese ciclo ni la provisión administrativa; usa `esPremium` como derecho remoto. Precios no acordados (10/100 EUR era ejemplo), proveedor de pago y condiciones comerciales pendientes. Resolverlos antes de cobrar; no aplazar por ello la definición ni implementación del control de Premium en 1.0.
+El control de suscripción Premium forma parte de 1.0. Modelo acordado: mensual renovable, anual con descuento, prueba única de 15 días por cuenta registrada, cancelación que conserva Premium hasta fin de vigencia, sin permanencia y restauración al reactivar. La contratación y gestión inicial se realizará desde la web propia. Antes de cobrar, la web tendrá una página autenticada donde el usuario vea el estado y periodo, gestione renovación/cancelación y pueda reactivar.
 
+Google Play se integrará en una fase posterior como canal separado. Una suscripción iniciada en la web no se transfiere automáticamente a Google Play; antes de cualquier transición se comunicará a los usuarios el fin de su suscripción web, la vigencia restante y el proceso para contratar en Play. No hacer cargos durante la transición ni dejar periodos de uso sin cubrir por error.
+
+El código Android actual todavía no implementa el ciclo comercial ni provisión administrativa; usa `esPremium` como derecho remoto. Precios no acordados (10/100 EUR era ejemplo), proveedor de pago, servidor y condiciones comerciales siguen pendientes. Resolver y aprobar estos datos antes de habilitar compras; no aplazar la implementación del control de Premium en 1.0.
+ 
 ## 3. Calendario objetivo (no garantía)
 
 | Fecha orientativa | Hito |
@@ -149,3 +157,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.24 | 2026-12-07 | Auditoría estática del commit 57c207a: T07 requiere corregir el historial Free y el cálculo de resultado con cuotas de inscripción. T09 (borrado de cuenta) y T13 (suscripción Premium) siguen ausentes y bloquean 1.0; WhatsApp aún requiere validar Release, mientras AdMob/UMP están implementados. Sin cambios de código ni pruebas. Siguiente: arreglar T07 y continuar con los bloqueos P0. |
 | 1.25 | 2026-12-07 | Se publica en la rama de desarrollo la candidata 2.16/versionCode 20 con las dos correcciones estáticas de T07/Listados. `git diff --check` pasa; la compilación no se pudo ejecutar porque el entorno no puede descargar Gradle 9.5.0. No APK, pruebas Android ni aceptación. T09/T13 siguen P0 sin implementación por dependencias de backend/proveedor y datos comerciales pendientes. |
 | 1.26 | 2026-12-07 | El usuario aplaza el borrado completo de cuenta y datos a versiones posteriores; deja de bloquear la 1.0. T13/control de suscripción Premium pasa a ser el único bloque funcional pendiente. La candidata 2.16 requiere aún compilación, aceptación y entrega firmada. |
+| 1.27 | 2026-12-07 | Revisión de la web en rama feature/web-1.0-content-review, commit 34e25aec: se corrigen estados obsoletos, se amplía el manual con Inventario/Listados y ciclo del mercadillo y se aclara la transición web→Google Play. No integrada ni desplegada. Capturas actuales, datos legales/soporte, APK firmado y página funcional de suscripción siguen pendientes; borrado de cuenta queda fuera de 1.0. |

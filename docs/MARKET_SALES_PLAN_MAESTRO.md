@@ -1,12 +1,14 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.11**  
+**Versión del documento: 1.12**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
 **Fuente canónica de ambos: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
 
 ## 1. Misión y decisiones vigentes
+
+**Metodología aprobada el 07/12:** continuar desarrollo por bloques completos en un chat Work, utilizando Codex cuando esté efectivamente disponible y configurado para trabajar sobre el repositorio. Priorizar terminar funcionalidades mínimas pendientes antes de regresión general. Secuencia inicial: T06 Inventario, T07 Listados y Estadísticas (separables), T09 recuperación de contraseña y eliminación de cuenta, T08 cierre de recibos, T10 publicidad/consentimiento y pulido imprescindible, T03 promoción aplazada a momento oportuno, T11 distribución/actualización; T05/T12 regresión general y aceptación de candidata después de cerrar funcionalidades, sin aplazar pruebas específicas de cada bloque ni controles críticos de seguridad. Web definitiva y lanzamiento después, Play en paralelo. Antes de cada bloque, leer ambos maestros y código real, comprobar rama/estado local y dependencias, acordar alcance y criterios cuando haya decisiones de producto pendientes; ejecutar cambios coherentes, compilar y probar si entorno disponible, informar limitaciones, no marcar como validado sin evidencia. Usuario valida bloque antes de avanzar. Sin ampliar alcance ni publicar Release o tocar datos reales sin autorización. Mantener documentos maestros actualizados y verificados.
 
 Publicar una primera versión estable y segura de Market Sales antes de Navidad de 2026, aprovechando los mercadillos navideños. Objetivo de planificación: 16 de diciembre, propuesto, no comprometido. No esperar a Google Play: primera distribución directa desde la web propia mediante APK Release firmado y HTTPS. Google Play avanza en paralelo. Se sustituye el planteamiento anterior de lanzamiento exclusivamente mediante Play; no se cambian las reglas de negocio ya aprobadas.
 
@@ -107,3 +109,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.9 | 2026-12-06 | Usuario reafirma como requisito P0 universal Room primero, subida automática con conexión y reintento transparente al reconectar. Auditoría y pruebas de todas las rutas de escritura obligatorias antes del lanzamiento. |
 | 1.10 | 2026-12-07 | Transición de reglas Release realizada según confirmación funcional del usuario; pruebas mínimas positivas, pendiente evidencia independiente del despliegue y verificaciones automatizadas restantes. T04 validada funcionalmente. Avanzar a definición T03 sin ampliar alcance. |
 | 1.11 | 2026-12-07 | Usuario aplaza temporalmente la promoción de Navidad; se prioriza T05, sin repetir pruebas funcionales ya superadas. T03 sigue pendiente antes de anunciar promoción. |
+| 1.12 | 2026-12-07 | Se adopta desarrollo por bloques completos con Work/Codex, funcionalidades pendientes primero y regresión general después, conservando pruebas de cada bloque y controles P0. T03 sigue aplazada temporalmente. |

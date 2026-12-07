@@ -1,3 +1,9 @@
+# 2.12 — 07-12-2026 — acceso al Inventario
+
+- Añade «Inventario» al menú lateral, junto a «Artículos», con su icono localizado.
+- Demo muestra el aviso de acceso para usuarios registrados; las cuentas Free siguen protegidas por la ruta Premium y Premium abre la pantalla.
+- versionCode 16; Room permanece en 23. Compilación y prueba de navegación pendientes.
+
 # 2.11 — 07-12-2026 — inventario mínimo Premium
 
 - Sustituye la pantalla vacía de Inventario por un listado de artículos con control de existencias y búsqueda por nombre.

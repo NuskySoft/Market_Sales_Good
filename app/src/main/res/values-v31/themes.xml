@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash nativo de Android 12+ con el fondo del icono y su ilustración oficial. -->
+<resources>
+    <style name="Theme.MarketSales" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/market_primary</item>
+        <item name="android:windowBackground">@color/market_cream</item>
+        <item name="android:statusBarColor">@color/market_cream</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/market_cream</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">@color/market_cream</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/market_sales_art</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/market_cream</item>
+    </style>
+</resources>

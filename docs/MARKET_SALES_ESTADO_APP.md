@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.76**  
+**Versión del documento: 1.77**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -15,7 +15,18 @@
 - 16 comprobaciones SQLite ejecutadas durante 2.7 y pruebas Kotlin aisladas de fecha comunicadas como superadas; pruebas instrumentadas añadidas, ejecución integral no acreditada. El 06/12 se ejecutaron 29 comprobaciones SQLite de sentencias copiadas de migración/DAO y 13 comprobaciones JVM aisladas de la política Kotlin copiada; todas correctas. No equivalen a compilación Android/KSP ni pruebas instrumentadas. No se ha compilado Release en este entorno. El usuario ha ejecutado Debug en emulador. No exigir copia manual al cliente para actualizar; migración conservadora obligatoria.
 - Fuentes técnicas: AGENTS.md, CHANGELOG.md, docs/MATRIZ_FREE_PREMIUM.md, docs/IMPLEMENTACION_2_4.md, docs/IMPLEMENTACION_2_6.md, docs/IMPLEMENTACION_2_7.md, docs/RECIBOS_2_6.md y revisión del 05/12. Las tablas de documentos históricos describen su versión de origen.
 
-**Estado global: candidata de desarrollo, no autorizada para producción.** El alcance mínimo siguiente es una propuesta de cierre de lanzamiento basada en decisiones previas; los recortes de prestaciones acordadas se confirmarán con el usuario antes de ocultarlas o anunciarlas.
+**Estado global actualizado el 07/12/2026:** el usuario confirma que dispone de una versión Release estable funcionando en su móvil. No se debe describir su instalación como una candidata sin validar. La auditoría de código se refiere al checkout de desarrollo y no demuestra por sí sola qué commit está incluido en ese APK. El alcance mínimo de la versión 1.0 debe partir de esa Release operativa y centrarse en brechas concretas, sin repetir validaciones funcionales ya superadas.
+
+
+### Corrección del inventario de lanzamiento (usuario, 07/12/2026)
+
+- El usuario confirma que cuenta y acceso, y las opciones 3, 4, 6, 7 y 8 del primer listado, están probadas; las opciones 3 y 4 fueron probadas en entorno real. No volver a etiquetarlas como pendientes de validación funcional ni pedir que se repitan esas pruebas.
+- La opción 7 requiere una búsqueda exhaustiva del código para comprobar que todas las rutas cumplen la condición acordada. Esto es una auditoría estática pendiente; no equivale a repetir pruebas que ya funcionan en el móvil.
+- La opción 8 funciona en lo ya implementado. En la Release instalada siguen pendientes el envío/compartición del recibo por WhatsApp y una preferencia en Ajustes para decidir si se pregunta al terminar una venta si se desea enviar el recibo.
+- Diferencia de versiones: el checkout inspeccionado es `feature/v2.7-recibos-pdf`, HEAD `f3635ff31a4bad99250db5c7b5a32d21281bfe30`. Ese código ya contiene una preferencia de preguntar por el recibo y una acción que comparte el PDF con WhatsApp; no se ha comprobado que esas funciones estén en el APK Release del usuario ni se ha probado su comportamiento allí. No duplicar la implementación antes de comparar la candidata con la Release.
+- La pantalla `PantallaInventario` está sin desarrollar en ese checkout. La ruta `PantallaListados` también contiene un placeholder, pero no se debe concluir por ello que los resúmenes/listados que el usuario ya usa en la Release estén pendientes; verificar qué pantalla y alcance cubren antes de proponer trabajo.
+- Auditoría estática de sincronización en curso: `MercadilloRepository.asignarSaldoInicialAutomatico()` solicita sincronizar el mercado destino y luego llama a `marcarSaldoAsignado()` sobre el mercado origen, que vuelve a dejarlo pendiente. En ese flujo no se observa una nueva solicitud de sincronización tras la segunda escritura. Revisar y corregir esa ruta y continuar el barrido de todos los escritores antes de cerrar T02. Es un hallazgo de código, no un fallo reproducido en Release.
+- El usuario confirma que la Release instalada está estable; no se ha realizado en esta sesión build, prueba Android ni publicación. Mantener por separado lo validado en el dispositivo y lo que existe en el checkout.
 
 ## 2. Reglas de negocio que no deben reabrirse
 
@@ -228,3 +239,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.74 | 2026-12-07 | Usuario confirma funcionamiento aparentemente correcto tras paso de publicación de reglas Release. Transición operativa positiva según usuario; evidencia independiente de reglas activas y comprobaciones individuales no aportada. Avanzar a T03 (definición de promoción Premium); mantener verificaciones automatizadas pendientes. Sin cambios de código ni intervención directa en Firebase. |
 | 1.75 | 2026-12-07 | Usuario aplaza temporalmente T03 y solicita avanzar. Se prioriza T05 regresión selectiva, comenzando por modalidades Demo y Free, reutilizando pruebas anteriores. Sin cambios de código ni Firebase. |
 | 1.76 | 2026-12-07 | Nueva metodología solicitada por usuario: Work/Codex por bloques completos; comenzar T06 Inventario, después listados/estadísticas y restantes mínimos. Diferir regresión general T05 hasta cierre funcional, conservar pruebas específicas. Sin cambios de código ni Firebase. |
+| 1.77 | 2026-12-07 | Usuario confirma Release estable en móvil y corrige el listado: cuenta/acceso y opciones 3, 4, 6, 7 y 8 ya probadas; opción 7 pasa a auditoría estática exhaustiva, sin repetir pruebas funcionales. El checkout f3635ff incluye código para preferencia de recibo y compartir por WhatsApp, no verificado en Release. Inventario sigue placeholder; no confundir ruta Listados placeholder con resúmenes ya validados. Hallazgo estático: asignación automática de saldo puede dejar pendiente el mercado origen sin nuevo impulso de sincronización. Continúa T02; sin build, test Android ni publicación. |

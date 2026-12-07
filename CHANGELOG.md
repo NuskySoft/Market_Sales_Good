@@ -1,3 +1,9 @@
+# 2.9 — 07-12-2026 — corrección visual de ajustes de recibos
+
+- Corrige la disposición del texto, el interruptor y la explicación de la preferencia posventa para evitar que el título se estreche letra por letra y se solape.
+- versionCode 13; actualización de 2.8. No cambia Room ni las reglas de negocio.
+- Compilación y comprobación visual en Android pendientes.
+
 # 2.8 — 07-12-2026 — compartir recibos por WhatsApp y preferencia posventa
 
 - Se permite abrir el intercambio del PDF por WhatsApp o WhatsApp Business aunque Market Sales no detecte conexión; el usuario elige el chat y confirma el envío desde WhatsApp.

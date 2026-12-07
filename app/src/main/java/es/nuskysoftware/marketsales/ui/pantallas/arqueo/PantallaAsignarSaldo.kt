@@ -52,7 +52,9 @@ fun PantallaAsignarSaldo(
     )
     val ui by vm.ui
 
-    val esPremium = remember { ConfigurationManager.isPremium() }
+    // El permiso se observa en vivo para reflejar cambios de plan mientras esta pantalla está abierta.
+    val esPremium by ConfigurationManager.esPremium.collectAsState()
+    val premiumReady by ConfigurationManager.esPremiumReady.collectAsState()
 
     Scaffold(
         topBar = {
@@ -74,6 +76,19 @@ fun PantallaAsignarSaldo(
             )
         }
     ) { pad ->
+
+        if (!premiumReady) {
+            Column(
+                Modifier.padding(pad).fillMaxSize().padding(16.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                CircularProgressIndicator()
+                Spacer(Modifier.height(12.dp))
+                Text(StringResourceManager.getString("account_loading", currentLanguage))
+            }
+            return@Scaffold
+        }
 
         if (!esPremium) {
             Column(

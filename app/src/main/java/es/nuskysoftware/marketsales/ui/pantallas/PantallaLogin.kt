@@ -98,6 +98,8 @@ fun PantallaLogin(
     var isLoginMode by remember { mutableStateOf(!initialRegister) } // true = Login, false = Registro
     var showError by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf("") }
+    var resetMessage by remember { mutableStateOf("") }
+    var sendingResetEmail by remember { mutableStateOf(false) }
 
     // Validaciones
     val isEmailValid = remember(email) { email.contains("@") && email.contains(".") }
@@ -281,6 +283,7 @@ fun PantallaLogin(
                         onValueChange = {
                             email = it
                             showError = false
+                            resetMessage = ""
                         },
                         label = { Text(StringResourceManager.getString("email", currentLanguage)) },
                         placeholder = { Text(StringResourceManager.getString("email_placeholder", currentLanguage)) },
@@ -337,6 +340,30 @@ fun PantallaLogin(
                         },
                         singleLine = true
                     )
+
+                    // El correo solo se puede solicitar desde acceso y con una dirección válida.
+                    if (isLoginMode) {
+                        TextButton(
+                            onClick = {
+                                sendingResetEmail = true
+                                resetMessage = ""
+                                authViewModel.enviarCorreoRestablecimiento(email.trim()) { result ->
+                                    sendingResetEmail = false
+                                    resetMessage = StringResourceManager.getString(
+                                        if (result.isSuccess) "password_reset_generic_success" else "password_reset_generic_error",
+                                        currentLanguage
+                                    )
+                                }
+                            },
+                            enabled = isEmailValid && !sendingResetEmail
+                        ) {
+                            Text(if (sendingResetEmail) StringResourceManager.getString("loading", currentLanguage)
+                                else StringResourceManager.getString("password_forgot", currentLanguage))
+                        }
+                        if (resetMessage.isNotEmpty()) {
+                            Text(resetMessage, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
 
                     // Error genérico
                     if (showError && errorMessage.isNotEmpty()) {
@@ -481,6 +508,7 @@ fun PantallaLogin(
                     isLoginMode = !isLoginMode
                     showError = false
                     errorMessage = ""
+                    resetMessage = ""
                 }
             ) {
                 Text(

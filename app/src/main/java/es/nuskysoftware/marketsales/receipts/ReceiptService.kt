@@ -4,8 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.ClipData
 import android.net.Uri
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import es.nuskysoftware.marketsales.data.local.database.AppDatabase
 import es.nuskysoftware.marketsales.data.local.entity.ReceiptMailEntity
 import es.nuskysoftware.marketsales.utils.ConfigurationManager
@@ -25,10 +23,6 @@ class ReceiptService(private val context: Context) {
     fun settings(owner:String)=ReceiptSettings(context,owner)
     fun allowed(owner:String)=ConfigurationManager.getCurrentUserId()==owner &&
         ConfigurationManager.esPremiumReady.value && ConfigurationManager.getIsPremium() && !DemoAccess.isDemo()
-    fun online():Boolean {
-        val cm=context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        return cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)==true
-    }
 
     /** Recupera un original local o la copia externa; jamás fabrica un PDF a partir de ventas históricas. */
     suspend fun original(owner:String,id:String):File=withContext(Dispatchers.IO) {

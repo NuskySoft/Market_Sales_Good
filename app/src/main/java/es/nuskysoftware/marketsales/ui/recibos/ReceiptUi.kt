@@ -44,7 +44,7 @@ import kotlinx.coroutines.withContext
 @Composable private fun language():Boolean = ConfigurationManager.idioma.collectAsState().value=="en"
 private fun t(en:Boolean,es:String,english:String)=if(en)english else es
 
-/** Preferencias por dispositivo, sin enviar documentos ni permisos SAF a Firebase. */
+/** Configura las opciones locales de recibos Premium, incluida la pregunta tras confirmar cada venta. */
 @Composable fun ReceiptPreferences() {
     val context=LocalContext.current; val en=language()
     val owner by ConfigurationManager.usuarioLogueado.collectAsState()

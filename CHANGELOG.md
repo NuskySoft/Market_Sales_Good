@@ -1,3 +1,9 @@
+# 2.16 — 07-12-2026 — correcciones de Listados
+
+- Free puede consultar desde «Listados» los mercadillos de cualquier año; el filtro «Este año/Todos los años» continúa disponible para Premium.
+- Los gastos y resultados de las tarjetas individuales y del resumen Premium incluyen la cuota de inscripción del mercadillo, con redondeo monetario a dos decimales.
+- versionCode 20; Room permanece en 23. Pendiente compilación y aceptación Android.
+
 # 2.15 — 07-12-2026 — opciones futuras en Listados
 
 - Añade en «Listados» las opciones Premium Gráficas, Comparativas entre mercadillos, Exportar PDF/CSV y Rentabilidad por artículo, visibles como «Próximamente» y sin acción.

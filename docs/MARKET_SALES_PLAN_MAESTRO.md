@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.24**  
+**Versión del documento: 1.25**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -8,9 +8,11 @@
 
 ## 1. Misión y decisiones vigentes
 
-**Estado de candidata 07/12:** la rama `feature/v2.7-recibos-pdf` en GitHub contiene la candidata 2.15, versionCode 19 y Room 23 (último commit `57c207a901d92aedb20b3ee3f1d699054163bc3a`). En «Listados» ya aparecen las cuatro opciones Premium futuras con el rótulo «Próximamente». Se ejecutaron comprobaciones estáticas de traducciones, consultas Room, migraciones y movimientos de stock; la compilación Android no pudo ejecutarse en este entorno. La candidata no está validada ni publicada.
+**Estado de candidata 07/12:** la rama `feature/v2.7-recibos-pdf` contiene la candidata 2.16, versionCode 20 y Room 23; último commit `206cf2bb1db4bf41663fad2f0432770f68dae8d4`. Listados ahora conserva el historial en Free y descuenta las cuotas de inscripción en gastos/resultados. `git diff --check` pasa. La compilación no pudo iniciarse porque el entorno no tiene red para descargar Gradle 9.5.0. No hay APK firmado ni aceptación Android; T09 y T13 continúan bloqueando la 1.0.
 
-**Auditoría estática exhaustiva de la candidata 2.15 (07/12/2026):** revisado el commit `57c207a901d92aedb20b3ee3f1d699054163bc3a` (522 archivos versionados; 172 Kotlin/28.168 líneas). Se detectan dos correcciones necesarias en T07/Listados: el historial de años anteriores está restringido a Premium aunque la matriz lo declara común, y el resultado resta gastos sin incluir la cuota de inscripción del mercadillo. La suscripción Premium y la eliminación de cuenta continúan ausentes y son P0 de 1.0; no se pueden cerrar como funciones «hechas». WhatsApp/preferencia de recibo y UMP/AdMob sí aparecen implementados en el código; WhatsApp no está validado en la Release del usuario y los anuncios no se reabren como pendiente. No se modificó el código ni se hicieron pruebas/build. Próximo trabajo de código: corregir ambos hallazgos T07; luego validar esa candidata y continuar con T09/T13 según alcance y decisiones pendientes.
+
+**Auditoría estática exhaustiva de la candidata 2.15 (07/12/2026):** revisado el commit `57c207a901d92aedb20b3ee3f1d699054163bc3a` (522 archivos versionados; 172 Kotlin/28.168 líneas). Se detectaron dos correcciones necesarias en T07/Listados: el historial de años anteriores estaba restringido a Premium aunque la matriz lo declara común, y el resultado restaba gastos sin incluir la cuota de inscripción del mercadillo. Ambas correcciones se incorporan a la candidata 2.16. La suscripción Premium y la eliminación de cuenta continúan ausentes y son P0 de 1.0. WhatsApp/preferencia de recibo y UMP/AdMob aparecen implementados; WhatsApp aún no está validado en la Release del usuario.
+
 
 **Ajuste de ejecución solicitado el 07/12:** el usuario pide implementar en una sola candidata todas las modificaciones de app que estén suficientemente definidas, dejando para después únicamente las que dependan de datos, decisiones o recursos ausentes. Se agrupan T06, T07 y la recuperación de contraseña en la candidata 2.13 y se cierra con validación integrada; no se afirma que esté probada o publicada. La eliminación segura de cuenta, fecha/promoción, firma Release y otros bloqueos externos permanecen aplazados. Esta instrucción modifica la pausa entre bloques, no reduce controles P0 ni autoriza publicar Release o tocar datos reales.
 
@@ -144,3 +146,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.22 | 2026-12-07 | Se actualiza el estado de la candidata GitHub a 2.15/versionCode 19/Room 23: Listados ya muestra las cuatro opciones Premium «Próximamente». Comprobaciones estáticas positivas; sin compilación Android, APK firmado ni aceptación. Siguen bloqueando el lanzamiento la suscripción (proveedor/precios/servidor), el borrado seguro y la firma/distribución Release. |
 | 1.23 | 2026-12-07 | El usuario aclara que los anuncios de la app están implementados y activos desde verano de 2024. Revisión de la rama actual confirma integración UMP/AdMob, banners e intersticiales, exclusión Premium e IDs Debug/Release. Se retiran anuncios/consentimiento de los pendientes de implementación y validación de 1.0; no reabrir sin incidencia concreta. No se recompiló candidata 2.15. |
 | 1.24 | 2026-12-07 | Auditoría estática del commit 57c207a: T07 requiere corregir el historial Free y el cálculo de resultado con cuotas de inscripción. T09 (borrado de cuenta) y T13 (suscripción Premium) siguen ausentes y bloquean 1.0; WhatsApp aún requiere validar Release, mientras AdMob/UMP están implementados. Sin cambios de código ni pruebas. Siguiente: arreglar T07 y continuar con los bloqueos P0. |
+| 1.25 | 2026-12-07 | Se publica en la rama de desarrollo la candidata 2.16/versionCode 20 con las dos correcciones estáticas de T07/Listados. `git diff --check` pasa; la compilación no se pudo ejecutar porque el entorno no puede descargar Gradle 9.5.0. No APK, pruebas Android ni aceptación. T09/T13 siguen P0 sin implementación por dependencias de backend/proveedor y datos comerciales pendientes. |

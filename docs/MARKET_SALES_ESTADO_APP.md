@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.65**  
+**Versión del documento: 1.66**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -213,3 +213,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.63 | 2026-12-07 | T04 fase 2: Logcat confirma dos conciliaciones iniciales y descartes de duplicados, sin nuevos ciclos por minuto ni errores en registro aportado. Prueba en reposo positiva; pendiente regresión online/offline y medición real. Sin cambios de código ni Release. |
 | 1.64 | 2026-12-07 | Usuario confirma regresión online/offline y reconexión automática tras optimización T04. Fase validada en escenarios probados; ahorro económico real no medido. Siguiente: preparar transición de seguridad compatible con Release y restantes bloqueos P0 antes de T03. Sin cambios de código ni Release. |
 | 1.65 | 2026-12-07 | SEC-01 transición Release: captura de datos reales muestra LineasGastos, articulos, categorias, configuraciones, lineas_venta, mercadillos, recibos y usuarios. Documento de gasto observado contiene idUsuario y carece de _generation visible; reglas candidatas admiten legacy por defecto. configuraciones no está autorizada por reglas candidatas ni pertenece al inventario del motor actual; comprobar dependencia de versión Release instalada antes de desplegar. Pendiente comprobar muestra de usuarios (uid, esPremium), propiedad en demás colecciones y versión instalada. Sin modificaciones de datos, código ni reglas. |
+| 1.66 | 2026-12-07 | Inspección visual del perfil habitual Release: uid coincide con ID del documento, esPremium=true booleano, activo=true y sincronizadoFirebase=true. Compatible con requisitos de identidad y conservación del plan de reglas candidatas en muestra observada. Pendiente verificar dependencia histórica de configuraciones, campos de propiedad restantes y versión instalada antes de transición. Sin cambios de código, datos ni reglas. |

@@ -135,6 +135,28 @@ fun PantallaListados(navController: NavController? = null) {
                     }
                 }
             }
+            // Hace visible desde 1.0 qué informes Premium se ofrecerán en versiones posteriores.
+            item {
+                Text(
+                    t("informes_premium_proximamente"),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            listOf(
+                "informes_graficas" to "informes_graficas_descripcion",
+                "informes_comparativas" to "informes_comparativas_descripcion",
+                "informes_exportar" to "informes_exportar_descripcion",
+                "informes_rentabilidad" to "informes_rentabilidad_descripcion"
+            ).forEach { (titleKey, descriptionKey) ->
+                item(key = titleKey) {
+                    PremiumReportComingSoon(
+                        title = t(titleKey),
+                        description = t(descriptionKey),
+                        badge = t("premium_proximamente")
+                    )
+                }
+            }
             item {
                 Text(t("informe_listado_mercadillos"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             }
@@ -145,6 +167,31 @@ fun PantallaListados(navController: NavController? = null) {
                     MarketListingCard(market = market, t = t, amount = amount, includeTotals = isPremium)
                 }
             }
+        }
+    }
+}
+
+@Composable
+// Presenta una función Premium futura como informativa y no interactiva.
+private fun PremiumReportComingSoon(title: String, description: String, badge: String) {
+    Card {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(title, modifier = Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
+                Text(
+                    badge,
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            Text(description, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

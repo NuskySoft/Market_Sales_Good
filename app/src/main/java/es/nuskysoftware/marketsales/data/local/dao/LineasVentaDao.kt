@@ -138,7 +138,7 @@ interface LineasVentaDao {
     """)
     fun observarTotalesPorMetodo(uid: String, desde: Long, hasta: Long): Flow<List<MetodoPagoInforme>>
 
-    /** Resume mercadillos, ventas confirmadas y gastos del intervalo por fecha del mercadillo. */
+    /** Resume ventas y gastos del intervalo; los gastos incluyen la cuota de inscripción del mercadillo. */
     @Query("""
         SELECT COUNT(*) AS mercadillos,
                COALESCE(SUM((
@@ -160,7 +160,7 @@ interface LineasVentaDao {
                    WHERE g.idMercadillo = m.idMercadillo
                      AND g.idUsuario = m.userId
                      AND g.activo = 1
-               )), 0.0) AS gastos
+               ) + CAST(ROUND(m.importeSuscripcion * 100, 0) AS INTEGER) / 100.0), 0.0) AS gastos
         FROM mercadillos AS m
         WHERE m.userId = :uid
           AND m.activo = 1
@@ -202,7 +202,7 @@ interface LineasVentaDao {
 /** Importe neto recibido por una forma de pago en el intervalo seleccionado. */
 data class MetodoPagoInforme(val metodoPago: String, val total: Double)
 
-/** Totales agregados por periodo; el resultado es ventas menos gastos, no beneficio neto. */
+/** Totales agregados por periodo; gastos incluye líneas y cuotas de inscripción, no es beneficio neto. */
 data class TotalesInforme(val mercadillos: Int, val ventas: Double, val gastos: Double)
 
 /** Unidades netas vendidas de un artículo; los abonos reducen el total. */

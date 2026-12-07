@@ -156,8 +156,10 @@ class MainActivity : ComponentActivity() {
                     es.nuskysoftware.marketsales.data.repository.CatalogDefaults.ensure(AppDatabase.getDatabase(applicationContext), owner)
                     if (owner == AppModePolicy.DEMO_USER_ID) return@collectLatest
                     runCatching { es.nuskysoftware.marketsales.work.ReceiptWorker.request(applicationContext) }
+                    // Refrescar al entrar en primer plano o cambiar de cuenta, no cada minuto.
+                    es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(applicationContext)
+                    // El reloj de autoestados sigue siendo local; solo solicita subida si modifica datos.
                     while (isActive) {
-                        es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(applicationContext)
                         try {
                             if (processor.apply(owner) > 0) AutoEstadoScheduler.requestUpload(applicationContext)
                         } catch (cancelled: CancellationException) {

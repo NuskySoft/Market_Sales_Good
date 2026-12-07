@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.90**  
+**Versión del documento: 1.91**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -59,8 +59,8 @@ Leyenda: **I** = implementado en código, requiere aceptación final; **V** = va
 | A01 | Registro/login correo y Google, sesión/perfil | V (confirmado por usuario) | Imprescindible para 1.0; cuenta y acceso ya probados en la Release estable del usuario. No repetir pruebas sin regresión concreta. |
 | A02 | Recuperación de contraseña | N/P | P0: verificar/implementar recuperación de acceso y mensajes de error |
 | A03 | Demo, Free, Premium y límites | Alcance 1.0 confirmado por el usuario; validación técnica parcial en 2.6 | P0: incluir las tres modalidades con el reparto vigente de la sección 2. La aceptación del alcance no equivale a validación integral del código. |
-| A04 | Calendario, altas, edición y estados | I | P0: hoy/futuro, cancelación, cambio día, múltiples mercados Premium, cierre |
-| A05 | Categorías y catálogo | I | P0: alta/edición/baja, favoritos, categoría protegida |
+| A04 | Calendario, altas, edición y estados | V (confirmado por usuario; funcionalidad general) | Incluido en 1.0. El usuario confirma Mercadillos y catálogo probados, también en entorno real; no se atribuye prueba individual a cada subcaso de aceptación. |
+| A05 | Categorías y catálogo | V (confirmado por usuario; funcionalidad general) | Incluido en 1.0. El usuario confirma Mercadillos y catálogo probados, también en entorno real; no se atribuye prueba individual a cada subcaso de aceptación. |
 | A06 | Ventas manuales y por catálogo, carrito y cobros | I | P0: efectivo/Bizum/tarjeta como registro, importes correctos, no doble ticket |
 | A07 | Gastos, abonos, arqueos, resultado y saldos | I | P0: operaciones coherentes, efectivo real/esperado, transferencia Premium |
 | A08 | Costes, stock y descuentos | I | P0: descuento/devolución correctos e idempotentes, cambios offline y conciliación |
@@ -272,3 +272,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.88 | 2026-12-07 | Se audita la diferencia entre autorización Premium y suscripción. `esPremium` remoto es la autoridad y el cliente no puede cambiarlo en Release; no existe ciclo de compra/cancelación/renovación/caducidad ni provisión administrativa integrada. Los gates de funciones Premium están localizados, con regresión aún pendiente. Se corrige en 2.14/versionCode 18 la lectura congelada del permiso Premium en PantallaAsignarSaldo. No compilado ni probado. T02/T03/T13 siguen abiertos. |
 | 1.89 | 2026-12-07 | Durante el repaso conjunto, el usuario confirma que Cuenta y acceso es imprescindible para la 1.0 y que ya está completado y probado en su Release estable. A01 pasa a V según confirmación del usuario; no repetir validaciones sin una regresión concreta. No se modifica código. Próximo punto del repaso: Demo, Free y Premium; sin decisión aún sobre su alcance de lanzamiento. |
 | 1.90 | 2026-12-07 | El usuario confirma que Demo, Free y Premium con el reparto de la matriz Free/Premium forman parte del alcance de la 1.0. A03 refleja decisión de alcance; la implementación sigue con validación técnica parcial y no se marca como validación integral. El ciclo comercial de suscripción y precios no queda resuelto por este acuerdo. Sin cambios de código. |
+| 1.91 | 2026-12-07 | El usuario acuerda que Mercadillos y catálogo son imprescindibles para la 1.0 y están completados/probados, también en entorno real. A04 y A05 pasan a validación funcional según confirmación general del usuario; no se afirma que cada subcaso enumerado tenga prueba individual. Sin cambios de código. |

@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.19**  
+**Versión del documento: 1.20**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -21,6 +21,8 @@ Orden obligatorio aprobado por el usuario:
 4. En paralelo, crear la nueva cuenta de desarrollador y avanzar hacia Google Play, sin bloquear 1–3.
 
 Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persistencia, precisión de las cuentas o privacidad por una fecha; no dar por hecho algo no probado. No contratar servicios, gastar dinero, activar anuncios de pago, cambiar precios ni publicar en producción sin autorización correspondiente. Distinguir publicidad dentro de la app (AdMob) de promoción comercial externa. No prometer resultados comerciales.
+
+**Decisión del repaso del 07/12/2026 — anuncios en Free:** el usuario confirma que los anuncios deben estar activos en Free desde la 1.0. Premium permanece sin anuncios. La confirmación no cambia por sí sola el tratamiento de Demo recogido previamente ni autoriza campañas publicitarias de pago. La configuración de consentimiento y Release debe quedar cerrada antes de activar anuncios.
 
 **Decisión del repaso del 07/12/2026 — eliminar cuenta y datos:** el usuario confirma que esta función es imprescindible para la 1.0. No está implementada. La prioridad queda fijada; el flujo de confirmación, reautenticación y alcance de borrado requiere concretarse antes de codificar.
 
@@ -131,3 +133,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.17 | 2026-12-07 | El usuario acuerda Inventario Premium mínimo para 1.0 y aplaza historial independiente y avisos de stock mínimo. La validación en Android queda pendiente. |
 | 1.18 | 2026-12-07 | El usuario confirma que el control de suscripción Premium forma parte de 1.0. Se registra el ciclo ya acordado y que precios/proveedor/condiciones de cobro siguen pendientes; la campaña promocional aplazada se mantiene separada. |
 | 1.19 | 2026-12-07 | El usuario confirma que Eliminar cuenta y datos es imprescindible para 1.0. Se fija la prioridad, sin dar por definidos los detalles del flujo o del alcance del borrado. |
+| 1.20 | 2026-12-07 | El usuario confirma anuncios activos en Free desde 1.0 y Premium sin anuncios. Consentimiento/configuración Release pendiente; no se amplía esta decisión a Demo ni a campañas de pago. |

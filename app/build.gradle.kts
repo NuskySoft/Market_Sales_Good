@@ -51,8 +51,8 @@ android {
         // Nivel de API para el que se declara el comportamiento objetivo.
         targetSdk = 36
         // El código numérico aumenta en cada entrega; la interfaz muestra VERSION_NAME.
-        versionCode = 18
-        versionName = "2.14"
+        versionCode = 19
+        versionName = "2.15"
         // Identificador público Microsoft Entra, no es una contraseña; vacío hasta registrar el cliente.
         val msMailClient = providers.gradleProperty("MS_MAIL_CLIENT_ID").orElse("").get()
         require(msMailClient.isEmpty() || msMailClient.matches(Regex("[0-9a-fA-F-]{36}")))

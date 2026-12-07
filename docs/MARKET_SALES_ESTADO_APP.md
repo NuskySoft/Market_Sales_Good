@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.70**  
+**Versión del documento: 1.71**  
 **Última actualización: 2026-12-07**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -218,3 +218,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.68 | 2026-12-07 | Usuario confirma versión nominal 2.7 instalada en móvil habitual Release. No consta revisión exacta de APK; no asumir que incorpora correcciones SEC-01/SEC-02/T04 recientes. Siguiente: preparar actualización Release firmada con la misma identidad y clave, preservar Room y datos, comprobar compatibilidad y sincronización antes de aplicar reglas nuevas con autorización expresa. No desinstalar ni borrar datos; no cambiar reglas todavía. Plan Maestro sin cambios. |
 | 1.69 | 2026-12-07 | Usuario confirma actualización de APK Release 2.7 y funcionamiento con todos sus datos. Validación funcional positiva de conservación de datos según usuario; no consta comprobación independiente de firma, revisión exacta ni escritura remota posterior. Siguiente: verificar sincronización Release de un cambio legítimo y preparar aplicación autorizada de firestore.rules (no firestore.debug.rules), con comprobación previa de propietarios y compatibilidad. No publicar reglas sin autorización ni borrar datos. Riesgo SEC-01 permanece mientras reglas antiguas sigan activas. |
 | 1.70 | 2026-12-07 | Usuario confirma que una modificación de artículo en APK Release actualizada se refleja prácticamente en el acto en Firebase. Validación positiva de sincronización de edición con reglas anteriores. Pendiente comprobar permisos de reglas candidatas en simulador Release sin publicar, en particular lectura legítima y escritura con propietarios y generación legacy; publicación solo tras autorización expresa, sin borrar datos. SEC-01 permanece abierta. Sin cambios de código ni reglas. |
+| 1.71 | 2026-12-07 | Usuario confirma reglas antiguas permisivas Release y pega candidata firestore.rules sin publicar; captura muestra cambios pendientes. Simulación get autorizada según procedimiento de lectura de artículo propio, captura solo muestra resultado, no parámetros. Usuario solicita limitar pruebas manuales a las imprescindibles: rechazo de lectura anónima y control positivo de escritura legítima antes de publicación expresamente autorizada; después verificar app real. No repetir batería Debug. Pendientes de seguridad adicionales no se declaran superados. Sin cambios de reglas activas ni datos. |

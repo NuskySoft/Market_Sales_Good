@@ -357,6 +357,7 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
             finally{busy=false}
         }
     }
+    // La falta de red no bloquea el intercambio del PDF; el usuario decide cuándo enviarlo desde WhatsApp.
     fun open(whatsapp:Boolean) {
         busy=true
         scope.launch{

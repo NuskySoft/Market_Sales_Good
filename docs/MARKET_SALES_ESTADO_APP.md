@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.127**
+**Versión del documento: 1.128**
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -80,7 +80,7 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 | Ajustes y anuncios | Configuración de solo lectura; anuncios según regla de Demo vigente. | Tema, idioma, fuente y moneda; anuncios con consentimiento. | Mismos ajustes y sin anuncios. |
 | Recuperación e instalación vacía | No se sincroniza ni restaura. | Datos locales y sincronización; restaurar datos previos en instalación vacía es exclusivo de Premium. | Puede restaurar datos previos de su cuenta. |
 
-**Orden de revisión del proceso:** avanzar por las opciones en el orden real de uso dentro de la app. Las funciones de cierre y los saldos guardados se revisarán cuando lleguemos al final del ciclo; la decisión vigente de Premium sobre saldos guardados se conserva hasta revisarla en ese punto. No agrupar opciones con el término ambiguo «caja».
+**Orden de revisión acordado (08/12/2026):** primero revisar las opciones principales del menú, una por una y en su orden real; registrar la respuesta antes de preguntar por la siguiente. El menú actual de la candidata muestra Mercadillos, Categorías, Artículos, Inventario, Listados, Utilidades, Perfil y Configuración. Después de terminar el menú, recorrer el ciclo del mercadillo desde el alta hasta el cierre, opción por opción; dejar los saldos guardados para el final del ciclo. No adelantar funciones ni usar «caja» como etiqueta genérica. No modificar código Free/Premium hasta cerrar todas las decisiones; entonces aplicarlas juntas en una candidata.
 
 **Descenso de Premium a Free:** conservar datos históricos, costes, stock, empresa y PDF; desactivar nuevas funciones Premium y anuncios; no borrar mercadillos que superen los límites. Los mercadillos futuros duplicados sin operaciones se tratan según la regla de conservación de la matriz; no borrar historial ni operaciones.
 
@@ -374,3 +374,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.125 | 2026-12-08 | El usuario aclara el alcance: 5 categorías y 10 artículos diferentes en toda la cuenta Free; límite separado de 10 líneas de venta con artículos de catálogo por mercadillo (no unidades), sin consumirlo con líneas manuales. Se corrige la matriz y el criterio de prueba; implementación conjunta pendiente hasta cerrar las decisiones. |
 | 1.126 | 2026-12-08 | Se registra que gastos y abonos están disponibles en Free y Premium. Se separan de las funciones finales del ciclo, se reserva la revisión de saldos guardados para ese momento y se elimina el término «caja» por ambiguo. |
 | 1.127 | 2026-12-08 | El usuario confirma que el Resumen de ventas y gastos por mercadillo, con detalles y totales, es común a Free y Premium. Reafirma los límites de creación de mercadillos por fecha. Se separa Resumen de Listados y se mantiene el recorrido en orden. |
+| 1.128 | 2026-12-08 | Se concreta el orden exigido por el usuario: primero menú en orden (Mercadillos, Categorías, Artículos, Inventario, Listados, Utilidades, Perfil, Configuración), una opción por turno; después ciclo del mercadillo, hasta el cierre. Una respuesta se registra antes de la siguiente pregunta. El código de Free/Premium se modifica junto al terminar la revisión. |

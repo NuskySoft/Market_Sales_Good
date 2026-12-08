@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.122**
+**Versión del documento: 1.123**
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -71,7 +71,7 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 |---|---|---|---|
 | Cuenta y datos | Sin cuenta, solo locales; los datos no pasan a una cuenta nueva. 1 mercadillo, 1 categoría, 1 artículo y 10 tickets. | Cuenta registrada y sincronización. | Cuenta registrada y sincronización. |
 | Mercadillos | Un mercadillo; permite operar en cualquier estado, salvo límites específicos de Demo. | Máximo 1 por fecha y 35 por año natural de celebración. No puede crear ni reprogramar un mercadillo para hoy. Cancelados/bajas computan y borrar no libera cupo. | Varios por fecha, sin cupo anual; puede crear para hoy y usar el alta rápida desde el calendario. |
-| Catálogo y ventas | 1 artículo; 10 tickets. | Categorías y artículos sin límite general; ventas manuales ilimitadas; hasta 10 unidades positivas vendidas desde catálogo por mercadillo. Los abonos no recuperan cupo; las ventas manuales no lo consumen. | Sin límite de unidades de catálogo. |
+| Catálogo y ventas | 1 artículo; 10 tickets. | Máximo 5 categorías y 10 artículos diferentes (falta decidir si por cuenta o por mercadillo); hasta 10 unidades positivas vendidas desde catálogo por mercadillo. Los abonos no recuperan cupo; las ventas manuales no lo consumen. | Sin los topes Free de categorías y artículos ni límite de unidades de catálogo. |
 | Gastos, abonos y caja | Gastos y arqueo; no abonos ni transferencia de saldo. | Gastos, abonos, arqueo y cierre de mercadillo. | Igual que Free, más gestión/asignación de saldos guardados. |
 | Coste, stock e inventario | No. | Sin control de coste ni stock. | Control de coste/stock e Inventario mínimo: búsqueda, entradas/ajustes y valoración con costes registrados. El historial independiente y avisos de mínimo se aplazan. |
 | Datos de empresa y recibos | No. | Conserva registros de ventas; sin PDF ni envío de recibos. | Datos de empresa, recibos PDF, consulta y envío por Gmail/Outlook. WhatsApp exige que el usuario confirme el envío. El recibo no debe bloquear ni duplicar una venta. SMTP queda fuera de 1.0. |
@@ -205,6 +205,7 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 - D08: conexión con WooCommerce, Shopify, PrestaShop u otras tiendas online queda para versiones posteriores; definir los datos, el sentido de sincronización y los requisitos de cada plataforma antes de programar.
 - **D09:** paquetes de idiomas descargables con precio adicional (por ejemplo, francés, alemán y ruso) quedan para versiones posteriores. Catálogo, precio y modelo de compra, descarga y gestión de permisos pendientes.
 - D10: resuelto. Tras cancelar la suscripción, la app mostrará un aviso tres días antes del vencimiento y otro el último día; ambos tendrán un botón para ir a la web y renovar.
+- D11: el usuario aprueba Free con hasta 5 categorías y 10 artículos diferentes. Pendiente aclarar si ambos topes son por cuenta o por mercadillo. No cambiar el código hasta cerrar el alcance y las demás decisiones Free/Premium.
 
 **Proceso acordado para definir Free y Premium (08/12/2026):** registrar en esta matriz todo lo que se decida en las conversaciones y dejar claramente señalado lo que siga pendiente. No modificar de nuevo el código de estas reglas hasta cerrar todas las decisiones. Cuando el usuario confirme que ya está todo decidido, aplicar los cambios juntos en una sola candidata. La candidata 2.17 ya contiene las decisiones aprobadas hasta ahora (35 mercadillos Free al año y sin alta Free para hoy), pero aún no se ha compilado ni validado; es un estado intermedio, no la entrega final de esta definición.
 
@@ -363,3 +364,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.121 | 2026-12-08 | Se consolida en la sección 2 la matriz vigente Demo/Free/Premium, incluidos recibos, listados, restauración y suscripción. Se retiran referencias a especificaciones auxiliares; quedan dos maestros activos. Siguiente trabajo funcional: T13 una vez definidos y disponibles backend/DNS, y cierre de validaciones de las opciones 1.0 sin repetir pruebas aceptadas. |
 
 | 1.122 | 2026-12-08 | Se registra el acuerdo de anotar cada decisión Free/Premium y aplazar los cambios de código de esas reglas hasta cerrar toda la definición; entonces se aplicarán juntas en una sola candidata. La 2.17 queda identificada como intermedia, sin compilación ni validación. |
+| 1.123 | 2026-12-08 | Se registra la decisión de limitar Free a 5 categorías y 10 artículos distintos; queda pendiente aclarar si los límites se aplican por cuenta o por mercadillo. El código de Free/Premium se mantiene sin más cambios hasta completar la definición. |

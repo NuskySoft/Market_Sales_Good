@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.42**  
+**Versión del documento: 1.43**  
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -8,7 +8,7 @@
 
 ## 1. Misión y decisiones vigentes
 
-**Estado de candidata 07/12:** la rama `feature/v2.7-recibos-pdf` contiene la candidata 2.16, versionCode 20 y Room 23; último commit `206cf2bb1db4bf41663fad2f0432770f68dae8d4`. Listados ahora conserva el historial en Free y descuenta las cuotas de inscripción en gastos/resultados. `git diff --check` pasa. La compilación no pudo iniciarse porque el entorno no tiene red para descargar Gradle 9.5.0. No hay APK firmado ni aceptación Android; T13 sigue bloqueando la 1.0. El borrado de cuenta queda aplazado a versiones posteriores por decisión del usuario.
+**Estado de candidata 08/12:** la rama `feature/v2.7-recibos-pdf` contiene la candidata 2.17, versionCode 21 y Room 23; último commit `7a88e5d9e6c35c850600f549d25c6ce795747c4e`. Incluye los límites Free aprobados: 35 mercadillos por año natural y bloqueo de altas con fecha de hoy; Premium conserva alta para hoy y no tiene cupo anual. La candidata no se ha compilado ni validado en Android; no hay APK firmado ni aceptación. T13 y la validación/firma Release siguen bloqueando la 1.0. El borrado de cuenta queda aplazado a versiones posteriores por decisión del usuario.
 
 
 **Auditoría estática exhaustiva de la candidata 2.15 (07/12/2026):** revisado el commit `57c207a901d92aedb20b3ee3f1d699054163bc3a` (522 archivos versionados; 172 Kotlin/28.168 líneas). Se detectaron dos correcciones necesarias en T07/Listados: el historial de años anteriores estaba restringido a Premium aunque la matriz lo declara común, y el resultado restaba gastos sin incluir la cuota de inscripción del mercadillo. Ambas correcciones se incorporan a la candidata 2.16. La suscripción Premium y la eliminación de cuenta continúan ausentes y son P0 de 1.0. WhatsApp/preferencia de recibo y UMP/AdMob aparecen implementados; WhatsApp aún no está validado en la Release del usuario.
@@ -49,7 +49,7 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 
 **Norma arquitectónica obligatoria, reafirmada por el usuario el 06/12/2026 (P0):** toda alta, edición y baja de datos de negocio sincronizables se confirma primero en Room, dejando pendiente persistente; tras la confirmación local se solicita automáticamente la subida a Firebase si existe conectividad. Sin red o ante fallo no se pierde el pendiente; al recuperar conexión se reintenta automáticamente, sin reiniciar la app, pulsar botones ni exigir intervención o avisos rutinarios. Solo la confirmación del servidor permite marcar una revisión como sincronizada; preservar cambios concurrentes, aislamiento de cuentas y bajas. Demo, credenciales, preferencias exclusivamente locales y autoridad de suscripción no se convierten en datos de escritura remota por esta norma. La auditoría y prueba de todas las tablas y rutas de escritura es condición de lanzamiento, no una mejora posterior. No intervenir en Release hasta validar la transición.
 
-**Decisión del usuario (08/12/2026) — límites Free para la versión 1.0:** se aprueba reducir de 50 a 35 los mercadillos Free por año natural de celebración y restringir la creación de mercadillos con fecha de celebración igual al día actual: esa alta solo estará disponible en Premium. Free conserva el máximo de un mercadillo por fecha y el cupo anual de 35; cancelaciones y bajas siguen computando y borrar no libera cupo. Premium mantiene alta para hoy, varios mercadillos por fecha y sin cupo anual. La decisión actualiza la matriz de producto; la implementación en código y su validación siguen pendientes. No implica que el código o la oferta web ya hayan cambiado.
+**Decisión del usuario (08/12/2026) — límites Free para la versión 1.0:** se aprueba reducir de 50 a 35 los mercadillos Free por año natural de celebración y restringir la creación de mercadillos con fecha de celebración igual al día actual: esa alta solo estará disponible en Premium. Free conserva el máximo de un mercadillo por fecha y el cupo anual de 35; cancelaciones y bajas siguen computando y borrar no libera cupo. Premium mantiene alta para hoy, varios mercadillos por fecha y sin cupo anual. La matriz ya está actualizada y la regla está implementada en la candidata 2.17. Compilación, validación Android y actualización de la oferta web siguen pendientes.
 
 **Mejoras posteriores a 1.0 solicitadas por el usuario (08/12/2026):**
 - **Multiempresa:** registrar como mejora futura Premium. Definir separación de empresas y datos, cambio entre empresas y alcance de perfiles antes de implementarla.
@@ -57,7 +57,7 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 - **Conexión con tiendas online:** estudiar futuras integraciones con WooCommerce, Shopify, PrestaShop y otras plataformas. Antes de desarrollar, definir qué datos se vinculan (por ejemplo, catálogo, existencias o pedidos), el sentido y frecuencia de sincronización, autenticación, permisos y resolución de conflictos. No forma parte de 1.0.
 - **Paquetes de idiomas descargables con precio adicional:** valorar idiomas como francés, alemán y ruso, entre otros. Antes de implementarlos, definir el catálogo, el precio y el modelo de compra, descarga y gestión de los permisos. No forma parte de 1.0.
 
-Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricciones Free se resolvió el 08/12/2026: quedan aprobados 35 mercadillos Free por año natural y el bloqueo de alta para el día actual en Free; Premium conserva alta para hoy y no tiene cupo anual. La implementación, validación y actualización de la oferta web siguen pendientes.
+Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricciones Free se resolvió el 08/12/2026: quedan aprobados 35 mercadillos Free por año natural y el bloqueo de alta para el día actual en Free; Premium conserva alta para hoy y no tiene cupo anual. La regla está en la candidata 2.17; compilación, validación y actualización de la oferta web siguen pendientes.
 
 ## 2. Fases y dependencias
 
@@ -184,3 +184,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.40 | 2026-12-08 | El usuario registra marketsalesapp.es y lo asocia al cPanel; las DNS están pendientes de propagación. Decide crear la web de suscripciones con WordPress y WPVibe directamente en el alojamiento, sin despliegue de la web desde GitHub. Tras propagación quedan por implementar web/backend, definir condiciones y precios, e integrar Stripe antes de activar cobros. |
 | 1.41 | 2026-12-08 | El usuario aprueba Free con un máximo de 35 mercadillos por año natural y sin crear mercadillos para el día actual; el alta para hoy queda exclusiva de Premium. Se actualiza la matriz Free/Premium. Falta implementar y validar los límites en la aplicación y reflejarlos en la oferta web; no se afirma que el código haya cambiado. |
 | 1.42 | 2026-12-08 | Se aclara que la revisión de restricciones Free ya quedó resuelta por decisión del usuario; implementación y validación del cambio siguen pendientes. |
+| 1.43 | 2026-12-08 | Se implementan en la candidata Android 2.17 los 35 mercadillos anuales Free y la prohibición Free de alta/reprogramación a hoy, con mensajes ES/EN. No hay compilación ni aceptación Android; la web aún no refleja la oferta nueva. |

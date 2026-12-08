@@ -103,7 +103,7 @@ class MercadilloRepository(
             }
             val fechaNormalizada = CalendarDates.display(dia.toEpochDay())
             DemoAccess.checkLimit("mercadillos", mercadilloDao.contarDemo(userId))
-            validarCupoFree(userId, fechaNormalizada)
+            validarCupoFree(userId, fechaNormalizada, now)
             if (saldoGuardadoId != null) DemoAccess.requirePremium()
             val market = MercadilloEntity(
                 userId = userId,
@@ -134,13 +134,14 @@ class MercadilloRepository(
         nuevo.idMercadillo
     }
 
-    /** Comprueba los límites de planificación sin contar el propio mercadillo durante una edición.
-     * Las ediciones en la misma fecha no consumen otra plaza ni impiden completar altas Premium anteriores. */
-    private suspend fun validarCupoFree(uid: String, fecha: String, anterior: MercadilloEntity? = null) {
+    /** Comprueba las restricciones Free de fecha, día duplicado y cupo anual, excluyendo el propio registro al editar.
+     * No bloquea una edición sin cambio de fecha, pero sí impide reprogramar a hoy o superar los límites. */
+    private suspend fun validarCupoFree(uid: String, fecha: String, now: Instant, anterior: MercadilloEntity? = null) {
         if (DemoAccess.mode() != es.nuskysoftware.marketsales.utils.AppMode.FREE) return
         val day = es.nuskysoftware.marketsales.utils.CalendarDates.epochDay(fecha) ?: error("Invalid date")
         if (anterior?.fechaEpochDay == day) return
         val date = java.time.LocalDate.ofEpochDay(day)
+        if (date == CalendarDates.today(now)) DemoAccess.deny("free_market_today_limit")
         val except = anterior?.idMercadillo.orEmpty()
         if (mercadilloDao.ocupaFecha(uid, day, except)) DemoAccess.deny("limite_free_mercadillos")
         val previousYear = anterior?.fechaEpochDay?.let { java.time.LocalDate.ofEpochDay(it).year }
@@ -180,7 +181,7 @@ class MercadilloRepository(
                 lastModified = System.currentTimeMillis(),
                 sincronizadoFirebase = false
             )
-            validarCupoFree(anterior.userId, nuevo.fecha, anterior)
+            validarCupoFree(anterior.userId, nuevo.fecha, now, anterior)
             mercadilloDao.updateMercadillo(nuevo)
             nuevo
         }

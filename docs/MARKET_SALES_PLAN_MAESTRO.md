@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.40**  
+**Versión del documento: 1.41**  
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -49,7 +49,7 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 
 **Norma arquitectónica obligatoria, reafirmada por el usuario el 06/12/2026 (P0):** toda alta, edición y baja de datos de negocio sincronizables se confirma primero en Room, dejando pendiente persistente; tras la confirmación local se solicita automáticamente la subida a Firebase si existe conectividad. Sin red o ante fallo no se pierde el pendiente; al recuperar conexión se reintenta automáticamente, sin reiniciar la app, pulsar botones ni exigir intervención o avisos rutinarios. Solo la confirmación del servidor permite marcar una revisión como sincronizada; preservar cambios concurrentes, aislamiento de cuentas y bajas. Demo, credenciales, preferencias exclusivamente locales y autoridad de suscripción no se convierten en datos de escritura remota por esta norma. La auditoría y prueba de todas las tablas y rutas de escritura es condición de lanzamiento, no una mejora posterior. No intervenir en Release hasta validar la transición.
 
-**Decisión del usuario (08/12/2026) — revisión de Free antes de producción:** antes de publicar Market Sales 1.0, revisar si la modalidad Free debe tener límites más restrictivos. Presentar la propuesta concreta y sus efectos para que el usuario la apruebe. Hasta que se decida, conservar la matriz y límites actuales; no aplicar recortes por inferencia.
+**Decisión del usuario (08/12/2026) — límites Free para la versión 1.0:** se aprueba reducir de 50 a 35 los mercadillos Free por año natural de celebración y restringir la creación de mercadillos con fecha de celebración igual al día actual: esa alta solo estará disponible en Premium. Free conserva el máximo de un mercadillo por fecha y el cupo anual de 35; cancelaciones y bajas siguen computando y borrar no libera cupo. Premium mantiene alta para hoy, varios mercadillos por fecha y sin cupo anual. La decisión actualiza la matriz de producto; la implementación en código y su validación siguen pendientes. No implica que el código o la oferta web ya hayan cambiado.
 
 **Mejoras posteriores a 1.0 solicitadas por el usuario (08/12/2026):**
 - **Multiempresa:** registrar como mejora futura Premium. Definir separación de empresas y datos, cambio entre empresas y alcance de perfiles antes de implementarla.
@@ -182,3 +182,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.38 | 2026-12-08 | El usuario elige Stripe para gestionar las suscripciones web. La integración de servidor y la configuración de cobros siguen pendientes; los precios se fijarán después en la web. |
 | 1.39 | 2026-12-08 | LucusHost confirma que el plan Junior26 permite alojar marketsalesapp.es junto con tokamadera.es. El dominio aún no está registrado ni configurado; backend, integración de Stripe y precios siguen pendientes. |
 | 1.40 | 2026-12-08 | El usuario registra marketsalesapp.es y lo asocia al cPanel; las DNS están pendientes de propagación. Decide crear la web de suscripciones con WordPress y WPVibe directamente en el alojamiento, sin despliegue de la web desde GitHub. Tras propagación quedan por implementar web/backend, definir condiciones y precios, e integrar Stripe antes de activar cobros. |
+| 1.41 | 2026-12-08 | El usuario aprueba Free con un máximo de 35 mercadillos por año natural y sin crear mercadillos para el día actual; el alta para hoy queda exclusiva de Premium. Se actualiza la matriz Free/Premium. Falta implementar y validar los límites en la aplicación y reflejarlos en la oferta web; no se afirma que el código haya cambiado. |

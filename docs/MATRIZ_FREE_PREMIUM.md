@@ -1,6 +1,6 @@
 # Matriz Free / Premium — revisión de producto
 
-Base: código 2.5, 27-11-2026. Actualización de decisión de producto: 08-12-2026. La Demo conserva las reglas ya cerradas; no se reabre su diseño. Se distingue comportamiento actual de propuestas nuevas. No se programarán cambios de permisos hasta aprobar la matriz; los cambios Free/Premium indicados abajo ya están aprobados y aún requieren implementación.
+Base histórica: código 2.5, 27-11-2026. Actualización de decisión de producto: 08-12-2026. La Demo conserva las reglas ya cerradas; no se reabre su diseño. Se distingue comportamiento actual de propuestas nuevas. Los cambios Free/Premium indicados abajo están aprobados; su implementación en candidata 2.17 aún requiere compilación y validación.
 
 ## Funciones actuales (revisión estática)
 
@@ -120,3 +120,6 @@ Las 16 cuestiones están acordadas. Las tablas de comportamiento actual describe
 Propuesta de orden: primero adaptar las funciones existentes y límites Free/Premium (incluido el alta rápida desde calendario), sin introducir aún facturación ni recibos nuevos; después recibos PDF, inventario, informes, contratación y módulos de idiomas. Las integraciones online quedan para una fase posterior; multiempresa y colaboradores para las últimas fases. Concretar los detalles de cada módulo cuando llegue su turno. Actualizar comentarios internos del código con cada modificación.
 
 En esta revisión solo se ha actualizado documentación; todavía no se han modificado permisos ni código funcional.
+
+
+**Actualización técnica (08/12/2026):** la candidata Android 2.17/versionCode 21 aplica el cupo Free de 35 mercadillos por año natural y bloquea crear o reprogramar mercadillos para hoy en Free. Premium conserva alta para hoy y no tiene límite anual. Código publicado en la rama `feature/v2.7-recibos-pdf`; pendiente de compilar y validar en Android. La oferta web todavía debe actualizarse.

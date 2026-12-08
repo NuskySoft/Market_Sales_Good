@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.133**
+**Versión del documento: 1.134**
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -78,7 +78,7 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 | Coste, stock e inventario | No. | Sin control de coste ni stock. | Control de coste/stock e Inventario mínimo: búsqueda, entradas/ajustes y valoración con costes registrados. El historial independiente y avisos de mínimo se aplazan. |
 
 **Confirmación del 08/12/2026:** el usuario mantiene Inventario como función exclusiva de Premium, sin alterar el alcance mínimo ya documentado. El historial de movimientos y los avisos de stock mínimo siguen aplazados.
-| Datos de empresa y recibos | No. | Conserva registros de ventas; sin PDF ni envío de recibos. | Datos de empresa, recibos PDF, consulta y envío por Gmail/Outlook. WhatsApp exige que el usuario confirme el envío. El recibo no debe bloquear ni duplicar una venta. SMTP queda fuera de 1.0. |
+| Datos de empresa y recibos | No. | Conserva registros de ventas; no puede generar recibos una vez terminada la venta, ni PDF ni envío. | Datos de empresa y generación/consulta de recibos PDF después de la venta, con envío por Gmail/Outlook. WhatsApp exige que el usuario confirme el envío. El recibo no debe bloquear ni duplicar una venta. SMTP queda fuera de 1.0. |
 
 **Confirmación del 08/12/2026 — Datos de empresa:** continúa como opción exclusiva de Premium. Los recibos mantienen el reparto ya documentado.
 | Listados | No aplica fuera de los límites Demo. | Resúmenes y listados básicos; historial de mercadillos solo del año en curso. | Historial de todos los años e informes agregados actuales; gráficas, comparativas, exportaciones PDF/CSV y rentabilidad por artículo aparecen como «Próximamente» y se aplazan. |
@@ -219,6 +219,8 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 - D15: en Listados, Free puede consultar mercadillos solo del año en curso; Premium puede consultar todos los años anteriores. El resto del reparto ya documentado se mantiene. Cambiar el filtro de la candidata actual junto con el resto de ajustes Free/Premium cuando se cierre la revisión completa.
 - D16: Datos de empresa se confirma como exclusivo de Premium; no cambiar su clasificación.
 - D17: Perfil está disponible en Free y Premium para consultar y modificar datos personales y cambiar la contraseña; Demo no tiene acceso.
+- D18: idioma base (español/inglés), fuente, tema y moneda son comunes a Free y Premium. Los idiomas adicionales serán paquetes de pago descargables y seleccionables desde la lista desplegable, para una fase posterior; quedan pendientes catálogo, precios, compra y permisos.
+- D19: generar recibos una vez terminada la venta es exclusivo de Premium. Free conserva los datos de ventas pero no puede generar esos recibos después de cerrar la venta.
 
 **Proceso acordado para definir Free y Premium (08/12/2026):** registrar en esta matriz todo lo que se decida en las conversaciones y dejar claramente señalado lo que siga pendiente. No modificar de nuevo el código de estas reglas hasta cerrar todas las decisiones. Cuando el usuario confirme que ya está todo decidido, aplicar los cambios juntos en una sola candidata. La candidata 2.17 ya contiene las decisiones aprobadas hasta ahora (35 mercadillos Free al año y sin alta Free para hoy), pero aún no se ha compilado ni validado; es un estado intermedio, no la entrega final de esta definición.
 
@@ -388,3 +390,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.131 | 2026-12-08 | El usuario confirma en la revisión del menú que Datos de empresa sigue siendo exclusivo de Premium; no hay cambios de código. |
 | 1.132 | 2026-12-08 | El usuario confirma Perfil disponible en Free y Premium, con edición de datos personales y cambio de contraseña; Demo sigue sin acceso. |
 | 1.133 | 2026-12-08 | Se define el flujo futuro de idiomas adicionales de pago: compra, descarga y selección desde la lista de Idioma. Catálogo, precio, compra y permisos pendientes; fuera de 1.0. |
+| 1.134 | 2026-12-08 | Se confirma que idioma base, fuente, tema y moneda son comunes a Free/Premium; idiomas adicionales de pago se descargarán y podrán seleccionarse en el desplegable a futuro. Se aclara que Free no genera recibos después de la venta; es exclusivo de Premium. |

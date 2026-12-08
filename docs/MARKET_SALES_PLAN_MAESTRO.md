@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.51**  
+**Versión del documento: 1.52**  
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -29,6 +29,8 @@ Orden obligatorio aprobado por el usuario:
 Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persistencia, precisión de las cuentas o privacidad por una fecha; no dar por hecho algo no probado. No contratar servicios, gastar dinero, activar anuncios de pago, cambiar precios ni publicar en producción sin autorización correspondiente. Distinguir publicidad dentro de la app (AdMob) de promoción comercial externa. No prometer resultados comerciales.
 
 **Decisión del repaso del 07/12/2026 — Listados Premium avanzados:** las gráficas, comparativas entre mercadillos, exportación PDF/CSV y rentabilidad por artículo se dejan para versiones posteriores. En la 1.0 deben aparecer dentro de Listados como opciones Premium desactivadas con el texto «Próximamente».
+
+**Decisión del usuario (08/12/2026) — historial en Listados:** Free solo consulta el historial de mercadillos del año en curso; Premium puede consultar también todos los años anteriores. El resto de funciones de Listados conserva el reparto ya documentado. La candidata actual aún permite ver a Free todos los años y se corregirá en el lote final, después de cerrar las demás decisiones Free/Premium.
 
 **Decisión del repaso del 07/12/2026 — anuncios en Free:** el usuario confirma que los anuncios deben estar activos en Free desde la 1.0. Premium permanece sin anuncios. La confirmación no cambia por sí sola el tratamiento de Demo recogido previamente ni autoriza campañas publicitarias de pago. El usuario aclara el 07/12 que la integración de anuncios de la aplicación está hecha y activa desde el verano de 2024; la revisión de la rama actual confirma UMP, banners, intersticiales, exclusión de Premium e IDs de prueba/Release. No volver a registrar AdMob/UMP como funcionalidad pendiente salvo incidencia o regresión concreta.
 
@@ -206,3 +208,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.49 | 2026-12-08 | Se confirma el Resumen de cada mercadillo (ventas, gastos, detalles y totales) tanto para Free como para Premium. Se reafirma la diferencia de mercadillos por fecha y se separa este resumen de Listados. |
 | 1.50 | 2026-12-08 | El usuario fija el orden de revisión: primero las opciones del menú, una a una; después el ciclo completo del mercadillo, también paso a paso. Registrar cada decisión antes de preguntar la siguiente y hacer los cambios de Free/Premium juntos al final. |
 | 1.51 | 2026-12-08 | En la revisión ordenada del menú, el usuario confirma que Inventario sigue siendo exclusivo de Premium con el alcance mínimo ya aprobado; no añade historial de movimientos ni avisos de stock mínimo. |
+| 1.52 | 2026-12-08 | El usuario fija el historial de Listados: Free solo año en curso; Premium también años anteriores. Se conserva el resto del reparto. El ajuste de código se agrupa con los demás cambios finales de modalidades. |

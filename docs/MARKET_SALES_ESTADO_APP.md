@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.111**
+**Versión del documento: 1.112**
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -105,7 +105,7 @@ Leyenda: **I** = implementado en código, requiere aceptación final; **V** = va
 | A24 | Firma, APK Release, distribución y actualización web | Pendiente; bloqueado en este entorno | P0: APK firmado, descarga HTTPS, integridad, actualización sin borrar datos y compatibilidad futura Play. Este entorno no tiene Android SDK/Gradle descargable ni `keystore.properties`/clave Release. |
 | A25 | Diagnóstico y pruebas de producción | P | P0: pruebas automatizadas y físicas, errores sin secretos, soporte, operación real simulada/comprobada |
 | A26 | Control de suscripción Premium | No implementado; datos comerciales y backend pendientes | P0: activación, vigencia, renovación/cancelación y caducidad con autoridad de servidor, prueba única de 15 días y retorno seguro a Free conservando datos. Reglas de producto mensual/anual y cancelación/reactivación acordadas. La rama no incorpora Billing ni servicio de suscripciones; faltan proveedor, precios/condiciones de cobro y configuración de servidor. No activar cargos sin aprobación. |
-| A27 | Colaboradores, módulos de idioma de pago, iOS y correo Market Sales de pago | N | P2: fuera de lanzamiento inicial |
+| A27 | Colaboradores, paquetes de idioma descargables con precio adicional, iOS y correo Market Sales de pago | N | P2: idiomas como francés, alemán y ruso son ejemplos; definir catálogo, precio y modelo de compra/descarga antes de implementar |
 | A28 | Gestión multiempresa | N | P2: mejora futura Premium; definir separación de datos, cambio entre empresas y alcance antes de desarrollo |
 | A29 | Integración de TPV SumUp para cobros desde la app | N | P2: investigar viabilidad y flujo de cobro; definir requisitos técnicos/comerciales y modalidad Free/Premium antes de implementar |
 | A30 | Revisar límites de Free para la versión 1.0 | Pendiente de decisión del usuario | P0 como revisión previa a producción: evaluar si deben ser más restrictivos y presentar propuesta; no cambiar los límites vigentes hasta aprobación |
@@ -190,6 +190,7 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 - D06: antes de publicar 1.0, revisar con el usuario una propuesta de límites Free más restrictivos. Hasta su aprobación, aplicar la matriz vigente.
 - D07: multiempresa Premium e integración TPV SumUp quedan para versiones posteriores; primero definir alcance y clasificación comercial del TPV.
 - D08: conexión con WooCommerce, Shopify, PrestaShop u otras tiendas online queda para versiones posteriores; definir los datos, el sentido de sincronización y los requisitos de cada plataforma antes de programar.
+- **D09:** paquetes de idiomas descargables con precio adicional (por ejemplo, francés, alemán y ruso) quedan para versiones posteriores. Catálogo, precio y modelo de compra, descarga y gestión de permisos pendientes.
 
 **Siguiente paso concreto de la web:** PR #2 está integrado en `main`, pero sus enlaces nuevos aún no se ven en el dominio. El usuario indica que está dentro de cPanel. Guiar la comprobación segura de ruta y procedimiento de despliegue de LucusHost; no borrar ni sobrescribir archivos hasta confirmar raíz y copia de respaldo. Después verificar el menú y accesos en móvil y escritorio. Capturas reales, datos legales/soporte, APK firmado y página funcional de suscripción siguen pendientes. Para Android, compilar y validar 2.16 cuando Gradle/SDK y firma estén disponibles; no llamarla Release.
 
@@ -334,3 +335,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.109 | 2026-12-07 | Sitio web rediseñado y contenido reescrito para clientes. PR #3/#4 integrados y diseño principal comprobado en público; la última copia de main aún no aparece en varias páginas. Enlaces estáticos sin errores, sin capturas ficticias. Se detallan bloqueos reales: despliegue final, datos legales/canal de soporte, APK firmado y control de suscripción Premium. |
 | 1.110 | 2026-12-08 | Se añade la revisión previa a producción de posibles límites Free más restrictivos, pendiente de decisión y sin cambiar las reglas actuales. Multiempresa Premium y la posible integración de TPV SumUp se registran como mejoras P2 posteriores a 1.0; alcance/comercialización de SumUp pendientes. |
 | 1.111 | 2026-12-08 | Se registra la posible integración con WooCommerce, Shopify, PrestaShop y otras tiendas como P2 posterior a 1.0. El contenido y la dirección de sincronización quedan por definir. |
+| 1.112 | 2026-12-08 | Se registran como P2 los paquetes de idiomas descargables con precio adicional, con francés, alemán y ruso como ejemplos. Quedan pendientes catálogo, precio y modelo de compra, descarga y permisos; fuera de 1.0. |

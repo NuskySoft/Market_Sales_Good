@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.55**  
+**Versión del documento: 1.56**  
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -33,6 +33,8 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 **Decisión del usuario (08/12/2026) — historial en Listados:** Free solo consulta el historial de mercadillos del año en curso; Premium puede consultar también todos los años anteriores. El resto de funciones de Listados conserva el reparto ya documentado. La candidata actual aún permite ver a Free todos los años y se corregirá en el lote final, después de cerrar las demás decisiones Free/Premium.
 
 **Confirmación del 08/12/2026 — Datos de empresa:** el usuario mantiene esta opción como exclusiva de Premium.
+
+**Decisión del usuario (08/12/2026) — Configuración y recibos:** Idioma (español/inglés), fuente, tema y moneda están disponibles tanto en Free como en Premium; los idiomas adicionales serán paquetes de pago que se descargan y luego se seleccionan desde la lista desplegable. La generación de recibos posteriores a la venta es exclusiva de Premium; Free no puede generarlos una vez terminada la venta.
 
 **Decisión del usuario (08/12/2026) — Perfil:** el perfil está disponible en Free y Premium para consultar y modificar los datos personales y cambiar la contraseña. Demo no tiene acceso al perfil.
 
@@ -216,3 +218,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.53 | 2026-12-08 | En la revisión ordenada del menú, el usuario confirma que Datos de empresa sigue siendo exclusivo de Premium. No se modifica código. |
 | 1.54 | 2026-12-08 | El usuario confirma Perfil disponible en Free y Premium, con edición de datos personales y cambio de contraseña; Demo sigue sin acceso. |
 | 1.55 | 2026-12-08 | Se define el funcionamiento futuro de idiomas adicionales de pago: descarga tras compra y selección posterior desde la lista desplegable de Idioma. Catálogo, precios, compra y permisos pendientes; fuera de 1.0. |
+| 1.56 | 2026-12-08 | Se confirma Configuración común para Free y Premium (idioma base, fuente, tema y moneda), con paquetes de idiomas adicionales de pago a futuro. La generación de recibos después de cerrar una venta es exclusiva de Premium. |

@@ -1,3 +1,11 @@
+# 2.17 — 08-12-2026 — límites Free de mercadillos
+
+- Reduce de 50 a 35 el máximo de mercadillos Free por año natural de celebración.
+- Free no puede crear un mercadillo con fecha de hoy, tampoco reprogramar uno futuro para hoy; Premium mantiene esa posibilidad.
+- Mantiene la fecha de hoy permitida para Premium, un mercadillo por fecha y el cupo anual para Free; el resto de reglas no cambia.
+- Añade mensajes localizados en español e inglés.
+- versionCode 21; Room permanece en 23. Pendientes compilación y aceptación Android.
+
 # 2.16 — 07-12-2026 — correcciones de Listados
 
 - Free puede consultar desde «Listados» los mercadillos de cualquier año; el filtro «Este año/Todos los años» continúa disponible para Premium.

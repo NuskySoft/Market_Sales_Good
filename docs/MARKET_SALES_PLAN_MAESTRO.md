@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.57**  
+**Versión del documento: 1.58**  
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -36,7 +36,7 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 
 **Decisión del usuario (08/12/2026) — Configuración y recibos:** Idioma (español/inglés), fuente, tema y moneda están disponibles tanto en Free como en Premium; los idiomas adicionales serán paquetes de pago que se descargan y luego se seleccionan desde la lista desplegable. La generación de recibos posteriores a la venta es exclusiva de Premium; Free no puede generarlos una vez terminada la venta.
 
-**Inicio del repaso del ciclo de mercadillo (08/12/2026):** tras revisar las opciones de menú, recorrer el ciclo según la app. Las reglas de alta y los límites manual/catálogo ya están anotados; el siguiente punto por decidir es si los métodos de pago disponibles al registrar una venta (efectivo, Bizum y tarjeta) son comunes a Free y Premium.
+**Revisión del ciclo de mercadillo (08/12/2026):** empezar por el formulario de creación y recorrer sus campos en el orden de la app: fecha, lugar, organizador, cuota de inscripción, requisitos del puesto (mesa, carpa y punto de luz), horarios y saldo inicial. Las reglas de fecha ya están decididas. Después continuar con las operaciones del mercadillo, sin saltar al cobro antes de revisar su alta. Efectivo, Bizum y tarjeta están disponibles tanto en Free como en Premium.
 
 **Decisión del usuario (08/12/2026) — Perfil:** el perfil está disponible en Free y Premium para consultar y modificar los datos personales y cambiar la contraseña. Demo no tiene acceso al perfil.
 
@@ -222,3 +222,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.55 | 2026-12-08 | Se define el funcionamiento futuro de idiomas adicionales de pago: descarga tras compra y selección posterior desde la lista desplegable de Idioma. Catálogo, precios, compra y permisos pendientes; fuera de 1.0. |
 | 1.56 | 2026-12-08 | Se confirma Configuración común para Free y Premium (idioma base, fuente, tema y moneda), con paquetes de idiomas adicionales de pago a futuro. La generación de recibos después de cerrar una venta es exclusiva de Premium. |
 | 1.57 | 2026-12-08 | Se inicia el repaso del ciclo: tras las opciones del menú, el siguiente punto pendiente es la clasificación de los métodos de pago de una venta (efectivo, Bizum, tarjeta). No hay cambios de código. |
+| 1.58 | 2026-12-08 | Se corrige el orden del repaso: iniciar por el formulario de creación de mercadillo, campo a campo; la fecha ya está resuelta y sigue Lugar. Se registra que efectivo, Bizum y tarjeta son comunes a Free y Premium. |

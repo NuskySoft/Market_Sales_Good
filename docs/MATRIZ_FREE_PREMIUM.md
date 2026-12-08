@@ -1,13 +1,13 @@
 # Matriz Free / Premium — revisión de producto
 
-Base: código 2.5, 27-11-2026. La Demo conserva las reglas ya cerradas; no se reabre su diseño. Se distingue comportamiento actual de propuestas nuevas. No se programarán cambios de permisos hasta aprobar la matriz.
+Base: código 2.5, 27-11-2026. Actualización de decisión de producto: 08-12-2026. La Demo conserva las reglas ya cerradas; no se reabre su diseño. Se distingue comportamiento actual de propuestas nuevas. No se programarán cambios de permisos hasta aprobar la matriz; los cambios Free/Premium indicados abajo ya están aprobados y aún requieren implementación.
 
 ## Funciones actuales (revisión estática)
 
 | Función | Free actual | Premium actual |
 |---|---|---|
 | Registro, perfil, sesión persistente y operación offline | Sí | Sí |
-| Calendario y gestión de mercadillos | Un mercadillo por fecha | Varios por fecha |
+| Calendario y gestión de mercadillos | Uno por fecha, hasta 35 por año natural; no puede crear con fecha de hoy | Varios por fecha, fecha de hoy permitida; sin cupo anual |
 | Categorías y artículos | Sí; sin límite general detectado fuera de Demo | Sí |
 | Ventas manuales | Sí | Sí |
 | Ventas seleccionando productos del catálogo | No; pestaña bloqueada | Sí |
@@ -75,10 +75,10 @@ Confirmado: Free y Premium pueden consultar los resúmenes individuales de cada 
 
 ### 9. Límites de mercadillos y alta rápida desde calendario
 
-Confirmado: Free puede crear un mercadillo por fecha y un máximo de 50 mercadillos por año; Premium puede crear varios por fecha y no tiene límite anual. No se añade límite mensual ni histórico. Calendario, leyenda de estados, planificación, consulta de historial y gestión de cancelados comunes.
+Actualizado por decisión del usuario el 08/12/2026: Free puede crear un mercadillo por fecha y un máximo de 35 mercadillos por año natural de celebración; no puede crear uno con fecha de celebración igual al día actual. Premium puede crear varios por fecha, sí puede crear para hoy y no tiene límite anual. No se añade límite mensual ni histórico. Cancelados/bajas cuentan para el cupo y borrar no lo libera; cambiar de año natural renueva el cupo. Calendario, leyenda de estados, planificación, consulta de historial y gestión de cancelados comunes.
 - Alta rápida Premium: al pulsar un día sin mercadillo programado se abre directamente la pantalla de alta de mercadillos con la fecha seleccionada ya introducida. No se crea el mercadillo hasta confirmar el formulario.
-- Free: al pulsar ese día se muestra un aviso indicando que el alta directa desde el calendario es exclusiva de Premium; puede seguir utilizando la opción habitual de alta, dentro de sus límites.
-- Confirmado: el límite anual se computa por año natural de la fecha de celebración del mercadillo, no por fecha de alta. Los cancelados cuentan y borrar un mercadillo no libera cupo. Cada 1 de enero empieza un nuevo cupo de 50 para el nuevo año; planificar fechas futuras consume el cupo del año correspondiente. Se mantiene la consulta del historial de años anteriores.
+- Free: al pulsar ese día se muestra un aviso indicando que el alta directa desde el calendario es exclusiva de Premium; además, Free no puede crear ningún mercadillo cuya fecha sea hoy, tampoco mediante la opción habitual de alta. Puede seguir creando con fechas futuras dentro de sus límites.
+- Confirmado: el límite anual se computa por año natural de la fecha de celebración del mercadillo, no por fecha de alta. Los cancelados cuentan y borrar un mercadillo no libera cupo. Cada 1 de enero empieza un nuevo cupo de 35 para el nuevo año; planificar fechas futuras consume el cupo del año correspondiente. Se mantiene la consulta del historial de años anteriores.
 
 ### 10. Publicidad
 

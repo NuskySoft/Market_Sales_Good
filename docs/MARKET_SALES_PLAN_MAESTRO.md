@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.45**  
+**Versión del documento: 1.46**  
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -50,6 +50,8 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 **Norma arquitectónica obligatoria, reafirmada por el usuario el 06/12/2026 (P0):** toda alta, edición y baja de datos de negocio sincronizables se confirma primero en Room, dejando pendiente persistente; tras la confirmación local se solicita automáticamente la subida a Firebase si existe conectividad. Sin red o ante fallo no se pierde el pendiente; al recuperar conexión se reintenta automáticamente, sin reiniciar la app, pulsar botones ni exigir intervención o avisos rutinarios. Solo la confirmación del servidor permite marcar una revisión como sincronizada; preservar cambios concurrentes, aislamiento de cuentas y bajas. Demo, credenciales, preferencias exclusivamente locales y autoridad de suscripción no se convierten en datos de escritura remota por esta norma. La auditoría y prueba de todas las tablas y rutas de escritura es condición de lanzamiento, no una mejora posterior. No intervenir en Release hasta validar la transición.
 
 **Decisión del usuario (08/12/2026) — límites Free para la versión 1.0:** se aprueba reducir de 50 a 35 los mercadillos Free por año natural de celebración y restringir la creación de mercadillos con fecha de celebración igual al día actual: esa alta solo estará disponible en Premium. Free conserva el máximo de un mercadillo por fecha y el cupo anual de 35; cancelaciones y bajas siguen computando y borrar no libera cupo. Premium mantiene alta para hoy, varios mercadillos por fecha y sin cupo anual. La matriz ya está actualizada y la regla está implementada en la candidata 2.17. Compilación, validación Android y actualización de la oferta web siguen pendientes.
+
+**Decisión del usuario (08/12/2026) — categorías y artículos en Free:** se aprueba limitar Free a 5 categorías y 10 artículos diferentes. Queda pendiente aclarar si el límite se aplica a toda la cuenta o a cada mercadillo; hasta concretarlo no se cambia el código.
 
 **Proceso acordado para definir Free y Premium (08/12/2026):** anotar en el Estado de la app cada decisión tratada en las conversaciones y marcarla como aprobada o pendiente. No hacer cambios adicionales en el código relacionados con estas reglas mientras queden decisiones por cerrar. Cuando el usuario confirme que la definición está completa, aplicar conjuntamente todas las decisiones acordadas en una única candidata, actualizar la versión y el CHANGELOG, validar el resultado y alinear la oferta web. La candidata 2.17 ya contiene los límites aprobados hasta ahora, pero sigue sin compilar ni validar y no se considera candidata final del conjunto.
 
@@ -190,3 +192,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.44 | 2026-12-08 | Se fija la documentación activa en los dos maestros permanentes; las reglas Free/Premium se consolidan en Estado de la app y nueve documentos auxiliares históricos se retiran de la carpeta activa, conservando su historial Git. El siguiente trabajo sigue el alcance mínimo pendiente de la app. |
 
 | 1.45 | 2026-12-08 | El usuario fija el proceso para Free/Premium: registrar cada decisión y su estado, esperar a cerrar la definición completa y aplicar después los cambios de código en una única candidata. La 2.17 queda como candidata intermedia sin compilar ni validar. |
+| 1.46 | 2026-12-08 | El usuario aprueba Free con un máximo de 5 categorías y 10 artículos distintos. El alcance del límite (cuenta completa o cada mercadillo) queda pendiente; no se modifica código hasta aclararlo y completar la definición Free/Premium. |

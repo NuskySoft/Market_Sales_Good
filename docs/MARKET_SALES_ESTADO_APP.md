@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.121**
+**Versión del documento: 1.122**
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -206,7 +206,9 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 - **D09:** paquetes de idiomas descargables con precio adicional (por ejemplo, francés, alemán y ruso) quedan para versiones posteriores. Catálogo, precio y modelo de compra, descarga y gestión de permisos pendientes.
 - D10: resuelto. Tras cancelar la suscripción, la app mostrará un aviso tres días antes del vencimiento y otro el último día; ambos tendrán un botón para ir a la web y renovar.
 
-**Siguiente trabajo de la aplicación:** seguir cerrando las opciones imprescindibles de 1.0, sin añadir mejoras P2. El bloque funcional que falta implementar es T13, control de suscripción Premium, con autoridad de servidor y conexión a la web. El ciclo requiere DNS propagadas, backend y condiciones comerciales; no inventar una API ni activar cobros antes de definirlos. La candidata 2.17 ya incluye los límites Free nuevos, pero todavía necesita compilación y aceptación Android. Después cerrar las validaciones abiertas de Inventario, Listados, recibos y modalidades; no repetir los escenarios que el usuario ya confirmó. La oferta de la web debe coincidir con la matriz antes de producción.
+**Proceso acordado para definir Free y Premium (08/12/2026):** registrar en esta matriz todo lo que se decida en las conversaciones y dejar claramente señalado lo que siga pendiente. No modificar de nuevo el código de estas reglas hasta cerrar todas las decisiones. Cuando el usuario confirme que ya está todo decidido, aplicar los cambios juntos en una sola candidata. La candidata 2.17 ya contiene las decisiones aprobadas hasta ahora (35 mercadillos Free al año y sin alta Free para hoy), pero aún no se ha compilado ni validado; es un estado intermedio, no la entrega final de esta definición.
+
+**Siguiente trabajo de la aplicación:** continuar con las opciones imprescindibles que quedan para la versión 1.0, sin añadir mejoras futuras. Seguir anotando aquí cada decisión sobre Free/Premium y mantener pendientes las modificaciones de código de esas reglas hasta cerrar la definición. T13, el control de la suscripción Premium, necesita que estén disponibles las DNS y el backend, además de definir las condiciones comerciales. La candidata 2.17 y las validaciones abiertas de Inventario, Listados, recibos y modalidades siguen pendientes de revisión Android; no repetir las pruebas que el usuario ya confirmó. La oferta web deberá coincidir con las decisiones finales.
 
 ### G03 Web definitiva (revisión 07/12/2026)
 
@@ -359,3 +361,5 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.119 | 2026-12-08 | Se aclara el siguiente paso de 1.0 tras aprobar los límites Free: D06 ya está resuelto; aplicar la nueva matriz y validar Free/Premium antes de publicar. Se corrige el criterio T05, distinguiendo cupo anual Free de Premium sin cupo. Sin cambios de código. |
 | 1.120 | 2026-12-08 | Candidata 2.17/versionCode 21: límite Free pasa a 35 por año natural y se bloquea alta/reprogramación para hoy en Free; mensajes ES/EN. Código en GitHub, sin compilación ni aceptación Android. A30/D06 implementado en código; actualizar web y validar antes de producción. |
 | 1.121 | 2026-12-08 | Se consolida en la sección 2 la matriz vigente Demo/Free/Premium, incluidos recibos, listados, restauración y suscripción. Se retiran referencias a especificaciones auxiliares; quedan dos maestros activos. Siguiente trabajo funcional: T13 una vez definidos y disponibles backend/DNS, y cierre de validaciones de las opciones 1.0 sin repetir pruebas aceptadas. |
+
+| 1.122 | 2026-12-08 | Se registra el acuerdo de anotar cada decisión Free/Premium y aplazar los cambios de código de esas reglas hasta cerrar toda la definición; entonces se aplicarán juntas en una sola candidata. La 2.17 queda identificada como intermedia, sin compilación ni validación. |

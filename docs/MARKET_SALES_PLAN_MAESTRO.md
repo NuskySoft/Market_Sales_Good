@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.43**  
+**Versión del documento: 1.44**  
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -43,7 +43,7 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 
 **Decisión del repaso del 07/12/2026 — punto 3:** Mercadillos y catálogo son imprescindibles para la 1.0 y están completados/probados según confirmación del usuario, también en entorno real. El Estado de la app registra la validación general sin atribuir pruebas no comunicadas a cada subcaso.
 
-**Decisión del repaso del 07/12/2026 — modalidades de lanzamiento:** el usuario confirma que Demo, Free y Premium, con el reparto establecido en `docs/MATRIZ_FREE_PREMIUM.md`, forman parte del alcance de la versión 1.0. Esta decisión de producto no certifica la validación técnica de cada modalidad y no resuelve el ciclo comercial de suscripción, la caducidad, la provisión administrativa ni los precios, que deben revisarse por separado.
+**Decisión del repaso del 07/12/2026 — modalidades de lanzamiento:** el usuario confirma que Demo, Free y Premium, con el reparto vigente resumido en la sección 2 de `MARKET_SALES_ESTADO_APP.md`, forman parte del alcance de la versión 1.0. Esta decisión de producto no certifica la validación técnica de cada modalidad y no resuelve el ciclo comercial de suscripción, la caducidad, la provisión administrativa ni los precios, que deben revisarse por separado.
 
 **Criterio restrictivo de lanzamiento — confirmado por el usuario el 05/12/2026:** se aplaza a versiones posteriores todo lo que no sea estrictamente necesario para que la primera versión funcione de forma estable, segura y utilizable. Ante cada propuesta, demostrar su necesidad para el lanzamiento; si no es imprescindible, registrarla como mejora futura sin desarrollarla ahora. Aplicar también a la web y la preparación comercial. No confundir reducción de alcance con renuncia a seguridad, integridad de datos, obligaciones aplicables o pruebas esenciales. Mantener el orden de prioridades aprobado y no reabrir decisiones cerradas; concretar recortes de prestaciones previamente acordadas antes de modificar el código o la oferta pública.
 
@@ -135,7 +135,7 @@ Si falla un criterio crítico, aplazar publicación, no ocultar el riesgo. No as
 
 Los dos documentos maestros conservan exactamente nombre, ruta y rama canónica. La versión interna es independiente de Android y de la web. Aumentar 1.0 → 1.1 → 1.2, etc., en cada actualización efectiva del documento correspondiente; aumentar mayor solo si se acuerda una revisión estructural. Actualizar fecha y una entrada de historial (decisión, cambio, evidencia y tarea siguiente). No crear archivos con sufijos de fecha o versión. No incrementar el documento que no cambió. Antes de editar, volver a leer ambos en su HEAD canónico para evitar sobreescribir cambios de otro chat; resolver conflictos sin perder decisiones. Guardar y verificar el commit y la nueva versión. Referenciar rama/commit de código afectado, no confundir documentación con código publicado. Si no hay acceso, declarar bloqueo y entregar cambios para su incorporación, no fingir actualización.
 
-Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FREE_PREMIUM.md, docs/IMPLEMENTACION_2_7.md, auditoría de repositorios del 05/12. Las notas históricas se conservan; este plan determina prioridades actuales y no sustituye especificaciones de negocio. Cualquier cambio de una decisión cerrada requiere aprobación.
+Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Estado de la app reúne las reglas y el estado vigente. `CHANGELOG.md` conserva el historial de versiones del código. No crear documentos auxiliares de planificación ni especificaciones paralelas. Los documentos históricos retirados de `docs/` siguen recuperables en el historial de Git. Cualquier cambio de una decisión cerrada requiere aprobación.
 
 ## 5. Historial del documento
 
@@ -185,3 +185,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.41 | 2026-12-08 | El usuario aprueba Free con un máximo de 35 mercadillos por año natural y sin crear mercadillos para el día actual; el alta para hoy queda exclusiva de Premium. Se actualiza la matriz Free/Premium. Falta implementar y validar los límites en la aplicación y reflejarlos en la oferta web; no se afirma que el código haya cambiado. |
 | 1.42 | 2026-12-08 | Se aclara que la revisión de restricciones Free ya quedó resuelta por decisión del usuario; implementación y validación del cambio siguen pendientes. |
 | 1.43 | 2026-12-08 | Se implementan en la candidata Android 2.17 los 35 mercadillos anuales Free y la prohibición Free de alta/reprogramación a hoy, con mensajes ES/EN. No hay compilación ni aceptación Android; la web aún no refleja la oferta nueva. |
+| 1.44 | 2026-12-08 | Se fija la documentación activa en los dos maestros permanentes; las reglas Free/Premium se consolidan en Estado de la app y nueve documentos auxiliares históricos se retiran de la carpeta activa, conservando su historial Git. El siguiente trabajo sigue el alcance mínimo pendiente de la app. |

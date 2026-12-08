@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.130**
+**Versión del documento: 1.131**
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -78,6 +78,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 
 **Confirmación del 08/12/2026:** el usuario mantiene Inventario como función exclusiva de Premium, sin alterar el alcance mínimo ya documentado. El historial de movimientos y los avisos de stock mínimo siguen aplazados.
 | Datos de empresa y recibos | No. | Conserva registros de ventas; sin PDF ni envío de recibos. | Datos de empresa, recibos PDF, consulta y envío por Gmail/Outlook. WhatsApp exige que el usuario confirme el envío. El recibo no debe bloquear ni duplicar una venta. SMTP queda fuera de 1.0. |
+
+**Confirmación del 08/12/2026 — Datos de empresa:** continúa como opción exclusiva de Premium. Los recibos mantienen el reparto ya documentado.
 | Listados | No aplica fuera de los límites Demo. | Resúmenes y listados básicos; historial de mercadillos solo del año en curso. | Historial de todos los años e informes agregados actuales; gráficas, comparativas, exportaciones PDF/CSV y rentabilidad por artículo aparecen como «Próximamente» y se aplazan. |
 | Ajustes y anuncios | Configuración de solo lectura; anuncios según regla de Demo vigente. | Tema, idioma, fuente y moneda; anuncios con consentimiento. | Mismos ajustes y sin anuncios. |
 | Recuperación e instalación vacía | No se sincroniza ni restaura. | Datos locales y sincronización; restaurar datos previos en instalación vacía es exclusivo de Premium. | Puede restaurar datos previos de su cuenta. |
@@ -214,6 +216,7 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 - D13: gastos y abonos corresponden tanto a Free como a Premium. Continuar revisando las opciones en el orden real del proceso de la app; dejar las funciones de cierre y los saldos guardados para el final del ciclo.
 - D14: Resumen por mercadillo (consulta de ventas y gastos, detalles y totales) disponible en Free y Premium. No confundirlo con Listados e informes agregados. Se reafirma: Free solo crea un mercadillo por día y no puede crear para hoy; Premium permite varios por día y crear para hoy. Las opciones de cierre se revisarán en su punto del proceso.
 - D15: en Listados, Free puede consultar mercadillos solo del año en curso; Premium puede consultar todos los años anteriores. El resto del reparto ya documentado se mantiene. Cambiar el filtro de la candidata actual junto con el resto de ajustes Free/Premium cuando se cierre la revisión completa.
+- D16: Datos de empresa se confirma como exclusivo de Premium; no cambiar su clasificación.
 
 **Proceso acordado para definir Free y Premium (08/12/2026):** registrar en esta matriz todo lo que se decida en las conversaciones y dejar claramente señalado lo que siga pendiente. No modificar de nuevo el código de estas reglas hasta cerrar todas las decisiones. Cuando el usuario confirme que ya está todo decidido, aplicar los cambios juntos en una sola candidata. La candidata 2.17 ya contiene las decisiones aprobadas hasta ahora (35 mercadillos Free al año y sin alta Free para hoy), pero aún no se ha compilado ni validado; es un estado intermedio, no la entrega final de esta definición.
 
@@ -380,3 +383,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.128 | 2026-12-08 | Se concreta el orden exigido por el usuario: primero menú en orden (Mercadillos, Categorías, Artículos, Inventario, Listados, Utilidades, Perfil, Configuración), una opción por turno; después ciclo del mercadillo, hasta el cierre. Una respuesta se registra antes de la siguiente pregunta. El código de Free/Premium se modifica junto al terminar la revisión. |
 | 1.129 | 2026-12-08 | En la revisión ordenada del menú, el usuario confirma que Inventario sigue siendo exclusivo de Premium con el alcance mínimo ya aprobado; no añade historial de movimientos ni avisos de stock mínimo. |
 | 1.130 | 2026-12-08 | Se actualiza Listados: Free ve mercadillos del año en curso y Premium también los de años anteriores; el resto del reparto se mantiene. La candidata aún deja todo el historial a Free y el filtro se corregirá en el lote final. |
+| 1.131 | 2026-12-08 | El usuario confirma en la revisión del menú que Datos de empresa sigue siendo exclusivo de Premium; no hay cambios de código. |

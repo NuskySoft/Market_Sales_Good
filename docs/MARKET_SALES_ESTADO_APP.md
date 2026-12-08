@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.132**
+**Versión del documento: 1.133**
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -82,7 +82,7 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 
 **Confirmación del 08/12/2026 — Datos de empresa:** continúa como opción exclusiva de Premium. Los recibos mantienen el reparto ya documentado.
 | Listados | No aplica fuera de los límites Demo. | Resúmenes y listados básicos; historial de mercadillos solo del año en curso. | Historial de todos los años e informes agregados actuales; gráficas, comparativas, exportaciones PDF/CSV y rentabilidad por artículo aparecen como «Próximamente» y se aplazan. |
-| Ajustes y anuncios | Configuración de solo lectura; anuncios según regla de Demo vigente. | Tema, idioma, fuente y moneda; anuncios con consentimiento. | Mismos ajustes y sin anuncios. |
+| Ajustes y anuncios | Configuración de solo lectura; anuncios según regla de Demo vigente. | Tema, español/inglés, fuente y moneda; anuncios con consentimiento. | Mismos ajustes y sin anuncios. Idiomas adicionales de pago serán una ampliación posterior: se descargan y luego se seleccionan desde Idioma. |
 | Recuperación e instalación vacía | No se sincroniza ni restaura. | Datos locales y sincronización; restaurar datos previos en instalación vacía es exclusivo de Premium. | Puede restaurar datos previos de su cuenta. |
 
 **Orden de revisión acordado (08/12/2026):** primero revisar las opciones principales del menú, una por una y en su orden real; registrar la respuesta antes de preguntar por la siguiente. El menú actual de la candidata muestra Mercadillos, Categorías, Artículos, Inventario, Listados, Utilidades, Perfil y Configuración. Después de terminar el menú, recorrer el ciclo del mercadillo desde el alta hasta el cierre, opción por opción; dejar los saldos guardados para el final del ciclo. No adelantar funciones ni usar «caja» como etiqueta genérica. No modificar código Free/Premium hasta cerrar todas las decisiones; entonces aplicarlas juntas en una candidata.
@@ -91,7 +91,7 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 
 **Suscripción Premium aprobada para 1.0:** plan mensual y anual con renovación automática, prueba única de 15 días por cuenta registrada. Cancelar detiene la siguiente renovación y conserva Premium hasta el final del periodo pagado. Tras cancelar, avisos tres días antes y el último día, ambos con acceso a la web para renovar. Stripe está elegido; backend, ciclo comercial y condiciones de cobro siguen pendientes. No conceder Premium desde cliente ni activar cobros antes de completar la integración.
 
-**Fuera del alcance 1.0:** multiempresa, colaboradores, integraciones de TPV/tiendas online e idiomas descargables de pago; definir sus requisitos en una fase posterior. Demo conserva sus límites específicos y no hereda cambios de Free/Premium.
+**Fuera del alcance 1.0:** multiempresa, colaboradores, integraciones de TPV/tiendas online e idiomas descargables de pago. Los idiomas adicionales se descargarán tras su compra y después aparecerán en la lista desplegable de Idioma; faltan catálogo, precios, compra y permisos. Demo conserva sus límites específicos y no hereda cambios de Free/Premium.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -211,7 +211,7 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 - D06: decisión de producto resuelta el 08/12/2026. Implementado en candidata 2.17: 35 mercadillos Free por año natural y bloqueo Free de alta/reprogramación con fecha de hoy; Premium conserva esa posibilidad. Compilación, aceptación Android y reflejo en la oferta web pendientes.
 - D07: multiempresa Premium e integración TPV SumUp quedan para versiones posteriores; primero definir alcance y clasificación comercial del TPV.
 - D08: conexión con WooCommerce, Shopify, PrestaShop u otras tiendas online queda para versiones posteriores; definir los datos, el sentido de sincronización y los requisitos de cada plataforma antes de programar.
-- **D09:** paquetes de idiomas descargables con precio adicional (por ejemplo, francés, alemán y ruso) quedan para versiones posteriores. Catálogo, precio y modelo de compra, descarga y gestión de permisos pendientes.
+- **D09:** los idiomas adicionales serán paquetes de pago para versiones posteriores; tras comprarlos se descargarán y podrán seleccionarse en la lista desplegable de Idioma. No forman parte de 1.0. Pendientes: idiomas disponibles, precios, flujo de compra y permisos; no se ha decidido aún si habrá requisitos asociados al plan.
 - D10: resuelto. Tras cancelar la suscripción, la app mostrará un aviso tres días antes del vencimiento y otro el último día; ambos tendrán un botón para ir a la web y renovar.
 - D12: resuelto el 08/12/2026. Free tiene un máximo de 5 categorías y 10 artículos distintos en toda la cuenta; además, 10 líneas de venta con artículos de catálogo por mercadillo, no 10 unidades. Las líneas manuales no consumen ese límite. Aplicar estos cambios de código junto con el resto de la matriz cuando todas las decisiones estén cerradas.
 - D13: gastos y abonos corresponden tanto a Free como a Premium. Continuar revisando las opciones en el orden real del proceso de la app; dejar las funciones de cierre y los saldos guardados para el final del ciclo.
@@ -387,3 +387,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.130 | 2026-12-08 | Se actualiza Listados: Free ve mercadillos del año en curso y Premium también los de años anteriores; el resto del reparto se mantiene. La candidata aún deja todo el historial a Free y el filtro se corregirá en el lote final. |
 | 1.131 | 2026-12-08 | El usuario confirma en la revisión del menú que Datos de empresa sigue siendo exclusivo de Premium; no hay cambios de código. |
 | 1.132 | 2026-12-08 | El usuario confirma Perfil disponible en Free y Premium, con edición de datos personales y cambio de contraseña; Demo sigue sin acceso. |
+| 1.133 | 2026-12-08 | Se define el flujo futuro de idiomas adicionales de pago: compra, descarga y selección desde la lista de Idioma. Catálogo, precio, compra y permisos pendientes; fuera de 1.0. |

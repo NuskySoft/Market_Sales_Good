@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.59**  
+**Versión del documento: 1.60**  
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -34,9 +34,9 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 
 **Confirmación del 08/12/2026 — Datos de empresa:** el usuario mantiene esta opción como exclusiva de Premium.
 
-**Decisión del usuario (08/12/2026) — Configuración y recibos:** Idioma (español/inglés), fuente, tema y moneda están disponibles tanto en Free como en Premium; los idiomas adicionales serán paquetes de pago que se descargan y luego se seleccionan desde la lista desplegable. La generación de recibos posteriores a la venta es exclusiva de Premium; Free no puede generarlos una vez terminada la venta.
+**Decisión del usuario (08/12/2026) — Configuración y recibos:** Idioma (español/inglés), fuente, tema y moneda están disponibles tanto en Free como en Premium; los idiomas adicionales serán paquetes de pago que se descargan y luego se seleccionan desde la lista desplegable. La generación y el envío de recibos al terminar el ticket son exclusivos de Premium; Free no puede generarlos ni enviarlos después de completar la venta.
 
-**Revisión del ciclo de mercadillo (08/12/2026):** empezar por el formulario de creación y recorrer sus campos en el orden de la app: fecha, lugar, organizador, cuota de inscripción, requisitos del puesto (mesa, carpa y punto de luz), horarios y saldo inicial. Los campos y opciones del mercadillo están disponibles tanto en Free como en Premium. La diferencia de alta es que Premium puede iniciar la creación pulsando un día libre del calendario; Free la inicia solo con el botón «+» y conserva los límites de fecha y cupo ya aprobados. Después continuar con las operaciones del mercadillo, sin saltar al cobro antes de revisar su alta. Efectivo, Bizum y tarjeta están disponibles en ambos planes.
+**Revisión del ciclo de mercadillo (08/12/2026):** empezar por el formulario de creación y recorrer sus campos en el orden de la app: fecha, lugar, organizador, cuota de inscripción, requisitos del puesto (mesa, carpa y punto de luz), horarios y saldo inicial. Los campos y opciones del formulario están disponibles tanto en Free como en Premium. La diferencia de alta es que Premium puede iniciar la creación pulsando un día libre del calendario; Free la inicia solo con el botón «+» y conserva los límites de fecha y cupo ya aprobados. En la fase de ventas, la opción de generar y enviar el recibo al terminar el ticket es exclusiva de Premium; Free no genera ni envía recibos después de completar la venta. Dentro del ciclo también se debe revisar la opción de cerrar un mercadillo antes de la hora prevista, que aún queda por clasificar. Los métodos de pago, gastos, abonos y resumen ya constan como comunes. Mantener el saldo guardado para el final del ciclo.
 
 **Decisión del usuario (08/12/2026) — Perfil:** el perfil está disponible en Free y Premium para consultar y modificar los datos personales y cambiar la contraseña. Demo no tiene acceso al perfil.
 
@@ -224,3 +224,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.57 | 2026-12-08 | Se inicia el repaso del ciclo: tras las opciones del menú, el siguiente punto pendiente es la clasificación de los métodos de pago de una venta (efectivo, Bizum, tarjeta). No hay cambios de código. |
 | 1.58 | 2026-12-08 | Se corrige el orden del repaso: iniciar por el formulario de creación de mercadillo, campo a campo; la fecha ya está resuelta y sigue Lugar. Se registra que efectivo, Bizum y tarjeta son comunes a Free y Premium. |
 | 1.59 | 2026-12-08 | El usuario confirma que todos los campos y opciones del mercadillo son comunes a Free y Premium; la diferencia de acceso es que Premium puede iniciar la creación tocando un día libre del calendario y Free solo mediante el botón «+», manteniendo sus límites aprobados. |
+| 1.60 | 2026-12-08 | Se corrige el ciclo para incluir el recibo generado/enviado al terminar cada ticket (Premium; Free sin recibos postventa) y la opción de cierre anticipado del mercadillo, cuya clasificación queda pendiente. |

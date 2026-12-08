@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.131**
+**Versión del documento: 1.132**
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -70,6 +70,7 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 | Función | Demo | Free | Premium |
 |---|---|---|---|
 | Cuenta y datos | Sin cuenta, solo locales; los datos no pasan a una cuenta nueva. 1 mercadillo, 1 categoría, 1 artículo y 10 tickets. | Cuenta registrada y sincronización. | Cuenta registrada y sincronización. |
+| Perfil | Sin acceso. | Consultar/editar datos personales y cambiar contraseña. | Igual que Free. |
 | Mercadillos | Un mercadillo; permite operar en cualquier estado, salvo límites específicos de Demo. | Máximo 1 por fecha y 35 por año natural de celebración. No puede crear ni reprogramar un mercadillo para hoy. Cancelados/bajas computan y borrar no libera cupo. | Varios por fecha, sin cupo anual; puede crear para hoy y usar el alta rápida desde el calendario. |
 | Catálogo y ventas | 1 artículo; 10 tickets. | Máximo 5 categorías y 10 artículos diferentes en toda la cuenta. Por mercadillo: hasta 10 líneas de venta con artículos seleccionados del catálogo (son líneas, no unidades); las líneas manuales no consumen ese límite. Los abonos no recuperan cupo. | Sin los topes Free de categorías y artículos ni límite de líneas de catálogo. |
 | Gastos y abonos | Gastos; Demo no permite abonos. | Gastos y abonos. | Gastos y abonos. |
@@ -217,6 +218,7 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 - D14: Resumen por mercadillo (consulta de ventas y gastos, detalles y totales) disponible en Free y Premium. No confundirlo con Listados e informes agregados. Se reafirma: Free solo crea un mercadillo por día y no puede crear para hoy; Premium permite varios por día y crear para hoy. Las opciones de cierre se revisarán en su punto del proceso.
 - D15: en Listados, Free puede consultar mercadillos solo del año en curso; Premium puede consultar todos los años anteriores. El resto del reparto ya documentado se mantiene. Cambiar el filtro de la candidata actual junto con el resto de ajustes Free/Premium cuando se cierre la revisión completa.
 - D16: Datos de empresa se confirma como exclusivo de Premium; no cambiar su clasificación.
+- D17: Perfil está disponible en Free y Premium para consultar y modificar datos personales y cambiar la contraseña; Demo no tiene acceso.
 
 **Proceso acordado para definir Free y Premium (08/12/2026):** registrar en esta matriz todo lo que se decida en las conversaciones y dejar claramente señalado lo que siga pendiente. No modificar de nuevo el código de estas reglas hasta cerrar todas las decisiones. Cuando el usuario confirme que ya está todo decidido, aplicar los cambios juntos en una sola candidata. La candidata 2.17 ya contiene las decisiones aprobadas hasta ahora (35 mercadillos Free al año y sin alta Free para hoy), pero aún no se ha compilado ni validado; es un estado intermedio, no la entrega final de esta definición.
 
@@ -384,3 +386,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.129 | 2026-12-08 | En la revisión ordenada del menú, el usuario confirma que Inventario sigue siendo exclusivo de Premium con el alcance mínimo ya aprobado; no añade historial de movimientos ni avisos de stock mínimo. |
 | 1.130 | 2026-12-08 | Se actualiza Listados: Free ve mercadillos del año en curso y Premium también los de años anteriores; el resto del reparto se mantiene. La candidata aún deja todo el historial a Free y el filtro se corregirá en el lote final. |
 | 1.131 | 2026-12-08 | El usuario confirma en la revisión del menú que Datos de empresa sigue siendo exclusivo de Premium; no hay cambios de código. |
+| 1.132 | 2026-12-08 | El usuario confirma Perfil disponible en Free y Premium, con edición de datos personales y cambio de contraseña; Demo sigue sin acceso. |

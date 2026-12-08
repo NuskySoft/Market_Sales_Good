@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.50**  
+**Versión del documento: 1.51**  
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -38,6 +38,8 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 **Decisión del repaso del 07/12/2026 — control de suscripción Premium:** el usuario confirma que el control de suscripción no se aplaza y forma parte de la versión 1.0 junto con Demo, Free y Premium. El código actual solo lee `esPremium` y carece del ciclo de suscripción/provisión. Se mantienen los planes mensual y anual y la prueba única de 15 días por cuenta registrada. Ambos planes se renuevan automáticamente hasta que el cliente los cancele; cancelar impide la siguiente renovación, pero conserva Premium hasta el final del periodo ya pagado. Si la suscripción cancelada está próxima a caducar, la app mostrará dos avisos con botón para ir a la web y renovarla: uno tres días antes y otro el último día del periodo pagado. Los precios se definirán posteriormente en la web; Stripe queda elegido como proveedor de pago web. La integración de servidor y las condiciones para activar cobros siguen pendientes. La campaña promocional T03 permanece temporalmente aplazada y se trata por separado.
 
 **Decisión del repaso del 07/12/2026 — punto 5:** el Inventario Premium se incluye en 1.0 con alcance mínimo: lista/búsqueda, entradas/ajustes y valoración con coste registrado. El historial independiente de movimientos y los avisos de stock mínimo se dejan para versiones posteriores. La candidata requiere validación Android antes de marcarse como probada.
+
+**Confirmación del 08/12/2026:** al revisar las opciones del menú una por una, el usuario mantiene Inventario como función exclusiva de Premium con ese mismo alcance mínimo. No se amplía ni se cambia el alcance.
 
 **Decisión del repaso del 07/12/2026 — punto 4:** Operaciones del comerciante es imprescindible para la 1.0 y está completado/probado en entorno real según confirmación del usuario. La validación no se extiende a costes, stock o inventario.
 
@@ -203,3 +205,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.48 | 2026-12-08 | El usuario confirma que gastos y abonos son comunes a Free y Premium. Se corrige el orden de revisión: seguir el proceso real de la app y tratar los saldos guardados al llegar al final del ciclo; se elimina el término ambiguo «caja». |
 | 1.49 | 2026-12-08 | Se confirma el Resumen de cada mercadillo (ventas, gastos, detalles y totales) tanto para Free como para Premium. Se reafirma la diferencia de mercadillos por fecha y se separa este resumen de Listados. |
 | 1.50 | 2026-12-08 | El usuario fija el orden de revisión: primero las opciones del menú, una a una; después el ciclo completo del mercadillo, también paso a paso. Registrar cada decisión antes de preguntar la siguiente y hacer los cambios de Free/Premium juntos al final. |
+| 1.51 | 2026-12-08 | En la revisión ordenada del menú, el usuario confirma que Inventario sigue siendo exclusivo de Premium con el alcance mínimo ya aprobado; no añade historial de movimientos ni avisos de stock mínimo. |

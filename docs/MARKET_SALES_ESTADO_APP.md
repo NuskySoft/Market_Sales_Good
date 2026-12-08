@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.110**
+**Versión del documento: 1.111**
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -105,10 +105,11 @@ Leyenda: **I** = implementado en código, requiere aceptación final; **V** = va
 | A24 | Firma, APK Release, distribución y actualización web | Pendiente; bloqueado en este entorno | P0: APK firmado, descarga HTTPS, integridad, actualización sin borrar datos y compatibilidad futura Play. Este entorno no tiene Android SDK/Gradle descargable ni `keystore.properties`/clave Release. |
 | A25 | Diagnóstico y pruebas de producción | P | P0: pruebas automatizadas y físicas, errores sin secretos, soporte, operación real simulada/comprobada |
 | A26 | Control de suscripción Premium | No implementado; datos comerciales y backend pendientes | P0: activación, vigencia, renovación/cancelación y caducidad con autoridad de servidor, prueba única de 15 días y retorno seguro a Free conservando datos. Reglas de producto mensual/anual y cancelación/reactivación acordadas. La rama no incorpora Billing ni servicio de suscripciones; faltan proveedor, precios/condiciones de cobro y configuración de servidor. No activar cargos sin aprobación. |
-| A27 | Colaboradores, módulos de idioma de pago, iOS, correo Market Sales de pago e integraciones con plataformas de comercio | N | P2: fuera de lanzamiento inicial |
+| A27 | Colaboradores, módulos de idioma de pago, iOS y correo Market Sales de pago | N | P2: fuera de lanzamiento inicial |
 | A28 | Gestión multiempresa | N | P2: mejora futura Premium; definir separación de datos, cambio entre empresas y alcance antes de desarrollo |
 | A29 | Integración de TPV SumUp para cobros desde la app | N | P2: investigar viabilidad y flujo de cobro; definir requisitos técnicos/comerciales y modalidad Free/Premium antes de implementar |
 | A30 | Revisar límites de Free para la versión 1.0 | Pendiente de decisión del usuario | P0 como revisión previa a producción: evaluar si deben ser más restrictivos y presentar propuesta; no cambiar los límites vigentes hasta aprobación |
+| A31 | Integración de Market Sales con tiendas online (WooCommerce, Shopify, PrestaShop y otras) | N | P2: definir datos a vincular, sentido/frecuencia de sincronización, autenticación y gestión de conflictos; fuera de 1.0 |
 
 **Criterio restrictivo confirmado el 05/12/2026:** conservar únicamente lo estrictamente necesario para el funcionamiento estable, seguro y utilizable de la primera versión. Antes de ejecutar cualquier tarea P1, justificar por qué es imprescindible; si no lo es, trasladarla a versiones posteriores, respetando la conformidad necesaria para recortar prestaciones previamente acordadas. No ampliar módulos existentes por perfeccionismo ni introducir variantes, automatizaciones o mejoras estéticas prescindibles. P0 de seguridad, integridad, privacidad y validación siguen siendo obligatorios. Esta decisión general no significa que se hayan aprobado recortes concretos de inventario o informes ni que se haya validado código. El recorte de SMTP sí queda aprobado expresamente el 05/12/2026: Gmail y Outlook/Hotmail mediante OAuth serán los únicos proveedores de envío directo por email del lanzamiento.
 
@@ -188,6 +189,7 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 - D05: verificar si existe versión local posterior a GitHub y actualizar referencia de código; no asumir que 2.7 es la instalada actual.
 - D06: antes de publicar 1.0, revisar con el usuario una propuesta de límites Free más restrictivos. Hasta su aprobación, aplicar la matriz vigente.
 - D07: multiempresa Premium e integración TPV SumUp quedan para versiones posteriores; primero definir alcance y clasificación comercial del TPV.
+- D08: conexión con WooCommerce, Shopify, PrestaShop u otras tiendas online queda para versiones posteriores; definir los datos, el sentido de sincronización y los requisitos de cada plataforma antes de programar.
 
 **Siguiente paso concreto de la web:** PR #2 está integrado en `main`, pero sus enlaces nuevos aún no se ven en el dominio. El usuario indica que está dentro de cPanel. Guiar la comprobación segura de ruta y procedimiento de despliegue de LucusHost; no borrar ni sobrescribir archivos hasta confirmar raíz y copia de respaldo. Después verificar el menú y accesos en móvil y escritorio. Capturas reales, datos legales/soporte, APK firmado y página funcional de suscripción siguen pendientes. Para Android, compilar y validar 2.16 cuando Gradle/SDK y firma estén disponibles; no llamarla Release.
 
@@ -331,3 +333,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.108 | 2026-12-07 | PR #2 integra menú «Guías» y accesos a ciclo, Inventario y Listados. El cambio está en `main`, pero la comprobación pública con consulta de caché aún ve el menú anterior; despliegue no confirmado. Se corrige el supuesto de publicación automática sin verificar. No se borraron ni copiaron archivos de hosting. Usuario está en cPanel; siguiente paso comprobar raíz y despliegue seguro. |
 | 1.109 | 2026-12-07 | Sitio web rediseñado y contenido reescrito para clientes. PR #3/#4 integrados y diseño principal comprobado en público; la última copia de main aún no aparece en varias páginas. Enlaces estáticos sin errores, sin capturas ficticias. Se detallan bloqueos reales: despliegue final, datos legales/canal de soporte, APK firmado y control de suscripción Premium. |
 | 1.110 | 2026-12-08 | Se añade la revisión previa a producción de posibles límites Free más restrictivos, pendiente de decisión y sin cambiar las reglas actuales. Multiempresa Premium y la posible integración de TPV SumUp se registran como mejoras P2 posteriores a 1.0; alcance/comercialización de SumUp pendientes. |
+| 1.111 | 2026-12-08 | Se registra la posible integración con WooCommerce, Shopify, PrestaShop y otras tiendas como P2 posterior a 1.0. El contenido y la dirección de sincronización quedan por definir. |

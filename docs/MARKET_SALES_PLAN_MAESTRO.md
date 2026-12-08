@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.53**  
+**Versión del documento: 1.54**  
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -33,6 +33,8 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 **Decisión del usuario (08/12/2026) — historial en Listados:** Free solo consulta el historial de mercadillos del año en curso; Premium puede consultar también todos los años anteriores. El resto de funciones de Listados conserva el reparto ya documentado. La candidata actual aún permite ver a Free todos los años y se corregirá en el lote final, después de cerrar las demás decisiones Free/Premium.
 
 **Confirmación del 08/12/2026 — Datos de empresa:** el usuario mantiene esta opción como exclusiva de Premium.
+
+**Decisión del usuario (08/12/2026) — Perfil:** el perfil está disponible en Free y Premium para consultar y modificar los datos personales y cambiar la contraseña. Demo no tiene acceso al perfil.
 
 **Decisión del repaso del 07/12/2026 — anuncios en Free:** el usuario confirma que los anuncios deben estar activos en Free desde la 1.0. Premium permanece sin anuncios. La confirmación no cambia por sí sola el tratamiento de Demo recogido previamente ni autoriza campañas publicitarias de pago. El usuario aclara el 07/12 que la integración de anuncios de la aplicación está hecha y activa desde el verano de 2024; la revisión de la rama actual confirma UMP, banners, intersticiales, exclusión de Premium e IDs de prueba/Release. No volver a registrar AdMob/UMP como funcionalidad pendiente salvo incidencia o regresión concreta.
 
@@ -212,3 +214,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.51 | 2026-12-08 | En la revisión ordenada del menú, el usuario confirma que Inventario sigue siendo exclusivo de Premium con el alcance mínimo ya aprobado; no añade historial de movimientos ni avisos de stock mínimo. |
 | 1.52 | 2026-12-08 | El usuario fija el historial de Listados: Free solo año en curso; Premium también años anteriores. Se conserva el resto del reparto. El ajuste de código se agrupa con los demás cambios finales de modalidades. |
 | 1.53 | 2026-12-08 | En la revisión ordenada del menú, el usuario confirma que Datos de empresa sigue siendo exclusivo de Premium. No se modifica código. |
+| 1.54 | 2026-12-08 | El usuario confirma Perfil disponible en Free y Premium, con edición de datos personales y cambio de contraseña; Demo sigue sin acceso. |

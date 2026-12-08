@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.48**  
+**Versión del documento: 1.49**  
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -54,6 +54,8 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 **Decisión del usuario (08/12/2026) — catálogo y ventas Free:** la cuenta Free tendrá como máximo 5 categorías y 10 artículos diferentes en total. Además, por mercadillo podrá registrar hasta 10 líneas de venta que usen artículos del catálogo; las líneas de venta manual no consumen ese límite. Se trata de 10 líneas, no 10 unidades. La candidata existente no se considera validación de esta definición; el código de Free/Premium se ajustará junto cuando se cierre toda la matriz.
 
 **Decisión del usuario (08/12/2026) — gastos y abonos:** ambos están disponibles tanto en Free como en Premium. La revisión de las funciones seguirá el orden real del proceso de la app; no adelantar las opciones de cierre del mercadillo. La gestión de saldos guardados se revisará cuando lleguemos al final de ese ciclo. No usar «caja» como categoría si no corresponde a una opción concreta de la app.
+
+**Decisión del usuario (08/12/2026) — resumen por mercadillo:** la pantalla Resumen, con consulta de ventas, gastos, detalle y totales, está disponible tanto en Free como en Premium. Es distinta de Listados e informes agregados. El usuario reafirma además que Free admite un mercadillo por día y no permite crear para hoy, mientras Premium admite varios por día y sí permite crear para hoy. La revisión seguirá el orden real del flujo; las opciones de cierre se tratarán más adelante.
 
 **Proceso acordado para definir Free y Premium (08/12/2026):** anotar en el Estado de la app cada decisión tratada en las conversaciones y marcarla como aprobada o pendiente. No hacer cambios adicionales en el código relacionados con estas reglas mientras queden decisiones por cerrar. Cuando el usuario confirme que la definición está completa, aplicar conjuntamente todas las decisiones acordadas en una única candidata, actualizar la versión y el CHANGELOG, validar el resultado y alinear la oferta web. La candidata 2.17 ya contiene los límites aprobados hasta ahora, pero sigue sin compilar ni validar y no se considera candidata final del conjunto.
 
@@ -197,3 +199,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.46 | 2026-12-08 | El usuario aprueba Free con un máximo de 5 categorías y 10 artículos distintos. El alcance del límite (cuenta completa o cada mercadillo) queda pendiente; no se modifica código hasta aclararlo y completar la definición Free/Premium. |
 | 1.47 | 2026-12-08 | Se aclara que los topes de Free son 5 categorías y 10 artículos distintos por cuenta, más un máximo de 10 líneas de venta con artículos de catálogo por mercadillo (no unidades); las líneas manuales no consumen ese cupo. Se corrige la interpretación anterior y el código se actualizará en el lote final. |
 | 1.48 | 2026-12-08 | El usuario confirma que gastos y abonos son comunes a Free y Premium. Se corrige el orden de revisión: seguir el proceso real de la app y tratar los saldos guardados al llegar al final del ciclo; se elimina el término ambiguo «caja». |
+| 1.49 | 2026-12-08 | Se confirma el Resumen de cada mercadillo (ventas, gastos, detalles y totales) tanto para Free como para Premium. Se reafirma la diferencia de mercadillos por fecha y se separa este resumen de Listados. |

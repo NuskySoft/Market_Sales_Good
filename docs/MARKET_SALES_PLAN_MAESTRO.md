@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.33**  
+**Versión del documento: 1.34**  
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -54,6 +54,7 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 **Mejoras posteriores a 1.0 solicitadas por el usuario (08/12/2026):**
 - **Multiempresa:** registrar como mejora futura Premium. Definir separación de empresas y datos, cambio entre empresas y alcance de perfiles antes de implementarla.
 - **Integración con un TPV SumUp:** investigar la integración de cobros desde la app y documentar requisitos técnicos, comerciales y experiencia del pago. La modalidad Free/Premium y el alcance se decidirán antes de desarrollarla.
+- **Conexión con tiendas online:** estudiar futuras integraciones con WooCommerce, Shopify, PrestaShop y otras plataformas. Antes de desarrollar, definir qué datos se vinculan (por ejemplo, catálogo, existencias o pedidos), el sentido y frecuencia de sincronización, autenticación, permisos y resolución de conflictos. No forma parte de 1.0.
 
 Estas dos mejoras futuras no amplían el alcance de la 1.0. La revisión de restricciones Free sí es un paso previo a su publicación, sin que implique de antemano reducir límites.
 
@@ -173,3 +174,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.31 | 2026-12-07 | PR #2 integra enlaces directos a ciclo, Inventario y Listados en portada y menú global. La verificación pública con consulta de caché aún muestra el menú anterior; publicación de estos cambios no confirmada. Se corrige el supuesto de despliegue automático: mecanismo de LucusHost pendiente de comprobar. No se tocaron archivos del hosting. |
 | 1.32 | 2026-12-07 | Se rehace la web para clientes: identidad visual nueva, navegación simplificada, explicaciones detalladas y guías coherentes; se retiran estados internos de desarrollo. PR #3 y #4 están integrados. El rediseño se ve en público, pero el último copy de main aún no aparece en algunas páginas; queda ejecutar y verificar la publicación desde cPanel. Se confirma revisión estática sin enlaces internos rotos. Capturas auténticas, datos legales/canal oficial, APK firmado y suscripción siguen pendientes. |
 | 1.33 | 2026-12-08 | Se registran como trabajo posterior a 1.0 la gestión multiempresa Premium y la posible integración con TPV SumUp, pendiente de definir alcance y modalidad. Se añade como paso previo a producción revisar la restricción de Free; los límites actuales se mantienen hasta una decisión expresa. |
+| 1.34 | 2026-12-08 | Se añade a las mejoras posteriores la conexión con tiendas online —WooCommerce, Shopify, PrestaShop y otras—. Se deja por definir qué datos compartir y cómo sincronizarlos; queda fuera de 1.0. |

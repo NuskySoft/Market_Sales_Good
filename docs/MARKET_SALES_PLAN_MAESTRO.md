@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.41**  
+**Versión del documento: 1.42**  
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -57,7 +57,7 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 - **Conexión con tiendas online:** estudiar futuras integraciones con WooCommerce, Shopify, PrestaShop y otras plataformas. Antes de desarrollar, definir qué datos se vinculan (por ejemplo, catálogo, existencias o pedidos), el sentido y frecuencia de sincronización, autenticación, permisos y resolución de conflictos. No forma parte de 1.0.
 - **Paquetes de idiomas descargables con precio adicional:** valorar idiomas como francés, alemán y ruso, entre otros. Antes de implementarlos, definir el catálogo, el precio y el modelo de compra, descarga y gestión de los permisos. No forma parte de 1.0.
 
-Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricciones Free sí es un paso previo a su publicación, sin que implique de antemano reducir límites.
+Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricciones Free se resolvió el 08/12/2026: quedan aprobados 35 mercadillos Free por año natural y el bloqueo de alta para el día actual en Free; Premium conserva alta para hoy y no tiene cupo anual. La implementación, validación y actualización de la oferta web siguen pendientes.
 
 ## 2. Fases y dependencias
 
@@ -183,3 +183,4 @@ Fuentes base: docs/LANZAMIENTO_NAVIDAD_2026.md (decisión 05/12), docs/MATRIZ_FR
 | 1.39 | 2026-12-08 | LucusHost confirma que el plan Junior26 permite alojar marketsalesapp.es junto con tokamadera.es. El dominio aún no está registrado ni configurado; backend, integración de Stripe y precios siguen pendientes. |
 | 1.40 | 2026-12-08 | El usuario registra marketsalesapp.es y lo asocia al cPanel; las DNS están pendientes de propagación. Decide crear la web de suscripciones con WordPress y WPVibe directamente en el alojamiento, sin despliegue de la web desde GitHub. Tras propagación quedan por implementar web/backend, definir condiciones y precios, e integrar Stripe antes de activar cobros. |
 | 1.41 | 2026-12-08 | El usuario aprueba Free con un máximo de 35 mercadillos por año natural y sin crear mercadillos para el día actual; el alta para hoy queda exclusiva de Premium. Se actualiza la matriz Free/Premium. Falta implementar y validar los límites en la aplicación y reflejarlos en la oferta web; no se afirma que el código haya cambiado. |
+| 1.42 | 2026-12-08 | Se aclara que la revisión de restricciones Free ya quedó resuelta por decisión del usuario; implementación y validación del cambio siguen pendientes. |

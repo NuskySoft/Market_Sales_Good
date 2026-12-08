@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.134**
+**Versión del documento: 1.135**
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -78,14 +78,14 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 | Coste, stock e inventario | No. | Sin control de coste ni stock. | Control de coste/stock e Inventario mínimo: búsqueda, entradas/ajustes y valoración con costes registrados. El historial independiente y avisos de mínimo se aplazan. |
 
 **Confirmación del 08/12/2026:** el usuario mantiene Inventario como función exclusiva de Premium, sin alterar el alcance mínimo ya documentado. El historial de movimientos y los avisos de stock mínimo siguen aplazados.
-| Datos de empresa y recibos | No. | Conserva registros de ventas; no puede generar recibos una vez terminada la venta, ni PDF ni envío. | Datos de empresa y generación/consulta de recibos PDF después de la venta, con envío por Gmail/Outlook. WhatsApp exige que el usuario confirme el envío. El recibo no debe bloquear ni duplicar una venta. SMTP queda fuera de 1.0. |
+| Datos de empresa y recibos | No. | Conserva registros de ventas; no puede generar recibos después de finalizar la venta. No dispone de PDF ni envío. | Datos de empresa y generación/consulta de recibos PDF después de la venta, con envío por Gmail/Outlook. WhatsApp exige que el usuario confirme el envío. El recibo no debe bloquear ni duplicar una venta. SMTP queda fuera de 1.0. |
 
 **Confirmación del 08/12/2026 — Datos de empresa:** continúa como opción exclusiva de Premium. Los recibos mantienen el reparto ya documentado.
 | Listados | No aplica fuera de los límites Demo. | Resúmenes y listados básicos; historial de mercadillos solo del año en curso. | Historial de todos los años e informes agregados actuales; gráficas, comparativas, exportaciones PDF/CSV y rentabilidad por artículo aparecen como «Próximamente» y se aplazan. |
 | Ajustes y anuncios | Configuración de solo lectura; anuncios según regla de Demo vigente. | Tema, español/inglés, fuente y moneda; anuncios con consentimiento. | Mismos ajustes y sin anuncios. Idiomas adicionales de pago serán una ampliación posterior: se descargan y luego se seleccionan desde Idioma. |
 | Recuperación e instalación vacía | No se sincroniza ni restaura. | Datos locales y sincronización; restaurar datos previos en instalación vacía es exclusivo de Premium. | Puede restaurar datos previos de su cuenta. |
 
-**Orden de revisión acordado (08/12/2026):** primero revisar las opciones principales del menú, una por una y en su orden real; registrar la respuesta antes de preguntar por la siguiente. El menú actual de la candidata muestra Mercadillos, Categorías, Artículos, Inventario, Listados, Utilidades, Perfil y Configuración. Después de terminar el menú, recorrer el ciclo del mercadillo desde el alta hasta el cierre, opción por opción; dejar los saldos guardados para el final del ciclo. No adelantar funciones ni usar «caja» como etiqueta genérica. No modificar código Free/Premium hasta cerrar todas las decisiones; entonces aplicarlas juntas en una candidata.
+**Orden de revisión acordado (08/12/2026):** revisar primero las opciones principales del menú, una por una, y luego el ciclo del mercadillo en orden real. El menú muestra Mercadillos, Categorías, Artículos, Inventario, Listados, Utilidades, Perfil y Configuración. El repaso del menú ya cubrió sus decisiones actuales; los saldos guardados quedan para el final del ciclo. Ahora comienza el repaso del ciclo: límites de alta y catálogo ya registrados; el siguiente punto pendiente es decidir si efectivo, Bizum y tarjeta están disponibles en Free y Premium. Después continuar con cada paso hasta cerrar el mercadillo, sin saltarse opciones. No usar «caja» como etiqueta genérica. No modificar código Free/Premium hasta cerrar todas las decisiones; entonces aplicarlas juntas en una candidata.
 
 **Descenso de Premium a Free:** conservar datos históricos, costes, stock, empresa y PDF; desactivar nuevas funciones Premium y anuncios; no borrar mercadillos que superen los límites. Los mercadillos futuros duplicados sin operaciones se tratan según la regla de conservación de la matriz; no borrar historial ni operaciones.
 
@@ -221,6 +221,7 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 - D17: Perfil está disponible en Free y Premium para consultar y modificar datos personales y cambiar la contraseña; Demo no tiene acceso.
 - D18: idioma base (español/inglés), fuente, tema y moneda son comunes a Free y Premium. Los idiomas adicionales serán paquetes de pago descargables y seleccionables desde la lista desplegable, para una fase posterior; quedan pendientes catálogo, precios, compra y permisos.
 - D19: generar recibos una vez terminada la venta es exclusivo de Premium. Free conserva los datos de ventas pero no puede generar esos recibos después de cerrar la venta.
+- D20: métodos de pago disponibles al registrar una venta: efectivo, Bizum y tarjeta. Su clasificación Free/Premium queda como siguiente decisión del repaso del ciclo; no se ha cambiado código.
 
 **Proceso acordado para definir Free y Premium (08/12/2026):** registrar en esta matriz todo lo que se decida en las conversaciones y dejar claramente señalado lo que siga pendiente. No modificar de nuevo el código de estas reglas hasta cerrar todas las decisiones. Cuando el usuario confirme que ya está todo decidido, aplicar los cambios juntos en una sola candidata. La candidata 2.17 ya contiene las decisiones aprobadas hasta ahora (35 mercadillos Free al año y sin alta Free para hoy), pero aún no se ha compilado ni validado; es un estado intermedio, no la entrega final de esta definición.
 
@@ -391,3 +392,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.132 | 2026-12-08 | El usuario confirma Perfil disponible en Free y Premium, con edición de datos personales y cambio de contraseña; Demo sigue sin acceso. |
 | 1.133 | 2026-12-08 | Se define el flujo futuro de idiomas adicionales de pago: compra, descarga y selección desde la lista de Idioma. Catálogo, precio, compra y permisos pendientes; fuera de 1.0. |
 | 1.134 | 2026-12-08 | Se confirma que idioma base, fuente, tema y moneda son comunes a Free/Premium; idiomas adicionales de pago se descargarán y podrán seleccionarse en el desplegable a futuro. Se aclara que Free no genera recibos después de la venta; es exclusivo de Premium. |
+| 1.135 | 2026-12-08 | Se inicia el repaso del ciclo de mercadillo tras revisar menú y configuración. El próximo punto es clasificar efectivo, Bizum y tarjeta; el cierre y saldos guardados quedan para el final. No hay cambios de código. |

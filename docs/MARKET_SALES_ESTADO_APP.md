@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.125**
+**Versión del documento: 1.126**
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -72,12 +72,14 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 | Cuenta y datos | Sin cuenta, solo locales; los datos no pasan a una cuenta nueva. 1 mercadillo, 1 categoría, 1 artículo y 10 tickets. | Cuenta registrada y sincronización. | Cuenta registrada y sincronización. |
 | Mercadillos | Un mercadillo; permite operar en cualquier estado, salvo límites específicos de Demo. | Máximo 1 por fecha y 35 por año natural de celebración. No puede crear ni reprogramar un mercadillo para hoy. Cancelados/bajas computan y borrar no libera cupo. | Varios por fecha, sin cupo anual; puede crear para hoy y usar el alta rápida desde el calendario. |
 | Catálogo y ventas | 1 artículo; 10 tickets. | Máximo 5 categorías y 10 artículos diferentes en toda la cuenta. Por mercadillo: hasta 10 líneas de venta con artículos seleccionados del catálogo (son líneas, no unidades); las líneas manuales no consumen ese límite. Los abonos no recuperan cupo. | Sin los topes Free de categorías y artículos ni límite de líneas de catálogo. |
-| Gastos, abonos y caja | Gastos y arqueo; no abonos ni transferencia de saldo. | Gastos, abonos, arqueo y cierre de mercadillo. | Igual que Free, más gestión/asignación de saldos guardados. |
+| Gastos y abonos | Gastos; Demo no permite abonos. | Gastos y abonos. | Gastos y abonos. |
 | Coste, stock e inventario | No. | Sin control de coste ni stock. | Control de coste/stock e Inventario mínimo: búsqueda, entradas/ajustes y valoración con costes registrados. El historial independiente y avisos de mínimo se aplazan. |
 | Datos de empresa y recibos | No. | Conserva registros de ventas; sin PDF ni envío de recibos. | Datos de empresa, recibos PDF, consulta y envío por Gmail/Outlook. WhatsApp exige que el usuario confirme el envío. El recibo no debe bloquear ni duplicar una venta. SMTP queda fuera de 1.0. |
 | Listados | No aplica fuera de los límites Demo. | Resúmenes y listados básicos, con historial de todos los años. | Informes agregados actuales; gráficas, comparativas, exportaciones PDF/CSV y rentabilidad por artículo aparecen como «Próximamente» y se aplazan. |
 | Ajustes y anuncios | Configuración de solo lectura; anuncios según regla de Demo vigente. | Tema, idioma, fuente y moneda; anuncios con consentimiento. | Mismos ajustes y sin anuncios. |
 | Recuperación e instalación vacía | No se sincroniza ni restaura. | Datos locales y sincronización; restaurar datos previos en instalación vacía es exclusivo de Premium. | Puede restaurar datos previos de su cuenta. |
+
+**Orden de revisión del proceso:** avanzar por las opciones en el orden real de uso dentro de la app. Las funciones de cierre y los saldos guardados se revisarán cuando lleguemos al final del ciclo; la decisión vigente de Premium sobre saldos guardados se conserva hasta revisarla en ese punto. No agrupar opciones con el término ambiguo «caja».
 
 **Descenso de Premium a Free:** conservar datos históricos, costes, stock, empresa y PDF; desactivar nuevas funciones Premium y anuncios; no borrar mercadillos que superen los límites. Los mercadillos futuros duplicados sin operaciones se tratan según la regla de conservación de la matriz; no borrar historial ni operaciones.
 
@@ -206,6 +208,7 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 - **D09:** paquetes de idiomas descargables con precio adicional (por ejemplo, francés, alemán y ruso) quedan para versiones posteriores. Catálogo, precio y modelo de compra, descarga y gestión de permisos pendientes.
 - D10: resuelto. Tras cancelar la suscripción, la app mostrará un aviso tres días antes del vencimiento y otro el último día; ambos tendrán un botón para ir a la web y renovar.
 - D12: resuelto el 08/12/2026. Free tiene un máximo de 5 categorías y 10 artículos distintos en toda la cuenta; además, 10 líneas de venta con artículos de catálogo por mercadillo, no 10 unidades. Las líneas manuales no consumen ese límite. Aplicar estos cambios de código junto con el resto de la matriz cuando todas las decisiones estén cerradas.
+- D13: gastos y abonos corresponden tanto a Free como a Premium. Continuar revisando las opciones en el orden real del proceso de la app; dejar las funciones de cierre y los saldos guardados para el final del ciclo.
 
 **Proceso acordado para definir Free y Premium (08/12/2026):** registrar en esta matriz todo lo que se decida en las conversaciones y dejar claramente señalado lo que siga pendiente. No modificar de nuevo el código de estas reglas hasta cerrar todas las decisiones. Cuando el usuario confirme que ya está todo decidido, aplicar los cambios juntos en una sola candidata. La candidata 2.17 ya contiene las decisiones aprobadas hasta ahora (35 mercadillos Free al año y sin alta Free para hoy), pero aún no se ha compilado ni validado; es un estado intermedio, no la entrega final de esta definición.
 
@@ -367,3 +370,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.123 | 2026-12-08 | Se registra la decisión de limitar Free a 5 categorías y 10 artículos distintos; queda pendiente aclarar si los límites se aplican por cuenta o por mercadillo. El código de Free/Premium se mantiene sin más cambios hasta completar la definición. |
 | 1.124 | 2026-12-08 | Se conserva el nuevo límite Free de 5 categorías y 10 artículos distintos, y se corrige su identificador de decisión para no duplicar el D11 existente. Sigue pendiente precisar el ámbito de aplicación. |
 | 1.125 | 2026-12-08 | El usuario aclara el alcance: 5 categorías y 10 artículos diferentes en toda la cuenta Free; límite separado de 10 líneas de venta con artículos de catálogo por mercadillo (no unidades), sin consumirlo con líneas manuales. Se corrige la matriz y el criterio de prueba; implementación conjunta pendiente hasta cerrar las decisiones. |
+| 1.126 | 2026-12-08 | Se registra que gastos y abonos están disponibles en Free y Premium. Se separan de las funciones finales del ciclo, se reserva la revisión de saldos guardados para ese momento y se elimina el término «caja» por ambiguo. |

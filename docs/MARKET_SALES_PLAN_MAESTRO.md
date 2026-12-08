@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.54**  
+**Versión del documento: 1.55**  
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -73,7 +73,7 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 - **Multiempresa:** registrar como mejora futura Premium. Definir separación de empresas y datos, cambio entre empresas y alcance de perfiles antes de implementarla.
 - **Integración con un TPV SumUp:** investigar la integración de cobros desde la app y documentar requisitos técnicos, comerciales y experiencia del pago. La modalidad Free/Premium y el alcance se decidirán antes de desarrollarla.
 - **Conexión con tiendas online:** estudiar futuras integraciones con WooCommerce, Shopify, PrestaShop y otras plataformas. Antes de desarrollar, definir qué datos se vinculan (por ejemplo, catálogo, existencias o pedidos), el sentido y frecuencia de sincronización, autenticación, permisos y resolución de conflictos. No forma parte de 1.0.
-- **Paquetes de idiomas descargables con precio adicional:** valorar idiomas como francés, alemán y ruso, entre otros. Antes de implementarlos, definir el catálogo, el precio y el modelo de compra, descarga y gestión de los permisos. No forma parte de 1.0.
+- **Paquetes de idiomas descargables de pago (posteriores a 1.0):** el usuario define que los idiomas adicionales se descarguen pagando y que, una vez descargados, aparezcan en la lista desplegable de Idioma para seleccionarlos. Falta decidir qué idiomas se ofrecerán, precios, compra, permisos y si habrá condiciones vinculadas al plan. No forma parte de 1.0.
 
 Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricciones Free se resolvió el 08/12/2026: quedan aprobados 35 mercadillos Free por año natural y el bloqueo de alta para el día actual en Free; Premium conserva alta para hoy y no tiene cupo anual. La regla está en la candidata 2.17; compilación, validación y actualización de la oferta web siguen pendientes.
 
@@ -215,3 +215,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.52 | 2026-12-08 | El usuario fija el historial de Listados: Free solo año en curso; Premium también años anteriores. Se conserva el resto del reparto. El ajuste de código se agrupa con los demás cambios finales de modalidades. |
 | 1.53 | 2026-12-08 | En la revisión ordenada del menú, el usuario confirma que Datos de empresa sigue siendo exclusivo de Premium. No se modifica código. |
 | 1.54 | 2026-12-08 | El usuario confirma Perfil disponible en Free y Premium, con edición de datos personales y cambio de contraseña; Demo sigue sin acceso. |
+| 1.55 | 2026-12-08 | Se define el funcionamiento futuro de idiomas adicionales de pago: descarga tras compra y selección posterior desde la lista desplegable de Idioma. Catálogo, precios, compra y permisos pendientes; fuera de 1.0. |

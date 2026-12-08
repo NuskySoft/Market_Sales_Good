@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.123**
+**Versión del documento: 1.124**
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -205,7 +205,7 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 - D08: conexión con WooCommerce, Shopify, PrestaShop u otras tiendas online queda para versiones posteriores; definir los datos, el sentido de sincronización y los requisitos de cada plataforma antes de programar.
 - **D09:** paquetes de idiomas descargables con precio adicional (por ejemplo, francés, alemán y ruso) quedan para versiones posteriores. Catálogo, precio y modelo de compra, descarga y gestión de permisos pendientes.
 - D10: resuelto. Tras cancelar la suscripción, la app mostrará un aviso tres días antes del vencimiento y otro el último día; ambos tendrán un botón para ir a la web y renovar.
-- D11: el usuario aprueba Free con hasta 5 categorías y 10 artículos diferentes. Pendiente aclarar si ambos topes son por cuenta o por mercadillo. No cambiar el código hasta cerrar el alcance y las demás decisiones Free/Premium.
+- D12: el usuario aprueba Free con hasta 5 categorías y 10 artículos diferentes. Pendiente aclarar si ambos topes son por cuenta o por mercadillo. No cambiar el código hasta cerrar el alcance y las demás decisiones Free/Premium.
 
 **Proceso acordado para definir Free y Premium (08/12/2026):** registrar en esta matriz todo lo que se decida en las conversaciones y dejar claramente señalado lo que siga pendiente. No modificar de nuevo el código de estas reglas hasta cerrar todas las decisiones. Cuando el usuario confirme que ya está todo decidido, aplicar los cambios juntos en una sola candidata. La candidata 2.17 ya contiene las decisiones aprobadas hasta ahora (35 mercadillos Free al año y sin alta Free para hoy), pero aún no se ha compilado ni validado; es un estado intermedio, no la entrega final de esta definición.
 
@@ -365,3 +365,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 | 1.122 | 2026-12-08 | Se registra el acuerdo de anotar cada decisión Free/Premium y aplazar los cambios de código de esas reglas hasta cerrar toda la definición; entonces se aplicarán juntas en una sola candidata. La 2.17 queda identificada como intermedia, sin compilación ni validación. |
 | 1.123 | 2026-12-08 | Se registra la decisión de limitar Free a 5 categorías y 10 artículos distintos; queda pendiente aclarar si los límites se aplican por cuenta o por mercadillo. El código de Free/Premium se mantiene sin más cambios hasta completar la definición. |
+| 1.124 | 2026-12-08 | Se conserva el nuevo límite Free de 5 categorías y 10 artículos distintos, y se corrige su identificador de decisión para no duplicar el D11 existente. Sigue pendiente precisar el ámbito de aplicación. |

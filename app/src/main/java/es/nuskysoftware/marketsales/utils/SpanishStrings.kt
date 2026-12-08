@@ -16,7 +16,8 @@ internal object SpanishStrings {
         // Límites Free y alta desde calendario.
         "free_catalog_limit" -> "Has alcanzado el límite de 10 unidades de catálogo por mercadillo. Ajusta las cantidades o continúa con venta manual; Premium no tiene este límite."
         "free_catalog_remaining" -> "Unidades de catálogo disponibles: {0} de 10"
-        "free_market_year_limit" -> "Has alcanzado el máximo de 50 mercadillos para ese año. Premium permite altas ilimitadas."
+        "free_market_year_limit" -> "Has alcanzado el máximo de 35 mercadillos para ese año. Premium permite mercadillos ilimitados."
+        "free_market_today_limit" -> "La versión Free no permite crear un mercadillo para hoy. Esta opción está disponible en Premium."
         "premium_calendar_create" -> "El alta directa desde el calendario es exclusiva de Premium."
         "account_loading" -> "Cargando cuenta…"
         "recovery_decision_required" -> "Antes de guardar, decide si quieres recuperar los datos anteriores o empezar de cero."

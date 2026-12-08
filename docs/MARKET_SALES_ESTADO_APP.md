@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.115**
+**Versión del documento: 1.116**
 **Última actualización: 2026-12-08**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -180,12 +180,13 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 
 **Comprobaciones Android:** el `git diff --check` de la candidata 2.16 pasa según registro anterior. `assembleDebug` no pudo iniciarse porque Gradle 9.5.0 no pudo descargarse en el entorno. No hay compilación, APK Release firmado ni prueba Android de 2.16.
 
-**Bloqueos P0:** control de suscripción Premium (proveedor, precios, servidor y página de gestión web), compilación/aceptación y firma Release. El borrado de cuenta/datos está aplazado fuera de 1.0. Las diferencias de la candidata 2.16 (Inventario/Listados/WhatsApp) requieren aceptación Android; AdMob/UMP está cerrado según el usuario y no es bloqueo.
+**Bloqueos P0:** control de suscripción Premium (backend/servidor, página autenticada, condiciones comerciales e integración de Stripe), compilación/aceptación y firma Release. Stripe está elegido y LucusHost confirmó que Junior26 admite el dominio adicional marketsalesapp.es; el dominio aún debe registrarse y configurarse. El borrado de cuenta/datos está aplazado fuera de 1.0. Las diferencias de la candidata 2.16 (Inventario/Listados/WhatsApp) requieren aceptación Android; AdMob/UMP está cerrado según el usuario y no es bloqueo.
 
 - D01: confirmar fecha exacta de final de promoción y elegibilidad; propuesta: usuarios registrados hasta 6 de enero de 2027 inclusive, volver a Free el 7.
 - D02: política de vigencia offline: duración de autorización, reinicios y protección de reloj, sin bloquear ventas manuales. Propuesta previa de pasar provisionalmente a Free sin verificar, pendiente de aprobación; considerar no perjudicar al comerciante durante una jornada válida.
 - D03: alcance mínimo de Inventario aprobado e implementado en candidata 2.16; validación Android pendiente. Listados básicos e informes Premium mínimos implementados y corregidos en 2.16; las cuatro funciones avanzadas se aplazan y se muestran «Próximamente». Gmail y Outlook/Hotmail por OAuth; SMTP excluido de 1.0.
-- D04: control de suscripción Premium es P0 de 1.0. La gestión inicial será en una página web autenticada; Google Play será un canal separado posterior y la suscripción web no migrará automáticamente. Planes mensual y anual con renovación automática; cancelar detiene la siguiente renovación y conserva Premium hasta el fin del periodo pagado. Tras cancelar, la app avisará tres días antes del vencimiento y el último día, con botón a la web para renovar. Stripe es el proveedor elegido para las suscripciones web. Los precios se definirán posteriormente en la web; backend y configuración de cobros siguen pendientes.
+- D04: control de suscripción Premium es P0 de 1.0. La gestión inicial será en una página web autenticada; Google Play será un canal separado posterior y la suscripción web no migrará automáticamente. Planes mensual y anual con renovación automática; cancelar detiene la siguiente renovación y conserva Premium hasta el fin del periodo pagado. Tras cancelar, la app avisará tres días antes del vencimiento y el último día, con botón a la web para renovar. Stripe es el proveedor elegido. LucusHost confirmó que Junior26 permite alojar marketsalesapp.es junto con tokamadera.es en el mismo alojamiento. El dominio está elegido pero aún no consta como registrado ni configurado; backend e integración de cobros siguen pendientes. Los precios se definirán posteriormente en la web.
+- D11: LucusHost confirmó que el alojamiento Junior26 admite marketsalesapp.es junto con tokamadera.es. Se prevé usar el dominio para la web/API de suscripciones; falta registrarlo y configurarlo. La confirmación de alojamiento no implica que la web, el backend o los cobros estén implementados.
 - D05: verificar si existe versión local posterior a GitHub y actualizar referencia de código; no asumir que 2.7 es la instalada actual.
 - D06: antes de publicar 1.0, revisar con el usuario una propuesta de límites Free más restrictivos. Hasta su aprobación, aplicar la matriz vigente.
 - D07: multiempresa Premium e integración TPV SumUp quedan para versiones posteriores; primero definir alcance y clasificación comercial del TPV.
@@ -193,7 +194,7 @@ Comandos de referencia desde proyecto Android en Windows (ajustar a la variante 
 - **D09:** paquetes de idiomas descargables con precio adicional (por ejemplo, francés, alemán y ruso) quedan para versiones posteriores. Catálogo, precio y modelo de compra, descarga y gestión de permisos pendientes.
 - D10: resuelto. Tras cancelar la suscripción, la app mostrará un aviso tres días antes del vencimiento y otro el último día; ambos tendrán un botón para ir a la web y renovar.
 
-**Siguiente paso concreto de la web:** PR #2 está integrado en `main`, pero sus enlaces nuevos aún no se ven en el dominio. El usuario indica que está dentro de cPanel. Guiar la comprobación segura de ruta y procedimiento de despliegue de LucusHost; no borrar ni sobrescribir archivos hasta confirmar raíz y copia de respaldo. Después verificar el menú y accesos en móvil y escritorio. Capturas reales, datos legales/soporte, APK firmado y página funcional de suscripción siguen pendientes. Para Android, compilar y validar 2.16 cuando Gradle/SDK y firma estén disponibles; no llamarla Release.
+**Siguiente paso de infraestructura y suscripciones:** el usuario ya tiene confirmación de LucusHost de que Junior26 permite alojar marketsalesapp.es junto con tokamadera.es. Está pendiente registrar marketsalesapp.es y configurarlo en el alojamiento; después se podrá desplegar la página/API de suscripciones. Stripe está elegido, pero backend, página autenticada, condiciones/precios y cobros no están implementados. Para Android, compilar y validar 2.16 cuando Gradle/SDK y firma estén disponibles; no llamarla Release.
 
 ### G03 Web definitiva (revisión 07/12/2026)
 
@@ -340,3 +341,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.113 | 2026-12-08 | Se concreta el ciclo Premium mensual/anual con renovación automática, cancelación al final del periodo pagado y aviso en app antes de vencer con botón a la web para renovar. Antelación del aviso pendiente; precios se definirán después en la web. |
 | 1.114 | 2026-12-08 | El usuario fija dos avisos tras cancelar: tres días antes del vencimiento y el último día, ambos con botón a la web para renovar. Se cierra D10; el ciclo y proveedor/backend siguen sin implementar. |
 | 1.115 | 2026-12-08 | El usuario elige Stripe como proveedor de las suscripciones web. Se actualiza A26/T13/D04; backend e integración siguen pendientes y precios se definirán después. |
+| 1.116 | 2026-12-08 | El usuario confirma que LucusHost ya autorizó alojar marketsalesapp.es junto con tokamadera.es en Junior26. Se registra como opción prevista para el servicio web de suscripciones; el dominio aún no está registrado ni configurado y no hay backend desplegado. |

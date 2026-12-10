@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.177**
+**Versión del documento: 1.178**
 **Última actualización: 2026-12-10**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -160,6 +160,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **ADS-01 — diagnóstico de ejecución 10/12/2026:** Logcat aportado por usuario acredita planReady=true, premium=false, consentimiento finalmente true pese a error UMP 3 Publisher misconfiguration; solicitud banner ejecutada dos veces, ambas rechazadas por SDK Google con código 3 Publisher data not found. App ID recibido termina 1418564772. Comparados IDs Release en 2.3, 2.4, 2.6 y master: idénticos (app, banner, intersticial). Usuario recuerda anuncios y consentimiento operativos en versión reciente, variante y APK exactos no acreditados. Diagnóstico actual apunta a configuración de AdMob/UMP o cuenta, no a gate de plan. Según https://support.google.com/admob/answer/9905175#9 revisar código bloque, cuenta/facturación y centro políticas. Siguiente: consultar consola AdMob Apps/Market Sales, IDs y estado de cuenta/app, luego mensajes GDPR publicados; no sustituir IDs ni relajar consentimiento sin evidencia. Sin cambios de código; incidencia abierta. Ejecución en Android acreditada por logs, sin confirmar explícitamente método Run Release.
 
 **ADS-01 — causa externa identificada 10/12/2026:** captura de consola AdMob muestra cuenta desactivada automáticamente por al menos seis meses sin servir anuncios; usuario confirma que es la cuenta correspondiente. Este estado explica los rechazos Publisher data not found y es compatible con el fallo UMP observado. Pendiente solicitar reactivación, revisión/aprobación por Google, comprobar IDs existentes y mensajes de consentimiento, y validar anuncios Free y ausencia en Premium. No crear otra cuenta ni cambiar IDs sin necesidad. Incidencia abierta hasta prueba positiva. Sin cambios de código ni publicación.
+
+**ADS-01 — dependencia de tienda 10/12/2026:** captura posterior muestra acceso a consola AdMob, perfil de pagos completo, primer bloque configurado y vinculación a tienda pendiente (3/4); no acredita aprobación definitiva de cuenta/app. Documentación oficial https://support.google.com/admob/answer/10564477 y https://support.google.com/admob/answer/9989980 confirma revisión de app tras reactivación y necesidad de listado público en tienda compatible para aprobación completa; distribución exclusivamente web no garantiza anuncios reales y puede quedar limitada o desactivada hasta revisión. Siguiente: Aplicaciones > Market Sales, comprobar estado e IDs, posibilidad de solicitar revisión y mensajes UMP. Mantener por ahora lanzamiento web y Play paralelo según decisión vigente; evaluar impacto económico y posible publicación en tienda compatible sin cambiar prioridades sin autorización. Sin cambios de código ni publicación.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -505,3 +507,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.175 | 2026-12-10 | Firma Run Release: procedimiento local de recuperación; ADS-01: revisión histórica y cambios de inicialización/diagnóstico en master 44906af. Pendiente prueba. |
 | 1.176 | 2026-12-10 | ADS-01: Logcat confirma solicitudes rechazadas por Google y fallo UMP; IDs históricos Release idénticos. Pendiente comprobar consola AdMob. Sin cambios de código. |
 | 1.177 | 2026-12-10 | ADS-01: cuenta AdMob correcta confirmada por usuario, desactivada por inactividad; pendiente reactivación y validación. Sin cambios de código. |
+| 1.178 | 2026-12-10 | ADS-01: acceso a consola recuperado, aprobación y vinculación a tienda pendientes; dependencia oficial AdMob documentada, sin alterar estrategia de lanzamiento. |

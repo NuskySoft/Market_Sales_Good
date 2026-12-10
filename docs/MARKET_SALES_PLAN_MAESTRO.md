@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.85**  
+**Versión del documento: 1.86**  
 **Última actualización: 2026-12-10**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -120,6 +120,8 @@ Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricc
 **Decisión 10/12/2026 — historial desde calendario:** Free solo puede consultar mercadillos históricos del año natural en curso, tanto en Listados como desde el calendario y sus accesos de consulta; Premium puede consultar también años anteriores. No restringir la planificación futura ya permitida ni borrar datos históricos al bajar de plan. Aplicar los controles coherentemente en el lote final sobre `master`. Consulta de estados de envíos anteriores y cancelación de pendientes tras descenso a Free aprobadas; nunca generar, enviar ni reenviar recibos sin Premium. Sin cambios de código ni pruebas.
 
 **Decisión 10/12/2026 — envíos de recibos tras descenso a Free:** una cuenta que deja de ser Premium puede consultar el estado de sus envíos anteriores y cancelar los que continúen pendientes. No puede generar, enviar ni reenviar recibos sin recuperar Premium. Conservar los datos y la excepción de consulta/cancelación por seguridad; verificar que la cola de trabajo no ejecute envíos pendientes bajo un plan Free y que no se permitan reintentos por rutas alternativas. `MailQueueEntry` y `MailQueueScreen` contemplan consulta/cancelación y restricción de reenvío en interfaz. Pendiente comprobar ejecución y autorización en todas las capas durante el lote final. Quedan resueltas las tres decisiones residuales detectadas; continuar auditoría de código restante antes de certificar cierre de matriz. Sin cambios de código ni pruebas.
+
+**Continuación de auditoría 10/12/2026 — controles internos:** `work/ReceiptWorker.kt` contiene una regla explícita que permite continuar envíos previamente autorizados después del descenso a Free (línea 97); contradice la decisión vigente y debe corregirse en la ejecución de cola, no solo en UI. `ReceiptService` protege generación/recuperación y reintentos mediante Premium. `CategoriaDao` y `ArticulosDao` tienen recuentos separados de registros activos y totales; `contarDemo` incluye bajas y excluye la categoría protegida en categorías. No reutilizar sin más esta semántica para Free. `ArticulosDao.contarPorUsuario` consulta la tabla categorias: revisar ese defecto antes de usarlo. Siguiente pregunta: si al eliminar una categoría o artículo del catálogo Free se libera una plaza de su respectivo cupo; no confundir con cupo anual de mercadillos o líneas de venta ya confirmadas. Revisión focalizada adicional de RecoveryGate y FreePlanningReconciler; auditoría integral todavía no acreditada. Sin cambios de código ni pruebas.
 
 ## 2. Fases y dependencias
 
@@ -290,3 +292,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.83 | 2026-12-10 | Categoría protegida «Sin categorizar» excluida del límite de cinco categorías Free; finalidad futura de integración WooCommerce/PrestaShop aclarada. Siguiente: acceso histórico desde calendario. Sin cambios de código ni pruebas. |
 | 1.84 | 2026-12-10 | Historial de años anteriores desde calendario y Listados exclusivo de Premium; Free conserva año en curso y planificación futura. Siguiente: gestión de envíos anteriores tras bajar a Free. Sin cambios de código ni pruebas. |
 | 1.85 | 2026-12-10 | Descenso a Free: consulta de estados de envíos anteriores y cancelación de pendientes permitidas; generación, envío y reenvío exclusivos de Premium. Pendiente verificar ejecución de cola y completar auditoría. Sin cambios de código ni pruebas. |
+| 1.86 | 2026-12-10 | Confirmada incompatibilidad de ReceiptWorker con descenso a Free y detectada consulta errónea de recuento en ArticulosDao. Pendiente concretar si las bajas de catálogo liberan plazas Free. Sin cambios de código ni pruebas. |

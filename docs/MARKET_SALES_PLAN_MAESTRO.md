@@ -1,7 +1,7 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.65**  
-**Última actualización: 2026-12-08**  
+**Versión del documento: 1.66**  
+**Última actualización: 2026-12-10**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
 **Fuente canónica de ambos: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
@@ -80,6 +80,8 @@ Principios: no ampliar alcance sin autorización; no sacrificar seguridad, persi
 - **Paquetes de idiomas descargables de pago (posteriores a 1.0):** el usuario define que los idiomas adicionales se descarguen pagando y que, una vez descargados, aparezcan en la lista desplegable de Idioma para seleccionarlos. Falta decidir qué idiomas se ofrecerán, precios, compra, permisos y si habrá condiciones vinculadas al plan. No forma parte de 1.0.
 
 Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricciones Free se resolvió el 08/12/2026: quedan aprobados 35 mercadillos Free por año natural y el bloqueo de alta para el día actual en Free; Premium conserva alta para hoy y no tiene cupo anual. La regla está en la candidata 2.17; compilación, validación y actualización de la oferta web siguen pendientes.
+
+**Revisión de continuidad (10/12/2026):** el usuario se encarga de compilar y firmar; desde el chat se trabajará directamente en GitHub. La rama candidata sigue en 2.17, commit `7a88e5d9e6c35c850600f549d25c6ce795747c4e`. La revisión de árbol y archivos clave confirma que los dos bloques principales de desarrollo funcional pendientes son cerrar y aplicar la matriz Free/Premium y completar T13 (suscripción web y autoridad de servidor). No constituye auditoría integral línea a línea ni aceptación de Release. Se confirma que `AppModePolicy` todavía cuenta unidades y `PantallaListados` permite historial anterior a Free; corregir en lote final. Mantener controles de seguridad, sincronización, aceptación, distribución, textos legales y soporte pendientes; T03 permanece aplazado. Orden solicitado: continuar preguntas de opciones aún no resueltas, una por turno y en orden del ciclo; siguiente: borrado de mercadillos en estados 1/2. Tras cerrar matriz, aplicar cambios juntos, terminar web WordPress y backend, simular altas, renovaciones, cancelaciones, pagos fallidos y caducidades en Stripe Test sin cobros reales; posteriormente validar y publicar con autorización. No se modificó código ni se ejecutaron pruebas Android.
 
 ## 2. Fases y dependencias
 
@@ -230,3 +232,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.63 | 2026-12-08 | Una lectura estática de la candidata actual confirma navegación a edición de mercadillos existentes y un botón de borrado para ciertos estados; el reparto Free/Premium de esas acciones queda pendiente. Siguiente punto: edición. No se modificó ni probó código. |
 | 1.64 | 2026-12-08 | Se corrige el orden del repaso: edición/borrado de mercadillos existentes preceden al registro de ventas; el saldo guardado ya queda decidido como Premium al final del ciclo. |
 | 1.65 | 2026-12-08 | El usuario confirma que Free puede editar mercadillos futuros ya creados igual que Premium. La opción de borrado en ciertos estados sigue pendiente de clasificar. |
+| 1.66 | 2026-12-10 | Revisión de continuidad: dos bloques funcionales principales pendientes, revisión estática focalizada de 2.17, compilación/firma a cargo del usuario, continuar matriz por borrado de mercadillo y después web/Stripe Test. Sin cambios de código ni validación nueva. |

@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.174**
+**Versión del documento: 1.175**
 **Última actualización: 2026-12-10**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -154,6 +154,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **Firma Release 2.18 — avance 10/12/2026:** captura del usuario acredita BUILD SUCCESSFUL y notificación Generate Signed APK para variante release mediante asistente de Android Studio, usando release.jks y alias marketsales con credenciales recordadas. El archivo local keystore.properties visible conserva campos de contraseña y alias vacíos; la compilación Release directa por Gradle no se considera resuelta. No recuperar ni publicar secretos en GitHub. Pendiente verificar instalación/actualización del APK firmado con conservación de datos y resolver ADS-01. Advertencia del asistente sobre paquete no registrado por desarrollador verificado: revisar requisitos de distribución antes de lanzar. No se modificó código ni se publicó APK.
 
 **Aclaración firma Release 10/12/2026:** usuario confirma que generar APK firmado mediante asistente e instalarlo en su móvil funciona sin problemas. El fallo ocurre al ejecutar Run con variante release en emulador, con BadPaddingException durante packageRelease, compatible con credenciales de firma Gradle incorrectas o ausentes. Propuesta: instalar el APK firmado ya generado directamente en emulador mediante arrastre, sin recompilar ni desinstalar datos existentes; comprobar compatibilidad de firma. Firma Gradle directa sigue pendiente, no bloquea pruebas mediante APK. ADS-01 pendiente de diagnóstico. Sin cambios de código.
+
+**Firma Run Release y ADS-01 — 10/12/2026:** usuario exige ejecución directa con ▶ de Android Studio, no instalación manual. Historial confirma externalización de firma en 2.4 (0647d997), configuración literal previa en 3bf79db9; se proporciona procedimiento PowerShell local para regenerar keystore.properties desde historial sin imprimir secretos, pendiente confirmación de ejecución. No volver a publicar credenciales; revisar exposición histórica de clave antes de lanzamiento. Auditoría histórica publicidad: desde 2.4 se añade gate esPremiumReady a banners; desde 2.6 intersticiales limitados a rutas seguras, frecuencia actual 1/día; calendario muestra banner cuando no hay barra de operaciones. Master actualizado a 44906af7c8cd0245595e23e44ec0215ecb86d72a: cuatro archivos, precarga reactiva al resolver Free/consentimiento, inicialización con consentimiento, diagnóstico MarketSalesAds de gates, UMP y carga/error banner. No se eliminan protecciones ni cambian IDs, frecuencia o diseño. Causa real de ausencia de banners aún no demostrada; pendiente compilar y revisar Logcat tag:MarketSalesAds, confirmar Free y Premium. No se publicaron APK ni reglas.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -496,3 +498,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.172 | 2026-12-10 | ADS-01: ausencia de anuncios Free comunicada; componentes publicitarios intactos respecto a 2.17; diagnóstico de ejecución pendiente. |
 | 1.173 | 2026-12-10 | Generación APK Release por asistente confirmada mediante captura; firma Gradle directa y actualización sobre instalación existente pendientes. ADS-01 abierto. |
 | 1.174 | 2026-12-10 | Usuario confirma generación e instalación Release en móvil; fallo limitado a Run Release en emulador. Propuesta instalación directa de APK firmado. |
+| 1.175 | 2026-12-10 | Firma Run Release: procedimiento local de recuperación; ADS-01: revisión histórica y cambios de inicialización/diagnóstico en master 44906af. Pendiente prueba. |

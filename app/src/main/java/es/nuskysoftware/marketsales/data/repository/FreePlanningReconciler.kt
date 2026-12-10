@@ -23,7 +23,7 @@ internal class FreePlanningReconciler(private val db: AppDatabase) {
         // Otro dispositivo pudo conservar ventas offline cuando se retiró la planificación.
         // Si llegan después, restituir su visibilidad para conservar el historial económico.
         for (market in dao.retiradosPorPlan(uid)) {
-            if (!dao.tieneOperaciones(uid, market.idMercadillo)) continue
+            if (!dao.tieneOperaciones(uid, market.idMercadillo) && !(account.esPremium && (market.fechaEpochDay ?: Long.MIN_VALUE) > today && market.estado in 1..2)) continue
             DemoAccess.requireOwner(uid)
             dao.updateMercadillo(market.copy(activo = true, bajaPorPlan = false,
                 version = market.version + 1, lastModified = System.currentTimeMillis(), sincronizadoFirebase = false))

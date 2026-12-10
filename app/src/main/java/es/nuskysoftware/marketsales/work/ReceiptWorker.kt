@@ -30,7 +30,7 @@ class ReceiptPdfWorker(context:Context,params:WorkerParameters):CoroutineWorker(
             val dao=db.receiptDocumentDao()
             // La instantánea es durable; si una generación falla, la recuperación periódica la reintentará.
             for(id in dao.documentIds(owner)){
-                if(activeOwner(db)!=owner)break
+                if(activeOwner(db)!=owner || db.userDao().isPremium(owner)!=true)break
                 val local=ReceiptFiles.file(applicationContext,owner,id)
                 if(local.isFile && local.length()>0)continue
                 try{dao.find(owner,id)?.let{ReceiptFiles.render(applicationContext,it)}}
@@ -84,8 +84,10 @@ class ReceiptWorker(context:Context,params:WorkerParameters):CoroutineWorker(con
             var retry=false
             // Un proceso muerto durante el envío podría haber entregado el mensaje al servidor.
             dao.recoverInterrupted(owner,device)
+            if(db.userDao().isPremium(owner)!=true){ dao.pauseForFree(owner); return@withLock Result.success() }
             for(mail in dao.pending(owner,device)){
                 if(activeOwner(db)!=owner)break
+                if(db.userDao().isPremium(owner)!=true){ dao.pauseForFree(owner); break }
                 if(db.recibosDao().obtenerReciboPorId(mail.receiptId,owner)==null){
                     dao.transition(owner,mail.id,"PENDING","CANCELLED","Recibo ya no disponible");continue
                 }
@@ -94,7 +96,7 @@ class ReceiptWorker(context:Context,params:WorkerParameters):CoroutineWorker(con
                 if(config==null || !ReceiptMailPolicy.matches(mail.provider,mail.sender,config.provider,config.address)){
                     dao.transition(owner,mail.id,"PENDING","ERROR","Revisa y reautoriza el envío con Gmail u Outlook/Hotmail");continue
                 }
-                // Los envíos previamente autorizados continúan tras bajar a Free.
+                // El descenso a Free suspende los envíos pendientes hasta una nueva autorización.
                 val pdf=try{
                     val local=ReceiptFiles.file(applicationContext,owner,mail.receiptId)
                     if(local.isFile && local.length()>0)local else {
@@ -106,6 +108,7 @@ class ReceiptWorker(context:Context,params:WorkerParameters):CoroutineWorker(con
                 if(dao.transition(owner,mail.id,"PENDING","SENDING","")!=1)continue
                 try{
                     if(activeOwner(db)!=owner){dao.transition(owner,mail.id,"SENDING","PENDING","");break}
+                    if(db.userDao().isPremium(owner)!=true){dao.transition(owner,mail.id,"SENDING","PAUSED","");dao.pauseForFree(owner);break}
                     ReceiptMail.send(config,mail.recipient,pdf,settings,mail.receiptId.endsWith("-EN"))
                     dao.transition(owner,mail.id,"SENDING","SENT","Aceptado por el servidor")
                 }catch(e:CancellationException){throw e}

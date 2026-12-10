@@ -118,6 +118,13 @@ class VentasRepository(
                     DemoAccess.deny("free_catalog_limit")
                 }
                 check(market.activo) { "Market unavailable" }
+                if (mode == es.nuskysoftware.marketsales.utils.AppMode.FREE) {
+                    for (line in lineas.filter { it.tipoLinea == TipoLinea.PRODUCTO && it.cantidad > 0 && it.idLineaOriginalAbonada == null }) {
+                        val product = line.idProducto?.let { db.articuloDao().getArticuloById(it) } ?: error("Article not found")
+                        check(product.userId == userId && product.activo) { "Article unavailable" }
+                        if (es.nuskysoftware.marketsales.utils.Money.round(line.precioUnitario) != es.nuskysoftware.marketsales.utils.Money.round(product.precioVenta)) DemoAccess.deny("premium_required")
+                    }
+                }
                 // El límite Demo cuenta recibos existentes y se verifica dentro de la transacción.
                 DemoAccess.checkLimit("ventas", recibosDao.contarDemo(userId))
                 if (DemoAccess.isDemo() && (total <= 0 || lineas.any { it.cantidad <= 0 || it.subtotal < 0 || it.idLineaOriginalAbonada != null })) {

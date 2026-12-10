@@ -294,6 +294,7 @@ class SyncEngine(context: Context) {
             result
         }.await() ?: return
         if (!DemoAccess.canSync(uid)) return
+        if (winner["esPremium"] != true) db.receiptDocumentDao().pauseForFree(uid)
         apply(t, uid, winner, local)
         // El plan del servidor prevalece incluso si hay una edición local de perfil más reciente.
         if (!DemoAccess.canSync(uid)) return

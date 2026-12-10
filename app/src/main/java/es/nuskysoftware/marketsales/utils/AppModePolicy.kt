@@ -7,6 +7,8 @@ enum class AppMode { DEMO, FREE, PREMIUM }
 object AppModePolicy {
     // Cupos de la modalidad gratuita; la Demo mantiene sus propios límites.
     const val FREE_CATALOG_LINES = 10L
+    @Deprecated("Use FREE_CATALOG_LINES")
+    const val FREE_CATALOG_UNITS = FREE_CATALOG_LINES
     const val FREE_MARKETS_YEAR = 35
     const val FREE_CATEGORIES = 5
     const val FREE_ARTICLES = 10

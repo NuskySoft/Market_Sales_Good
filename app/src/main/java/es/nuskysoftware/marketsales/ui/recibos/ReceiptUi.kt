@@ -453,7 +453,7 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
     val owner by ConfigurationManager.usuarioLogueado.collectAsState();val premium by ConfigurationManager.esPremium.collectAsState()
     val rows by remember(owner){AppDatabase.getDatabase(context).receiptDocumentDao().observeMail(owner.orEmpty(),ReceiptSettings.deviceId(context))}.collectAsState(initial=emptyList())
     if(premium || rows.isNotEmpty()){
-        val pending=rows.count{it.state in listOf("PENDING","SENDING","ERROR","UNCERTAIN")}
+        val pending=rows.count{it.state in listOf("PENDING","SENDING","ERROR","UNCERTAIN","PAUSED")}
         OutlinedButton(onClick=onClick,modifier=Modifier.fillMaxWidth()){Text(t(en,"Envíos de recibos","Receipt deliveries") + if(pending>0)" ($pending)" else "")}
     }
 }
@@ -481,7 +481,7 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
                         Text(mail.recipient,style=MaterialTheme.typography.titleSmall)
                         Text(mail.receiptId,style=MaterialTheme.typography.bodySmall)
                         val status=when(mail.state){
-                            "PENDING"->t(en,"Pendiente","Pending");"SENDING"->t(en,"En proceso","Sending")
+                            "PAUSED"->t(en,"Suspendido: requiere nueva autorización Premium","Paused: Premium reauthorization required");"PENDING"->t(en,"Pendiente","Pending");"SENDING"->t(en,"En proceso","Sending")
                             "SENT"->t(en,"Aceptado por el servidor","Accepted by server")
                             "ERROR"->t(en,"Requiere atención","Needs attention")
                             "UNCERTAIN"->t(en,"Resultado incierto","Uncertain result")
@@ -490,8 +490,8 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
                         Text(status,color=if(mail.state in listOf("ERROR","UNCERTAIN"))MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
                         if(mail.detail.isNotBlank() && mail.state!="SENT")Text(mail.detail,style=MaterialTheme.typography.bodySmall)
                         Row{
-                            if(mail.state=="PENDING")TextButton(onClick={scope.launch{DemoAccess.requireOwner(owner);dao.transition(owner,mail.id,"PENDING","CANCELLED","")}}){Text(t(en,"Cancelar","Cancel"))}
-                            if(premium && mail.state in listOf("ERROR","UNCERTAIN"))TextButton(onClick={
+                            if(mail.state in listOf("PENDING","PAUSED"))TextButton(onClick={scope.launch{DemoAccess.requireOwner(owner);dao.transition(owner,mail.id,mail.state,"CANCELLED","")}}){Text(t(en,"Cancelar","Cancel"))}
+                            if(premium && mail.state in listOf("ERROR","UNCERTAIN","PAUSED"))TextButton(onClick={
                                 val config=service.settings(owner).mail()?.takeIf{it.usable}
                                 retryProvider=config?.provider.orEmpty();retrySender=config?.address.orEmpty()
                                 recipient=mail.recipient;retryError="";retry=mail

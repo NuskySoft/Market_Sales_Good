@@ -70,9 +70,9 @@ class VentasViewModel(
     // Evita aumentar el borrador por encima del cupo conocido; las reducciones siempre se admiten.
     private fun admiteAumento(actuales: List<LineaVentaUI>, nuevas: List<LineaVentaUI>): Boolean {
         if (ConfigurationManager.getIsPremium()) return true
-        fun units(items: List<LineaVentaUI>) = items.filter { it.tipoLinea == TipoLinea.PRODUCTO && it.cantidad > 0 && it.idLineaOriginalAbonada == null }.count().toLong()
-        val wanted = units(nuevas)
-        if (wanted <= units(actuales)) return true
+        fun lines(items: List<LineaVentaUI>) = items.filter { it.tipoLinea == TipoLinea.PRODUCTO && it.cantidad > 0 && it.idLineaOriginalAbonada == null }.count().toLong()
+        val wanted = lines(nuevas)
+        if (wanted <= lines(actuales)) return true
         val sold = _catalogSold.value
         if (sold != null && es.nuskysoftware.marketsales.utils.AppModePolicy.canUseCatalog(es.nuskysoftware.marketsales.utils.DemoAccess.mode(), sold, wanted)) return true
         mostrarError(t(if (sold == null) "account_loading" else "free_catalog_limit"))

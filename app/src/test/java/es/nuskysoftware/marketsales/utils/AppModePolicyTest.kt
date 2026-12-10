@@ -6,8 +6,8 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class AppModePolicyTest {
-    // Comprueba unidades, no número de referencias ni tickets; manual y abonos no consumen cupo.
-    @Test fun freeCatalogueStopsAtTenUnitsButManualSalesRemainAvailable() {
+    // Comprueba líneas, no unidades ni tickets; manual y abonos no consumen cupo.
+    @Test fun freeCatalogueStopsAtTenLinesButManualSalesRemainAvailable() {
         assertTrue(AppModePolicy.canUseCatalog(AppMode.FREE, 0, 10))
         assertTrue(AppModePolicy.canUseCatalog(AppMode.FREE, 9, 1))
         assertFalse(AppModePolicy.canUseCatalog(AppMode.FREE, 9, 2))
@@ -16,6 +16,15 @@ class AppModePolicyTest {
         assertTrue(AppModePolicy.canUseCatalog(AppMode.PREMIUM, 100, 100))
         assertFalse(AppModePolicy.canUseCatalog(AppMode.DEMO, 0, 1))
         assertEquals(0L, AppModePolicy.catalogRemaining(15))
+    }
+
+    @Test fun activeCatalogCreationCaps() {
+        assertNull(AppModePolicy.catalogCreationLimitKey(AppMode.FREE, "categorias", 4))
+        assertEquals("free_category_limit", AppModePolicy.catalogCreationLimitKey(AppMode.FREE, "categorias", 5))
+        assertNull(AppModePolicy.catalogCreationLimitKey(AppMode.FREE, "articulos", 9))
+        assertEquals("free_article_limit", AppModePolicy.catalogCreationLimitKey(AppMode.FREE, "articulos", 10))
+        assertNull(AppModePolicy.catalogCreationLimitKey(AppMode.PREMIUM, "articulos", 100))
+        assertNull(AppModePolicy.catalogCreationLimitKey(AppMode.DEMO, "articulos", 1))
     }
 
     @Test fun registrationAndPremiumAreIndependent() {

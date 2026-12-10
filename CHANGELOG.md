@@ -1,3 +1,10 @@
+# 2.18 — 10-12-2026 — modalidades Free y Premium
+
+- Cupos de catálogo activo, exclusión de categoría protegida y cómputo de líneas de venta, no unidades.
+- Favoritos, precio de catálogo en carrito y cierre anticipado exclusivos de Premium; descarte de carritos y arqueo Free simplificado.
+- Historial Free restringido en calendario y Listados; suspensión de envíos y generación PDF al perder Premium, reautorización manual y recuperación de planificación futura.
+- Actualiza textos ES/EN y pruebas de política; versionCode 22, Room 23. Pendiente compilación, pruebas Android y revisión de rutas alternativas y cuotas multidispositivo.
+
 # 2.17 — 08-12-2026 — límites Free de mercadillos
 
 - Reduce de 50 a 35 el máximo de mercadillos Free por año natural de celebración.

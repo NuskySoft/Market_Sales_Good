@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.173**
+**Versión del documento: 1.174**
 **Última actualización: 2026-12-10**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -152,6 +152,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **Incidencia ADS-01 (10/12/2026):** usuario informa que no aparecen anuncios en Free al probar 2.18. Comparación de master con e07ea664: AdsBottomBar, AdsConsentManager, BannerAd, AdsInterstitialController, MainActivity, manifiesto y recursos publicitarios Debug/Release tienen SHA idéntico; identificadores y dependencias AdMob/UMP de Gradle conservados. PantallaMercadillos sigue invocando AdsBottomBar. Gate exige canRequestAds, esPremiumReady y !esPremium; intersticial limitado a uno diario. Causa no determinada: comprobar Logcat Ads/UMP y estado del plan, diferenciar variante y disponibilidad de anuncios; no desactivar consentimiento ni cambiar IDs sin diagnóstico. Pendiente resolución y validación. Sin cambios de código ni publicación.
 
 **Firma Release 2.18 — avance 10/12/2026:** captura del usuario acredita BUILD SUCCESSFUL y notificación Generate Signed APK para variante release mediante asistente de Android Studio, usando release.jks y alias marketsales con credenciales recordadas. El archivo local keystore.properties visible conserva campos de contraseña y alias vacíos; la compilación Release directa por Gradle no se considera resuelta. No recuperar ni publicar secretos en GitHub. Pendiente verificar instalación/actualización del APK firmado con conservación de datos y resolver ADS-01. Advertencia del asistente sobre paquete no registrado por desarrollador verificado: revisar requisitos de distribución antes de lanzar. No se modificó código ni se publicó APK.
+
+**Aclaración firma Release 10/12/2026:** usuario confirma que generar APK firmado mediante asistente e instalarlo en su móvil funciona sin problemas. El fallo ocurre al ejecutar Run con variante release en emulador, con BadPaddingException durante packageRelease, compatible con credenciales de firma Gradle incorrectas o ausentes. Propuesta: instalar el APK firmado ya generado directamente en emulador mediante arrastre, sin recompilar ni desinstalar datos existentes; comprobar compatibilidad de firma. Firma Gradle directa sigue pendiente, no bloquea pruebas mediante APK. ADS-01 pendiente de diagnóstico. Sin cambios de código.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -493,3 +495,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.171 | 2026-12-10 | Incidencia de firma Release detectada; Gradle requiere configuración local de keystore. Pendiente generar APK con clave original. Sin cambios de código. |
 | 1.172 | 2026-12-10 | ADS-01: ausencia de anuncios Free comunicada; componentes publicitarios intactos respecto a 2.17; diagnóstico de ejecución pendiente. |
 | 1.173 | 2026-12-10 | Generación APK Release por asistente confirmada mediante captura; firma Gradle directa y actualización sobre instalación existente pendientes. ADS-01 abierto. |
+| 1.174 | 2026-12-10 | Usuario confirma generación e instalación Release en móvil; fallo limitado a Run Release en emulador. Propuesta instalación directa de APK firmado. |

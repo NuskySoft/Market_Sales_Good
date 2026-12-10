@@ -6,9 +6,17 @@ package es.nuskysoftware.marketsales.utils
 enum class AppMode { DEMO, FREE, PREMIUM }
 object AppModePolicy {
     // Cupos de la modalidad gratuita; la Demo mantiene sus propios límites.
-    const val FREE_CATALOG_UNITS = 10L
+    const val FREE_CATALOG_LINES = 10L
     const val FREE_MARKETS_YEAR = 35
-    fun catalogRemaining(sold: Long): Long = (FREE_CATALOG_UNITS - sold).coerceIn(0L, FREE_CATALOG_UNITS)
+    const val FREE_CATEGORIES = 5
+    const val FREE_ARTICLES = 10
+    fun catalogCreationLimitKey(mode: AppMode, resource: String, active: Int): String? =
+        if (mode != AppMode.FREE) null else when (resource) {
+            "categorias" -> if (active >= FREE_CATEGORIES) "free_category_limit" else null
+            "articulos" -> if (active >= FREE_ARTICLES) "free_article_limit" else null
+            else -> null
+        }
+    fun catalogRemaining(sold: Long): Long = (FREE_CATALOG_LINES - sold).coerceIn(0L, FREE_CATALOG_LINES)
     fun canUseCatalog(mode: AppMode, sold: Long, requested: Long): Boolean =
         requested <= 0L || mode == AppMode.PREMIUM || (mode == AppMode.FREE && requested <= catalogRemaining(sold))
 

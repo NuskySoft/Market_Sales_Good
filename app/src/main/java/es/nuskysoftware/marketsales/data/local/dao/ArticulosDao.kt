@@ -32,7 +32,7 @@ interface ArticuloDao {
     suspend fun borrarPorUsuario(userId: String)
 
     // Consulta local de lectura; devuelve el recuento del propietario indicado. Los filtros y parámetros de la consulta definen su alcance.
-    @Query("SELECT COUNT(*) FROM categorias WHERE userId = :uid")
+    @Query("SELECT COUNT(*) FROM articulos WHERE userId = :uid")
     suspend fun contarPorUsuario(uid: String): Int
 
     @Upsert

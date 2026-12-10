@@ -49,7 +49,7 @@ class VentasViewModel(
 
     private var mercadilloId: String = ""
     private var usuarioId: String = ""
-    // Unidades de catálogo ya confirmadas en Room; no se contabilizan borradores ni devoluciones.
+    // Líneas de catálogo ya confirmadas en Room; no se contabilizan borradores ni devoluciones.
     private val _catalogSold = MutableStateFlow<Long?>(null)
     val catalogSold: StateFlow<Long?> = _catalogSold.asStateFlow()
     private var catalogJob: kotlinx.coroutines.Job? = null
@@ -70,7 +70,7 @@ class VentasViewModel(
     // Evita aumentar el borrador por encima del cupo conocido; las reducciones siempre se admiten.
     private fun admiteAumento(actuales: List<LineaVentaUI>, nuevas: List<LineaVentaUI>): Boolean {
         if (ConfigurationManager.getIsPremium()) return true
-        fun units(items: List<LineaVentaUI>) = items.filter { it.tipoLinea == TipoLinea.PRODUCTO && it.cantidad > 0 && it.idLineaOriginalAbonada == null }.sumOf { it.cantidad.toLong() }
+        fun units(items: List<LineaVentaUI>) = items.filter { it.tipoLinea == TipoLinea.PRODUCTO && it.cantidad > 0 && it.idLineaOriginalAbonada == null }.count().toLong()
         val wanted = units(nuevas)
         if (wanted <= units(actuales)) return true
         val sold = _catalogSold.value
@@ -92,7 +92,7 @@ class VentasViewModel(
         catalogJob?.cancel()
         _catalogSold.value = null
         catalogJob = viewModelScope.launch {
-            repository.observarUnidadesCatalogo(usuarioId, mercadilloId).collect { _catalogSold.value = it }
+            repository.observarLineasCatalogo(usuarioId, mercadilloId).collect { _catalogSold.value = it }
         }
 
         // Restaurar borrador si existe
@@ -228,7 +228,8 @@ class VentasViewModel(
     }
 
     fun editarPrecioUnitarioLinea(idLinea: String, nuevoPrecio: Double) {
-        if (nuevoPrecio < 0) return
+        if (!nuevoPrecio.isFinite() || nuevoPrecio < 0) return
+        if (_uiState.value.lineasTicket.any { it.id == idLinea && it.tipoLinea == TipoLinea.PRODUCTO } && !ConfigurationManager.getIsPremium()) { mostrarError(t("premium_required")); return }
         val nuevas = _uiState.value.lineasTicket.map { l ->
             if (l.id == idLinea) l.copy(precioUnitario = nuevoPrecio, subtotal = nuevoPrecio * l.cantidad) else l
         }
@@ -297,6 +298,8 @@ class VentasViewModel(
             try { /* repository.sincronizarPendientes() */ } catch (_: Exception) {}
         }
     }
+
+    fun cancelarTicket() { if (!_uiState.value.loading) limpiarVenta() }
 
     private fun limpiarVenta() {
         CarritoCache.clear(mercadilloId)

@@ -62,21 +62,21 @@ class VentasRepository(
     }
 
 
-    /** Unidades confirmadas del catálogo; el borrador se suma aparte en la interfaz. */
-    fun observarUnidadesCatalogo(uid: String, market: String): Flow<Long> =
-        lineasVentaDao.observarUnidadesCatalogoVendidas(uid, market)
+    /** Líneas confirmadas del catálogo; el borrador se suma aparte en la interfaz. */
+    fun observarLineasCatalogo(uid: String, market: String): Flow<Long> =
+        lineasVentaDao.observarLineasCatalogoVendidas(uid, market)
 
     // Consulta previa al cobro; la comprobación definitiva se repite dentro de la transacción.
     suspend fun admiteCatalogo(uid: String, market: String, lineas: List<LineaVentaUI>): Boolean {
         DemoAccess.requireOwner(uid)
-        val requested = unidadesCatalogo(lineas)
+        val requested = lineasCatalogo(lineas)
         if (requested == 0L) return true
         val mode = DemoAccess.mode()
-        return es.nuskysoftware.marketsales.utils.AppModePolicy.canUseCatalog(mode, lineasVentaDao.unidadesCatalogoVendidas(uid, market), requested)
+        return es.nuskysoftware.marketsales.utils.AppModePolicy.canUseCatalog(mode, lineasVentaDao.lineasCatalogoVendidas(uid, market), requested)
     }
 
-    private fun unidadesCatalogo(lineas: List<LineaVentaUI>): Long =
-        lineas.filter { it.tipoLinea == TipoLinea.PRODUCTO && it.cantidad > 0 && it.idLineaOriginalAbonada == null }.sumOf { it.cantidad.toLong() }
+    private fun lineasCatalogo(lineas: List<LineaVentaUI>): Long =
+        lineas.filter { it.tipoLinea == TipoLinea.PRODUCTO && it.cantidad > 0 && it.idLineaOriginalAbonada == null }.count().toLong()
 
     /**
      * Confirma una venta local y conserva las obligaciones de stock en la misma transacción.
@@ -113,8 +113,8 @@ class VentasRepository(
                     check(previous.none { it.idLineaOriginalAbonada == refund.idLineaOriginalAbonada }) { "Already refunded" }
                 }
                 // El cupo se comprueba bajo la misma transacción que guarda el ticket para evitar
-                // que dos confirmaciones locales simultáneas consuman las mismas unidades.
-                if (!es.nuskysoftware.marketsales.utils.AppModePolicy.canUseCatalog(mode, lineasVentaDao.unidadesCatalogoVendidas(userId, idMercadillo), unidadesCatalogo(lineas))) {
+                // que dos confirmaciones locales simultáneas consuman las mismas líneas.
+                if (!es.nuskysoftware.marketsales.utils.AppModePolicy.canUseCatalog(mode, lineasVentaDao.lineasCatalogoVendidas(userId, idMercadillo), lineasCatalogo(lineas))) {
                     DemoAccess.deny("free_catalog_limit")
                 }
                 check(market.activo) { "Market unavailable" }

@@ -63,7 +63,7 @@ fun PestanaVentaProductos(
     val esPremium by ConfigurationManager.esPremium.collectAsState()
     val currentLanguage by ConfigurationManager.idioma.collectAsState()
 
-    // La Demo conserva el catálogo de venta bloqueado; Free dispone de un cupo de unidades.
+    // La Demo conserva el catálogo de venta bloqueado; Free dispone de un cupo de líneas.
     if (es.nuskysoftware.marketsales.utils.AppModePolicy.isLocalOnly(userId)) {
         Box(
             modifier = Modifier.fillMaxSize(),
@@ -108,8 +108,8 @@ fun PestanaVentaProductos(
     }
 
     // --- Ordenación: sin categoría => favoritos primero y luego alfabético; con categoría => alfabético puro ---
-    val articulosOrdenados = remember(articulosFiltrados, categoriaSeleccionadaId) {
-        if (categoriaSeleccionadaId == null) {
+    val articulosOrdenados = remember(articulosFiltrados, categoriaSeleccionadaId, esPremium) {
+        if (categoriaSeleccionadaId == null && esPremium) {
             articulosFiltrados.sortedWith(
                 compareByDescending<ArticuloEntity> { it.favorito }
                     .thenBy { it.nombre.lowercase() }
@@ -120,8 +120,8 @@ fun PestanaVentaProductos(
     }
 
     val sold by ventasViewModel.catalogSold.collectAsState()
-    // El contador muestra unidades disponibles, incluidas las ya reservadas en el carrito.
-    val draftUnits = uiState.lineasTicket.filter { it.tipoLinea == TipoLinea.PRODUCTO && it.cantidad > 0 }.sumOf { it.cantidad.toLong() }
+    // El contador muestra líneas disponibles, incluidas las ya reservadas en el carrito.
+    val draftUnits = uiState.lineasTicket.filter { it.tipoLinea == TipoLinea.PRODUCTO && it.cantidad > 0 }.count().toLong()
     val totalFmt = MonedaUtils.formatearImporte(uiState.totalTicket, moneda)
 
     Column(

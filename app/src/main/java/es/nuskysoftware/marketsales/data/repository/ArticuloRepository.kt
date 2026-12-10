@@ -128,7 +128,9 @@ class ArticuloRepository(
             localDb.withTransaction {
                 DemoAccess.requireOwner(userId)
                 DemoAccess.checkLimit("articulos", articuloDao.contarDemo(userId))
-                articuloDao.insertArticulo(nuevoArticulo)
+                es.nuskysoftware.marketsales.utils.AppModePolicy.catalogCreationLimitKey(DemoAccess.mode(), "articulos", articuloDao.getArticuloCountByUser(userId))?.let { DemoAccess.deny(it) }
+                val allowed = DemoAccess.mode() == es.nuskysoftware.marketsales.utils.AppMode.PREMIUM
+                articuloDao.insertArticulo(if (allowed) nuevoArticulo else nuevoArticulo.copy(favorito = false, precioCoste = null, stock = null, stockBase = null, controlarStock = false, controlarCoste = false))
             }
             Log.d(TAG, "✅ Artículo guardado en Room: ${nuevoArticulo.nombre}")
 
@@ -158,6 +160,7 @@ class ArticuloRepository(
                 val premium = DemoAccess.mode() == es.nuskysoftware.marketsales.utils.AppMode.PREMIUM
                 val applied = database.stockMovementDao().allForOwner(articulo.userId).filter { it.idArticulo == articulo.idArticulo && it.aplicado && !it.incorporadoEnBase }.sumOf { it.cantidad }
                 val actualizado = articulo.copy(
+                    favorito = if (premium) articulo.favorito else anterior.favorito,
                     stock = if (premium) articulo.stock else anterior.stock,
                     stockBase = if (premium) articulo.stock?.plus(applied) else anterior.stockBase,
                     controlarStock = if (premium) articulo.controlarStock else anterior.controlarStock,

@@ -91,6 +91,7 @@ class CategoriaRepository(
                 DemoAccess.requireOwner(userId)
                 CatalogDefaults.ensure(database, userId)
                 DemoAccess.checkLimit("categorias", categoriaDao.contarDemo(userId))
+                es.nuskysoftware.marketsales.utils.AppModePolicy.catalogCreationLimitKey(DemoAccess.mode(), "categorias", categoriaDao.contarActivasFree(userId))?.let { DemoAccess.deny(it) }
                 // Elegir dentro de la transacción para evitar repetir colores en altas simultáneas.
                 val used = categoriaDao.getCategoriasByUser(userId).first().map { it.colorHex.uppercase(java.util.Locale.ROOT) }.toSet()
                 val palette = listOf("#FFAB91", "#80CBC4", "#90CAF9", "#CE93D8", "#FFE082", "#A5D6A7", "#F48FB1", "#9FA8DA", "#BCAAA4", "#80DEEA", "#FFCC80", "#C5E1A5", "#B39DDB", "#EF9A9A", "#81D4FA", "#FFF59D")

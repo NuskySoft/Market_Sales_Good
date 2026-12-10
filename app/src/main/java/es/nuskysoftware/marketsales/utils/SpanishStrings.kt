@@ -14,11 +14,14 @@ internal object SpanishStrings {
         "manual_sync_pending" -> "Datos locales actualizados. La sincronización se realizará cuando esté disponible."
         "close_without_balance_transfer" -> "Cerrar mercadillo sin asignar saldo"
         // Límites Free y alta desde calendario.
-        "free_catalog_limit" -> "Has alcanzado el límite de 10 unidades de catálogo por mercadillo. Ajusta las cantidades o continúa con venta manual; Premium no tiene este límite."
-        "free_catalog_remaining" -> "Unidades de catálogo disponibles: {0} de 10"
+        "free_catalog_limit" -> "Has alcanzado el límite de 10 líneas de catálogo por mercadillo. Continúa con venta manual; Premium no tiene este límite."
+        "free_catalog_remaining" -> "Líneas de catálogo disponibles: {0} de 10"
         "free_market_year_limit" -> "Has alcanzado el máximo de 35 mercadillos para ese año. Premium permite mercadillos ilimitados.",
         "free_market_today_limit" -> "La versión Free no permite crear un mercadillo para hoy. Esta opción está disponible en Premium."
         "premium_calendar_create" -> "El alta directa desde el calendario es exclusiva de Premium."
+        "free_category_limit" -> "Free permite cinco categorías activas. Elimina una o contrata Premium."
+        "free_article_limit" -> "Free permite diez artículos activos. Elimina uno o contrata Premium."
+        "free_early_close" -> "El cierre anticipado es exclusivo de Premium. El mercadillo se cerrará automáticamente a las 5:00."
         "account_loading" -> "Cargando cuenta…"
         "recovery_decision_required" -> "Antes de guardar, decide si quieres recuperar los datos anteriores o empezar de cero."
         "category_protected" -> "La categoría Sin categorizar no se puede borrar."

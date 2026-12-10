@@ -15,11 +15,14 @@ internal object EnglishStrings {
         "manual_sync_pending" -> "Local data refreshed. Synchronization will resume when available."
         "close_without_balance_transfer" -> "Close market without transferring balance"
         // Free quotas and calendar shortcut.
-        "free_catalog_limit" -> "The Free limit is 10 catalogue units per market. Adjust quantities or continue with manual sales; Premium has no such limit."
-        "free_catalog_remaining" -> "Catalogue units available: {0} of 10"
+        "free_catalog_limit" -> "The Free limit is 10 catalogue lines per market. Continue with manual sales; Premium has no such limit."
+        "free_catalog_remaining" -> "Catalogue lines available: {0} of 10"
         "free_market_year_limit" -> "You have reached the limit of 35 markets for that year. Premium allows unlimited markets.",
         "free_market_today_limit" -> "Free users cannot create a market for today. This option is available in Premium."
         "premium_calendar_create" -> "Creating a market directly from the calendar is exclusive to Premium."
+        "free_category_limit" -> "Free allows five active categories. Delete one or upgrade to Premium."
+        "free_article_limit" -> "Free allows ten active products. Delete one or upgrade to Premium."
+        "free_early_close" -> "Early closure is exclusive to Premium. The market will close automatically at 5:00."
         "account_loading" -> "Loading account…"
         "recovery_decision_required" -> "Before saving, choose whether to recover your previous data or start again."
         "category_protected" -> "The Uncategorized category cannot be deleted."

@@ -452,7 +452,7 @@ fun PantallaArticulos(
                         }
 
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Checkbox(checked = favorito, onCheckedChange = { favorito = it })
+                            Checkbox(checked = esPremium && favorito, enabled = esPremium, onCheckedChange = { favorito = it })
                             Text(
                                 text = StringResourceManager.getString("marcar_favorito", currentLanguage),
                                 modifier = Modifier.weight(1f)
@@ -689,7 +689,7 @@ private fun ArticuloCard(
                         )
                     }
                 }
-                if (articulo.favorito) {
+                if (ConfigurationManager.getIsPremium() && articulo.favorito) {
                     Text(
                         text = StringResourceManager.getString("favorito_estrella", currentLanguage),
                         style = MaterialTheme.typography.bodySmall,

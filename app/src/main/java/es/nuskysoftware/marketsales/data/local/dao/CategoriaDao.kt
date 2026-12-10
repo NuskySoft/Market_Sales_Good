@@ -21,6 +21,9 @@ interface CategoriaDao {
     @Query("SELECT COUNT(*) FROM categorias WHERE userId = :uid AND idCategoria != 'uncategorized:' || :uid")
     suspend fun contarDemo(uid: String): Int
 
+    @Query("SELECT COUNT(*) FROM categorias WHERE userId = :uid AND activa = 1 AND idCategoria != ('uncategorized:' || :uid)")
+    suspend fun contarActivasFree(uid: String): Int
+
 
     // ========== OPERACIONES BÁSICAS ==========
 

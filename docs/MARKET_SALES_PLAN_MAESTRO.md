@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.78**  
+**Versión del documento: 1.79**  
 **Última actualización: 2026-12-10**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -106,6 +106,8 @@ Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricc
 **Decisión 10/12/2026 — arqueo de efectivo:** introducir los importes de billetes y monedas es exclusivo de Premium; el resto de las opciones de arqueo y resultado está disponible en Free y Premium. En `PantallaArqueoCaja.kt` de la candidata 2.17, la confirmación exige actualmente introducir al menos uno de ambos importes, sin diferenciación por plan. Es necesario adaptar el flujo Free para que pueda cerrar sin esos campos, sin registrar un recuento ficticio como efectivo contado. El usuario confirma que Free introduce el importe total del efectivo realmente contado, sin desglosar billetes y monedas; no se sustituye el recuento por el saldo teórico. Guardar/asignar saldo sigue siendo Premium. Sin cambios de código ni pruebas.
 
 **Decisión 10/12/2026 — recuento Free:** el usuario confirma que Free puede introducir directamente un único importe total de efectivo contado, sin desglosar billetes y monedas. Premium conserva los campos separados. Ambos pueden comparar el efectivo real con el esperado, consultar el resultado y confirmar el arqueo. Adaptar la candidata conjunta manteniendo la validación del recuento explícito, incluido cero, sin alterar la regla Premium de guardar/asignar saldos. Siguiente paso: comprobar si quedan opciones del ciclo o del menú sin clasificar antes de cerrar la matriz.
+
+**Directriz y auditoría 10/12/2026 — master:** por orden del usuario, `master` pasa a ser la rama oficial de código más reciente; `docs/maestros` permanece fuente documental. Se revisaron las 22 ramas y se integró la candidata 2.17/versionCode 21/Room 23 mediante PR #10, merge `e07ea6641d18650d2db5e3ef31e6ff64c804b2fd`. Los siete archivos del commit exclusivo anterior de master eran idénticos en la candidata; comparación completa de árboles confirma 522 archivos idénticos, sin bajas ni diferencias. Se conservan ramas e historial; sin compilación, firma ni publicación. Auditoría estática parcial del código (189 archivos Kotlin inventariados; revisión focalizada de pantallas, repositorios, navegación y permisos; escaneo adicional de 15 archivos/1922 líneas; límite de llamadas impide revisión integral línea a línea). Hallazgos: falta aplicar límites Free 5 categorías/10 artículos, límite por líneas en vez de unidades, filtro anual del historial, gate de precio unitario y cierre anticipado, arqueo Free sin desglose y verificar descarte de borradores. Pendientes de clasificación detectadas: marcar artículos favoritos (PantallaArticulos y PestanaVentaProductos), modificar saldo inicial de mercadillo en curso con confirmación (MercadilloViewModel). No se asignan sin autorización. Siguiente pregunta: favoritos; después saldo inicial en curso. Completar auditoría exhaustiva restante antes de certificar cierre de matriz. No se modificó contenido funcional en la integración.
 
 ## 2. Fases y dependencias
 
@@ -269,3 +271,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.76 | 2026-12-10 | Cancelar registro completo de gastos antes de confirmar aprobado para Free y Premium. Verificar descarte del borrador en lote final. Sin cambios de código ni pruebas. |
 | 1.77 | 2026-12-10 | Introducción de billetes y monedas exclusiva de Premium; resto de arqueo y resultado común. Confirmación Free requiere concretar total real único o saldo teórico, sin recuento ficticio. Sin cambios de código ni pruebas. |
 | 1.78 | 2026-12-10 | Free introduce el efectivo real contado en un único campo sin desglose; Premium conserva billetes/monedas separados. Pendiente implementación conjunta. Siguiente: comprobación de opciones restantes. Sin cambios de código ni pruebas. |
+| 1.79 | 2026-12-10 | Candidata 2.17 integrada en master por PR #10; 522 archivos idénticos verificados. Master será rama oficial de código. Auditoría parcial identifica favoritos y cambio de saldo inicial en curso pendientes de decisión; revisión integral aún no completada. Sin compilación ni publicación. |

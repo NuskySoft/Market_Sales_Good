@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.81**  
+**Versión del documento: 1.82**  
 **Última actualización: 2026-12-10**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -112,6 +112,8 @@ Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricc
 **Decisión 10/12/2026 — artículos favoritos:** marcar artículos como favoritos y su priorización en la pantalla de ventas es exclusivo de Premium. Pendiente aplicar en el lote final Free/Premium sobre `master`; el código actual permite marcar favoritos sin distinguir plan. Preservar datos existentes al descender de plan, sin ofrecer la prestación Premium en Free. Cambio manual de saldo inicial en curso con confirmación aprobado para ambos planes. Auditoría exhaustiva restante aún pendiente. Sin cambios de código ni pruebas.
 
 **Decisión 10/12/2026 — saldo inicial en curso:** Free y Premium pueden modificar manualmente el saldo inicial de un mercadillo ya en curso, con confirmación previa al guardado. No incluye asignar un saldo guardado de otro mercadillo, prestación exclusiva de Premium. La candidata ya contempla la confirmación en `MercadilloViewModel.kt`. Siguiente paso: continuar auditoría de opciones restantes en master; no declarar cerrada la matriz sin completar la revisión. Sin cambios de código ni pruebas.
+
+**Continuación de auditoría 10/12/2026 — opciones residuales:** master continúa en `e07ea6641d18650d2db5e3ef31e6ff64c804b2fd`. Revisados extractos y controles de AppModePolicy, catálogo/repositorios, Listados, calendario/alta, menú, configuración, gastos, utilidades, recibos, navegación de arqueo y reconciliación Free. Se confirma que `CatalogDefaults` crea automáticamente la categoría protegida «Sin categorizar» y que al borrar otra categoría sus artículos se trasladan a ella; falta precisar si cuenta en el máximo Free de cinco categorías creadas. `PantallaMercadillos` permite navegar y consultar años anteriores por calendario sin filtro de plan, mientras la decisión vigente limita expresamente Listados: precisar si el límite histórico se aplica también al calendario. `MailQueueEntry` y `MailQueueScreen` permiten a un antiguo Premium ahora Free consultar estados de envíos anteriores y cancelar pendientes, pero no reenviar; precisar si se conserva esta excepción de seguridad. Informes agregados y totales en tarjetas de Listados son Premium en el código y se mantiene el reparto previo; resumen individual común. Opciones de diagnóstico solo DEBUG, no comercializables. No reabrir decisiones ya aprobadas. Siguiente pregunta: si la categoría automática protegida consume cupo Free. Auditoría integral línea por línea de todos los archivos todavía no acreditada; sin cambios de código ni pruebas.
 
 ## 2. Fases y dependencias
 
@@ -278,3 +280,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.79 | 2026-12-10 | Candidata 2.17 integrada en master por PR #10; 522 archivos idénticos verificados. Master será rama oficial de código. Auditoría parcial identifica favoritos y cambio de saldo inicial en curso pendientes de decisión; revisión integral aún no completada. Sin compilación ni publicación. |
 | 1.80 | 2026-12-10 | Artículos favoritos y priorización en ventas exclusivos de Premium; pendiente aplicación conjunta en master. Siguiente: modificar saldo inicial de mercadillo en curso. Sin cambios de código ni pruebas. |
 | 1.81 | 2026-12-10 | Modificar manualmente saldo inicial de mercadillo en curso con confirmación aprobado para ambos planes. Asignación de saldo guardado sigue siendo Premium. Sin cambios de código ni pruebas. |
+| 1.82 | 2026-12-10 | Revisión residual de permisos: precisar cupo de categoría automática, acceso histórico por calendario y gestión de envíos previos tras descenso a Free. Sin cambios de código ni pruebas; auditoría integral pendiente. |

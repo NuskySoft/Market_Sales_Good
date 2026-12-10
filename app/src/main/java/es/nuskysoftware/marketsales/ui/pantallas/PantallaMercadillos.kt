@@ -86,7 +86,9 @@ fun PantallaMercadillos(
     // VM-States
     val uiState by mercadilloViewModel.uiState.collectAsState()
     val calendarioState by mercadilloViewModel.calendarioState.collectAsState()
-    val mercadillosPorDia by mercadilloViewModel.mercadillosPorDia.collectAsState()
+    val allMercadillosPorDia by mercadilloViewModel.mercadillosPorDia.collectAsState()
+    val currentYear = es.nuskysoftware.marketsales.utils.CalendarDates.today().year
+    val mercadillosPorDia = if (!esPremium && calendarioState.ano < currentYear) emptyMap() else allMercadillosPorDia
 
     val mostrarBottomBar by mercadilloViewModel.mostrarBottomBar.collectAsState()
     val mercadillosEnCurso by mercadilloViewModel.mercadillosEnCurso.collectAsState()
@@ -273,7 +275,7 @@ fun PantallaMercadillos(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                IconButton(onClick = { mercadilloViewModel.navegarMesAnterior() }) {
+                                IconButton(enabled = esPremium || calendarioState.ano > currentYear || (calendarioState.ano == currentYear && calendarioState.mes > 1), onClick = { mercadilloViewModel.navegarMesAnterior() }) {
                                     Text("←", fontSize = 20.sp, color = MaterialTheme.colorScheme.primary)
                                 }
                                 Text(

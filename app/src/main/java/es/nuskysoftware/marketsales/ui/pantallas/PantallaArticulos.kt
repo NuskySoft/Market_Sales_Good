@@ -689,7 +689,7 @@ private fun ArticuloCard(
                         )
                     }
                 }
-                if (ConfigurationManager.getIsPremium() && articulo.favorito) {
+                if (esPremium && articulo.favorito) {
                     Text(
                         text = StringResourceManager.getString("favorito_estrella", currentLanguage),
                         style = MaterialTheme.typography.bodySmall,

@@ -70,7 +70,7 @@ fun PantallaListados(navController: NavController? = null) {
     val amount: (Double) -> String = { value -> formatAmount(value, currency, language) }
     // La consulta del historial es común; solo Premium tiene el filtro de año y los totales agregados.
     val filteredMarkets = markets
-        .filter { !isPremium || showAllYears || ((it.fechaEpochDay ?: Long.MIN_VALUE) >= startDay && (it.fechaEpochDay ?: Long.MIN_VALUE) < endDay) }
+        .filter { (isPremium && showAllYears) || ((it.fechaEpochDay ?: Long.MIN_VALUE) >= startDay && (it.fechaEpochDay ?: Long.MIN_VALUE) < endDay) }
         .sortedByDescending { it.fechaEpochDay ?: Long.MIN_VALUE }
 
     Scaffold(

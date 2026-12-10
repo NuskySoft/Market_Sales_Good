@@ -90,7 +90,7 @@ fun PantallaResumenVentas(
                 EstadosMercadillo.Estado.fromCodigo(mercadillo!!.estado) == EstadosMercadillo.Estado.EN_CURSO
             ) {
                 Button(
-                    onClick = { mostrarDialogoFinalizar = true },
+                    onClick = { if (ConfigurationManager.getIsPremium()) mostrarDialogoFinalizar = true else es.nuskysoftware.marketsales.utils.DemoAccess.show("free_early_close") },
                     modifier = Modifier
                         .padding(horizontal = 16.dp, vertical = 8.dp)
                 ) {

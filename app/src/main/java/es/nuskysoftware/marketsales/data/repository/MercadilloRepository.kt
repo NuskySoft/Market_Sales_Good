@@ -361,6 +361,7 @@ class MercadilloRepository(
      * - Lanza sync con Firebase.
      */
     suspend fun finalizarMercadilloEnCurso(mercadilloId: String): Boolean = withContext(Dispatchers.IO) {
+            DemoAccess.requirePremium()
             val ownedMarket = mercadilloDao.getMercadilloById(mercadilloId) ?: return@withContext false
             DemoAccess.requireOwner(ownedMarket.userId)
             check(ownedMarket.estado !in 6..7 || DemoAccess.isDemo()) { "Final market" }

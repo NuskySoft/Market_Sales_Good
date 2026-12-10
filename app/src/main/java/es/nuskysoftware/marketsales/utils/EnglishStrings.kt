@@ -20,6 +20,9 @@ internal object EnglishStrings {
         "free_market_year_limit" -> "You have reached the limit of 35 markets for that year. Premium allows unlimited markets.",
         "free_market_today_limit" -> "Free users cannot create a market for today. This option is available in Premium."
         "premium_calendar_create" -> "Creating a market directly from the calendar is exclusive to Premium."
+        "cart_unit_price" -> "Unit price"
+        "cancel_ticket_confirm" -> "Discard the entire unpaid ticket?"
+        "cash_count_required" -> "Enter the counted cash. Enter 0 if there is no cash."
         "free_category_limit" -> "Free allows five active categories. Delete one or upgrade to Premium."
         "free_article_limit" -> "Free allows ten active products. Delete one or upgrade to Premium."
         "free_early_close" -> "Early closure is exclusive to Premium. The market will close automatically at 5:00."

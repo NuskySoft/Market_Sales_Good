@@ -19,6 +19,9 @@ internal object SpanishStrings {
         "free_market_year_limit" -> "Has alcanzado el máximo de 35 mercadillos para ese año. Premium permite mercadillos ilimitados.",
         "free_market_today_limit" -> "La versión Free no permite crear un mercadillo para hoy. Esta opción está disponible en Premium."
         "premium_calendar_create" -> "El alta directa desde el calendario es exclusiva de Premium."
+        "cart_unit_price" -> "Precio unitario"
+        "cancel_ticket_confirm" -> "¿Cancelar todo el ticket sin cobrar?"
+        "cash_count_required" -> "Introduce el efectivo contado. Si no hay efectivo, introduce 0."
         "free_category_limit" -> "Free permite cinco categorías activas. Elimina una o contrata Premium."
         "free_article_limit" -> "Free permite diez artículos activos. Elimina uno o contrata Premium."
         "free_early_close" -> "El cierre anticipado es exclusivo de Premium. El mercadillo se cerrará automáticamente a las 5:00."

@@ -48,6 +48,8 @@ fun PantallaVentasCarrito(
     val vm = ventasViewModel ?: viewModel<VentasViewModel>(factory = VentasViewModelFactory(context))
 
     val uiState by vm.uiState.collectAsState()
+    val premium by ConfigurationManager.esPremium.collectAsState()
+    var cancelTicket by remember { mutableStateOf(false) }
     val moneda by ConfigurationManager.moneda.collectAsState()
     val idioma by ConfigurationManager.idioma.collectAsState()
     val currentLanguage = idioma
@@ -107,6 +109,11 @@ fun PantallaVentasCarrito(
                                 .fillMaxWidth()
                                 .padding(12.dp)
                         ) {
+                            if (premium && linea.tipoLinea.name == "PRODUCTO") {
+                                var price by remember(linea.id, linea.precioUnitario) { mutableStateOf(linea.precioUnitario.toString()) }
+                                OutlinedTextField(value = price, onValueChange = { price = it }, label = { Text(StringResourceManager.getString("cart_unit_price", currentLanguage)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth())
+                                TextButton(onClick = { price.replace(',', '.').toDoubleOrNull()?.let { vm.editarPrecioUnitarioLinea(linea.id, it) } }) { Text(StringResourceManager.getString("guardar", currentLanguage)) }
+                            }
                             // Descripción
                             Text(text = linea.descripcion, style = MaterialTheme.typography.titleMedium)
 
@@ -174,7 +181,7 @@ fun PantallaVentasCarrito(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 OutlinedButton(
-                    onClick = { navController.safePopBackStack() },
+                    onClick = { cancelTicket = true },
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)
@@ -188,6 +195,7 @@ fun PantallaVentasCarrito(
                 ) { Text(StringResourceManager.getString("aceptar", currentLanguage)) }
             }
         }
+        if (cancelTicket) AlertDialog(onDismissRequest = { cancelTicket = false }, title = { Text(StringResourceManager.getString("cancel_ticket_confirm", currentLanguage)) }, confirmButton = { TextButton(onClick = { vm.cancelarTicket(); cancelTicket = false; navController.safePopBackStack() }) { Text(StringResourceManager.getString("confirmar", currentLanguage)) } }, dismissButton = { TextButton(onClick = { cancelTicket = false }) { Text(StringResourceManager.getString("volver", currentLanguage)) } })
         AdsBottomBar()
     }
 }

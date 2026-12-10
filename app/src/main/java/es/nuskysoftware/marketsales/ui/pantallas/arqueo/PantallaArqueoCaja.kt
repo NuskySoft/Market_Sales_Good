@@ -75,6 +75,9 @@ fun PantallaArqueoCaja(
     val db = remember { AppDatabase.getDatabase(context) }
     var gastosEfectivo by remember { mutableStateOf(0.0) }
 
+    val premium by ConfigurationManager.esPremium.collectAsState()
+    val separate = premium || es.nuskysoftware.marketsales.utils.DemoAccess.isDemo()
+    var totalFreeInput by remember { mutableStateOf("") }
     var totalBilletesInput by remember { mutableStateOf("") }
     var totalMonedasInput by remember { mutableStateOf("") }
 
@@ -138,12 +141,13 @@ fun PantallaArqueoCaja(
                 val resultadoEsperado = m.saldoInicial + m.ventasEfectivo - gastosEfectivo
                 val totalBilletes = parseImporte(totalBilletesInput)
                 val totalMonedas = parseImporte(totalMonedasInput)
-                val totalContado = totalBilletes + totalMonedas
+                val totalContado = if (separate) totalBilletes + totalMonedas else parseImporte(totalFreeInput)
                 val diferencia = totalContado - resultadoEsperado
                 // Un campo vacío no equivale a un recuento de cero. Basta introducir uno de los
                 // dos importes explícitamente; si no hay efectivo, se debe introducir 0.
-                val recuentoIntroducido = listOf(totalBilletesInput, totalMonedasInput).any { it.isNotBlank() } &&
-                    listOf(totalBilletesInput, totalMonedasInput).all { it.isBlank() || it.replace(",", ".").toDoubleOrNull()?.let { n -> n.isFinite() && n >= 0.0 } == true }
+                val inputs = if (separate) listOf(totalBilletesInput, totalMonedasInput) else listOf(totalFreeInput)
+                val recuentoIntroducido = inputs.any { it.isNotBlank() } &&
+                    inputs.all { it.isBlank() || it.replace(",", ".").toDoubleOrNull()?.let { n -> n.isFinite() && n >= 0.0 } == true }
                 val puedeConfirmar = (m.estado == 4 || es.nuskysoftware.marketsales.utils.DemoAccess.isDemo()) && !guardando && recuentoIntroducido
 
                 val estadoCajaTexto = when {
@@ -199,6 +203,7 @@ fun PantallaArqueoCaja(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
+                            if (separate) {
                             OutlinedTextField(
                                 value = totalBilletesInput,
                                 onValueChange = { totalBilletesInput = sanitizeImporteInput(it) },
@@ -221,6 +226,9 @@ fun PantallaArqueoCaja(
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)
                             )
 
+                            } else {
+                                OutlinedTextField(value = totalFreeInput, onValueChange = { totalFreeInput = sanitizeImporteInput(it) }, modifier = Modifier.fillMaxWidth(), label = { Text(StringResourceManager.getString("total_contado", currentLanguage)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                            }
                             OutlinedTextField(
                                 value = vm.fmtMoneda(totalContado),
                                 onValueChange = {},
@@ -248,7 +256,7 @@ fun PantallaArqueoCaja(
 
                     if (!recuentoIntroducido) {
                         Text(
-                            if (currentLanguage == "en") "Enter the counted cash in notes or coins. Enter 0 if there is no cash." else "Introduce el efectivo contado en billetes o monedas. Si no hay efectivo, introduce 0.",
+                            StringResourceManager.getString("cash_count_required", currentLanguage),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             style = MaterialTheme.typography.bodyMedium
                         )

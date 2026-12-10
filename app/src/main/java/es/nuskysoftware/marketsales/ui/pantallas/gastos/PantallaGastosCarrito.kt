@@ -97,7 +97,7 @@ fun PantallaGastosCarrito(
                 total = ui.totalCarrito,
                 moneda = moneda,
                 currentLanguage = currentLanguage,
-                onCancelar = { navController.safePopBackStack() },
+                onCancelar = { gastosViewModel.limpiarCarrito(); navController.safePopBackStack() },
                 onAceptar = { navController.safePopBackStack() }
             )
         }

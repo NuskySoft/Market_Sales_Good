@@ -1,7 +1,7 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.143**
-**Última actualización: 2026-12-08**  
+**Versión del documento: 1.144**
+**Última actualización: 2026-12-10**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
@@ -133,6 +133,8 @@ Leyenda: **I** = implementado en código, requiere aceptación final; **V** = va
 | A31 | Integración de Market Sales con tiendas online (WooCommerce, Shopify, PrestaShop y otras) | N | P2: definir datos a vincular, sentido/frecuencia de sincronización, autenticación y gestión de conflictos; fuera de 1.0 |
 
 **Criterio restrictivo confirmado el 05/12/2026:** conservar únicamente lo estrictamente necesario para el funcionamiento estable, seguro y utilizable de la primera versión. Antes de ejecutar cualquier tarea P1, justificar por qué es imprescindible; si no lo es, trasladarla a versiones posteriores, respetando la conformidad necesaria para recortar prestaciones previamente acordadas. No ampliar módulos existentes por perfeccionismo ni introducir variantes, automatizaciones o mejoras estéticas prescindibles. P0 de seguridad, integridad, privacidad y validación siguen siendo obligatorios. Esta decisión general no significa que se hayan aprobado recortes concretos de inventario o informes ni que se haya validado código. El recorte de SMTP sí queda aprobado expresamente el 05/12/2026: Gmail y Outlook/Hotmail mediante OAuth serán los únicos proveedores de envío directo por email del lanzamiento.
+
+**Revisión de continuidad (10/12/2026):** el usuario se encarga de compilar y firmar; desde el chat se trabajará directamente en GitHub. La rama candidata sigue en 2.17, commit `7a88e5d9e6c35c850600f549d25c6ce795747c4e`. La revisión de árbol y archivos clave confirma que los dos bloques principales de desarrollo funcional pendientes son cerrar y aplicar la matriz Free/Premium y completar T13 (suscripción web y autoridad de servidor). No constituye auditoría integral línea a línea ni aceptación de Release. Se confirma que `AppModePolicy` todavía cuenta unidades y `PantallaListados` permite historial anterior a Free; corregir en lote final. Mantener controles de seguridad, sincronización, aceptación, distribución, textos legales y soporte pendientes; T03 permanece aplazado. Orden solicitado: continuar preguntas de opciones aún no resueltas, una por turno y en orden del ciclo; siguiente: borrado de mercadillos en estados 1/2. Tras cerrar matriz, aplicar cambios juntos, terminar web WordPress y backend, simular altas, renovaciones, cancelaciones, pagos fallidos y caducidades en Stripe Test sin cobros reales; posteriormente validar y publicar con autorización. No se modificó código ni se ejecutaron pruebas Android.
 
 ## 4. Cola de trabajo ordenada (prioridades y dependencias)
 
@@ -402,3 +404,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.141 | 2026-12-08 | Se confirma el saldo guardado como Premium. La lectura estática de la candidata localiza edición de mercadillos existentes y borrado en estados 1/2 fuera de Demo; su reparto Free/Premium queda pendiente. Siguiente: clasificar edición. Sin cambios de código ni pruebas. |
 | 1.142 | 2026-12-08 | Se ordenan antes de las ventas la edición/consulta de mercadillos existentes y el borrado en estados 1/2 fuera de Demo; su acceso Free/Premium sigue pendiente. La candidata dirige los estados 1/2/3/7 a edición/consulta y los 4/5/6 a Arqueo. El saldo guardado queda Premium y al final. |
 | 1.143 | 2026-12-08 | El usuario confirma que Free puede editar mercadillos futuros ya creados igual que Premium. La matriz se actualiza; el acceso por plan al borrado en estados 1/2 queda pendiente y es la siguiente pregunta. |
+| 1.144 | 2026-12-10 | Revisión de continuidad: dos bloques funcionales principales pendientes, revisión estática focalizada de 2.17, compilación/firma a cargo del usuario, continuar matriz por borrado de mercadillo y después web/Stripe Test. Sin cambios de código ni validación nueva. |

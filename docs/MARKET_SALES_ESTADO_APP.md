@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.171**
+**Versión del documento: 1.172**
 **Última actualización: 2026-12-10**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -148,6 +148,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **Validación inicial 10/12/2026 — candidata 2.18:** el usuario confirma cambio a master, actualización del checkout, compilación y funcionamiento de la aplicación. Confirmación positiva de compilación y funcionamiento general comunicada por el usuario; no consta todavía ejecución específica de cada regla Free/Premium, variante firmada ni pruebas multidispositivo. Siguiente: regresión breve focalizada en límites activos de catálogo, líneas de venta, favoritos/precio/cierre/arqueo, historial y descenso/reactivación, sin repetir pruebas generales ya aceptadas. No se modificó código ni se publicó una Release en esta actuación.
 
 **Incidencia de firma Release 10/12/2026 — 2.18:** el usuario aporta captura de Android Studio en master, variante release, con fallo de generación APK «Keystore file not set for signing config release». Revisado `app/build.gradle.kts` en master: la firma Release carga `keystore.properties` de la raíz del proyecto y las propiedades storeFile, storePassword, keyAlias y keyPassword; storeFile queda nulo si no se carga la propiedad. No está acreditado si falta el archivo, la propiedad o la configuración local. No es evidencia de fallo de las modalidades. Mantener la clave original y sus secretos fuera de GitHub; comprobar configuración local o usar asistente Generate Signed App Bundle or APK con clave existente. Pendiente generar APK firmado y verificar actualización conservando datos. La compilación/funcionamiento inicial comunicados por usuario se mantienen, sin atribuirlos a Release firmada. Sin cambios de código ni publicación.
+
+**Incidencia ADS-01 (10/12/2026):** usuario informa que no aparecen anuncios en Free al probar 2.18. Comparación de master con e07ea664: AdsBottomBar, AdsConsentManager, BannerAd, AdsInterstitialController, MainActivity, manifiesto y recursos publicitarios Debug/Release tienen SHA idéntico; identificadores y dependencias AdMob/UMP de Gradle conservados. PantallaMercadillos sigue invocando AdsBottomBar. Gate exige canRequestAds, esPremiumReady y !esPremium; intersticial limitado a uno diario. Causa no determinada: comprobar Logcat Ads/UMP y estado del plan, diferenciar variante y disponibilidad de anuncios; no desactivar consentimiento ni cambiar IDs sin diagnóstico. Pendiente resolución y validación. Sin cambios de código ni publicación.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -487,3 +489,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.169 | 2026-12-10 | Candidata 2.18 programada en master, 28 archivos modificados verificados; criterios residuales conservadores adoptados para revisión. Compilación, pruebas y controles alternativos/multidispositivo pendientes. |
 | 1.170 | 2026-12-10 | Usuario confirma compilación y funcionamiento de 2.18 desde master; pendiente validación específica Free/Premium. Sin cambios de código ni publicación. |
 | 1.171 | 2026-12-10 | Incidencia de firma Release detectada; Gradle requiere configuración local de keystore. Pendiente generar APK con clave original. Sin cambios de código. |
+| 1.172 | 2026-12-10 | ADS-01: ausencia de anuncios Free comunicada; componentes publicitarios intactos respecto a 2.17; diagnóstico de ejecución pendiente. |

@@ -68,7 +68,9 @@ object AdsConsentManager {
             activity,
             params,
             {
+                _lastError.value = null
                 _canRequestAds.value = consentInformation.canRequestAds()
+                android.util.Log.i("MarketSalesAds", "UMP status=${consentInformation.consentStatus} allowed=${_canRequestAds.value}")
                 if (consentInformation.isConsentFormAvailable) {
                     loadAndMaybeShowForm(activity, onComplete)
                 } else {
@@ -78,6 +80,7 @@ object AdsConsentManager {
             { error ->
                 _lastError.value = error
                 _canRequestAds.value = consentInformation.canRequestAds()
+                android.util.Log.w("MarketSalesAds", "UMP failed: code=${error.errorCode} message=${error.message} allowed=${_canRequestAds.value}")
                 onComplete()
             }
         )

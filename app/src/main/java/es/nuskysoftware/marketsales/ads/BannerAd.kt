@@ -39,6 +39,15 @@ fun BannerAdBottom(
             )
             setAdUnitId(adUnitId) // solo una vez por instancia
             setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, adWidthDp)) // solo una vez
+            adListener = object : com.google.android.gms.ads.AdListener() {
+                override fun onAdLoaded() {
+                    android.util.Log.i("MarketSalesAds", "Banner loaded")
+                }
+                override fun onAdFailedToLoad(error: com.google.android.gms.ads.LoadAdError) {
+                    android.util.Log.w("MarketSalesAds", "Banner failed: code=${error.code} domain=${error.domain} message=${error.message}")
+                }
+            }
+            android.util.Log.i("MarketSalesAds", "Requesting banner")
             loadAd(AdRequest.Builder().build())
         }
     }

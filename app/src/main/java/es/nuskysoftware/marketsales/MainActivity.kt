@@ -123,8 +123,9 @@ class MainActivity : ComponentActivity() {
         // 2) Pide/actualiza consentimiento y muestra el formulario si hace falta
         AdsConsentManager.requestConsentAndShowFormIfRequired(this) {
             // Se ejecuta cuando el formulario se cierra o no era necesario
-            MobileAds.initialize(this) {}
-            AdsInterstitialController.preload(this)   // precarga un interstitial
+            if (AdsConsentManager.canRequestAds.value) {
+                MobileAds.initialize(this) { AdsInterstitialController.preload(this) }
+            }
         }
 
         setContent {
@@ -200,8 +201,10 @@ fun NavigationSystem(configuracionViewModel: ConfiguracionViewModel) {
     }
 
     // Si pasa a premium en caliente, limpia cualquier interstitial precargado
-    LaunchedEffect(esPremium) {
-        if (esPremium) AdsInterstitialController.dropPreloaded()
+    LaunchedEffect(esPremium, esPremiumReady, canRequestAds) {
+        android.util.Log.i("MarketSalesAds", "session gate: consent=$canRequestAds planReady=$esPremiumReady premium=$esPremium")
+        if (esPremium || !canRequestAds || !esPremiumReady) AdsInterstitialController.dropPreloaded()
+        else if (activity != null) AdsInterstitialController.preload(activity)
     }
     // ▲▲ Fin interstitial ▲▲
 

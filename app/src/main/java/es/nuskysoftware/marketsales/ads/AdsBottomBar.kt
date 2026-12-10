@@ -22,6 +22,9 @@ fun AdsBottomBar() {
     val esPremium by ConfigurationManager.esPremium.collectAsState()
     val premiumReady by ConfigurationManager.esPremiumReady.collectAsState()
 
+    androidx.compose.runtime.LaunchedEffect(canRequestAds, premiumReady, esPremium) {
+        android.util.Log.i("MarketSalesAds", "banner gate: consent=$canRequestAds planReady=$premiumReady premium=$esPremium")
+    }
     if (canRequestAds && premiumReady && !esPremium) {
         BannerAdBottom(
             adUnitId = stringResource(id = R.string.admob_banner_id)

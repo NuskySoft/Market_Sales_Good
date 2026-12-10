@@ -1,6 +1,8 @@
 // PantallaConfiguracion.kt V10 - SIMPLIFICADO PARA SISTEMA MONOUSUARIO
 package es.nuskysoftware.marketsales.ui.pantallas
 
+// Responsabilidad: Interfaz de ajustes del dispositivo, idioma, apariencia, moneda y otras preferencias.
+
 import android.util.Log
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -30,6 +32,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+// Interfaz de ajustes del dispositivo, idioma, apariencia, moneda y otras preferencias.
 fun PantallaConfiguracion(
     navController: NavController? = null
 ) {
@@ -43,12 +46,13 @@ fun PantallaConfiguracion(
     val isDarkTheme by ConfigurationManager.temaOscuro.collectAsState()
     val currentMoneda by ConfigurationManager.moneda.collectAsState()
     val esPremium by ConfigurationManager.esPremium.collectAsState()
+    val premiumReady by ConfigurationManager.esPremiumReady.collectAsState()
     val usuarioEmail by ConfigurationManager.usuarioEmail.collectAsState()
     val isAuthenticated by ConfigurationManager.isAuthenticated.collectAsState()
     val appVersionText = ConfigurationManager.versionAppValue
 
-    // Permisos V10 simplificados
-    val canChangeAdvanced = esPremium // En lugar de ConfigurationManager.canChangeConfiguration()
+    // Idioma, fuente y moneda son opciones básicas de toda cuenta registrada; Demo es de solo lectura.
+    val canChangeAdvanced = isAuthenticated && !es.nuskysoftware.marketsales.utils.DemoAccess.isDemo()
 
     Scaffold(
         topBar = {
@@ -89,7 +93,9 @@ fun PantallaConfiguracion(
             ) {
                 // Información de cuenta V10
                 item {
-                    TarjetaInformacionCuenta(
+                    if (isAuthenticated && !premiumReady) {
+                        Text(StringResourceManager.getString("account_loading", currentLanguage))
+                    } else TarjetaInformacionCuenta(
                         email = usuarioEmail ?: if (isAuthenticated) "usuario@email.com" else StringResourceManager.getString("usuario_invitado", currentLanguage),
                         esPremium = esPremium,
                         isAuthenticated = isAuthenticated,
@@ -98,7 +104,7 @@ fun PantallaConfiguracion(
                     )
                 }
 
-                // Idioma (solo Premium)
+                // Idioma disponible para toda cuenta registrada.
                 item {
                     OpcionConfiguracionV10(
                         iconRes = R.drawable.ic_language,
@@ -120,7 +126,7 @@ fun PantallaConfiguracion(
                     )
                 }
 
-                // Fuente (solo Premium)
+                // Fuente disponible para toda cuenta registrada.
                 item {
                     OpcionConfiguracionV10(
                         iconRes = R.drawable.ic_font,
@@ -188,7 +194,7 @@ fun PantallaConfiguracion(
                     }
                 }
 
-                // Moneda (solo Premium)
+                // Moneda disponible para toda cuenta registrada.
                 item {
                     val monedas = listOf(
                         "€ Euro" to StringResourceManager.getString("euro", currentLanguage),
@@ -217,8 +223,11 @@ fun PantallaConfiguracion(
                     )
                 }
 
+                // Preferencias locales de recibos solo para Premium.
+                if (premiumReady && esPremium) item { es.nuskysoftware.marketsales.ui.recibos.ReceiptPreferences() }
+
                 // Promoción Premium para usuarios FREE
-                if (!esPremium) {
+                if (premiumReady && !esPremium) {
                     item {
                         TarjetaPromocionPremium(language = currentLanguage)
                     }
@@ -301,7 +310,7 @@ private fun OpcionConfiguracionV10(
                     )
                     if (!habilitado) {
                         Text(
-                            text = StringResourceManager.getString("solo_premium", currentLanguage),
+                            text = StringResourceManager.getString("demo_solo_registrados", currentLanguage),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color.Red.copy(alpha = 0.7f)
                         )

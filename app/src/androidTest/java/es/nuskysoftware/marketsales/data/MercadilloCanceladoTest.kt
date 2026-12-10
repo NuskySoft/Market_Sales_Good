@@ -1,5 +1,7 @@
 package es.nuskysoftware.marketsales.data
 
+// Finalidad de las pruebas: Comprueba que los mercadillos cancelados conservan los datos necesarios para su consulta.
+
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -50,8 +52,8 @@ class MercadilloCanceladoTest {
                 lastModified = 123456L,
                 sincronizadoFirebase = false
             )
-            assertEquals(esperado, dao.getMercadilloById(original.idMercadillo))
-            assertEquals(otro, dao.getMercadilloById(otro.idMercadillo))
+            assertEquals(esperado, dao.getMercadilloById(original.idMercadillo, original.userId))
+            assertEquals(otro, dao.getMercadilloById(otro.idMercadillo, otro.userId))
             val calendario = dao.getMercadillosByUserAndMes(original.userId, "%11-2026").first()
             assertEquals(setOf(esperado, otro), calendario.toSet())
         } finally {

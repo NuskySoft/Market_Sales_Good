@@ -1,6 +1,8 @@
 // app/src/main/java/es/nuskysoftware/marketsales/ui/pantallas/PantallaCategorias.kt
 package es.nuskysoftware.marketsales.ui.pantallas
 
+// Responsabilidad: Pantalla para consultar, crear, editar y eliminar categorías del catálogo.
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -43,6 +45,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+// Presenta las categorías y las acciones disponibles para su gestión.
 fun PantallaCategorias(
     navController: NavController? = null
 ) {
@@ -66,6 +69,7 @@ fun PantallaCategorias(
     var mostrarFormulario by remember { mutableStateOf(false) }
     var nombreCategoria by remember { mutableStateOf("") }
     var colorSeleccionado by remember { mutableStateOf(Color(0xFFD1C4E9)) }
+    var colorElegido by remember { mutableStateOf(false) }
     var modoEdicion by remember { mutableStateOf<CategoriaEntity?>(null) }
 
     var mostrarColorPicker by remember { mutableStateOf(false) }
@@ -82,6 +86,7 @@ fun PantallaCategorias(
         }
     }
 
+    // Ejecuta este efecto al entrar en composición o cuando cambian sus claves (uiState.error).
     LaunchedEffect(uiState.error) {
         uiState.error?.let { error ->
             snackbarHostState.showSnackbar(error)
@@ -121,6 +126,7 @@ fun PantallaCategorias(
                         mostrarFormulario = true
                         nombreCategoria = ""
                         colorSeleccionado = Color(0xFFD1C4E9)
+                        colorElegido = false
                         modoEdicion = null
                     },
                     shape = CircleShape,
@@ -230,11 +236,7 @@ fun PantallaCategorias(
                                             return@launch
                                         }
 
-                                        val colorFinal = if (colorSeleccionado == Color(0xFFD1C4E9)) {
-                                            generarColorAleatorioPastel()
-                                        } else colorSeleccionado
-
-                                        val colorHex = String.format("#%06X", 0xFFFFFF and colorFinal.toArgb())
+                                        val colorHex = if (modoEdicion == null && !colorElegido) "" else String.format("#%06X", 0xFFFFFF and colorSeleccionado.toArgb())
 
                                         if (modoEdicion == null) {
                                             categoriaViewModel.crearCategoria(nombreCategoria, colorHex)
@@ -249,6 +251,7 @@ fun PantallaCategorias(
                                         // Limpiar formulario
                                         nombreCategoria = ""
                                         colorSeleccionado = Color(0xFFD1C4E9)
+                        colorElegido = false
                                         modoEdicion = null
                                         mostrarFormulario = false
                                     }
@@ -272,6 +275,7 @@ fun PantallaCategorias(
                                     mostrarFormulario = false
                                     nombreCategoria = ""
                                     colorSeleccionado = Color(0xFFD1C4E9)
+                        colorElegido = false
                                     modoEdicion = null
                                 },
                                 modifier = Modifier.weight(1f)
@@ -330,8 +334,12 @@ fun PantallaCategorias(
                                     modoEdicion = categoria
                                 },
                                 onEliminar = {
-                                    categoriaAEliminar = categoria
-                                    mostrarDialogoEliminar = true
+                                    if (es.nuskysoftware.marketsales.data.repository.CatalogDefaults.isProtected(categoria)) {
+                                        es.nuskysoftware.marketsales.utils.DemoAccess.show("category_protected")
+                                    } else {
+                                        categoriaAEliminar = categoria
+                                        mostrarDialogoEliminar = true
+                                    }
                                 }
                             )
                         }
@@ -352,6 +360,7 @@ fun PantallaCategorias(
         ColorPickerDialog(
             onColorElegido = { color ->
                 colorSeleccionado = color
+                colorElegido = true
                 mostrarColorPicker = false
             },
             onCancelar = { mostrarColorPicker = false }
@@ -370,7 +379,7 @@ fun PantallaCategorias(
             },
             text = {
                 Text(
-                    StringResourceManager.getString("confirmar_eliminar_categoria", currentLanguage)
+                    StringResourceManager.getString("category_delete_move", currentLanguage)
                         .replace("{nombre}", categoriaAEliminar!!.nombre)
                 )
             },

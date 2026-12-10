@@ -1,5 +1,7 @@
 // app/src/main/java/es/nuskysoftware/marketsales/data/repository/GastosRepository.kt
 package es.nuskysoftware.marketsales.data.repository
+
+// Responsabilidad: Registra gastos asociados a un mercadillo, actualiza sus totales y solicita sincronización después de guardar localmente.
 import es.nuskysoftware.marketsales.utils.DemoAccess
 
 
@@ -7,7 +9,6 @@ import android.content.Context
 import android.util.Log
 import androidx.room.withTransaction
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.SetOptions
 import es.nuskysoftware.marketsales.data.local.dao.LineasGastosDao
 import es.nuskysoftware.marketsales.data.local.dao.MercadilloDao
 import es.nuskysoftware.marketsales.data.local.database.AppDatabase
@@ -29,6 +30,7 @@ class GastosRepository(context: Context) {
         private const val TAG = "GastosRepository"
     }
 
+    private val appContext = context.applicationContext
     private val db = AppDatabase.getDatabase(context)
     private val gastosDao: LineasGastosDao = db.lineasGastosDao()
     private val mercadilloDao: MercadilloDao = db.mercadilloDao()
@@ -37,19 +39,13 @@ class GastosRepository(context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     init {
-        scope.launch {
-            connectivity.isConnected.collect { online ->
-                if (online) {
-                    runCatching { pushPendientes() }
-                        .onFailure { e -> Log.w(TAG, "Reintento de sync fallido", e) }
-                }
-            }
-        }
+        es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
     }
 
     fun observarGastos(idMercadillo: String) =
         gastosDao.observarGastosPorMercadillo(idMercadillo)
 
+    // Guarda el gasto y actualiza los totales del mercadillo dentro de la transacción local.
     suspend fun guardarGasto(
         idMercadillo: String,
         descripcion: String,
@@ -59,41 +55,44 @@ class GastosRepository(context: Context) {
     ): Result<Unit> = withContext(Dispatchers.IO) {
         try {
             val userId = ConfigurationManager.getCurrentUserId() ?: es.nuskysoftware.marketsales.utils.AppModePolicy.DEMO_USER_ID
+            RecoveryGate(appContext).beforeWrite(userId)
             DemoAccess.requireOwner(userId)
-            val market = mercadilloDao.getMercadilloById(idMercadillo) ?: error("Market not found")
-            DemoAccess.requireOwner(market.userId)
-            val now = System.currentTimeMillis()
+            val linea = db.withTransaction {
+                val market = mercadilloDao.getMercadilloById(idMercadillo) ?: error("Market not found")
+                DemoAccess.requireOwner(market.userId)
+                // Una baja lógica de planificación también invalida una pantalla antigua de gastos.
+                check(market.activo && market.estado !in 4..7) { "Market does not allow expenses" }
+                val now = System.currentTimeMillis()
+                val max = gastosDao.obtenerMaxNumeroLineaPorMercadillo(idMercadillo)
+                val base = max?.substringBefore('-')?.toIntOrNull() ?: 0
+                val next = String.format("%04d", base + 1) + "-" + java.util.UUID.randomUUID().toString()
 
-            val max = gastosDao.obtenerMaxNumeroLineaPorMercadillo(idMercadillo)
-            val base = max?.toIntOrNull() ?: 0
-            val next = String.format("%04d", base + 1)
+                val linea = LineaGastoEntity(
+                    idMercadillo = idMercadillo,
+                    idUsuario = userId,
+                    numeroLinea = next,
+                    descripcion = descripcion,
+                    importe = es.nuskysoftware.marketsales.utils.Money.round(importe),
+                    fechaHora = now,
+                    formaPago = formaPago,
+                    descontarDeCaja = descontarDeCaja,
+                    lastModified = now,
+                    sincronizadoFirebase = false
+                )
 
-            val linea = LineaGastoEntity(
-                idMercadillo = idMercadillo,
-                idUsuario = userId,
-                numeroLinea = next,
-                descripcion = descripcion,
-                importe = importe,
-                fechaHora = now,
-                formaPago = formaPago,
-                descontarDeCaja = descontarDeCaja,
-                lastModified = now,
-                sincronizadoFirebase = false
-            )
-
-            db.withTransaction {
                 gastosDao.insertarLinea(linea)
                 val totalG = gastosDao.getTotalGastosMercadillo(idMercadillo)
-                val m = mercadilloDao.getMercadilloById(idMercadillo) ?: return@withTransaction
                 mercadilloDao.actualizarTotales(
                     id = idMercadillo,
-                    totalVentas = m.totalVentas,
+                    totalVentas = market.totalVentas,
                     totalGastos = totalG,
-                    arqueoMercadillo = m.arqueoMercadillo ?: 0.0,
+                    arqueoMercadillo = market.arqueoMercadillo ?: 0.0,
                     timestamp = System.currentTimeMillis()
                 )
+                linea
             }
 
+            es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
             if (connectivity.isConnected.first()) {
                 scope.launch {
                     runCatching { pushUno(linea) }
@@ -107,25 +106,20 @@ class GastosRepository(context: Context) {
         }
     }
 
+    suspend fun guardarGastos(idMercadillo: String, lineas: List<Pair<String, Double>>, formaPago: String, descontarDeCaja: Boolean): Result<Unit> = withContext(Dispatchers.IO) {
+        try {
+            db.withTransaction {
+                for ((descripcion, importe) in lineas) guardarGasto(idMercadillo, descripcion, importe, formaPago, descontarDeCaja).getOrThrow()
+            }
+            // Solicitar también después del commit exterior del lote, no solo desde las operaciones internas.
+            es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
+            Result.success(Unit)
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (failure: Exception) { Result.failure(failure) }
+    }
+
     private suspend fun pushUno(l: LineaGastoEntity) {
-        if (!DemoAccess.canSync(l.idUsuario)) return
-        val docId = "${l.idMercadillo}-${l.numeroLinea}"
-        val data = mapOf(
-            "idMercadillo" to l.idMercadillo,
-            "idUsuario" to l.idUsuario,
-            "numeroLinea" to l.numeroLinea,
-            "descripcion" to l.descripcion,
-            "importe" to l.importe,
-            "fechaHora" to l.fechaHora,
-            "formaPago" to l.formaPago,
-            "descontarDeCaja" to l.descontarDeCaja,   // ✅ nuevo campo en Firestore
-            "activo" to l.activo,
-            "version" to l.version,
-            "lastModified" to l.lastModified,
-            "fechaSync" to System.currentTimeMillis()
-        )
-        fs.collection("LineasGastos").document(docId).set(data, SetOptions.merge()).await()
-        gastosDao.marcarSincronizado(l.idMercadillo, l.numeroLinea, System.currentTimeMillis())
+        es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
     }
 
     private suspend fun pushPendientes() {

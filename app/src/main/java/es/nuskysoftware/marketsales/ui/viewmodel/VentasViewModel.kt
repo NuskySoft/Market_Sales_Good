@@ -1,6 +1,8 @@
 // app/src/main/java/es/nuskysoftware/marketsales/ui/viewmodel/VentasViewModel.kt
 package es.nuskysoftware.marketsales.ui.viewmodel
 
+// Responsabilidad: Mantiene el carrito, los conceptos manuales y productos, los totales y el flujo de confirmación de ventas.
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import es.nuskysoftware.marketsales.data.local.cache.CarritoCache
@@ -16,6 +18,7 @@ import es.nuskysoftware.marketsales.utils.StringResourceManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 
 data class VentasUiState(
@@ -35,11 +38,46 @@ class VentasViewModel(
     private val articuloRepository: ArticuloRepository
 ) : ViewModel() {
 
+    private val ownerAtCreation = es.nuskysoftware.marketsales.utils.ConfigurationManager.getCurrentUserId()
     private val _uiState = MutableStateFlow(VentasUiState())
     val uiState: StateFlow<VentasUiState> = _uiState.asStateFlow()
 
+    // Evento consumido una sola vez tras guardar realmente la venta.
+    private val _confirmedReceipt = MutableStateFlow<String?>(null)
+    val confirmedReceipt: StateFlow<String?> = _confirmedReceipt.asStateFlow()
+    fun consumeReceipt() { _confirmedReceipt.value = null }
+
     private var mercadilloId: String = ""
     private var usuarioId: String = ""
+    // Unidades de catálogo ya confirmadas en Room; no se contabilizan borradores ni devoluciones.
+    private val _catalogSold = MutableStateFlow<Long?>(null)
+    val catalogSold: StateFlow<Long?> = _catalogSold.asStateFlow()
+    private var catalogJob: kotlinx.coroutines.Job? = null
+
+    /** Valida el carrito antes de abrir el cobro, conservándolo si se supera el cupo. */
+    fun antesDeCobrar(onAllowed: () -> Unit) {
+        viewModelScope.launch {
+            try {
+                if (repository.admiteCatalogo(usuarioId, mercadilloId, _uiState.value.lineasTicket)) onAllowed()
+                else mostrarError(t("free_catalog_limit"))
+            } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                mostrarError(e.message ?: t("local_save_failed"))
+            }
+        }
+    }
+
+    // Evita aumentar el borrador por encima del cupo conocido; las reducciones siempre se admiten.
+    private fun admiteAumento(actuales: List<LineaVentaUI>, nuevas: List<LineaVentaUI>): Boolean {
+        if (ConfigurationManager.getIsPremium()) return true
+        fun units(items: List<LineaVentaUI>) = items.filter { it.tipoLinea == TipoLinea.PRODUCTO && it.cantidad > 0 && it.idLineaOriginalAbonada == null }.sumOf { it.cantidad.toLong() }
+        val wanted = units(nuevas)
+        if (wanted <= units(actuales)) return true
+        val sold = _catalogSold.value
+        if (sold != null && es.nuskysoftware.marketsales.utils.AppModePolicy.canUseCatalog(es.nuskysoftware.marketsales.utils.DemoAccess.mode(), sold, wanted)) return true
+        mostrarError(t(if (sold == null) "account_loading" else "free_catalog_limit"))
+        return false
+    }
 
     // Idioma actual (para StringResourceManager)
     private val currentLanguage get() = ConfigurationManager.idioma.value
@@ -51,6 +89,11 @@ class VentasViewModel(
     fun inicializar(mercadilloId: String, usuarioId: String) {
         this.mercadilloId = mercadilloId
         this.usuarioId = usuarioId
+        catalogJob?.cancel()
+        _catalogSold.value = null
+        catalogJob = viewModelScope.launch {
+            repository.observarUnidadesCatalogo(usuarioId, mercadilloId).collect { _catalogSold.value = it }
+        }
 
         // Restaurar borrador si existe
         CarritoCache.load(mercadilloId)?.let { draft ->
@@ -66,6 +109,7 @@ class VentasViewModel(
 
     // ---------- Persistencia en caché ----------
     private fun persistirSiProcede() {
+        if (es.nuskysoftware.marketsales.utils.ConfigurationManager.getCurrentUserId() != ownerAtCreation) return
         if (mercadilloId.isBlank()) return
         val s = _uiState.value
         if (s.loading) return
@@ -159,7 +203,7 @@ class VentasViewModel(
         actualizarState(
             _uiState.value.copy(
                 lineasTicket = lineasActualizadas,
-                totalTicket = lineasActualizadas.sumOf { it.subtotal },
+                totalTicket = es.nuskysoftware.marketsales.utils.Money.sum(lineasActualizadas.map { it.subtotal }),
                 importeActual = "0,00",
                 descripcionActual = ""
             )
@@ -168,7 +212,7 @@ class VentasViewModel(
 
     fun eliminarLinea(lineaId: String) {
         val nuevas = _uiState.value.lineasTicket.filter { it.id != lineaId }
-        actualizarState(_uiState.value.copy(lineasTicket = nuevas, totalTicket = nuevas.sumOf { it.subtotal }))
+        actualizarState(_uiState.value.copy(lineasTicket = nuevas, totalTicket = es.nuskysoftware.marketsales.utils.Money.sum(nuevas.map { it.subtotal })))
     }
 
     fun editarCantidadLinea(idLinea: String, nuevaCantidad: Int) {
@@ -176,10 +220,11 @@ class VentasViewModel(
         val nuevas = actuales.map { l ->
             if (l.id == idLinea) {
                 if (nuevaCantidad <= 0) null
-                else l.copy(cantidad = nuevaCantidad, subtotal = l.precioUnitario * nuevaCantidad)
+                else l.copy(cantidad = nuevaCantidad, subtotal = es.nuskysoftware.marketsales.utils.Money.times(l.precioUnitario, nuevaCantidad))
             } else l
         }.filterNotNull()
-        actualizarState(_uiState.value.copy(lineasTicket = nuevas, totalTicket = nuevas.sumOf { it.subtotal }))
+        if (!admiteAumento(actuales, nuevas)) return
+        actualizarState(_uiState.value.copy(lineasTicket = nuevas, totalTicket = es.nuskysoftware.marketsales.utils.Money.sum(nuevas.map { it.subtotal })))
     }
 
     fun editarPrecioUnitarioLinea(idLinea: String, nuevoPrecio: Double) {
@@ -187,7 +232,7 @@ class VentasViewModel(
         val nuevas = _uiState.value.lineasTicket.map { l ->
             if (l.id == idLinea) l.copy(precioUnitario = nuevoPrecio, subtotal = nuevoPrecio * l.cantidad) else l
         }
-        actualizarState(_uiState.value.copy(lineasTicket = nuevas, totalTicket = nuevas.sumOf { it.subtotal }))
+        actualizarState(_uiState.value.copy(lineasTicket = nuevas, totalTicket = es.nuskysoftware.marketsales.utils.Money.sum(nuevas.map { it.subtotal })))
     }
 
     fun añadirProducto(idProducto: String, descripcion: String, precio: Double) {
@@ -208,18 +253,20 @@ class VentasViewModel(
                 subtotal = precio
             )
         }
-        actualizarState(_uiState.value.copy(lineasTicket = nuevas, totalTicket = nuevas.sumOf { it.subtotal }))
+        if (!admiteAumento(actuales, nuevas)) return
+        actualizarState(_uiState.value.copy(lineasTicket = nuevas, totalTicket = es.nuskysoftware.marketsales.utils.Money.sum(nuevas.map { it.subtotal })))
     }
 
     // ---------- Finalizar venta ----------
     fun finalizarVenta(metodoPago: MetodoPago) {
         val s = _uiState.value
+        if (s.loading) return
         if (s.lineasTicket.isEmpty()) { mostrarError(t("no_hay_lineas_vender")); return }
         if (s.totalTicket <= 0.0) { mostrarError(t("total_mayor_cero")); return }
         if (mercadilloId.isBlank()) { mostrarError(t("mercadillo_no_inicializado")); return }
 
+        _uiState.value = s.copy(loading = true, error = null)
         viewModelScope.launch {
-            _uiState.value = s.copy(loading = true, error = null)
             try {
                 val resultado = repository.guardarVenta(
                     idMercadillo = mercadilloId,
@@ -228,20 +275,10 @@ class VentasViewModel(
                     total = s.totalTicket
                 )
                 if (resultado.isSuccess) {
-                    if (ConfigurationManager.getIsPremium()) {
-                        s.lineasTicket.filter { it.tipoLinea == TipoLinea.PRODUCTO && it.idProducto != null }
-                            .forEach { linea ->
-                                try {
-                                    val articulo = articuloRepository.getArticuloById(linea.idProducto!!)
-                                    if (articulo != null && articulo.controlarStock) {
-                                        val nuevoStock = (articulo.stock ?: 0) - linea.cantidad
-                                        articuloRepository.actualizarArticulo(articulo.copy(stock = nuevoStock))
-                                    }
-                                } catch (_: Exception) { }
-                            }
-                    }
+                    // Stock belongs to the durable sale outbox. Never discount here as well.
                     CarritoCache.clear(mercadilloId)
                     limpiarVenta()
+                    _confirmedReceipt.value = resultado.getOrNull()
                 } else {
                     val base = t("error_guardar_venta")
                     mostrarError(base.replace("{0}", resultado.exceptionOrNull()?.message ?: ""))

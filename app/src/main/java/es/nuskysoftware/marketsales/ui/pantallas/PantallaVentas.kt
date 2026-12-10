@@ -1,6 +1,8 @@
 // app/src/main/java/es/nuskysoftware/marketsales/ui/pantallas/PantallaVentas.kt
 package es.nuskysoftware.marketsales.ui.pantallas
 
+// Responsabilidad: Pantalla que coordina la introducción de conceptos manuales y productos para una venta.
+
 import android.annotation.SuppressLint
 import android.net.Uri
 import androidx.compose.foundation.layout.*
@@ -26,6 +28,7 @@ import es.nuskysoftware.marketsales.utils.StringResourceManager
 @SuppressLint("UnrememberedGetBackStackEntry")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+// Permite cambiar entre introducción manual y catálogo sin perder el contenido del carrito.
 fun PantallaVentas(
     navController: NavController,
     mercadilloActivo: MercadilloEntity
@@ -38,6 +41,12 @@ fun PantallaVentas(
     val uiState by ventasViewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
     val currentLanguage by ConfigurationManager.idioma.collectAsState()
+
+    val confirmed by ventasViewModel.confirmedReceipt.collectAsState()
+    // Solo se ofrece envío después de la confirmación local y si está activada la preferencia.
+    if (confirmed != null) {
+        es.nuskysoftware.marketsales.ui.recibos.ReceiptAfterSale(confirmed!!, onDismiss = { ventasViewModel.consumeReceipt() })
+    }
 
     // Inicializa VM
     LaunchedEffect(mercadilloActivo.idMercadillo, mercadilloActivo.userId) {
@@ -110,9 +119,12 @@ fun PantallaVentas(
                         navController = navController,
                         mercadilloActivo = mercadilloActivo,
                         onRealizarCargo = { totalFmt ->
-                            navController.navigate(
-                                "metodo_pago/${mercadilloActivo.idMercadillo}/${Uri.encode(totalFmt)}"
-                            )
+                            // Comprobar el cupo antes de pedir el método de pago.
+                            ventasViewModel.antesDeCobrar {
+                                navController.navigate(
+                                    "metodo_pago/${mercadilloActivo.idMercadillo}/${Uri.encode(totalFmt)}"
+                                )
+                            }
                         }
                     )
                 }
@@ -122,9 +134,12 @@ fun PantallaVentas(
                         navController = navController,
                         mercadilloActivo = mercadilloActivo,
                         onRealizarCargo = { totalFmt ->
-                            navController.navigate(
-                                "metodo_pago/${mercadilloActivo.idMercadillo}/${Uri.encode(totalFmt)}"
-                            )
+                            // Comprobar el cupo antes de pedir el método de pago.
+                            ventasViewModel.antesDeCobrar {
+                                navController.navigate(
+                                    "metodo_pago/${mercadilloActivo.idMercadillo}/${Uri.encode(totalFmt)}"
+                                )
+                            }
                         }
                     )
                 }

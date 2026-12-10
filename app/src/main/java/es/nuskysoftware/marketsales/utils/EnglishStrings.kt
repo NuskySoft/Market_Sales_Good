@@ -1,6 +1,8 @@
 // app/src/main/java/es/nuskysoftware/marketsales/utils/EnglishStrings.kt
 package es.nuskysoftware.marketsales.utils
 
+// Responsabilidad: Contiene las traducciones inglesas indexadas por las mismas claves que el catálogo de textos español.
+
 internal object EnglishStrings {
 
     // ui/components/BarraAccionesVenta.kt
@@ -10,6 +12,31 @@ internal object EnglishStrings {
     // (y el resto de módulos/pantallas que ya tenías)
 
     fun get(key: String): String = when (key) {
+        "manual_sync_pending" -> "Local data refreshed. Synchronization will resume when available."
+        "close_without_balance_transfer" -> "Close market without transferring balance"
+        // Free quotas and calendar shortcut.
+        "free_catalog_limit" -> "The Free limit is 10 catalogue units per market. Adjust quantities or continue with manual sales; Premium has no such limit."
+        "free_catalog_remaining" -> "Catalogue units available: {0} of 10"
+        "free_market_year_limit" -> "You have reached the limit of 35 markets for that year. Premium allows unlimited markets.",
+        "free_market_today_limit" -> "Free users cannot create a market for today. This option is available in Premium."
+        "premium_calendar_create" -> "Creating a market directly from the calendar is exclusive to Premium."
+        "account_loading" -> "Loading account…"
+        "recovery_decision_required" -> "Before saving, choose whether to recover your previous data or start again."
+        "category_protected" -> "The Uncategorized category cannot be deleted."
+        "category_delete_move" -> "Delete category {nombre}? Any products in it will move to Uncategorized. Previous sales will be preserved."
+        "no_pending_balances" -> "There are no balances awaiting assignment."
+        "balance_delete_confirm" -> "Delete this pending balance? The original market’s historical balance will remain unchanged."
+        "local_save_failed" -> "The data could not be saved on this device. Please try again."
+        "refund_payment_method" -> "How are you refunding the money?"
+        "permanent_delete_title" -> "WARNING: PERMANENT DELETION"
+        "permanent_delete_warning" -> "If you continue as a free user, all previous data stored on the server for your account will be permanently deleted. You will not be able to recover it, even if you become Premium later. Without a connection, deletion will remain pending. Do you confirm permanent deletion?"
+        "permanent_delete_action" -> "Delete permanently"
+        "recover_previous_data" -> "Recover previous data"
+        "recovery_first_chance" -> "Your account has previous data. Premium lets you recover it. If you continue free, you will start with an empty copy; previous data will be reserved until you decide to create new data."
+        "recovery_last_chance" -> "Before creating your first new record, you can still become Premium and recover previous data. If you continue free, we will ask for confirmation before deleting it permanently. You will then need to save again."
+        "continue_free" -> "Continue free"
+        "premium_recovery_info" -> "Your previous data remains reserved. This test version does not include Premium purchases. Once Premium is active on your account, data will be restored when connected, without mixing demo data."
+
         // Main screen
         "app_name" -> "Market Sales"
         "mercadillos" -> "Markets"
@@ -175,6 +202,9 @@ internal object EnglishStrings {
         "password" -> "Password"
         "password_placeholder" -> "Minimum 6 characters"
         "password_invalid" -> "Minimum 6 characters required"
+        "password_forgot" -> "Forgot your password? Send a link"
+        "password_reset_generic_success" -> "If this email is linked to an account, you will receive a password reset link."
+        "password_reset_generic_error" -> "The request could not be sent. Check your connection and try again."
         "login_button" -> "Sign In"
         "register_button" -> "Create Account"
         "loading" -> "Loading..."
@@ -539,6 +569,17 @@ internal object EnglishStrings {
 
         // utils/EnglishStrings.kt — nuevas
         "aqui_listados_informes" -> "Reports and listings will live here."
+        "informe_este_ano" -> "This year {0}"
+        "informe_todos_los_anos" -> "All history"
+        "informe_resumen" -> "Period summary"
+        "informe_mercadillos" -> "Markets"
+        "informe_metodos_pago" -> "Sales by payment method"
+        "informe_articulos_mas_vendidos" -> "Best-selling items"
+        "informe_unidades" -> "units"
+        "informe_listado_mercadillos" -> "Market list"
+        "informe_sin_mercadillos" -> "There are no markets in this period."
+        "sin_datos" -> "No data for this period."
+        "mercadillo_sin_lugar" -> "Market without a location"
 
         // utils/EnglishStrings.kt — nuevas
         "logout_success" -> "Signed out successfully"
@@ -770,6 +811,16 @@ internal object EnglishStrings {
         "demo_limite_ventas" -> "You have reached the demo limit of 10 sales. Create a free account to continue."
         "demo_cuenta_nueva_titulo" -> "Demo data stays separate"
         "demo_cuenta_nueva_aviso" -> "A new account starts from scratch. Demo data is never transferred to an account, including Premium. Signing in to an existing account uses that account’s data."
+        "informes_premium_proximamente" -> "More Premium reports"
+        "premium_proximamente" -> "Premium · Coming soon"
+        "informes_graficas" -> "Charts"
+        "informes_graficas_descripcion" -> "View sales, expenses, and results over time."
+        "informes_comparativas" -> "Compare markets"
+        "informes_comparativas_descripcion" -> "Compare results across different markets."
+        "informes_exportar" -> "Export PDF/CSV"
+        "informes_exportar_descripcion" -> "Save or share reports as PDF or CSV."
+        "informes_rentabilidad" -> "Profitability by item"
+        "informes_rentabilidad_descripcion" -> "View revenue, costs, and profit for each item."
         else -> key
     }
 }

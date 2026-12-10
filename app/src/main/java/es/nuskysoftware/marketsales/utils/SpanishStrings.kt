@@ -1,5 +1,7 @@
 package es.nuskysoftware.marketsales.utils
 
+// Responsabilidad: Contiene los textos españoles utilizados por el sistema de traducciones de la aplicación.
+
 internal object SpanishStrings {
 
     // ui/components/BarraAccionesVenta.kt
@@ -9,6 +11,31 @@ internal object SpanishStrings {
     // (y el resto de módulos/pantallas que ya tenías)
 
     fun get(key: String): String = when (key) {
+        "manual_sync_pending" -> "Datos locales actualizados. La sincronización se realizará cuando esté disponible."
+        "close_without_balance_transfer" -> "Cerrar mercadillo sin asignar saldo"
+        // Límites Free y alta desde calendario.
+        "free_catalog_limit" -> "Has alcanzado el límite de 10 unidades de catálogo por mercadillo. Ajusta las cantidades o continúa con venta manual; Premium no tiene este límite."
+        "free_catalog_remaining" -> "Unidades de catálogo disponibles: {0} de 10"
+        "free_market_year_limit" -> "Has alcanzado el máximo de 35 mercadillos para ese año. Premium permite mercadillos ilimitados.",
+        "free_market_today_limit" -> "La versión Free no permite crear un mercadillo para hoy. Esta opción está disponible en Premium."
+        "premium_calendar_create" -> "El alta directa desde el calendario es exclusiva de Premium."
+        "account_loading" -> "Cargando cuenta…"
+        "recovery_decision_required" -> "Antes de guardar, decide si quieres recuperar los datos anteriores o empezar de cero."
+        "category_protected" -> "La categoría Sin categorizar no se puede borrar."
+        "category_delete_move" -> "¿Eliminar la categoría {nombre}? Si tiene productos, todos pasarán a Sin categorizar. Las ventas anteriores se conservarán."
+        "no_pending_balances" -> "No hay saldos pendientes de asignar."
+        "balance_delete_confirm" -> "¿Eliminar este saldo pendiente? No se modificará el saldo histórico del mercadillo de origen."
+        "local_save_failed" -> "No se han podido guardar los datos en este dispositivo. Inténtalo de nuevo."
+        "refund_payment_method" -> "¿Cómo devuelves el dinero?"
+        "permanent_delete_title" -> "ATENCIÓN: BORRADO DEFINITIVO"
+        "permanent_delete_warning" -> "Si continúas como usuario estándar, se borrarán definitivamente todos los datos anteriores de tu cuenta almacenados en el servidor. Ya no podrás recuperarlos, aunque después te hagas Premium. Si no hay conexión, el borrado quedará pendiente. ¿Confirmas que quieres borrarlos definitivamente?"
+        "permanent_delete_action" -> "Borrar definitivamente"
+        "recover_previous_data" -> "Recuperar datos anteriores"
+        "recovery_first_chance" -> "Tu cuenta tiene datos anteriores. Con Premium puedes recuperarlos. Si continúas como usuario gratuito, empezarás con una copia vacía y conservaremos los datos anteriores hasta que decidas crear datos nuevos."
+        "recovery_last_chance" -> "Antes de crear tu primer dato nuevo, todavía puedes hacerte Premium y recuperar los datos anteriores. Si decides seguir como usuario gratuito, pediremos confirmación antes de borrarlos definitivamente. Después tendrás que repetir el guardado."
+        "continue_free" -> "Continuar como gratuito"
+        "premium_recovery_info" -> "Los datos anteriores siguen reservados. Esta versión de pruebas no incluye contratación de Premium. Cuando tu cuenta tenga Premium activado, se recuperarán al conectar, sin mezclar datos de la demo."
+
         // Pantalla principal
         "app_name" -> "Market Sales"
         "mercadillos" -> "Mercadillos"
@@ -173,6 +200,9 @@ internal object SpanishStrings {
         "password" -> "Contraseña"
         "password_placeholder" -> "Mínimo 6 caracteres"
         "password_invalid" -> "Mínimo 6 caracteres requeridos"
+        "password_forgot" -> "¿Has olvidado tu contraseña? Enviar enlace"
+        "password_reset_generic_success" -> "Si el correo está asociado a una cuenta, recibirás un enlace para restablecer la contraseña."
+        "password_reset_generic_error" -> "No se pudo enviar la solicitud. Comprueba la conexión e inténtalo de nuevo."
         "login_button" -> "Iniciar Sesión"
         "register_button" -> "Crear Cuenta"
         "loading" -> "Cargando..."
@@ -535,6 +565,17 @@ internal object SpanishStrings {
         "muy_pronto_gestionar_stock" -> "Muy pronto podrás gestionar existencias y stock."
 
         "aqui_listados_informes" -> "Aquí vivirán los listados e informes."
+        "informe_este_ano" -> "Este año {0}"
+        "informe_todos_los_anos" -> "Todo el historial"
+        "informe_resumen" -> "Resumen del periodo"
+        "informe_mercadillos" -> "Mercadillos"
+        "informe_metodos_pago" -> "Ventas por forma de pago"
+        "informe_articulos_mas_vendidos" -> "Artículos más vendidos"
+        "informe_unidades" -> "unidades"
+        "informe_listado_mercadillos" -> "Listado de mercadillos"
+        "informe_sin_mercadillos" -> "No hay mercadillos en este periodo."
+        "sin_datos" -> "Sin datos en este periodo."
+        "mercadillo_sin_lugar" -> "Mercadillo sin lugar indicado"
 
         // utils/SpanishStrings.kt — nuevas
         "logout_success" -> "Sesión cerrada correctamente"
@@ -768,6 +809,16 @@ internal object SpanishStrings {
         "demo_limite_ventas" -> "Has alcanzado las 10 ventas de la Versión Demo. Crea una cuenta gratuita para continuar."
         "demo_cuenta_nueva_titulo" -> "Datos de la Demo separados"
         "demo_cuenta_nueva_aviso" -> "Si creas una cuenta, empezarás de cero. Los datos de la Demo no se trasladan a ninguna cuenta, tampoco con Premium. Si inicias sesión en una cuenta existente, usarás los datos de esa cuenta."
+        "informes_premium_proximamente" -> "Más opciones de Listados Premium"
+        "premium_proximamente" -> "Premium · Próximamente"
+        "informes_graficas" -> "Gráficas"
+        "informes_graficas_descripcion" -> "Visualiza la evolución de ventas, gastos y resultados."
+        "informes_comparativas" -> "Comparativas entre mercadillos"
+        "informes_comparativas_descripcion" -> "Compara los resultados de distintos mercadillos."
+        "informes_exportar" -> "Exportar PDF/CSV"
+        "informes_exportar_descripcion" -> "Guarda o comparte tus informes en PDF o CSV."
+        "informes_rentabilidad" -> "Rentabilidad por artículo"
+        "informes_rentabilidad_descripcion" -> "Consulta ingresos, costes y beneficio por artículo."
         else -> key
     }
 }

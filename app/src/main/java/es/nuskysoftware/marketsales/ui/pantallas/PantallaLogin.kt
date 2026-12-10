@@ -1,5 +1,7 @@
 package es.nuskysoftware.marketsales.ui.pantallas
 
+// Responsabilidad: Interfaz de acceso y registro, incluida autenticación por correo y Google.
+
 import android.app.Activity
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -53,6 +55,7 @@ val TAG = "PantallaLogin"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+// Presenta los formularios de acceso y registro y refleja los resultados de la autenticación.
 fun PantallaLogin(
     onNavigateToMain: () -> Unit = {},
     // ✅ NUEVO (opcional y retrocompatible): si se pasa, navegamos aquí al splash de descarga
@@ -73,12 +76,10 @@ fun PantallaLogin(
     val currentLanguage by ConfigurationManager.idioma.collectAsState()
 
 //    // ===== Bootstrap usuario_default si Room está vacío =====
-//    LaunchedEffect(Unit) {
-//        DefaultBootstrapper.runIfNeeded(context.applicationContext)
-//    }
 
     // ===== Mostrar aviso claro al cerrar sesión =====
     var prevAuthState by remember { mutableStateOf<AuthState?>(null) }
+    // Ejecuta este efecto al entrar en composición o cuando cambian sus claves (authState).
     LaunchedEffect(authState) {
         if (prevAuthState is AuthState.Authenticated && authState is AuthState.Unauthenticated) {
             Toast.makeText(
@@ -97,6 +98,8 @@ fun PantallaLogin(
     var isLoginMode by remember { mutableStateOf(!initialRegister) } // true = Login, false = Registro
     var showError by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf("") }
+    var resetMessage by remember { mutableStateOf("") }
+    var sendingResetEmail by remember { mutableStateOf(false) }
 
     // Validaciones
     val isEmailValid = remember(email) { email.contains("@") && email.contains(".") }
@@ -280,6 +283,7 @@ fun PantallaLogin(
                         onValueChange = {
                             email = it
                             showError = false
+                            resetMessage = ""
                         },
                         label = { Text(StringResourceManager.getString("email", currentLanguage)) },
                         placeholder = { Text(StringResourceManager.getString("email_placeholder", currentLanguage)) },
@@ -336,6 +340,30 @@ fun PantallaLogin(
                         },
                         singleLine = true
                     )
+
+                    // El correo solo se puede solicitar desde acceso y con una dirección válida.
+                    if (isLoginMode) {
+                        TextButton(
+                            onClick = {
+                                sendingResetEmail = true
+                                resetMessage = ""
+                                authViewModel.enviarCorreoRestablecimiento(email.trim()) { result ->
+                                    sendingResetEmail = false
+                                    resetMessage = StringResourceManager.getString(
+                                        if (result.isSuccess) "password_reset_generic_success" else "password_reset_generic_error",
+                                        currentLanguage
+                                    )
+                                }
+                            },
+                            enabled = isEmailValid && !sendingResetEmail
+                        ) {
+                            Text(if (sendingResetEmail) StringResourceManager.getString("loading", currentLanguage)
+                                else StringResourceManager.getString("password_forgot", currentLanguage))
+                        }
+                        if (resetMessage.isNotEmpty()) {
+                            Text(resetMessage, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
 
                     // Error genérico
                     if (showError && errorMessage.isNotEmpty()) {
@@ -480,6 +508,7 @@ fun PantallaLogin(
                     isLoginMode = !isLoginMode
                     showError = false
                     errorMessage = ""
+                    resetMessage = ""
                 }
             ) {
                 Text(

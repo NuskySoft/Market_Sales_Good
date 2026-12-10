@@ -1,6 +1,8 @@
 // app/src/main/java/es/nuskysoftware/marketsales/ui/pantallas/PantallaArticulos.kt
 package es.nuskysoftware.marketsales.ui.pantallas
 
+// Responsabilidad: Pantalla de catálogo de artículos, precios, categorías y control de existencias.
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -55,6 +57,7 @@ import es.nuskysoftware.marketsales.utils.MonedaUtils   // ✅ nuevo import
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+// Presenta los artículos del catálogo y los diálogos de gestión; las operaciones se delegan al ViewModel.
 fun PantallaArticulos(
     navController: NavController? = null
 ) {
@@ -89,6 +92,8 @@ fun PantallaArticulos(
     var nombreNuevaCategoria by remember { mutableStateOf("") }
     var colorNuevaCategoria by remember { mutableStateOf(Color(0xFFD1C4E9)) }
     var mostrarColorPicker by remember { mutableStateOf(false) }
+    var colorNuevaCategoriaElegido by remember { mutableStateOf(false) }
+    var articuloAEliminar by remember { mutableStateOf<ArticuloEntity?>(null) }
     var pendingSeleccionarCategoriaPorNombre by remember { mutableStateOf<String?>(null) }
 
     val snackbarHostState = remember { SnackbarHostState() }
@@ -106,14 +111,17 @@ fun PantallaArticulos(
         mostrarNuevaCategoriaInline = false
         nombreNuevaCategoria = ""
         colorNuevaCategoria = Color(0xFFD1C4E9)
+        colorNuevaCategoriaElegido = false
     }
 
+    // Ejecuta este efecto al entrar en composición o cuando cambian sus claves (articuloUiState.message).
     LaunchedEffect(articuloUiState.message) {
         articuloUiState.message?.let { message ->
             snackbarHostState.showSnackbar(message)
             articuloViewModel.limpiarMensaje()
         }
     }
+    // Ejecuta este efecto al entrar en composición o cuando cambian sus claves (articuloUiState.error).
     LaunchedEffect(articuloUiState.error) {
         articuloUiState.error?.let { error ->
             snackbarHostState.showSnackbar(error)
@@ -121,6 +129,7 @@ fun PantallaArticulos(
         }
     }
 
+    // Ejecuta este efecto al entrar en composición o cuando cambian sus claves (categorias, pendingSeleccionarCategoriaPorNombre).
     LaunchedEffect(categorias, pendingSeleccionarCategoriaPorNombre) {
         val nombre = pendingSeleccionarCategoriaPorNombre ?: return@LaunchedEffect
         categorias.firstOrNull { it.nombre == nombre }?.let { nueva ->
@@ -336,15 +345,14 @@ fun PantallaArticulos(
                                             enabled = nombreNuevaCategoria.isNotBlank(),
                                             onClick = {
                                                 scope.launch {
-                                                    val colorFinal = if (colorNuevaCategoria == Color(0xFFD1C4E9))
-                                                        generarColorAleatorioPastel()
-                                                    else colorNuevaCategoria
-                                                    val colorHex = String.format("#%06X", 0xFFFFFF and colorFinal.toArgb())
+                                                    val colorHex = if (colorNuevaCategoriaElegido) String.format("#%06X", 0xFFFFFF and colorNuevaCategoria.toArgb()) else ""
 
                                                     pendingSeleccionarCategoriaPorNombre = nombreNuevaCategoria
                                                     categoriaViewModel.crearCategoria(nombreNuevaCategoria, colorHex)
 
                                                     nombreNuevaCategoria = ""
+                                                    colorNuevaCategoriaElegido = false
+                                                    colorNuevaCategoria = Color(0xFFD1C4E9)
                                                 }
                                             }
                                         ) { Text(StringResourceManager.getString("crear", currentLanguage)) }
@@ -353,6 +361,7 @@ fun PantallaArticulos(
                                             mostrarNuevaCategoriaInline = false
                                             nombreNuevaCategoria = ""
                                             colorNuevaCategoria = Color(0xFFD1C4E9)
+        colorNuevaCategoriaElegido = false
                                         }) { Text(StringResourceManager.getString("cancelar", currentLanguage)) }
                                     }
                                 }
@@ -361,7 +370,7 @@ fun PantallaArticulos(
 
                         OutlinedTextField(
                             value = precioVenta,
-                            onValueChange = { precioVenta = it },
+                            onValueChange = { if (es.nuskysoftware.marketsales.utils.Money.validInput(it)) precioVenta = it.replace(',', '.') },
                             label = { Text(StringResourceManager.getString("precio_venta", currentLanguage)) },
                             modifier = Modifier.fillMaxWidth(),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -402,7 +411,7 @@ fun PantallaArticulos(
                         if (controlarCoste && esPremium) {
                             OutlinedTextField(
                                 value = precioCoste,
-                                onValueChange = { precioCoste = it },
+                                onValueChange = { if (es.nuskysoftware.marketsales.utils.Money.validInput(it)) precioCoste = it.replace(',', '.') },
                                 label = { Text(StringResourceManager.getString("precio_coste", currentLanguage)) },
                                 modifier = Modifier.fillMaxWidth(),
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -584,7 +593,7 @@ fun PantallaArticulos(
                                     mostrarNuevaCategoriaInline = false
                                 },
                                 onEliminar = {
-                                    scope.launch { articuloViewModel.eliminarArticulo(articulo) }
+                                    articuloAEliminar = articulo
                                 }
                             )
                         }
@@ -596,10 +605,23 @@ fun PantallaArticulos(
         }
     }
 
+    articuloAEliminar?.let { articulo ->
+        AlertDialog(
+            onDismissRequest = { articuloAEliminar = null },
+            title = { Text(if (currentLanguage == "en") "Delete item" else "Eliminar artículo") },
+            text = { Text(if (currentLanguage == "en") "Delete ${articulo.nombre}?" else "¿Quieres eliminar ${articulo.nombre}?") },
+            confirmButton = { Button(onClick = {
+                articuloAEliminar = null
+                articuloViewModel.eliminarArticulo(articulo)
+            }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)) { Text(StringResourceManager.getString("eliminar", currentLanguage)) } },
+            dismissButton = { OutlinedButton(onClick = { articuloAEliminar = null }) { Text(StringResourceManager.getString("cancelar", currentLanguage)) } }
+        )
+    }
     if (mostrarColorPicker) {
         DialogSelectorColor(
             onColorElegido = { c ->
                 colorNuevaCategoria = c
+                colorNuevaCategoriaElegido = true
                 mostrarColorPicker = false
             },
             onCancelar = { mostrarColorPicker = false }
@@ -695,4 +717,3 @@ private fun ArticuloCard(
         }
     }
 }
-

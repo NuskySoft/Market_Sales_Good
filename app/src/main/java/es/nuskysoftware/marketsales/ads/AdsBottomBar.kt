@@ -1,5 +1,7 @@
 package es.nuskysoftware.marketsales.ads
 
+// Responsabilidad: Controla la visibilidad de la banda publicitaria según consentimiento y estado del plan.
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -18,8 +20,9 @@ import es.nuskysoftware.marketsales.utils.ConfigurationManager
 fun AdsBottomBar() {
     val canRequestAds by AdsConsentManager.canRequestAds.collectAsState()
     val esPremium by ConfigurationManager.esPremium.collectAsState()
+    val premiumReady by ConfigurationManager.esPremiumReady.collectAsState()
 
-    if (canRequestAds && !esPremium) {
+    if (canRequestAds && premiumReady && !esPremium) {
         BannerAdBottom(
             adUnitId = stringResource(id = R.string.admob_banner_id)
         )

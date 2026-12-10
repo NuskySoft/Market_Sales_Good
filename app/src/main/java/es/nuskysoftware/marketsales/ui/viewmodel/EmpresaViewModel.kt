@@ -1,5 +1,7 @@
 package es.nuskysoftware.marketsales.ui.viewmodel
 
+// Responsabilidad: Expone los datos de empresa y coordina el guardado desde el formulario.
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import es.nuskysoftware.marketsales.data.repository.EmpresaRepository
@@ -24,8 +26,10 @@ class EmpresaViewModel(private val repository: EmpresaRepository) : ViewModel() 
         onComplete: () -> Unit
     ) {
         viewModelScope.launch {
-            repository.guardarOActualizar(nif, nombre, razon, direccion, poblacion, codigoPostal, provincia, pais)
-            onComplete()
+            try {
+                repository.guardarOActualizar(nif, nombre, razon, direccion, poblacion, codigoPostal, provincia, pais)
+                onComplete()
+            } catch (_: Exception) { es.nuskysoftware.marketsales.utils.DemoAccess.show("local_save_failed") }
         }
     }
 }

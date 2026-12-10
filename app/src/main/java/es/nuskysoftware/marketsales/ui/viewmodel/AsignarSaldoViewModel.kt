@@ -1,6 +1,9 @@
 // app/src/main/java/es/nuskysoftware/marketsales/ui/viewmodel/AsignarSaldoViewModel.kt
 package es.nuskysoftware.marketsales.ui.viewmodel
 
+// Responsabilidad: Coordina la selección de destino, ajustes del saldo final y confirmación del flujo de asignación.
+
+import androidx.room.withTransaction
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -81,6 +84,7 @@ class AsignarSaldoViewModel(
 
     init { cargarDatos() }
 
+    // Recupera los datos requeridos por el estado de la pantalla.
     private fun cargarDatos() {
         _ui.value = _ui.value.copy(loading = true)
         viewModelScope.launch(Dispatchers.IO) {
@@ -107,7 +111,8 @@ class AsignarSaldoViewModel(
                     mercadilloOrigen = origen,
                     haySaldoGuardadoPrevio = hayGuardadoPrevio
                 )
-            } catch (_: Exception) {
+            } catch (failure: Exception) {
+                es.nuskysoftware.marketsales.utils.DemoAccess.show("local_save_failed")
                 _ui.value = UIStateAsignarSaldo(loading = false)
             }
         }
@@ -119,6 +124,7 @@ class AsignarSaldoViewModel(
     /* ===== Formatos / cálculo ===== */
 
     /** Saldo final actual (o arqueo si aún no hay saldoFinal persistido). */
+    // Obtiene el importe de cierre disponible a partir de los datos del mercadillo de origen.
     private fun saldoFinalActual(): Double {
         val m = _ui.value.mercadilloOrigen ?: return 0.0
         return (m.saldoFinal ?: m.arqueoCaja ?: 0.0).coerceAtLeast(0.0)
@@ -127,6 +133,7 @@ class AsignarSaldoViewModel(
     fun saldoFinalActualFmt(): String = fmtMoneda(saldoFinalActual())
 
     /** Saldo final ajustado en vivo según opción + importe TPV. */
+    // Calcula el importe que resulta de añadir o retirar efectivo antes de confirmar.
     private fun saldoFinalAjustado(): Double {
         val base = saldoFinalActual()
         val imp = importeActual()
@@ -204,6 +211,7 @@ class AsignarSaldoViewModel(
         )
     }
 
+    // Determina qué confirmación mostrar según el destino y el saldo existente.
     fun prepararConfirmacion() {
         val d = _ui.value.dialogoIntermedio
         val hayProximos = _ui.value.mercadillos.isNotEmpty()
@@ -224,6 +232,7 @@ class AsignarSaldoViewModel(
         _ui.value = _ui.value.copy(confirm = ConfirmState())
     }
 
+    // Construye el texto del diálogo para la decisión seleccionada.
     fun textoConfirmacion(): TextoConfirm {
         val caso = _ui.value.confirm.caso ?: return TextoConfirm("", emptyList())
         val hayPrevio = _ui.value.haySaldoGuardadoPrevio
@@ -235,15 +244,15 @@ class AsignarSaldoViewModel(
                 lineas = buildList {
                     add(LineaTexto(StringResourceManager.getString("confirmar_guardar_saldo", lang)))
                     add(LineaTexto(StringResourceManager.getString("guardar_saldo_uso", lang)))
-                    if (hayPrevio) add(LineaTexto(StringResourceManager.getString("guardar_saldo_reemplazar_aviso", lang), esAvisoFinal = true))
+
                 }
             )
             ConfirmCaso.GUARDAR_CON_PROX -> TextoConfirm(
                 titulo = StringResourceManager.getString("guardar_saldo", lang),
                 lineas = buildList {
                     add(LineaTexto(StringResourceManager.getString("confirmar_guardar_saldo", lang)))
-                    add(LineaTexto(StringResourceManager.getString("guardar_saldo_limite", lang)))
-                    if (hayPrevio) add(LineaTexto(StringResourceManager.getString("guardar_saldo_reemplazar_aviso", lang), esAvisoFinal = true))
+                    add(LineaTexto(StringResourceManager.getString("guardar_saldo_uso", lang)))
+
                 }
             )
             ConfirmCaso.ASIGNAR_SIN_SALDO_DEST -> TextoConfirm(
@@ -263,9 +272,11 @@ class AsignarSaldoViewModel(
     }
 
     /** Persistencia de Paso 3. Llama desde el botón Aceptar del diálogo de confirmación. */
+    // Ejecuta la decisión confirmada de guardar o asignar el saldo y continúa el flujo de navegación.
     fun confirmarYPersistir(navController: androidx.navigation.NavController) {
-        if (es.nuskysoftware.marketsales.utils.DemoAccess.isDemo()) {
-            es.nuskysoftware.marketsales.utils.DemoAccess.show("demo_sin_asignar_saldo"); return
+        // La confirmación vuelve a comprobar el plan: puede haber cambiado con el formulario abierto.
+        if (!ConfigurationManager.getIsPremium() || es.nuskysoftware.marketsales.utils.DemoAccess.isDemo()) {
+            es.nuskysoftware.marketsales.utils.DemoAccess.show("premium_required"); return
         }
         val d = _ui.value.dialogoIntermedio
         if (d.modo == null) return
@@ -275,48 +286,54 @@ class AsignarSaldoViewModel(
 
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                when (d.modo) {
-                    IntermediaModo.GUARDAR -> {
-                        // 1) Guardar/replace en tabla control
-                        val item = SaldoGuardadoEntity(
-                            idRegistro = UUID.randomUUID().toString(),
-                            idUsuario = origen.userId ?: (ConfigurationManager.getCurrentUserId() ?: es.nuskysoftware.marketsales.utils.AppModePolicy.DEMO_USER_ID),
-                            idMercadilloOrigen = origen.idMercadillo,
-                            fechaMercadillo = origen.fecha,
-                            lugarMercadillo = origen.lugar,
-                            organizadorMercadillo = origen.organizador,
-                            horaInicioMercadillo = origen.horaInicio,
-                            saldoInicialGuardado = ajustado,
-                            consumido = false,
-                            version = (origen.version ?: 0L) + 1L,
-                            lastModified = System.currentTimeMillis(),
-                            sincronizadoFirebase = false,
-                            notas = null
-                        )
-                        saldoRepo.reemplazarGuardado(item)
+                db.withTransaction {
+                    es.nuskysoftware.marketsales.utils.DemoAccess.requireOwner(origen.userId)
+                    es.nuskysoftware.marketsales.utils.DemoAccess.requirePremium()
+                    when (d.modo) {
+                        IntermediaModo.GUARDAR -> {
+                            // 1) Guardar/replace en tabla control
+                            val item = SaldoGuardadoEntity(
+                                idRegistro = UUID.randomUUID().toString(),
+                                idUsuario = origen.userId ?: (ConfigurationManager.getCurrentUserId() ?: es.nuskysoftware.marketsales.utils.AppModePolicy.DEMO_USER_ID),
+                                idMercadilloOrigen = origen.idMercadillo,
+                                fechaMercadillo = origen.fecha,
+                                lugarMercadillo = origen.lugar,
+                                organizadorMercadillo = origen.organizador,
+                                horaInicioMercadillo = origen.horaInicio,
+                                saldoInicialGuardado = ajustado,
+                                consumido = false,
+                                version = (origen.version ?: 0L) + 1L,
+                                lastModified = System.currentTimeMillis(),
+                                sincronizadoFirebase = false,
+                                notas = null
+                            )
+                            saldoRepo.reemplazarGuardado(item)
 
-                        // 2) Cerrar origen con saldoFinal ajustado (estado 6)
-                        mercRepo.confirmarArqueoCaja(
-                            mercadilloId = origen.idMercadillo,
-                            arqueoFinal = ajustado,
-                            nuevoEstado = 6
-                        )
+                            // 2) Cerrar origen con saldoFinal ajustado (estado 6)
+                            mercRepo.confirmarArqueoCaja(
+                                mercadilloId = origen.idMercadillo,
+                                arqueoFinal = ajustado,
+                                nuevoEstado = 6
+                            )
+                        }
+
+                        IntermediaModo.ASIGNAR -> {
+                            val destino = requireNotNull(d.destino)
+                            // 1) Asignar saldoInicial al destino (estado 2)
+                            db.mercadilloDao().asignarSaldoInicial(destino.idMercadillo, ajustado)
+
+                            // 2) Cerrar origen con saldoFinal ajustado (estado 6)
+                            mercRepo.confirmarArqueoCaja(
+                                mercadilloId = origen.idMercadillo,
+                                arqueoFinal = ajustado,
+                                nuevoEstado = 6
+                            )
+                        }
                     }
 
-                    IntermediaModo.ASIGNAR -> {
-                        val destino = d.destino ?: return@launch
-                        // 1) Asignar saldoInicial al destino (estado 2)
-                        db.mercadilloDao().asignarSaldoInicial(destino.idMercadillo, ajustado)
-
-                        // 2) Cerrar origen con saldoFinal ajustado (estado 6)
-                        mercRepo.confirmarArqueoCaja(
-                            mercadilloId = origen.idMercadillo,
-                            arqueoFinal = ajustado,
-                            nuevoEstado = 6
-                        )
-                    }
                 }
-
+                // Solicitar la subida una vez confirmada la transacción exterior de saldo y cierre.
+                saldoRepo.requestSyncAfterCommit()
                 withContext(Dispatchers.Main) {
                     // limpiar diálogos y volver a home
                     _ui.value = _ui.value.copy(confirm = ConfirmState(), dialogoIntermedio = IntermediaState())
@@ -325,7 +342,10 @@ class AsignarSaldoViewModel(
                         launchSingleTop = true
                     }
                 }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
             } catch (_: Exception) {
+                es.nuskysoftware.marketsales.utils.DemoAccess.show("local_save_failed")
                 withContext(Dispatchers.Main) {
                     // fall-back: cerrar modales para que el usuario pueda reintentar
                     _ui.value = _ui.value.copy(confirm = ConfirmState(), dialogoIntermedio = IntermediaState())
@@ -338,6 +358,7 @@ class AsignarSaldoViewModel(
         fun factory(context: Context, mercadilloIdOrigen: String): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
+                // Construye el ViewModel con las dependencias del flujo.
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
                     val db = AppDatabase.getDatabase(context)
                     val mercRepo = MercadilloRepository(context)

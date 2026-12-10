@@ -1,5 +1,7 @@
 // app/src/main/java/es/nuskysoftware/marketsales/data/repository/ArticuloRepository.kt
 package es.nuskysoftware.marketsales.data.repository
+
+// Responsabilidad: Gestiona artículos, precios, existencias y cambios locales del catálogo de cada propietario.
 import es.nuskysoftware.marketsales.utils.DemoAccess
 
 
@@ -13,10 +15,13 @@ import es.nuskysoftware.marketsales.data.local.entity.ArticuloEntity
 import es.nuskysoftware.marketsales.utils.ConfigurationManager
 import es.nuskysoftware.marketsales.utils.ConnectivityObserver
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * ArticuloRepository V11 - Market Sales
@@ -30,8 +35,10 @@ import kotlinx.coroutines.tasks.await
  */
 class ArticuloRepository(
     context: Context,
-    private val database: AppDatabase = AppDatabase.getDatabase(context)
-) {
+    private val database: AppDatabase = AppDatabase.getDatabase(context),
+    observeNetwork: Boolean = true
+) : java.io.Closeable {
+    private val appContext = context.applicationContext
     private val articuloDao: ArticuloDao = database.articuloDao()
     private val firestore = FirebaseFirestore.getInstance()
     private val connectivityObserver = ConnectivityObserver(context)
@@ -41,20 +48,22 @@ class ArticuloRepository(
 
     companion object {
         private const val TAG = "ArticuloRepository"
+        private val uploadMutex = Mutex()
     }
 
     init {
-        // Sincronización automática cuando volvemos online
-        repositoryScope.launch {
-            connectivityObserver.isConnected.collect { online ->
-                if (online) {
-                    val userId = ConfigurationManager.getCurrentUserId()
-                    if (userId != null) {
-                        sincronizarArticulosNoSincronizados(userId)
-                    }
-                }
-            }
-        }
+        es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
+    }
+
+    override fun close() {
+        repositoryScope.cancel()
+        connectivityObserver.close()
+    }
+
+    /** Push only: a background stock retry must never pull a stale server snapshot. */
+    // Solicita o ejecuta la subida de cambios locales pendientes para el propietario indicado.
+    suspend fun sincronizarPendientesLocales(uid: String) {
+        if (DemoAccess.canSync(uid)) SyncEngine(appContext).sync(uid)
     }
 
     // ========== OPERACIONES PRINCIPALES ==========
@@ -63,11 +72,9 @@ class ArticuloRepository(
      * Obtiene todos los artículos del usuario actual
      */
     fun getArticulosUsuarioActual(): Flow<List<ArticuloEntity>> {
-        val userId = ConfigurationManager.getCurrentUserId()
-        return if (userId != null) {
-            articuloDao.getArticulosByUser(userId)
-        } else {
-            flowOf(emptyList())
+        return ConfigurationManager.usuarioLogueado.flatMapLatest { uid ->
+            val owner = uid ?: es.nuskysoftware.marketsales.utils.AppModePolicy.DEMO_USER_ID
+            articuloDao.getArticulosByUser(owner)
         }
     }
 
@@ -75,11 +82,8 @@ class ArticuloRepository(
      * Obtiene artículos filtrados por categoría
      */
     fun getArticulosByCategoria(categoriaId: String): Flow<List<ArticuloEntity>> {
-        val userId = ConfigurationManager.getCurrentUserId()
-        return if (userId != null) {
-            articuloDao.getArticulosByUserAndCategoria(userId, categoriaId)
-        } else {
-            flowOf(emptyList())
+        return ConfigurationManager.usuarioLogueado.flatMapLatest { uid ->
+            articuloDao.getArticulosByUserAndCategoria(uid ?: es.nuskysoftware.marketsales.utils.AppModePolicy.DEMO_USER_ID, categoriaId)
         }
     }
 
@@ -100,17 +104,20 @@ class ArticuloRepository(
         val userId = ConfigurationManager.getCurrentUserId()
             ?: throw IllegalStateException(es.nuskysoftware.marketsales.utils.StringResourceManager.getString("sin_usuario_articulo", ConfigurationManager.idioma.value))
 
+        RecoveryGate(appContext).beforeWrite(userId)
         Log.d(TAG, "🔄 Creando artículo para usuario: $userId")
 
+        // Free puede mantener el catálogo, pero no activar el control de costes ni existencias.
+        val premium = DemoAccess.mode() == es.nuskysoftware.marketsales.utils.AppMode.PREMIUM
         val nuevoArticulo = ArticuloEntity(
             userId = userId,
             nombre = nombre,
-            idCategoria = idCategoria,
-            precioVenta = precioVenta,
-            precioCoste = precioCoste,
-            stock = stock,
-            controlarStock = controlarStock,
-            controlarCoste = controlarCoste,
+            idCategoria = idCategoria.ifBlank { CatalogDefaults.ensure(database, userId) },
+            precioVenta = es.nuskysoftware.marketsales.utils.Money.round(precioVenta),
+            precioCoste = if (premium) precioCoste?.let { es.nuskysoftware.marketsales.utils.Money.round(it) } else null,
+            stock = if (premium) stock else null,
+            controlarStock = premium && controlarStock,
+            controlarCoste = premium && controlarCoste,
             favorito = favorito,
             fotoUri = fotoUri,
             sincronizadoFirebase = false
@@ -126,7 +133,7 @@ class ArticuloRepository(
             Log.d(TAG, "✅ Artículo guardado en Room: ${nuevoArticulo.nombre}")
 
             // 2. INTENTAR SINCRONIZAR CON FIREBASE
-            repositoryScope.launch { sincronizarArticuloConFirebase(nuevoArticulo) }
+            sincronizarArticuloConFirebase(nuevoArticulo)
 
             return@withContext nuevoArticulo.idArticulo
 
@@ -142,18 +149,32 @@ class ArticuloRepository(
     suspend fun actualizarArticulo(articulo: ArticuloEntity): Boolean = withContext(Dispatchers.IO) {
         try {
             DemoAccess.requireOwner(articulo.userId)
-            val articuloActualizado = articulo.copy(
-                version = articulo.version + 1,
-                lastModified = System.currentTimeMillis(),
-                sincronizadoFirebase = false
-            )
-
-            // 1. ACTUALIZAR EN ROOM PRIMERO
-            articuloDao.updateArticulo(articuloActualizado)
+            // La edición Free conserva los campos Premium de la fila persistida, no los valores
+            // vacíos del formulario. También conserva los movimientos de stock pendientes.
+            val articuloActualizado = database.withTransaction {
+                DemoAccess.requireOwner(articulo.userId)
+                val anterior = articuloDao.getArticuloById(articulo.idArticulo) ?: error("Article not found")
+                check(anterior.userId == articulo.userId)
+                val premium = DemoAccess.mode() == es.nuskysoftware.marketsales.utils.AppMode.PREMIUM
+                val applied = database.stockMovementDao().allForOwner(articulo.userId).filter { it.idArticulo == articulo.idArticulo && it.aplicado && !it.incorporadoEnBase }.sumOf { it.cantidad }
+                val actualizado = articulo.copy(
+                    stock = if (premium) articulo.stock else anterior.stock,
+                    stockBase = if (premium) articulo.stock?.plus(applied) else anterior.stockBase,
+                    controlarStock = if (premium) articulo.controlarStock else anterior.controlarStock,
+                    controlarCoste = if (premium) articulo.controlarCoste else anterior.controlarCoste,
+                    precioVenta = es.nuskysoftware.marketsales.utils.Money.round(articulo.precioVenta),
+                    precioCoste = if (premium) articulo.precioCoste?.let { es.nuskysoftware.marketsales.utils.Money.round(it) } else anterior.precioCoste,
+                    version = anterior.version + 1,
+                    lastModified = System.currentTimeMillis(),
+                    sincronizadoFirebase = false
+                )
+                articuloDao.updateArticulo(actualizado)
+                actualizado
+            }
             Log.d(TAG, "✅ Artículo actualizado en Room: ${articuloActualizado.nombre}")
 
             // 2. INTENTAR SINCRONIZAR CON FIREBASE
-            repositoryScope.launch { sincronizarArticuloConFirebase(articuloActualizado) }
+            sincronizarArticuloConFirebase(articuloActualizado)
 
             true
         } catch (e: Exception) {
@@ -163,13 +184,84 @@ class ArticuloRepository(
     }
 
     /**
+     * Registra una entrada aditiva o fija el recuento físico de un artículo Premium.
+     * El ajuste físico aplica primero las ventas locales aún pendientes para evitar que se descuenten
+     * otra vez después del recuento; todo se confirma en una transacción Room y se sincroniza al terminar.
+     *
+     * @param idArticulo Identificador estable del artículo que se modifica.
+     * @param owner Cuenta propietaria, que debe coincidir con la sesión actual.
+     * @param unidades Unidades que se añaden o nuevo recuento físico, según `esEntrada`.
+     * @param esEntrada `true` suma unidades; `false` sustituye la existencia por el recuento físico.
+     * @throws IllegalStateException Si la cuenta, modalidad o artículo no permite gestionar existencias.
+     * @throws IllegalArgumentException Si la cantidad queda fuera del intervalo admitido.
+     */
+    suspend fun actualizarStockInventario(
+        idArticulo: String,
+        owner: String,
+        unidades: Int,
+        esEntrada: Boolean
+    ) = withContext(Dispatchers.IO) {
+        DemoAccess.requireOwner(owner)
+        check(DemoAccess.mode() == es.nuskysoftware.marketsales.utils.AppMode.PREMIUM) {
+            "Inventory stock is available only in Premium"
+        }
+        require(if (esEntrada) unidades in 1..999999 else unidades in 0..999999) {
+            "Stock quantity is outside the allowed range"
+        }
+        RecoveryGate(appContext).beforeWrite(owner)
+
+        database.withTransaction {
+            DemoAccess.requireOwner(owner)
+            val articulo = articuloDao.getArticuloById(idArticulo, owner)
+                ?: error("Article not found")
+            check(articulo.userId == owner && articulo.activo && articulo.controlarStock && articulo.stock != null) {
+                "Article has no active stock tracking"
+            }
+            val movimientosDao = database.stockMovementDao()
+
+            // Un recuento físico ya incluye las ventas confirmadas conocidas por este dispositivo.
+            // Aplicar sus obligaciones antes del recuento impide que el trabajador las descuente después.
+            if (!esEntrada) {
+                movimientosDao.pending()
+                    .filter { it.idUsuario == owner && it.idArticulo == idArticulo }
+                    .forEach { movimiento ->
+                        check(movimientosDao.applyStock(idArticulo, owner, movimiento.cantidad) == 1) {
+                            "Article missing while applying stock movement ${movimiento.idMovimiento}"
+                        }
+                        movimientosDao.markApplied(movimiento.idMovimiento)
+                    }
+            }
+
+            val actual = articuloDao.getArticuloById(idArticulo, owner)
+                ?: error("Article not found")
+            val nuevoStock = if (esEntrada) actual.stock!! + unidades else unidades
+            require(nuevoStock in 0..999999) { "Stock quantity is outside the allowed range" }
+            val movimientosAplicadosNoIncorporados = movimientosDao.allForOwner(owner)
+                .asSequence()
+                .filter { it.idArticulo == idArticulo && it.aplicado && !it.incorporadoEnBase }
+                .sumOf { it.cantidad }
+            val actualizado = actual.copy(
+                stock = nuevoStock,
+                stockBase = nuevoStock + movimientosAplicadosNoIncorporados,
+                version = actual.version + 1,
+                lastModified = System.currentTimeMillis(),
+                sincronizadoFirebase = false
+            )
+            articuloDao.updateArticulo(actualizado)
+        }
+
+        // El trabajador procesa/sube obligaciones de stock persistidas; sincronizar no bloquea la venta ni la pantalla.
+        es.nuskysoftware.marketsales.work.StockMovementScheduler.request(appContext)
+    }
+
+    /**
      * Elimina un artículo - PATRÓN HÍBRIDO
      */
     suspend fun eliminarArticulo(articulo: ArticuloEntity): Boolean = withContext(Dispatchers.IO) {
         try {
             DemoAccess.requireOwner(articulo.userId)
             // 1. ELIMINAR DE ROOM PRIMERO
-            articuloDao.deleteArticulo(articulo)
+            articuloDao.updateArticulo(articulo.copy(activo = false, version = articulo.version + 1, lastModified = System.currentTimeMillis(), sincronizadoFirebase = false))
             Log.d(TAG, "✅ Artículo eliminado de Room: ${articulo.nombre}")
 
             // 2. INTENTAR ELIMINAR DE FIREBASE
@@ -186,7 +278,7 @@ class ArticuloRepository(
      * Obtiene artículo por ID
      */
     suspend fun getArticuloById(id: String): ArticuloEntity? = withContext(Dispatchers.IO) {
-        articuloDao.getArticuloById(id)
+        articuloDao.getArticuloById(id)?.takeIf { it.userId == ConfigurationManager.getCurrentUserId() }
     }
 
     // ========== ESTRATEGIA HÍBRIDA INTELIGENTE ==========
@@ -195,43 +287,9 @@ class ArticuloRepository(
      * Obtiene datos híbridos: combina lo mejor de Room y Firebase
      */
     suspend fun getHybridArticulos(userId: String): List<ArticuloEntity> = withContext(Dispatchers.IO) {
-        if (!DemoAccess.mayRestore(localDb, userId)) return@withContext articuloDao.getArticulosByUser(userId).first()
-
-        try {
-            // 1. Verificar cambios pendientes en Room
-            val articulosNoSincronizados = articuloDao.getArticulosNoSincronizadosByUser(userId)
-
-            if (articulosNoSincronizados.isNotEmpty()) {
-                // HAY CAMBIOS PENDIENTES → Room es fuente de verdad
-                Log.d(TAG, "📱 Usando Room (${articulosNoSincronizados.size} cambios pendientes)")
-                return@withContext articuloDao.getArticulosByUser(userId).first()
-            } else {
-                // NO HAY CAMBIOS PENDIENTES → Intentar Firebase
-                Log.d(TAG, "☁️ Intentando Firebase (sin cambios pendientes)")
-
-                if (connectivityObserver.isConnected.first()) {
-                    try {
-                        val firebaseArticulos = descargarArticulosDesdeFirebase(userId)
-                        if (firebaseArticulos.isNotEmpty()) {
-                            // Actualizar Room con datos frescos
-                            firebaseArticulos.forEach { articulo ->
-                                articuloDao.insertOrUpdate(articulo.copy(sincronizadoFirebase = true))
-                            }
-                            Log.d(TAG, "✅ Datos frescos de Firebase aplicados")
-                        }
-                    } catch (e: Exception) {
-                        Log.w(TAG, "⚠️ Error con Firebase, usando Room como fallback", e)
-                    }
-                }
-
-                // Devolver datos de Room (actualizados o fallback)
-                return@withContext articuloDao.getArticulosByUser(userId).first()
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "❌ Error en estrategia híbrida", e)
-            // Fallback total a Room
-            return@withContext articuloDao.getArticulosByUser(userId).first()
-        }
+        DemoAccess.requireOwner(userId)
+        es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
+        articuloDao.getArticulosByUser(userId).first()
     }
 
     // ========== SINCRONIZACIÓN CON FIREBASE ==========
@@ -239,63 +297,15 @@ class ArticuloRepository(
     /**
      * Sincroniza un artículo específico con Firebase
      */
-    private suspend fun sincronizarArticuloConFirebase(articulo: ArticuloEntity) {
-        if (!DemoAccess.canSync(articulo.userId)) return
-        try {
-            if (!connectivityObserver.isConnected.first()) {
-                Log.d(TAG, "⚠️ Sin conexión, artículo quedará pendiente de sincronización")
-                return
-            }
-
-            val datos = mapOf(
-                "idArticulo" to articulo.idArticulo,
-                "userId" to articulo.userId,
-                "nombre" to articulo.nombre,
-                "idCategoria" to articulo.idCategoria,
-                "precioVenta" to articulo.precioVenta,
-                "precioCoste" to articulo.precioCoste,
-                "stock" to articulo.stock,
-                "controlarStock" to articulo.controlarStock,
-                "controlarCoste" to articulo.controlarCoste,
-                "favorito" to articulo.favorito,
-                "fotoUri" to articulo.fotoUri,
-                "activo" to articulo.activo,
-                "version" to articulo.version,
-                "lastModified" to articulo.lastModified,
-                "fechaSync" to System.currentTimeMillis()
-            )
-
-            firestore.collection("articulos")
-                .document(articulo.idArticulo)
-                .set(datos)
-                .await()
-
-            // Marcar como sincronizado en Room
-            articuloDao.marcarComoSincronizado(articulo.idArticulo)
-            Log.d(TAG, "☁️ Artículo sincronizado con Firebase: ${articulo.nombre}")
-
-        } catch (e: Exception) {
-            Log.w(TAG, "⚠️ Error sincronizando con Firebase: ${articulo.nombre}", e)
-            // El artículo queda marcado como no sincronizado para reintento posterior
-        }
+    private suspend fun sincronizarArticuloConFirebase(snapshot: ArticuloEntity) = uploadMutex.withLock {
+        es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
     }
 
     /**
      * Elimina artículo de Firebase
      */
     private suspend fun eliminarArticuloDeFirebase(articuloId: String) {
-        if (!DemoAccess.canSync(ConfigurationManager.getCurrentUserId())) return
-        try {
-            if (connectivityObserver.isConnected.first()) {
-                firestore.collection("articulos")
-                    .document(articuloId)
-                    .delete()
-                    .await()
-                Log.d(TAG, "☁️ Artículo eliminado de Firebase: $articuloId")
-            }
-        } catch (e: Exception) {
-            Log.w(TAG, "⚠️ Error eliminando de Firebase: $articuloId", e)
-        }
+        es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
     }
 
     /**

@@ -3,7 +3,13 @@
 
 // app/src/main/java/es/nuskysoftware/marketsales/data/repository/MercadilloRepository.kt
 package es.nuskysoftware.marketsales.data.repository
+
+// Responsabilidad: Gestiona mercadillos, estados, saldos, arqueos y consultas locales por propietario.
 import es.nuskysoftware.marketsales.utils.DemoAccess
+import es.nuskysoftware.marketsales.utils.CalendarDates
+import es.nuskysoftware.marketsales.utils.MercadillosValidator
+import es.nuskysoftware.marketsales.utils.StringResourceManager
+import java.time.Instant
 
 
 import androidx.room.withTransaction
@@ -29,8 +35,10 @@ import java.util.*
 
 class MercadilloRepository(
     context: Context,
-    private val database: AppDatabase = AppDatabase.getDatabase(context)
-) {
+    private val database: AppDatabase = AppDatabase.getDatabase(context),
+    observeNetwork: Boolean = true
+) : java.io.Closeable {
+    private val appContext = context.applicationContext
     private val mercadilloDao: MercadilloDao = database.mercadilloDao()
     private val lineasVentaDao: LineasVentaDao = database.lineasVentaDao()
     private val firestore = FirebaseFirestore.getInstance()
@@ -45,18 +53,7 @@ class MercadilloRepository(
     companion object { private const val TAG = "MercadilloRepository" }
 
     init {
-        // Sincronización básica al recuperar conexión
-        repositoryScope.launch {
-            connectivityObserver.isConnected.collect { online ->
-                if (online) {
-                    val userId = ConfigurationManager.getCurrentUserId()
-                    if (userId != null) {
-                        sincronizarMercadillosNoSincronizados(userId)
-                        //actualizarEstadosAutomaticos(userId)
-                    }
-                }
-            }
-        }
+        es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
     }
 
     // ===== Flows =====
@@ -86,68 +83,116 @@ class MercadilloRepository(
         hayPuntoLuz: Boolean = false,
         horaInicio: String = "09:00",
         horaFin: String = "14:00",
-        saldoInicial: Double? = null
+        saldoInicial: Double? = null,
+        saldoGuardadoId: String? = null
     ): String = withContext(Dispatchers.IO) {
         val userId = ConfigurationManager.getCurrentUserId()
             ?: throw IllegalStateException(es.nuskysoftware.marketsales.utils.StringResourceManager.getString("sin_usuario_mercadillo", ConfigurationManager.idioma.value))
 
-        val esPremium = ConfigurationManager.getIsPremium()
-        if (!esPremium) {
-            val yaHayEseDia = mercadilloDao.existeMercadilloEnFecha(userId, fecha)
-            if (yaHayEseDia) throw IllegalArgumentException(
-                es.nuskysoftware.marketsales.utils.StringResourceManager.getString("limite_free_mercadillos", ConfigurationManager.idioma.value)
-            )
-        }
+        RecoveryGate(appContext, localDb).beforeWrite(userId)
 
-        // Si el alta es con FECHA=HOY, crear directamente en EN_CURSO (3)
-        val hoyStr = dateFormat.format(Date())
-        val estadoInicial = when {
-            fecha == hoyStr -> EstadosMercadillo.Estado.EN_CURSO.codigo
-            saldoInicial != null -> EstadosMercadillo.Estado.PROGRAMADO_TOTAL.codigo
-            else -> EstadosMercadillo.Estado.PROGRAMADO_PARCIAL.codigo
-        }
-
-        val nuevo = MercadilloEntity(
-            userId = userId,
-            fecha = fecha,
-            lugar = lugar,
-            organizador = organizador,
-            esGratis = esGratis,
-            importeSuscripcion = if (!esGratis) importeSuscripcion else 0.0,
-            requiereMesa = requiereMesa,
-            requiereCarpa = requiereCarpa,
-            hayPuntoLuz = hayPuntoLuz,
-            horaInicio = horaInicio,
-            horaFin = horaFin,
-            saldoInicial = saldoInicial,
-            estado = estadoInicial,
-            sincronizadoFirebase = false
-        )
-
-        localDb.withTransaction {
-                DemoAccess.requireOwner(userId)
-                DemoAccess.checkLimit("mercadillos", mercadilloDao.contarDemo(userId))
-                mercadilloDao.insertMercadillo(nuevo)
+        // La fecha, estado inicial y cupos se resuelven juntos bajo Room.
+        // Se compara el día civil, no la hora actual ni las horas orientativas del mercadillo.
+        val nuevo = localDb.withTransaction {
+            DemoAccess.requireOwner(userId)
+            val now = Instant.now()
+            val dia = MercadillosValidator.parseLocalDate(fecha)
+                ?: error(StringResourceManager.getString("valid_fecha_invalida", ConfigurationManager.idioma.value))
+            check(MercadillosValidator.puedeCrearConFecha(fecha, now)) {
+                StringResourceManager.getString("valid_fecha_pasada", ConfigurationManager.idioma.value)
             }
-        repositoryScope.launch { sincronizarMercadilloConFirebase(nuevo) }
+            val fechaNormalizada = CalendarDates.display(dia.toEpochDay())
+            DemoAccess.checkLimit("mercadillos", mercadilloDao.contarDemo(userId))
+            validarCupoFree(userId, fechaNormalizada, now)
+            if (saldoGuardadoId != null) DemoAccess.requirePremium()
+            val market = MercadilloEntity(
+                userId = userId,
+                fecha = fechaNormalizada,
+                lugar = lugar,
+                organizador = organizador,
+                esGratis = esGratis,
+                importeSuscripcion = if (!esGratis) importeSuscripcion else 0.0,
+                requiereMesa = requiereMesa,
+                requiereCarpa = requiereCarpa,
+                hayPuntoLuz = hayPuntoLuz,
+                horaInicio = horaInicio,
+                horaFin = horaFin,
+                saldoInicial = saldoInicial,
+                estado = MercadillosValidator.estadoPlanificado(dia, saldoInicial, now),
+                creadoEn = now.toEpochMilli(),
+                sincronizadoFirebase = false
+            )
+            mercadilloDao.insertMercadillo(market)
+            if (saldoGuardadoId != null) {
+                val saved = database.saldoGuardadoDao().byId(saldoGuardadoId, userId) ?: error("Balance not available")
+                check(!saved.consumido && !saved.eliminado)
+                database.saldoGuardadoDao().upsert(saved.copy(consumido = true, idMercadilloDestino = market.idMercadillo, version = saved.version + 1, lastModified = System.currentTimeMillis(), sincronizadoFirebase = false))
+            }
+            market
+        }
+        sincronizarMercadilloConFirebase(nuevo)
         nuevo.idMercadillo
+    }
+
+    /** Comprueba las restricciones Free de fecha, día duplicado y cupo anual, excluyendo el propio registro al editar.
+     * No bloquea una edición sin cambio de fecha, pero sí impide reprogramar a hoy o superar los límites. */
+    private suspend fun validarCupoFree(uid: String, fecha: String, now: Instant, anterior: MercadilloEntity? = null) {
+        if (DemoAccess.mode() != es.nuskysoftware.marketsales.utils.AppMode.FREE) return
+        val day = es.nuskysoftware.marketsales.utils.CalendarDates.epochDay(fecha) ?: error("Invalid date")
+        if (anterior?.fechaEpochDay == day) return
+        val date = java.time.LocalDate.ofEpochDay(day)
+        if (date == CalendarDates.today(now)) DemoAccess.deny("free_market_today_limit")
+        val except = anterior?.idMercadillo.orEmpty()
+        if (mercadilloDao.ocupaFecha(uid, day, except)) DemoAccess.deny("limite_free_mercadillos")
+        val previousYear = anterior?.fechaEpochDay?.let { java.time.LocalDate.ofEpochDay(it).year }
+        if (previousYear != date.year) {
+            val start = date.withDayOfYear(1)
+            if (mercadilloDao.contarAnio(uid, start.toEpochDay(), start.plusYears(1).toEpochDay(), except) >= es.nuskysoftware.marketsales.utils.AppModePolicy.FREE_MARKETS_YEAR) {
+                DemoAccess.deny("free_market_year_limit")
+            }
+        }
     }
 
     suspend fun actualizarMercadillo(mercadillo: MercadilloEntity): Boolean = withContext(Dispatchers.IO) {
         DemoAccess.requireOwner(mercadillo.userId)
-        val actualizado = mercadillo.copy(
-            version = mercadillo.version + 1,
-            lastModified = System.currentTimeMillis(),
-            sincronizadoFirebase = false
-        )
-        mercadilloDao.updateMercadillo(actualizado)
-        repositoryScope.launch { sincronizarMercadilloConFirebase(actualizado) }
+        // Lee la versión persistida y valida el cupo dentro de la misma transacción de edición.
+        val actualizado = localDb.withTransaction {
+            val anterior = mercadilloDao.getMercadilloById(mercadillo.idMercadillo) ?: error("Market not found")
+            DemoAccess.requireOwner(anterior.userId)
+            check(anterior.activo && (anterior.estado !in 6..7 || DemoAccess.isDemo())) { "Final market" }
+            // Solo una reprogramación cambia el día; las demás ediciones conservan el estado existente.
+            // Pasar una planificación a hoy la deja inmediatamente EN_CURSO, igual que un alta.
+            val fechaCambiada = mercadillo.fecha != anterior.fecha
+            val now = Instant.now()
+            val dia = MercadillosValidator.parseLocalDate(mercadillo.fecha)
+            if (fechaCambiada) {
+                check(anterior.estado in 1..2) { StringResourceManager.getString("no_modificar_fecha_en_curso", ConfigurationManager.idioma.value) }
+                check(MercadillosValidator.puedeCrearConFecha(mercadillo.fecha, now)) {
+                    StringResourceManager.getString("valid_fecha_pasada", ConfigurationManager.idioma.value)
+                }
+            }
+            val nuevo = mercadillo.copy(
+                fecha = if (fechaCambiada && dia != null) CalendarDates.display(dia.toEpochDay()) else mercadillo.fecha,
+                estado = if (fechaCambiada && dia != null) MercadillosValidator.estadoPlanificado(dia, mercadillo.saldoInicial, now) else mercadillo.estado,
+                creadoEn = anterior.creadoEn,
+                bajaPorPlan = anterior.bajaPorPlan,
+                fechaEpochDay = es.nuskysoftware.marketsales.utils.CalendarDates.epochDay(mercadillo.fecha),
+                version = anterior.version + 1,
+                lastModified = System.currentTimeMillis(),
+                sincronizadoFirebase = false
+            )
+            validarCupoFree(anterior.userId, nuevo.fecha, now, anterior)
+            mercadilloDao.updateMercadillo(nuevo)
+            nuevo
+        }
+        sincronizarMercadilloConFirebase(actualizado)
         true
     }
 
     suspend fun eliminarMercadillo(mercadillo: MercadilloEntity): Boolean = withContext(Dispatchers.IO) {
         DemoAccess.requireRegistered("demo_no_borrar_mercadillo")
-        mercadilloDao.deleteMercadillo(mercadillo)
+        DemoAccess.requireOwner(mercadillo.userId)
+        mercadilloDao.updateMercadillo(mercadillo.copy(activo = false, version = mercadillo.version + 1, lastModified = System.currentTimeMillis(), sincronizadoFirebase = false))
         eliminarMercadilloDeFirebase(mercadillo.idMercadillo)
         true
     }
@@ -164,8 +209,15 @@ class MercadilloRepository(
     }
 
     // ===== SALDOS / ARQUEO =====
+    // Aplica el saldo inicial al mercadillo indicado.
     suspend fun asignarSaldoInicial(mercadilloId: String, saldoInicial: Double, esAsignacionAutomatica: Boolean = false): Boolean =
         withContext(Dispatchers.IO) {
+            val ownedMarket = mercadilloDao.getMercadilloById(mercadilloId) ?: return@withContext false
+            DemoAccess.requireOwner(ownedMarket.userId)
+            check(ownedMarket.estado !in 6..7 || DemoAccess.isDemo()) { "Final market" }
+
+            // La introducción manual es común; la asignación automática desde otro mercadillo es Premium.
+            if (esAsignacionAutomatica) DemoAccess.requirePremium()
             mercadilloDao.asignarSaldoInicial(mercadilloId, saldoInicial)
             mercadilloDao.getMercadilloById(mercadilloId)?.let { sincronizarMercadilloConFirebase(it) }
             true
@@ -183,6 +235,10 @@ class MercadilloRepository(
 
     suspend fun realizarArqueoCaja(mercadilloId: String, saldoFinal: Double, ventasEfectivo: Double, gastosEfectivo: Double): Boolean =
         withContext(Dispatchers.IO) {
+            val ownedMarket = mercadilloDao.getMercadilloById(mercadilloId) ?: return@withContext false
+            DemoAccess.requireOwner(ownedMarket.userId)
+            check(ownedMarket.estado !in 6..7 || DemoAccess.isDemo()) { "Final market" }
+
             val m = mercadilloDao.getMercadilloById(mercadilloId) ?: return@withContext false
             val si = m.saldoInicial ?: return@withContext false
             val arqueoCaja = si + ventasEfectivo - gastosEfectivo
@@ -193,60 +249,61 @@ class MercadilloRepository(
 
     /** Cierra con saldo final y marca estado=6 (pendienteAsignarSaldo=0). */
     suspend fun cerrarConSaldoFinal(mercadilloId: String, saldoFinal: Double): Boolean = withContext(Dispatchers.IO) {
+            val ownedMarket = mercadilloDao.getMercadilloById(mercadilloId) ?: return@withContext false
+            DemoAccess.requireOwner(ownedMarket.userId)
+            check(ownedMarket.estado !in 6..7 || DemoAccess.isDemo()) { "Final market" }
+
         mercadilloDao.marcarSaldoAsignado(mercadilloId)
         val m = mercadilloDao.getMercadilloById(mercadilloId)
         if (m != null) sincronizarMercadilloConFirebase(m)
         true
     }
 
-    // ===== AUTOESTADOS =====
-
-    suspend fun actualizarEstadosAutomaticos(userId: String) = withContext(Dispatchers.IO) {
-        try {
-            val lista = mercadilloDao.getMercadillosByUser(userId).first()
-            val now = System.currentTimeMillis()
-            val hoyStr = dateFormat.format(Date(now))
-            var cambios = 0
-
-            for (m in lista) {
-                // ⛔️ SALVAGUARDA: nunca degradar estados ≥ 5 (5=pte asignar saldo, 6=cerrado)
-                if (m.estado >= 5) continue
-
-                val fechaStart = parseFechaStartOfDay(m.fecha) ?: continue
-                val ventanaInicio = fechaStart                 // 00:00 local
-                val ventanaFin = endOfWindowMillis(fechaStart) // 05:00 del día siguiente
-
-                when {
-                    // 1/2 -> 3 si hoy o dentro de ventana
-                    (m.estado == 1 || m.estado == 2) &&
-                            (m.fecha == hoyStr || now in ventanaInicio until ventanaFin) -> {
-                        mercadilloDao.actualizarEstado(m.idMercadillo, EstadosMercadillo.Estado.EN_CURSO.codigo)
-                        cambios++
-                        mercadilloDao.getMercadilloById(m.idMercadillo)?.let { sincronizarMercadilloConFirebase(it) }
-                    }
-
-                    // Fuera de ventana: si hubo ventas -> 4, si no -> 7
-                    now >= ventanaFin -> {
-                        val ventas = lineasVentaDao.contarLineasPorMercadillo(m.idMercadillo)
-                        if (ventas > 0) mercadilloDao.marcarPendienteArqueo(m.idMercadillo)
-                        else mercadilloDao.cancelarMercadillo(m.idMercadillo)
-                        cambios++
-                        mercadilloDao.getMercadilloById(m.idMercadillo)?.let { sincronizarMercadilloConFirebase(it) }
-                    }
-                }
-            }
-
-            if (cambios > 0) Log.d(TAG, "✅ Autoestados aplicados: $cambios")
-        } catch (e: Exception) {
-            Log.e(TAG, "❌ Autoestados", e)
+    /** Finaliza un arqueo pendiente de asignación cuando la cuenta ha vuelto a Free.
+     * Conserva el saldo final y no crea ni consume ningún saldo guardado.
+     */
+    suspend fun cerrarPendienteFree(mercadilloId: String): Boolean = withContext(Dispatchers.IO) {
+        val uid = ConfigurationManager.getCurrentUserId() ?: return@withContext false
+        localDb.withTransaction {
+            DemoAccess.requireOwner(uid)
+            check(DemoAccess.mode() == es.nuskysoftware.marketsales.utils.AppMode.FREE)
+            val market = mercadilloDao.getMercadilloById(mercadilloId, uid) ?: return@withTransaction false
+            if (!market.activo || market.estado != 5 || market.saldoFinal == null) return@withTransaction false
+            mercadilloDao.marcarSaldoAsignado(mercadilloId, sessionOwner = uid)
+            true
+        }.also { closed ->
+            if (closed) es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
         }
     }
 
+    // ===== AUTOESTADOS =====
+
+    // Delega las transiciones temporales en el procesador local compartido.
+    suspend fun actualizarEstadosAutomaticos(userId: String) = withContext(Dispatchers.IO) {
+        val cambios = AutoEstadoProcessor(database).apply(userId)
+        if (cambios > 0 && DemoAccess.canSync(userId)) {
+            es.nuskysoftware.marketsales.work.AutoEstadoScheduler.requestUpload(appContext)
+        }
+        Unit
+    }
+
+    suspend fun sincronizarPendientesAutoestado(userId: String) =
+        SyncEngine(appContext).sync(userId)
+
+    override fun close() {
+        repositoryScope.cancel()
+    }
+
+    // Registra el importe de arqueo y el nuevo estado según el flujo de cierre.
     suspend fun confirmarArqueoCaja(
         mercadilloId: String,
         arqueoFinal: Double,
         nuevoEstado: Int
     ): Boolean = withContext(Dispatchers.IO) {
+            val ownedMarket = mercadilloDao.getMercadilloById(mercadilloId) ?: return@withContext false
+            DemoAccess.requireOwner(ownedMarket.userId)
+            check(ownedMarket.estado !in 6..7 || DemoAccess.isDemo()) { "Final market" }
+
         // 1) Room primero: fija arqueo + saldoFinal y deja el mercadillo en estado=5 (pendiente de asignar)
         mercadilloDao.realizarArqueoCaja(
             id = mercadilloId,
@@ -304,6 +361,10 @@ class MercadilloRepository(
      * - Lanza sync con Firebase.
      */
     suspend fun finalizarMercadilloEnCurso(mercadilloId: String): Boolean = withContext(Dispatchers.IO) {
+            val ownedMarket = mercadilloDao.getMercadilloById(mercadilloId) ?: return@withContext false
+            DemoAccess.requireOwner(ownedMarket.userId)
+            check(ownedMarket.estado !in 6..7 || DemoAccess.isDemo()) { "Final market" }
+
         try {
             val m = mercadilloDao.getMercadilloById(mercadilloId) ?: return@withContext false
             val estado = EstadosMercadillo.Estado.fromCodigo(m.estado)
@@ -330,11 +391,15 @@ class MercadilloRepository(
     suspend fun sincronizarSinEstadosAutomaticos(): Boolean = withContext(Dispatchers.IO) {
         try {
             val userId = ConfigurationManager.getCurrentUserId() ?: return@withContext false
-            sincronizarMercadillosNoSincronizados(userId)
-            getHybridMercadillos(userId)
-            Log.d(TAG, "✅ Sync sin autoestados")
-            true
-        } catch (e: Exception) { Log.e(TAG, "❌ Sync sin autoestados", e); false }
+            // El gesto solicita el motor común; nunca promete restauración a una cuenta Free.
+            if (!DemoAccess.canSync(userId)) return@withContext false
+            es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
+            if (!connectivityObserver.isConnected.first()) return@withContext false
+            SyncEngine(appContext).sync(userId)
+            RecoveryGate(appContext).canPull(userId)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (e: Exception) { Log.e(TAG, "Sync sin autoestados pendiente", e); false }
     }
 
     suspend fun getMercadillosPorFecha(userId: String, fecha: String): List<MercadilloEntity> =
@@ -342,77 +407,18 @@ class MercadilloRepository(
 
     // ===== Híbrido Room/Firebase =====
     suspend fun getHybridMercadillos(userId: String): List<MercadilloEntity> = withContext(Dispatchers.IO) {
-        if (!DemoAccess.mayRestore(localDb, userId)) return@withContext mercadilloDao.getMercadillosByUser(userId).first()
-
-        try {
-            val pendientes = mercadilloDao.getMercadillosNoSincronizadosByUser(userId)
-            if (pendientes.isNotEmpty()) return@withContext mercadilloDao.getMercadillosByUser(userId).first()
-            if (connectivityObserver.isConnected.first()) {
-                try {
-                    val remote = descargarMercadillosDesdeFirebase(userId)
-                    if (remote.isNotEmpty()) {
-                        remote.forEach { mercadilloDao.insertOrUpdate(it.copy(sincronizadoFirebase = true)) }
-                        Log.d(TAG, "✅ Merge desde Firebase")
-                    }
-                } catch (_: Exception) { }
-            }
-            mercadilloDao.getMercadillosByUser(userId).first()
-        } catch (e: Exception) {
-            Log.e(TAG, "❌ Hybrid", e)
-            mercadilloDao.getMercadillosByUser(userId).first()
-        }
+        DemoAccess.requireOwner(userId)
+        es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
+        mercadilloDao.getMercadillosByUser(userId).first()
     }
 
     // ===== Sync Firebase =====
     private suspend fun sincronizarMercadilloConFirebase(mercadillo: MercadilloEntity) {
-        if (!DemoAccess.canSync(mercadillo.userId)) return
-        try {
-            if (!connectivityObserver.isConnected.first()) return
-            val datos = mapOf(
-                "idMercadillo" to mercadillo.idMercadillo,
-                "userId" to mercadillo.userId,
-                "fecha" to mercadillo.fecha,
-                "lugar" to mercadillo.lugar,
-                "organizador" to mercadillo.organizador,
-                "esGratis" to mercadillo.esGratis,
-                "importeSuscripcion" to mercadillo.importeSuscripcion,
-                "requiereMesa" to mercadillo.requiereMesa,
-                "requiereCarpa" to mercadillo.requiereCarpa,
-                "hayPuntoLuz" to mercadillo.hayPuntoLuz,
-                "horaInicio" to mercadillo.horaInicio,
-                "horaFin" to mercadillo.horaFin,
-                "estado" to mercadillo.estado,
-                "pendienteArqueo" to mercadillo.pendienteArqueo,
-                "pendienteAsignarSaldo" to mercadillo.pendienteAsignarSaldo,
-                "saldoInicial" to mercadillo.saldoInicial,
-                "saldoFinal" to mercadillo.saldoFinal,
-                "arqueoCaja" to mercadillo.arqueoCaja,
-                "totalVentas" to mercadillo.totalVentas,
-                "totalGastos" to mercadillo.totalGastos,
-                "arqueoMercadillo" to mercadillo.arqueoMercadillo,
-                "activo" to mercadillo.activo,
-                "version" to mercadillo.version,
-                "lastModified" to mercadillo.lastModified,
-                "fechaSync" to System.currentTimeMillis()
-            )
-            FirebaseFirestore.getInstance()
-                .collection("mercadillos")
-                .document(mercadillo.idMercadillo)
-                .set(datos).await()
-            mercadilloDao.marcarComoSincronizado(mercadillo.idMercadillo)
-        } catch (_: Exception) { }
+        es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
     }
 
     private suspend fun eliminarMercadilloDeFirebase(mercadilloId: String) {
-        if (!DemoAccess.canSync(ConfigurationManager.getCurrentUserId())) return
-        try {
-            if (connectivityObserver.isConnected.first()) {
-                FirebaseFirestore.getInstance()
-                    .collection("mercadillos")
-                    .document(mercadilloId)
-                    .delete().await()
-            }
-        } catch (_: Exception) { }
+        es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(appContext)
     }
 
     private suspend fun sincronizarMercadillosNoSincronizados(userId: String) {
@@ -492,6 +498,10 @@ class MercadilloRepository(
      */
 
     suspend fun corregirTotalVentasSiIncongruente(mercadilloId: String): Boolean = withContext(Dispatchers.IO) {
+            val ownedMarket = mercadilloDao.getMercadilloById(mercadilloId) ?: return@withContext false
+            DemoAccess.requireOwner(ownedMarket.userId)
+            check(ownedMarket.estado !in 6..7 || DemoAccess.isDemo()) { "Final market" }
+
         try {
             val m = mercadilloDao.getMercadilloById(mercadilloId) ?: return@withContext false
 
@@ -514,22 +524,11 @@ class MercadilloRepository(
             false
         }
     }
-//    suspend fun corregirTotalVentasSiIncongruente(mercadilloId: String): Boolean = withContext(Dispatchers.IO) {
-//        try {
-//            val m = mercadilloDao.getMercadilloById(mercadilloId) ?: return@withContext false
-//            val tieneRecibos = lineasVentaDao.contarLineasPorMercadillo(mercadilloId) > 0
-//            if (tieneRecibos && (m.totalVentas == 0.0)) {
-//                val nuevoTotal = mercadilloDao.calcularTotalVentasDesdeRecibos(mercadilloId)
-//                val now = System.currentTimeMillis()
-//                mercadilloDao.actualizarTotalVentas(mercadilloId, nuevoTotal, now)
-//                mercadilloDao.getMercadilloById(mercadilloId)?.let { sincronizarMercadilloConFirebase(it) }
 //                true
 //            } else false
 //        } catch (e: Exception) {
 //            Log.e(TAG, "❌ Error corrigiendo totalVentas: ${e.message}", e)
 //            false
-//        }
-//    }
 
     /** Total de ventas por método de pago (EFECTIVO/BIZUM/TARJETA). */
     suspend fun getTotalVentasPorMetodo(mercadilloId: String, metodo: String): Double = withContext(Dispatchers.IO) {

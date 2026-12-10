@@ -1,118 +1,123 @@
-// app/src/main/java/es/nuskysoftware/marketsales/ui/theme/Color.kt
 package es.nuskysoftware.marketsales.ui.theme
+
+// Responsabilidad: Define la paleta clara y oscura inspirada en el icono de Market Sales.
 
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-// ===== Ciruela pastel – Light =====
-val PlumPrimary            = Color(0xFF8E4D84) // ciruela
-val PlumOnPrimary          = Color(0xFFFFFFFF)
-val PlumPrimaryContainer   = Color(0xFFF4D9F0)
-val PlumOnPrimaryContainer = Color(0xFF34162F)
+// Paleta clara: terracota, verde salvia, miel y crema del icono.
+private val MarketPrimary = Color(0xFFA64F36)
+private val MarketOnPrimary = Color(0xFFFFFFFF)
+private val MarketPrimaryContainer = Color(0xFFF6D8CB)
+private val MarketOnPrimaryContainer = Color(0xFF4A2015)
 
-val PlumSecondary            = Color(0xFF6F5A70) // mauve grisáceo
-val PlumOnSecondary          = Color(0xFFFFFFFF)
-val PlumSecondaryContainer   = Color(0xFFF2DDF7)
-val PlumOnSecondaryContainer = Color(0xFF2A1D2D)
+private val MarketSecondary = Color(0xFF65764F)
+private val MarketOnSecondary = Color(0xFFFFFFFF)
+private val MarketSecondaryContainer = Color(0xFFE1E9D8)
+private val MarketOnSecondaryContainer = Color(0xFF26351D)
 
-val PlumTertiary            = Color(0xFF7B4F7A) // orquídea suave
-val PlumOnTertiary          = Color(0xFFFFFFFF)
-val PlumTertiaryContainer   = Color(0xFFF5D8F1)
-val PlumOnTertiaryContainer = Color(0xFF311031)
+private val MarketTertiary = Color(0xFF8A682F)
+private val MarketOnTertiary = Color(0xFFFFFFFF)
+private val MarketTertiaryContainer = Color(0xFFF2E3BD)
+private val MarketOnTertiaryContainer = Color(0xFF30240C)
 
-val PlumBackground   = Color(0xFFFFFBFF)
-val PlumOnBackground = Color(0xFF1D1A1D)
-val PlumSurface      = Color(0xFFFFFBFF)
-val PlumOnSurface    = Color(0xFF1D1A1D)
+private val MarketBackground = Color(0xFFFCF7EF)
+private val MarketOnBackground = Color(0xFF211B16)
+private val MarketSurface = Color(0xFFFFFBF6)
+private val MarketOnSurface = Color(0xFF211B16)
+private val MarketSurfaceVariant = Color(0xFFEEE2D4)
+private val MarketOnSurfaceVariant = Color(0xFF4D4239)
+private val MarketOutline = Color(0xFF81736A)
+private val MarketOutlineVariant = Color(0xFFD8C8B7)
 
-val PlumSurfaceVariant   = Color(0xFFEADFE8)
-val PlumOnSurfaceVariant = Color(0xFF4B3F48)
-val PlumOutline          = Color(0xFF7D717A)
-val PlumOutlineVariant   = Color(0xFFD7CBD5)
+private val MarketError = Color(0xFFBA1A1A)
+private val MarketOnError = Color(0xFFFFFFFF)
+private val MarketErrorContainer = Color(0xFFFFDAD6)
+private val MarketOnErrorContainer = Color(0xFF410002)
 
-val PlumError            = Color(0xFFBA1A1A)
-val PlumOnError          = Color(0xFFFFFFFF)
-val PlumErrorContainer   = Color(0xFFFFDAD6)
-val PlumOnErrorContainer = Color(0xFF410002)
+// Paleta oscura: tonos cálidos y salvia con contraste para lectura nocturna.
+private val MarketPrimaryDark = Color(0xFFF2B69E)
+private val MarketOnPrimaryDark = Color(0xFF4F2114)
+private val MarketPrimaryContainerDark = Color(0xFF713B28)
+private val MarketOnPrimaryContainerDark = Color(0xFFFFDCCB)
 
-// ===== Ciruela pastel – Dark =====
-val PlumPrimaryDark            = Color(0xFFE8B6DE)
-val PlumOnPrimaryDark          = Color(0xFF3C1237)
-val PlumPrimaryContainerDark   = Color(0xFF5D2E56)
-val PlumOnPrimaryContainerDark = Color(0xFFFFD7F2)
+private val MarketSecondaryDark = Color(0xFFC5D6B8)
+private val MarketOnSecondaryDark = Color(0xFF293923)
+private val MarketSecondaryContainerDark = Color(0xFF40533A)
+private val MarketOnSecondaryContainerDark = Color(0xFFE1EBD7)
 
-val PlumSecondaryDark            = Color(0xFFD0BFD6)
-val PlumOnSecondaryDark          = Color(0xFF362B39)
-val PlumSecondaryContainerDark   = Color(0xFF4D3E50)
-val PlumOnSecondaryContainerDark = Color(0xFFF5E1FA)
+private val MarketTertiaryDark = Color(0xFFE5C47F)
+private val MarketOnTertiaryDark = Color(0xFF3B2A00)
+private val MarketTertiaryContainerDark = Color(0xFF594313)
+private val MarketOnTertiaryContainerDark = Color(0xFFF4E0A9)
 
-val PlumTertiaryDark            = Color(0xFFD9B6D8)
-val PlumOnTertiaryDark          = Color(0xFF351933)
-val PlumTertiaryContainerDark   = Color(0xFF55384F)
-val PlumOnTertiaryContainerDark = Color(0xFFFFD7F3)
+private val MarketBackgroundDark = Color(0xFF181410)
+private val MarketOnBackgroundDark = Color(0xFFEEE2D6)
+private val MarketSurfaceDark = Color(0xFF181410)
+private val MarketOnSurfaceDark = Color(0xFFEEE2D6)
+private val MarketSurfaceVariantDark = Color(0xFF51443C)
+private val MarketOnSurfaceVariantDark = Color(0xFFD8C8BA)
+private val MarketOutlineDark = Color(0xFFA08E82)
+private val MarketOutlineVariantDark = Color(0xFF51443C)
 
-val PlumBackgroundDark   = Color(0xFF141216)
-val PlumOnBackgroundDark = Color(0xFFEAE0EA)
-val PlumSurfaceDark      = Color(0xFF141216)
-val PlumOnSurfaceDark    = Color(0xFFEAE0EA)
+private val MarketErrorDark = Color(0xFFFFB4AB)
+private val MarketOnErrorDark = Color(0xFF690005)
+private val MarketErrorContainerDark = Color(0xFF93000A)
+private val MarketOnErrorContainerDark = Color(0xFFFFDAD6)
 
-val PlumSurfaceVariantDark   = Color(0xFF4B3F48)
-val PlumOnSurfaceVariantDark = Color(0xFFD7CBD5)
-val PlumOutlineDark          = Color(0xFF968A93)
-val PlumOutlineVariantDark   = Color(0xFF4B3F48)
-
-val lightPlumScheme = lightColorScheme(
-    primary = PlumPrimary,
-    onPrimary = PlumOnPrimary,
-    primaryContainer = PlumPrimaryContainer,
-    onPrimaryContainer = PlumOnPrimaryContainer,
-    secondary = PlumSecondary,
-    onSecondary = PlumOnSecondary,
-    secondaryContainer = PlumSecondaryContainer,
-    onSecondaryContainer = PlumOnSecondaryContainer,
-    tertiary = PlumTertiary,
-    onTertiary = PlumOnTertiary,
-    tertiaryContainer = PlumTertiaryContainer,
-    onTertiaryContainer = PlumOnTertiaryContainer,
-    error = PlumError,
-    onError = PlumOnError,
-    errorContainer = PlumErrorContainer,
-    onErrorContainer = PlumOnErrorContainer,
-    background = PlumBackground,
-    onBackground = PlumOnBackground,
-    surface = PlumSurface,
-    onSurface = PlumOnSurface,
-    surfaceVariant = PlumSurfaceVariant,
-    onSurfaceVariant = PlumOnSurfaceVariant,
-    outline = PlumOutline,
-    outlineVariant = PlumOutlineVariant,
+// Esquema claro que Material 3 aplica a pantallas, controles y superficies.
+val lightMarketScheme = lightColorScheme(
+    primary = MarketPrimary,
+    onPrimary = MarketOnPrimary,
+    primaryContainer = MarketPrimaryContainer,
+    onPrimaryContainer = MarketOnPrimaryContainer,
+    secondary = MarketSecondary,
+    onSecondary = MarketOnSecondary,
+    secondaryContainer = MarketSecondaryContainer,
+    onSecondaryContainer = MarketOnSecondaryContainer,
+    tertiary = MarketTertiary,
+    onTertiary = MarketOnTertiary,
+    tertiaryContainer = MarketTertiaryContainer,
+    onTertiaryContainer = MarketOnTertiaryContainer,
+    error = MarketError,
+    onError = MarketOnError,
+    errorContainer = MarketErrorContainer,
+    onErrorContainer = MarketOnErrorContainer,
+    background = MarketBackground,
+    onBackground = MarketOnBackground,
+    surface = MarketSurface,
+    onSurface = MarketOnSurface,
+    surfaceVariant = MarketSurfaceVariant,
+    onSurfaceVariant = MarketOnSurfaceVariant,
+    outline = MarketOutline,
+    outlineVariant = MarketOutlineVariant,
 )
 
-val darkPlumScheme = darkColorScheme(
-    primary = PlumPrimaryDark,
-    onPrimary = PlumOnPrimaryDark,
-    primaryContainer = PlumPrimaryContainerDark,
-    onPrimaryContainer = PlumOnPrimaryContainerDark,
-    secondary = PlumSecondaryDark,
-    onSecondary = PlumOnSecondaryDark,
-    secondaryContainer = PlumSecondaryContainerDark,
-    onSecondaryContainer = PlumOnSecondaryContainerDark,
-    tertiary = PlumTertiaryDark,
-    onTertiary = PlumOnTertiaryDark,
-    tertiaryContainer = PlumTertiaryContainerDark,
-    onTertiaryContainer = PlumOnTertiaryContainerDark,
-    error = PlumError,
-    onError = PlumOnError,
-    errorContainer = PlumErrorContainer,
-    onErrorContainer = PlumOnErrorContainer,
-    background = PlumBackgroundDark,
-    onBackground = PlumOnBackgroundDark,
-    surface = PlumSurfaceDark,
-    onSurface = PlumOnSurfaceDark,
-    surfaceVariant = PlumSurfaceVariantDark,
-    onSurfaceVariant = PlumOnSurfaceVariantDark,
-    outline = PlumOutlineDark,
-    outlineVariant = PlumOutlineVariantDark,
+// Esquema oscuro con los mismos matices de marca y contraste legible.
+val darkMarketScheme = darkColorScheme(
+    primary = MarketPrimaryDark,
+    onPrimary = MarketOnPrimaryDark,
+    primaryContainer = MarketPrimaryContainerDark,
+    onPrimaryContainer = MarketOnPrimaryContainerDark,
+    secondary = MarketSecondaryDark,
+    onSecondary = MarketOnSecondaryDark,
+    secondaryContainer = MarketSecondaryContainerDark,
+    onSecondaryContainer = MarketOnSecondaryContainerDark,
+    tertiary = MarketTertiaryDark,
+    onTertiary = MarketOnTertiaryDark,
+    tertiaryContainer = MarketTertiaryContainerDark,
+    onTertiaryContainer = MarketOnTertiaryContainerDark,
+    error = MarketErrorDark,
+    onError = MarketOnErrorDark,
+    errorContainer = MarketErrorContainerDark,
+    onErrorContainer = MarketOnErrorContainerDark,
+    background = MarketBackgroundDark,
+    onBackground = MarketOnBackgroundDark,
+    surface = MarketSurfaceDark,
+    onSurface = MarketOnSurfaceDark,
+    surfaceVariant = MarketSurfaceVariantDark,
+    onSurfaceVariant = MarketOnSurfaceVariantDark,
+    outline = MarketOutlineDark,
+    outlineVariant = MarketOutlineVariantDark,
 )
-

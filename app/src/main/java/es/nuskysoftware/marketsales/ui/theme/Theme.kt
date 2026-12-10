@@ -1,39 +1,26 @@
-// app/src/main/java/es/nuskysoftware/marketsales/ui/theme/Theme.kt
 package es.nuskysoftware.marketsales.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
+// Responsabilidad: Aplica la paleta de marca y la tipografía a toda la interfaz Compose.
+
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 
-
+/** Aplica el tema elegido y comparte la configuración con los componentes descendientes. */
 @Composable
 fun MarketSalesTheme(
     configurationManager: es.nuskysoftware.marketsales.utils.ConfigurationManager,
     content: @Composable () -> Unit
 ) {
-    // Observar cambios usando los StateFlow que SÍ existen
+    // Recoge los ajustes de aspecto que el usuario puede cambiar en la aplicación.
     val isDarkTheme by configurationManager.temaOscuro.collectAsState()
     val currentFont by configurationManager.fuente.collectAsState()
-    val scheme = if (isDarkTheme) darkPlumScheme else lightPlumScheme
-
-    // Seleccionar esquema de colores
-    val colorScheme = if (isDarkTheme) {
-        //DarkColorScheme
-        darkPlumScheme
-    } else {
-        //LightColorScheme
-        lightPlumScheme
-    }
-
-    // Obtener tipografía basada en la fuente configurada
+    val colorScheme = if (isDarkTheme) darkMarketScheme else lightMarketScheme
     val typography = getTypographyForFont(currentFont)
 
-    // Proporcionar el ConfigurationManager a todo el árbol de composición
+    // Expone el ConfigurationManager a los componentes que dependen de sus preferencias.
     CompositionLocalProvider(
         LocalConfigurationManager provides configurationManager
     ) {
@@ -46,13 +33,11 @@ fun MarketSalesTheme(
     }
 }
 
-/**
- * Función para obtener la tipografía según la fuente seleccionada
- */
+/** Selecciona la familia tipográfica solicitada en Ajustes. */
 @Composable
 private fun getTypographyForFont(fontName: String) = when (fontName) {
     "Montserrat" -> MontserratTypography
     "Poppins" -> PoppinsTypography
     "Roboto" -> RobotoTypography
-    else -> MontserratTypography // Por defecto
+    else -> MontserratTypography
 }

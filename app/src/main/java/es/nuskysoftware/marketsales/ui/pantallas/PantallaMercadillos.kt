@@ -6,6 +6,8 @@
  */
 package es.nuskysoftware.marketsales.ui.pantallas
 
+// Responsabilidad: Pantalla principal de mercadillos, calendario, selección y acciones según el estado.
+
 import android.os.Build
 import androidx.annotation.RequiresApi
 import es.nuskysoftware.marketsales.R
@@ -53,8 +55,6 @@ import kotlinx.coroutines.launch
 import es.nuskysoftware.marketsales.ads.AdsConsentManager
 import androidx.compose.ui.res.stringResource
 import es.nuskysoftware.marketsales.ads.AdsBottomBar
-import es.nuskysoftware.marketsales.ads.AdsInterstitialController
-import es.nuskysoftware.marketsales.utils.findActivity
 import java.time.Month
 import java.time.format.TextStyle
 import java.util.Locale
@@ -62,6 +62,7 @@ import java.util.Locale
 @RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+// Observa la lista de mercadillos y permite seleccionar fechas, consultar eventos y acceder a las acciones disponibles.
 fun PantallaMercadillos(
     navController: NavController? = null
 ) {
@@ -77,7 +78,6 @@ fun PantallaMercadillos(
 
     // Anuncios
     val canRequestAds by AdsConsentManager.canRequestAds.collectAsState()
-    val activity = LocalContext.current.findActivity()
 
     // Config global
     val currentLanguage by ConfigurationManager.idioma.collectAsState()
@@ -107,41 +107,6 @@ fun PantallaMercadillos(
     var isRefreshing by remember { mutableStateOf(false) }
 
     // 🔒 [PUNTO 1] Bloque de aviso de usuario invitado temporalmente desactivado
-    /*
-    // ⛔ AVISO USUARIO INVITADO / DEFAULT
-    // Regla:
-    // - Si NO hay usuario logueado real (solo modo invitado), mostramos aviso UNA vez.
-    // - Si hay usuario real => nunca mostrar.
-    // Suponemos que el invitado es "usuario_default" o null.
-    val currentUserId = remember { ConfigurationManager.getCurrentUserId() }
-    val isInvitado = currentUserId == null || currentUserId == es.nuskysoftware.marketsales.utils.AppModePolicy.DEMO_USER_ID
-
-    // TODO: implementar en ConfigurationManager una persistencia tipo:
-    // ConfigurationManager.hasSeenDefaultUserWarning (StateFlow<Boolean>) + setSeenDefaultUserWarning(true)
-    // Mientras tanto usamos estado local rememberSaveable para no machacar en cada recomposición.
-    var hasSeenWarning by rememberSaveable { mutableStateOf(false) }
-
-    val mostrarAvisoUsuarioDefault = isInvitado && !hasSeenWarning
-
-    if (mostrarAvisoUsuarioDefault) {
-        AlertDialog(
-            onDismissRequest = {
-                hasSeenWarning = true
-            },
-            confirmButton = {
-                TextButton(onClick = { hasSeenWarning = true }) {
-                    Text(StringResourceManager.getString("entendido", currentLanguage))
-                }
-            },
-            title = {
-                Text(StringResourceManager.getString("default_user_warning_title", currentLanguage))
-            },
-            text = {
-                Text(StringResourceManager.getString("default_user_warning_message", currentLanguage))
-            }
-        )
-    }
-    */
 
     // Mensajes snackbar desde el VM
     LaunchedEffect(uiState.message) {
@@ -150,6 +115,7 @@ fun PantallaMercadillos(
             mercadilloViewModel.limpiarMensaje()
         }
     }
+    // Ejecuta este efecto al entrar en composición o cuando cambian sus claves (uiState.error).
     LaunchedEffect(uiState.error) {
         uiState.error?.let {
             snackbarHostState.showSnackbar(it)
@@ -173,19 +139,9 @@ fun PantallaMercadillos(
         onRefresh = {
             scope.launch {
                 isRefreshing = true
-                if (esPremium) {
+                // La actualización manual es común a ambas cuentas registradas.
+                if (!es.nuskysoftware.marketsales.utils.DemoAccess.isDemo()) {
                     mercadilloViewModel.forzarSincronizacion()
-                } else {
-                    delay(600)
-                    val result = snackbarHostState.showSnackbar(
-                        message = StringResourceManager.getString("premium_required", currentLanguage),
-                        actionLabel = StringResourceManager.getString("go_premium", currentLanguage),
-                        withDismissAction = true,
-                        duration = SnackbarDuration.Short
-                    )
-                    if (result == SnackbarResult.ActionPerformed) {
-                        navController?.navigate("configuracion")
-                    }
                 }
                 isRefreshing = false
             }
@@ -244,9 +200,8 @@ fun PantallaMercadillos(
                                 val (ok, m) = mercadilloViewModel.manejarNavegacionVentas()
                                 if (ok && m != null) {
                                     val ruta = "ventas/${m.idMercadillo}"
-                                    activity?.let { act ->
-                                        AdsInterstitialController.maybeShow(act) { navController?.navigate(ruta) }
-                                    } ?: run { navController?.navigate(ruta) }
+                                    // Navegación sin anuncios en las operaciones del mercadillo.
+                                    navController?.navigate(ruta)
                                 } else {
                                     accionPendiente = "ventas"; mostrarDialogoSeleccionActivo = true
                                 }
@@ -255,9 +210,8 @@ fun PantallaMercadillos(
                                 val (ok, m) = mercadilloViewModel.manejarNavegacionGastos()
                                 if (ok && m != null) {
                                     val ruta = "gastos/${m.idMercadillo}"
-                                    activity?.let { act ->
-                                        AdsInterstitialController.maybeShow(act) { navController?.navigate(ruta) }
-                                    } ?: run { navController?.navigate(ruta) }
+                                    // Navegación sin anuncios en las operaciones del mercadillo.
+                                    navController?.navigate(ruta)
                                 } else {
                                     accionPendiente = "gastos"; mostrarDialogoSeleccionActivo = true
                                 }
@@ -266,9 +220,8 @@ fun PantallaMercadillos(
                                 val (ok, m) = mercadilloViewModel.manejarNavegacionResumen()
                                 if (ok && m != null) {
                                     val ruta = "resumen/${m.idMercadillo}"
-                                    activity?.let { act ->
-                                        AdsInterstitialController.maybeShow(act) { navController?.navigate(ruta) }
-                                    } ?: run { navController?.navigate(ruta) }
+                                    // Navegación sin anuncios en las operaciones del mercadillo.
+                                    navController?.navigate(ruta)
                                 } else {
                                     accionPendiente = "resumen"; mostrarDialogoSeleccionActivo = true
                                 }
@@ -380,7 +333,16 @@ fun PantallaMercadillos(
                                     val uid = ConfigurationManager.getCurrentUserId()
                                     val delDia = (mercadillosPorDia[dia] ?: emptyList()).filter { it.userId == uid }
                                     when (delDia.size) {
-                                        0 -> Unit
+                                        0 -> {
+                                            // Alta rápida solo Premium; la Demo conserva el gesto anterior.
+                                            if (esPremium && ConfigurationManager.esPremiumReady.value) {
+                                                val day = java.time.LocalDate.of(calendarioState.ano, calendarioState.mes, dia)
+                                                val fecha = es.nuskysoftware.marketsales.utils.CalendarDates.display(day.toEpochDay())
+                                                navController?.navigate("alta_mercadillo_fecha/${android.net.Uri.encode(fecha)}")
+                                            } else if (!es.nuskysoftware.marketsales.utils.DemoAccess.isDemo()) {
+                                                scope.launch { snackbarHostState.showSnackbar(StringResourceManager.getString("premium_calendar_create", currentLanguage)) }
+                                            }
+                                        }
                                         1 -> {
                                             val m = delDia.first()
                                             val estado = EstadosMercadillo.Estado.fromCodigo(m.estado)

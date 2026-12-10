@@ -1,6 +1,8 @@
 // app/src/main/java/es/nuskysoftware/marketsales/ui/viewmodel/ArticuloViewModel.kt
 package es.nuskysoftware.marketsales.ui.viewmodel
 
+// Responsabilidad: Mantiene el estado de artículos y las acciones de catálogo de la interfaz.
+
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -206,6 +208,42 @@ class ArticuloViewModel(
                         .replace("{0}", e.message ?: "")
                 )
                 Log.e(TAG, "❌ Error actualizando artículo", e)
+            }
+        }
+    }
+
+    /** Suma unidades al stock actual mediante la transacción específica de inventario. */
+    fun registrarEntradaStock(idArticulo: String, unidades: Int) {
+        cambiarStockInventario(idArticulo, unidades, esEntrada = true)
+    }
+
+    /** Sustituye el stock por el recuento físico y liquida antes las ventas locales pendientes. */
+    fun ajustarStockARecuento(idArticulo: String, cantidadContada: Int) {
+        cambiarStockInventario(idArticulo, cantidadContada, esEntrada = false)
+    }
+
+    /** Ejecuta una modificación de stock y publica el resultado como estado para la pantalla. */
+    private fun cambiarStockInventario(idArticulo: String, unidades: Int, esEntrada: Boolean) {
+        viewModelScope.launch {
+            val lang = ConfigurationManager.idioma.value
+            val owner = ConfigurationManager.getCurrentUserId()
+            _uiState.value = _uiState.value.copy(loading = true, error = null, message = null)
+            try {
+                check(!owner.isNullOrBlank()) { "No active account" }
+                repository.actualizarStockInventario(idArticulo, owner, unidades, esEntrada)
+                _uiState.value = _uiState.value.copy(
+                    loading = false,
+                    message = StringResourceManager.getString("articulo_actualizado_ok", lang),
+                    error = null
+                )
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    loading = false,
+                    error = StringResourceManager
+                        .getString("error_actualizando_articulo_detalle", lang)
+                        .replace("{0}", e.message ?: "")
+                )
+                Log.e(TAG, "No se pudo actualizar el stock desde Inventario", e)
             }
         }
     }

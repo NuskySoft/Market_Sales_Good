@@ -1,7 +1,10 @@
 // app/src/main/java/es/nuskysoftware/marketsales/data/local/entity/MercadilloEntity.kt
 package es.nuskysoftware.marketsales.data.local.entity
 
+// Responsabilidad: Mercadillo y su planificación, estado, información económica y control de sincronización.
+
 import androidx.room.Entity
+import androidx.room.ColumnInfo
 import androidx.room.PrimaryKey
 import java.util.UUID
 
@@ -18,13 +21,16 @@ import java.util.UUID
 @Entity(tableName = "mercadillos")
 data class MercadilloEntity(
     @PrimaryKey
+    // Identificador del mercadillo al que pertenece la operación.
     val idMercadillo: String = UUID.randomUUID().toString(),
 
     // ✅ Campo para vincular con usuario
+    // Identificador de la cuenta propietaria.
     val userId: String = "",
 
     // ========== DATOS BÁSICOS (MÍNIMOS REQUERIDOS) ==========
-    val fecha: String = "", // Formato "dd-MM-yyyy"
+    val fecha: String = "",
+    val fechaEpochDay: Long? = es.nuskysoftware.marketsales.utils.CalendarDates.epochDay(fecha), // Formato "dd-MM-yyyy"
     val lugar: String = "",
     val organizador: String = "",
 
@@ -54,12 +60,20 @@ data class MercadilloEntity(
     val arqueoMercadillo: Double? = null, // saldoInicial + totalVentas - totalGastos - importeSuscripcion
 
     // ========== CAMPOS DE CONTROL ==========
+    // Marca de actividad; permite distinguir datos vigentes de bajas.
     val activo: Boolean = true,
 
     // ========== CAMPOS SINCRONIZACIÓN HÍBRIDA ==========
+    // Revisión del registro utilizada para el control de cambios.
     val version: Long = 1,
+    // Marca temporal de la modificación; no debe confundirse con la hora de subida.
     val lastModified: Long = System.currentTimeMillis(),
-    val sincronizadoFirebase: Boolean = false
+    // Indica si esta revisión local está confirmada en Firebase.
+    val sincronizadoFirebase: Boolean = false,
+    // Fecha de alta inmutable. Null identifica registros antiguos cuyo orden de creación no se conoce.
+    val creadoEn: Long? = null,
+    // Distingue la baja por descenso de plan de una retirada voluntaria del usuario.
+    @ColumnInfo(defaultValue = "0") val bajaPorPlan: Boolean = false
 ) {
     // Constructor vacío para Firestore
     constructor() : this(

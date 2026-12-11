@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.183**
+**Versión del documento: 1.184**
 **Última actualización: 2026-12-11**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -172,6 +172,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **ADS-01 — prueba 11/12/2026 17:59:** usuario aporta Logcat posterior a 5d29275: planReady=true, premium=false, UMP status=2 available=true; intento oficial de formulario falla code=4 Web view timed out, resultado status=2 allowed=false. También logcat -c agotó tiempo. Se confirma disponibilidad del formulario y fallo al cargar WebView, no causa raíz ni regresión descartadas. Mantener bloqueo de anuncios cuando SDK no autoriza. Próxima prueba discriminante: misma versión Release en móvil físico Free con Internet, sin borrar datos; contrastar resultado con emulador y comprobar aprobación AdMob por separado. Sin nuevos cambios de código. Incidencia abierta.
 
 **ADS-01 — bloques verificados 11/12/2026:** captura AdMob confirma Banner Inferior /5904335194 y Pantalla_Completa /6883478597, coincidentes con recursos Release. No recrear bloques; ausencia de grupos de mediación no implica error. Usuario confirma fallo también en Debug y requiere resolver en emulador, descarta prueba móvil. Siguiente: capturar Logcat específico de Debug y comprobar UMP/SDK de prueba, sin relajar consentimiento Release. Aprobación cuenta/app y validación de anuncios pendientes. Sin cambios de código.
+
+**ADS-01 — auditoría histórica de ramas 11/12/2026:** se enumeraron 22 ramas y compararon árboles de sus 16 commits punta distintos para archivos ads Kotlin/XML, manifiesto, Gradle, MainActivity y ConfigurationManager; se revisaron contenidos relevantes de versiones 1.1, 2.3, 2.4, 2.5, 2.6 y master. Identificadores Debug/Release y dependencias examinadas (Ads 24.5.0, UMP 3.2.0) conservados; límite 1 intersticial/día ya existía en 1.1. Desde 2.4 banner requiere plan resuelto; desde 2.6 intersticial solo rutas seguras. Flujo manual UMP permanece hasta corrección reciente 5d29275. Logs Debug 18:14 del usuario reproducen status=2 available=true y Web view timed out code=4 con planReady=true premium=false. No se acredita commit causante de desaparición total; bloqueo inmediato es fallo de carga de consentimiento, no cuota ni IDs. Propuesta siguiente: prueba aislada en emulador con versión histórica o diagnóstico explícito de anuncios oficiales de prueba en Debug, sin tocar consentimiento Release ni usar anuncios reales para pruebas. No se ha modificado código ni ejecutado prueba comparativa histórica. Incidencia abierta.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -523,3 +525,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.181 | 2026-12-11 | ADS-01: UMP requiere consentimiento; actualizado flujo oficial y diagnóstico en master 5d29275; pendiente prueba y aprobación AdMob. |
 | 1.182 | 2026-12-11 | ADS-01: formulario disponible pero carga WebView falla por timeout; pendiente prueba comparativa en móvil físico. |
 | 1.183 | 2026-12-11 | ADS-01: IDs de ambos bloques verificados en consola; fallo Debug y Release comunicado; diagnóstico en emulador pendiente. |
+| 1.184 | 2026-12-11 | ADS-01: comparación de archivos publicitarios de 22 ramas y revisión histórica focalizada; Debug reproduce timeout UMP; causa raíz no demostrada. |

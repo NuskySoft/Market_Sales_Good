@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.184**
+**Versión del documento: 1.185**
 **Última actualización: 2026-12-11**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -174,6 +174,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **ADS-01 — bloques verificados 11/12/2026:** captura AdMob confirma Banner Inferior /5904335194 y Pantalla_Completa /6883478597, coincidentes con recursos Release. No recrear bloques; ausencia de grupos de mediación no implica error. Usuario confirma fallo también en Debug y requiere resolver en emulador, descarta prueba móvil. Siguiente: capturar Logcat específico de Debug y comprobar UMP/SDK de prueba, sin relajar consentimiento Release. Aprobación cuenta/app y validación de anuncios pendientes. Sin cambios de código.
 
 **ADS-01 — auditoría histórica de ramas 11/12/2026:** se enumeraron 22 ramas y compararon árboles de sus 16 commits punta distintos para archivos ads Kotlin/XML, manifiesto, Gradle, MainActivity y ConfigurationManager; se revisaron contenidos relevantes de versiones 1.1, 2.3, 2.4, 2.5, 2.6 y master. Identificadores Debug/Release y dependencias examinadas (Ads 24.5.0, UMP 3.2.0) conservados; límite 1 intersticial/día ya existía en 1.1. Desde 2.4 banner requiere plan resuelto; desde 2.6 intersticial solo rutas seguras. Flujo manual UMP permanece hasta corrección reciente 5d29275. Logs Debug 18:14 del usuario reproducen status=2 available=true y Web view timed out code=4 con planReady=true premium=false. No se acredita commit causante de desaparición total; bloqueo inmediato es fallo de carga de consentimiento, no cuota ni IDs. Propuesta siguiente: prueba aislada en emulador con versión histórica o diagnóstico explícito de anuncios oficiales de prueba en Debug, sin tocar consentimiento Release ni usar anuncios reales para pruebas. No se ha modificado código ni ejecutado prueba comparativa histórica. Incidencia abierta.
+
+**ADS-01 — recuperación programada 11/12/2026:** master actualizado a 982e182c08a7dca0a846f0673827af704a8912cb, tres archivos: AdsConsentManager, MainActivity y AdsInterstitialController. Reintentos acotados del flujo UMP en actividad RESUMED, exclusión de solicitudes simultáneas, inicialización reactiva al permiso SDK, diagnóstico de intersticiales y geografía de prueba NOT_EEA exclusivamente BuildConfig.DEBUG para aislar carga de anuncios de prueba sin formulario europeo. Debug conserva IDs oficiales de muestra (no los bloques reales solicitados, para evitar tráfico inválido y separar aprobación de cuenta); Release conserva ambos bloques reales y consentimiento sin geografía simulada. No forzar canRequestAds ni anuncios Premium. Fuentes https://developers.google.com/admob/android/test-ads y https://developers.google.com/admob/android/privacy. No se ha compilado ni probado; pendiente Run Debug y Release, validar logs y aprobación externa AdMob. No se garantiza entrega de anuncios por código. No se cambia versión funcional ni datos. Incidencia abierta.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -526,3 +528,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.182 | 2026-12-11 | ADS-01: formulario disponible pero carga WebView falla por timeout; pendiente prueba comparativa en móvil físico. |
 | 1.183 | 2026-12-11 | ADS-01: IDs de ambos bloques verificados en consola; fallo Debug y Release comunicado; diagnóstico en emulador pendiente. |
 | 1.184 | 2026-12-11 | ADS-01: comparación de archivos publicitarios de 22 ramas y revisión histórica focalizada; Debug reproduce timeout UMP; causa raíz no demostrada. |
+| 1.185 | 2026-12-11 | ADS-01: reintentos UMP y diagnóstico Debug aislado programados en master 982e182; pendiente compilación/pruebas y aprobación AdMob. |

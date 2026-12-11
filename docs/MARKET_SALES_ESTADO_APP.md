@@ -1,7 +1,7 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.179**
-**Última actualización: 2026-12-10**  
+**Versión del documento: 1.180**
+**Última actualización: 2026-12-11**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
@@ -164,6 +164,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **ADS-01 — dependencia de tienda 10/12/2026:** captura posterior muestra acceso a consola AdMob, perfil de pagos completo, primer bloque configurado y vinculación a tienda pendiente (3/4); no acredita aprobación definitiva de cuenta/app. Documentación oficial https://support.google.com/admob/answer/10564477 y https://support.google.com/admob/answer/9989980 confirma revisión de app tras reactivación y necesidad de listado público en tienda compatible para aprobación completa; distribución exclusivamente web no garantiza anuncios reales y puede quedar limitada o desactivada hasta revisión. Siguiente: Aplicaciones > Market Sales, comprobar estado e IDs, posibilidad de solicitar revisión y mensajes UMP. Mantener por ahora lanzamiento web y Play paralelo según decisión vigente; evaluar impacto económico y posible publicación en tienda compatible sin cambiar prioridades sin autorización. Sin cambios de código ni publicación.
 
 **ADS-01 — comprobación de aplicación en consola 10/12/2026:** captura de Aplicaciones confirma Market Sales Android registrada, ID visible terminado en 1418564772 coincidente con Release, dos bloques activos, estado «Debe revisarse», servicio de anuncios limitado y tienda sin vincular. No se acredita aprobación completa ni funcionamiento publicitario. Siguiente: comprobar Privacidad y mensajes (configuración europea UMP), después resolver vinculación a tienda compatible para revisión según estrategia vigente; conservar identificadores y bloques. Sin cambios de código ni publicación.
+
+**ADS-01 — consentimiento publicado 11/12/2026:** capturas de consola acreditan creación y publicación de mensaje europeo para Market Sales, español predeterminado e inglés adicional, opciones consentir/no consentir/gestionar opciones, cierre desactivado, segmentación EEE/Reino Unido/Suiza, consentimiento alternativo desactivado y URL configurada https://marketsalesapp.es/privacidad (contenido no verificado en esta actuación). Estado Publicado confirmado, contador de mensajes aún cero. Pendiente comprobar entrega UMP en aplicación y Logcat, sin borrar datos ni reinstalar; aprobación de aplicación y servicio de anuncios siguen pendientes de validación. Sin cambios de código.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -511,3 +513,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.177 | 2026-12-10 | ADS-01: cuenta AdMob correcta confirmada por usuario, desactivada por inactividad; pendiente reactivación y validación. Sin cambios de código. |
 | 1.178 | 2026-12-10 | ADS-01: acceso a consola recuperado, aprobación y vinculación a tienda pendientes; dependencia oficial AdMob documentada, sin alterar estrategia de lanzamiento. |
 | 1.179 | 2026-12-10 | ADS-01: consola confirma aplicación registrada, dos bloques activos, revisión pendiente y servicio limitado. Pendiente comprobar UMP y vinculación a tienda. |
+| 1.180 | 2026-12-11 | ADS-01: mensaje europeo publicado en AdMob, pendiente prueba UMP y servicio publicitario. Sin cambios de código. |

@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.181**
+**Versión del documento: 1.182**
 **Última actualización: 2026-12-11**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -168,6 +168,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **ADS-01 — consentimiento publicado 11/12/2026:** capturas de consola acreditan creación y publicación de mensaje europeo para Market Sales, español predeterminado e inglés adicional, opciones consentir/no consentir/gestionar opciones, cierre desactivado, segmentación EEE/Reino Unido/Suiza, consentimiento alternativo desactivado y URL configurada https://marketsalesapp.es/privacidad (contenido no verificado en esta actuación). Estado Publicado confirmado, contador de mensajes aún cero. Pendiente comprobar entrega UMP en aplicación y Logcat, sin borrar datos ni reinstalar; aprobación de aplicación y servicio de anuncios siguen pendientes de validación. Sin cambios de código.
 
 **ADS-01 — prueba posterior a publicación 11/12/2026:** usuario informa ausencia de consentimiento y anuncios. Logcat del 10/12 desde 13:03 cambia a Account not approved yet; el 11/12 UMP actualiza estado 2 (REQUIRED) y canRequestAds=false, sin evidencia de carga/visualización del formulario ni rechazo nuevo de cuenta tras ese momento. Se identifica ruta antigua de carga manual que omitía intento si isConsentFormAvailable=false y no registraba errores del formulario. Modificado AdsConsentManager.kt en master commit 5d292754762724599f613dd8783be79e35b49cb2: usa API oficial loadAndShowConsentFormIfRequired tras actualización exitosa, registra disponibilidad y resultado/error, comienza con solicitudes bloqueadas hasta resolver flujo, conserva evaluación SDK y protección de plan. Fuente https://developers.google.com/admob/android/privacy?hl=es. Verificada escritura en GitHub; sin compilación ni prueba Android. Pendiente Ctrl+T, Run Release, Logcat nuevo y estado de aprobación cuenta/app en AdMob. No se garantiza entrega de anuncios reales hasta aprobación; no cambiar IDs ni borrar datos. Incidencia abierta.
+
+**ADS-01 — prueba 11/12/2026 17:59:** usuario aporta Logcat posterior a 5d29275: planReady=true, premium=false, UMP status=2 available=true; intento oficial de formulario falla code=4 Web view timed out, resultado status=2 allowed=false. También logcat -c agotó tiempo. Se confirma disponibilidad del formulario y fallo al cargar WebView, no causa raíz ni regresión descartadas. Mantener bloqueo de anuncios cuando SDK no autoriza. Próxima prueba discriminante: misma versión Release en móvil físico Free con Internet, sin borrar datos; contrastar resultado con emulador y comprobar aprobación AdMob por separado. Sin nuevos cambios de código. Incidencia abierta.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -517,3 +519,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.179 | 2026-12-10 | ADS-01: consola confirma aplicación registrada, dos bloques activos, revisión pendiente y servicio limitado. Pendiente comprobar UMP y vinculación a tienda. |
 | 1.180 | 2026-12-11 | ADS-01: mensaje europeo publicado en AdMob, pendiente prueba UMP y servicio publicitario. Sin cambios de código. |
 | 1.181 | 2026-12-11 | ADS-01: UMP requiere consentimiento; actualizado flujo oficial y diagnóstico en master 5d29275; pendiente prueba y aprobación AdMob. |
+| 1.182 | 2026-12-11 | ADS-01: formulario disponible pero carga WebView falla por timeout; pendiente prueba comparativa en móvil físico. |

@@ -6,7 +6,6 @@ package es.nuskysoftware.marketsales.ads
 import android.app.Activity
 import android.content.Context
 import com.google.android.ump.ConsentDebugSettings
-import com.google.android.ump.ConsentForm
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.FormError
@@ -45,7 +44,7 @@ object AdsConsentManager {
     /** Inicializa el objeto; no solicita formulario ni lo muestra. */
     fun init(context: Context) {
         consentInformation = UserMessagingPlatform.getConsentInformation(context)
-        _canRequestAds.value = consentInformation.canRequestAds()
+        _canRequestAds.value = false
     }
 
     /**
@@ -69,13 +68,8 @@ object AdsConsentManager {
             params,
             {
                 _lastError.value = null
-                _canRequestAds.value = consentInformation.canRequestAds()
-                android.util.Log.i("MarketSalesAds", "UMP status=${consentInformation.consentStatus} allowed=${_canRequestAds.value}")
-                if (consentInformation.isConsentFormAvailable) {
-                    loadAndMaybeShowForm(activity, onComplete)
-                } else {
-                    onComplete()
-                }
+                android.util.Log.i("MarketSalesAds", "UMP status=${consentInformation.consentStatus} available=${consentInformation.isConsentFormAvailable}")
+                loadAndMaybeShowForm(activity, onComplete)
             },
             { error ->
                 _lastError.value = error
@@ -129,26 +123,15 @@ object AdsConsentManager {
     // --- Internos ---
 
     private fun loadAndMaybeShowForm(activity: Activity, onComplete: () -> Unit) {
-        UserMessagingPlatform.loadConsentForm(
-            activity,
-            { form: ConsentForm ->
-                if (consentInformation.consentStatus == ConsentInformation.ConsentStatus.REQUIRED) {
-                    form.show(activity) { error: FormError? ->
-                        if (error != null) _lastError.value = error
-                        _canRequestAds.value = consentInformation.canRequestAds()
-                        onComplete()
-                    }
-                } else {
-                    _canRequestAds.value = consentInformation.canRequestAds()
-                    onComplete()
-                }
-            },
-            { error: FormError ->
-                _lastError.value = error
-                _canRequestAds.value = consentInformation.canRequestAds()
-                onComplete()
+        UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { error ->
+            _lastError.value = error
+            _canRequestAds.value = consentInformation.canRequestAds()
+            if (error != null) {
+                android.util.Log.w("MarketSalesAds", "UMP form failed: code=${error.errorCode} message=${error.message}")
             }
-        )
+            android.util.Log.i("MarketSalesAds", "UMP form finished: status=${consentInformation.consentStatus} allowed=${_canRequestAds.value}")
+            onComplete()
+        }
     }
 
     private fun buildRequestParameters(context: Context): ConsentRequestParameters {

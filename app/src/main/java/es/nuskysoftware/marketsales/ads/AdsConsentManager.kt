@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.asStateFlow
 object AdsConsentManager {
 
     private lateinit var consentInformation: ConsentInformation
+    private var requestInProgress = false
 
     private val _canRequestAds = MutableStateFlow(false)
     val canRequestAds: StateFlow<Boolean> = _canRequestAds.asStateFlow()
@@ -38,13 +39,14 @@ object AdsConsentManager {
     private val debugTestDeviceIds: List<String> = emptyList()
 
     // Si quieres forzar geografía en debug, asigna EEA/NOT_EEA; por defecto null (no forzar).
-    private val debugGeography: Int? = null
+    private val debugGeography: Int? = if (BuildConfig.DEBUG) ConsentDebugSettings.DebugGeography.DEBUG_GEOGRAPHY_NOT_EEA else null
     // p.ej.: ConsentDebugSettings.DebugGeography.DEBUG_GEOGRAPHY_EEA
 
     /** Inicializa el objeto; no solicita formulario ni lo muestra. */
     fun init(context: Context) {
         consentInformation = UserMessagingPlatform.getConsentInformation(context)
         _canRequestAds.value = false
+        android.util.Log.i("MarketSalesAds", "Build debug=${BuildConfig.DEBUG}; UMP test geography=${debugGeography}")
     }
 
     /**
@@ -61,6 +63,8 @@ object AdsConsentManager {
             consentInformation = UserMessagingPlatform.getConsentInformation(activity)
         }
 
+        if (requestInProgress || activity.isFinishing || activity.isDestroyed) return
+        requestInProgress = true
         val params = buildRequestParameters(activity)
 
         consentInformation.requestConsentInfoUpdate(
@@ -75,6 +79,7 @@ object AdsConsentManager {
                 _lastError.value = error
                 _canRequestAds.value = consentInformation.canRequestAds()
                 android.util.Log.w("MarketSalesAds", "UMP failed: code=${error.errorCode} message=${error.message} allowed=${_canRequestAds.value}")
+                requestInProgress = false
                 onComplete()
             }
         )
@@ -130,6 +135,7 @@ object AdsConsentManager {
                 android.util.Log.w("MarketSalesAds", "UMP form failed: code=${error.errorCode} message=${error.message}")
             }
             android.util.Log.i("MarketSalesAds", "UMP form finished: status=${consentInformation.consentStatus} allowed=${_canRequestAds.value}")
+            requestInProgress = false
             onComplete()
         }
     }

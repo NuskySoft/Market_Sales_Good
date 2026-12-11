@@ -86,7 +86,7 @@ object AdsInterstitialController {
                 override fun onAdFailedToLoad(error: LoadAdError) {
                     interstitial = null
                     isLoading.set(false)
-                    Log.w(TAG, "Fallo al cargar interstitial: ${error.message}")
+                    Log.w("MarketSalesAds", "Interstitial failed: code=${error.code} message=${error.message}")
                 }
             }
         )

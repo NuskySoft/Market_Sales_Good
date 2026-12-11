@@ -121,10 +121,24 @@ class MainActivity : ComponentActivity() {
 
         Log.d(TAG, "🚀 MainActivity iniciada")
         // 2) Pide/actualiza consentimiento y muestra el formulario si hace falta
-        AdsConsentManager.requestConsentAndShowFormIfRequired(this) {
-            // Se ejecuta cuando el formulario se cierra o no era necesario
-            if (AdsConsentManager.canRequestAds.value) {
-                MobileAds.initialize(this) { AdsInterstitialController.preload(this) }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                // Retry a transient UMP failure, with a bounded delay, only while visible.
+                repeat(3) { attempt ->
+                    if (AdsConsentManager.canRequestAds.value) return@repeatOnLifecycle
+                    if (attempt > 0) delay(15_000L * attempt)
+                    AdsConsentManager.requestConsentAndShowFormIfRequired(this@MainActivity) {
+                        android.util.Log.i("MarketSalesAds", "Consent attempt completed")
+                    }
+                    delay(20_000L)
+                }
+            }
+        }
+        lifecycleScope.launch {
+            AdsConsentManager.canRequestAds.collectLatest { allowed ->
+                if (allowed) MobileAds.initialize(this@MainActivity) {
+                    AdsInterstitialController.preload(this@MainActivity)
+                }
             }
         }
 

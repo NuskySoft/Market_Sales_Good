@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.188**
+**Versión del documento: 1.189**
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -182,6 +182,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **ADS-01 — validación Debug 12/12/2026:** usuario confirma también anuncio intersticial y aporta captura del anuncio oficial de prueba a pantalla completa. Banner e intersticial Debug validados visualmente. Pendientes consentimiento europeo, publicidad Release y ausencia de publicidad en Premium; no cerrar incidencia hasta comprobarlos. Sin cambios de código.
 
 **ADS-01 — validación Release 12/12/2026:** usuario aporta tres capturas identificadas expresamente como Release: formulario europeo UMP visible en Demo con tres opciones (Consent, Do not consent, Manage options), banner inferior e intersticial con etiqueta Test Ad visibles en emulador. Validación visual positiva de consentimiento y ambos formatos en Release; Debug ya validado para ambos formatos con geografía de prueba NOT_EEA. No equivale a aprobación comercial AdMob ni entrega real remunerada. Pendiente verificar ausencia de anuncios en Premium, aprobación de cuenta/app y servicio comercial; idioma del formulario observado inglés, comprobar selección según idioma de dispositivo si procede. Sin nuevos cambios de código. Siguiente: prueba breve Premium en emulador y continuar matriz Free/Premium.
+
+**Cierre provisional ADS-01 y continuidad 12/12/2026:** usuario da por resuelta de momento la incidencia publicitaria tras validar banner e intersticial Debug y Release y formulario UMP Release en emulador. No repetir pruebas ahora; ausencia de publicidad Premium no comprobada específicamente y aprobación/servicio comercial AdMob no acreditados, conservar como verificaciones pendientes sin confundir con fallo técnico abierto. Recomendación de siguiente bloque: terminar web, suscripciones Stripe/Firebase T13 y distribución/actualizador T11; después regresión integrada de modalidades, seguridad, sincronización y recuperación, conservando pruebas previas. Antes de publicar verificar también inventario, recibos/OAuth público, migraciones y condiciones legales/soporte según tareas vigentes. No se declaran validadas las reglas Free/Premium específicas aún no probadas ni se modifica estrategia de lanzamiento. Sin cambios de código.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -538,3 +540,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.186 | 2026-12-12 | ADS-01: banner Debug validado visualmente por usuario; intersticial, consentimiento europeo y Release pendientes. |
 | 1.187 | 2026-12-12 | ADS-01: intersticial Debug validado visualmente; ambos formatos de prueba funcionan. Release y consentimiento pendientes. |
 | 1.188 | 2026-12-12 | ADS-01: consentimiento, banner e intersticial Release validados visualmente en emulador; publicidad de prueba, pendiente ausencia en Premium y aprobación comercial. |
+| 1.189 | 2026-12-12 | Usuario acepta cierre provisional ADS-01; prioridad recomendada web, suscripciones y actualizaciones; validaciones finales y aprobación comercial pendientes. |

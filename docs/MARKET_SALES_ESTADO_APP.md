@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.206**
+**Versión del documento: 1.207**
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -218,6 +218,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **T13 — caducidad automática confirmada por usuario (12/12/2026):** el usuario confirma expresamente que la revocación automática se ejecutó correctamente tras vencer la concesión temporal de cinco minutos en Suscripciones 0.2.1, entorno Debug. Se valida el escenario comunicado, sin atribuir plazo exacto, ejecución sin visitas, comprobación independiente en Android ni evidencia de evento expire/confirmed. Pendientes confirmar zona horaria Madrid, fecha de renovación, historial y conservación de datos, y configurar/verificar cron de servidor fiable antes de uso comercial. Siguiente: cerrar estas comprobaciones mínimas y avanzar al portal de suscripciones y Stripe Test; no activar pagos reales ni trasladar derechos a producción todavía. Sin cambios de código ni reglas.
 
 **T13 — cron de servidor configurado (12/12/2026):** captura cPanel confirma alta de tarea cada minuto (* * * * *) con comando curl -fsS --max-time 50 https://marketsalesapp.es/wp-cron.php > /dev/null. No se modifican las demás tareas. Alta confirmada, ejecución efectiva aún pendiente; prueba propuesta deshabilitando disparo por visitas con DISABLE_WP_CRON=true y concediendo Premium temporal al UID Debug autorizado, cerrando web y verificando caducidad en Android antes de reabrir WordPress, después comprobar auditoría expire/confirmed. Si falla, restaurar disparo interno y diagnosticar cron. La periodicidad de expiración del complemento sigue siendo cinco minutos y no garantiza vencimiento exacto. No consta todavía edición de wp-config.php ni prueba independiente del cron. Sin cambios Android, reglas ni Stripe.
+
+**T13 — ejecución cron con WordPress cerrado confirmada (12/12/2026):** usuario confirma que el estado se actualizó correctamente con WordPress cerrado tras la prueba propuesta de caducidad temporal. Se acepta la ejecución en el escenario comunicado; no consta verificación independiente de DISABLE_WP_CRON, ausencia de otras visitas, logs del cron, plazo exacto ni disponibilidad continuada. Pendientes confirmar historial expire/confirmed, fecha de renovación y zona horaria Madrid, conservación de datos y comprobaciones de seguridad antes de producción. Siguiente: cerrar revisión mínima de historial y renovación, preparar portal cliente y Stripe Test. Sin cambios de código, reglas ni cobros reales.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -592,3 +594,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.204 | 2026-12-12 | Activación temporal 0.2.1 confirmada en panel; discrepancia horaria de una hora, probable UTC. Caducidad automática pendiente de evidencia. |
 | 1.205 | 2026-12-12 | Usuario confirma revocación automática por vencimiento en Debug 0.2.1; fiabilidad cron, auditoría y comprobaciones residuales pendientes. |
 | 1.206 | 2026-12-12 | Cron de cPanel cada minuto añadido según captura; ejecución independiente de visitas pendiente de prueba. |
+| 1.207 | 2026-12-12 | Usuario confirma actualización por caducidad con WordPress cerrado; cron validado en escenario comunicado, revisión residual y Stripe Test pendientes. |

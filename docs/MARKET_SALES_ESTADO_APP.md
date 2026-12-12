@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.216**
+**Versión del documento: 1.217**
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -238,6 +238,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **T13 — Stripe 0.2.0 candidato programado (12/12/2026):** ZIP de reemplazo conserva diagnóstico 0.1.0, añade menú Checkout Test administrativo con identificación real mediante Firebase email/contraseña directamente contra Google desde navegador y validación de token firmado para proyecto Debug, UID autorizado, cuenta Free y precios permitidos. Reserva persistente por UID, bloqueo compartido con Suscripciones 0.2.1, clave de idempotencia Stripe, Checkout tarjeta Test y webhook checkout.session.completed con firma HMAC, tolerancia temporal y consulta posterior Stripe de pago, plan, UID, suscripción activa y vencimiento; usa auditoría y precondición Firestore del gestor existente. Reintento de webhook confirmado no concede de nuevo; casos inciertos bloquean y requieren revisión. Alcance limitado a primer pago, una contratación por UID (reserva no se libera automáticamente ni existe reset administrativo), no portal público, no renovación/cancelación comercial automática, no periodo de prueba de 15 días ni avisos Android. Requiere MSC_FIREBASE_TEST_WEB_API_KEY y MSC_STRIPE_TEST_WEBHOOK_FILE privado 0600/0400, endpoint /wp-json/market-sales-stripe/v1/webhook y evento checkout.session.completed. Sintaxis PHP de ambos archivos e integridad ZIP comprobadas; sin prueba funcional remota ni instalación. Siguiente: instalar candidato, configurar API key pública Firebase Debug y secreto de firma Stripe Test, probar contratación simulada y activación en Android, después reconciliación, recuperación de intentos, renovaciones, cancelaciones y portal cliente. No se han creado pagos ni suscripciones reales ni modificado Android o reglas.
 
 **T13 — Stripe 0.2.0 instalado (12/12/2026):** captura del usuario confirma menú Checkout Test 0.2.0 operativo en WordPress, UID autorizado sin reserva y mensajes de falta de secreto webhook y MSC_FIREBASE_TEST_WEB_API_KEY. No se registra UID personal. Siguiente: configurar destino Stripe Test para checkout.session.completed hacia https://marketsalesapp.es/wp-json/market-sales-stripe/v1/webhook, guardar secreto de firma privado fuera de raíz web, configurar clave Web API Firebase Debug, después verificar autenticación y primera contratación simulada. No se ha creado ninguna sesión, pago ni suscripción en esta actuación; no hay cambios Android, reglas ni producción.
+
+**T13 — destino webhook Stripe Test creado (12/12/2026):** capturas del usuario confirman destino activo Market Sales WordPress Test, ámbito Tu cuenta, estilo Snapshot (Resumen), versión API 2026-11-18.endive, evento checkout.session.completed y URL https://marketsalesapp.es/wp-json/market-sales-stripe/v1/webhook. Cero entregas observadas; compatibilidad efectiva de versión API y recepción aún no verificadas. Se indica guardar secreto whsec_ en stripe-webhook-test.key fuera de raíz pública con permisos 0600 y definir MSC_STRIPE_TEST_WEBHOOK_FILE en wp-config.php; pendiente confirmación. No se registra el secreto. Siguiente: configurar secreto y clave Web API Firebase Debug, comprobar panel y realizar primera contratación simulada auténtica; no enviar eventos sintéticos como sustituto de pago vinculado. Sin cambios de código ni cobros reales.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -622,3 +624,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.214 | 2026-12-12 | Conexión Stripe Test y ambas tarifas verificadas mediante panel 0.1.0; Checkout autenticado y webhooks pendientes. |
 | 1.215 | 2026-12-12 | Candidato Stripe 0.2.0 empaquetado con Checkout Test autenticado y webhook de primer pago; lint e integridad ZIP correctos; instalación y pruebas pendientes. |
 | 1.216 | 2026-12-12 | Stripe 0.2.0 instalado y panel operativo según captura; webhook y autenticación Firebase pendientes de configuración. |
+| 1.217 | 2026-12-12 | Destino webhook Stripe Test creado y activo según captura; secreto privado, autenticación Firebase y entregas pendientes de comprobar. |

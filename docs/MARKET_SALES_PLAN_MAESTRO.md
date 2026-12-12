@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.136**  
+**Versión del documento: 1.137**  
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -423,3 +423,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.134 | 2026-12-12 | T13/Stripe Test: instalado Checkout 0.2.1 corrige el parámetro obsoleto; tras aprobación del usuario se eliminó únicamente la opción de reserva local del intento anterior HTTP 400. WP-CLI confirma que la opción ya no existe. No se modificaron Firestore ni los siete eventos de auditoría. Siguiente: iniciar una sola contratación en Stripe Test y verificar Checkout, webhook `checkout.session.completed` y provisión Premium; no hay pago ni alta nueva acreditados todavía. |
 | 1.135 | 2026-12-12 | T13/Stripe Test: Checkout 0.2.1 abre Stripe sin error y la contratación de prueba finaliza con retorno `result=success`. El UID autorizado aparece `confirmed` en Checkout y Premium en el gestor de suscripciones, con caducidad registrada 12/01/2027 18:33:07. Evidencia positiva de Checkout y provisión remota en entorno Debug/Test; aún falta comprobar entrega del webhook en Stripe Workbench, estado/detalle de la suscripción en Stripe, y probar renovación, cancelación, periodo pagado y portal de cliente. No habilitar producción ni cobros reales. |
 | 1.136 | 2026-12-12 | T13/Stripe Test: nueva captura de Workbench confirma HTTP 200 para `POST /v1/checkout/sessions` (17:30:21 UTC) y `POST /v1/payment_pages/...` (17:33:09 UTC). Las peticiones API nuevas se aceptan; la captura no acredita por sí misma la entrega del webhook. Sigue pendiente verificar `checkout.session.completed` en Webhooks/Entregas y el estado de la suscripción en Stripe, además de renovación, cancelación y portal. Solo Test; no producción. |
+| 1.137 | 2026-12-12 | T13/Stripe Test: validada la entrega automática de `checkout.session.completed` en el destino «Market Sales WordPress Test»: Stripe muestra «Entregado», HTTP 200, fecha 12/12/2026 17:33:12. Queda acreditada la recepción y respuesta correcta del webhook por el servidor. Siguiente: comprobar en Stripe el objeto de suscripción y su estado/fechas; después probar renovación, cancelación conservando derechos hasta fin de periodo y portal de cliente. No producción ni cobros reales. |

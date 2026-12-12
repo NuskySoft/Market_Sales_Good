@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.125**  
+**Versión del documento: 1.126**  
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -408,3 +408,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.123 | 2026-12-12 | Secreto webhook Stripe Test guardado con permisos 0600; constante wp-config.php visible pero guardado pendiente de confirmar; Firebase Web API y prueba de contratación pendientes. |
 | 1.124 | 2026-12-12 | Guardado de constante del webhook confirmado por usuario; clave Web API Firebase y prueba integral pendientes. |
 | 1.125 | 2026-12-12 | Stripe Test 0.2.0: usuario confirma que el secreto del webhook está disponible en el panel. Pendiente configurar Firebase Web API y ejecutar la prueba integral de contratación; aún no se acredita un pago de prueba ni la provisión Premium vía webhook. |
+| 1.126 | 2026-12-12 | Auditoría remota de Suscripciones: siete operaciones (concesión inicial, renovación, revocación, dos concesiones temporales y dos caducidades) aparecen `confirmed`; la lectura posterior de Firestore es correcta. El usuario confirma la prueba de caducidad automática. El panel indica que el modo temporal de cinco minutos ignora la fecha y que la caducidad depende de WP-Cron; existe cron de servidor cPanel cada minuto y se había comprobado ejecución con WordPress cerrado. El historial local no sincronizado está vacío, sin invalidar la auditoría remota. Queda pendiente el flujo integral Stripe Test: completar Checkout, recibir `checkout.session.completed`, verificar pago y provisión automática Premium; no confundir esta auditoría con las reservas de Checkout. |

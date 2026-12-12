@@ -1,7 +1,7 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.93**  
-**Última actualización: 2026-12-10**  
+**Versión del documento: 1.94**  
+**Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
 **Fuente canónica de ambos: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
@@ -136,6 +136,8 @@ Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricc
 **Validación inicial 10/12/2026 — candidata 2.18:** el usuario confirma cambio a master, actualización del checkout, compilación y funcionamiento de la aplicación. Confirmación positiva de compilación y funcionamiento general comunicada por el usuario; no consta todavía ejecución específica de cada regla Free/Premium, variante firmada ni pruebas multidispositivo. Siguiente: regresión breve focalizada en límites activos de catálogo, líneas de venta, favoritos/precio/cierre/arqueo, historial y descenso/reactivación, sin repetir pruebas generales ya aceptadas. No se modificó código ni se publicó una Release en esta actuación.
 
 **ADS-01 — dependencia de tienda 10/12/2026:** captura posterior muestra acceso a consola AdMob, perfil de pagos completo, primer bloque configurado y vinculación a tienda pendiente (3/4); no acredita aprobación definitiva de cuenta/app. Documentación oficial https://support.google.com/admob/answer/10564477 y https://support.google.com/admob/answer/9989980 confirma revisión de app tras reactivación y necesidad de listado público en tienda compatible para aprobación completa; distribución exclusivamente web no garantiza anuncios reales y puede quedar limitada o desactivada hasta revisión. Siguiente: Aplicaciones > Market Sales, comprobar estado e IDs, posibilidad de solicitar revisión y mensajes UMP. Mantener por ahora lanzamiento web y Play paralelo según decisión vigente; evaluar impacto económico y posible publicación en tienda compatible sin cambiar prioridades sin autorización. Sin cambios de código ni publicación.
+
+**Cierre provisional ADS-01 y continuidad 12/12/2026:** usuario da por resuelta de momento la incidencia publicitaria tras validar banner e intersticial Debug y Release y formulario UMP Release en emulador. No repetir pruebas ahora; ausencia de publicidad Premium no comprobada específicamente y aprobación/servicio comercial AdMob no acreditados, conservar como verificaciones pendientes sin confundir con fallo técnico abierto. Recomendación de siguiente bloque: terminar web, suscripciones Stripe/Firebase T13 y distribución/actualizador T11; después regresión integrada de modalidades, seguridad, sincronización y recuperación, conservando pruebas previas. Antes de publicar verificar también inventario, recibos/OAuth público, migraciones y condiciones legales/soporte según tareas vigentes. No se declaran validadas las reglas Free/Premium específicas aún no probadas ni se modifica estrategia de lanzamiento. Sin cambios de código.
 
 ## 2. Fases y dependencias
 
@@ -314,3 +316,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.91 | 2026-12-10 | Candidata 2.18 programada en master, 28 archivos modificados verificados; criterios residuales conservadores adoptados para revisión. Compilación, pruebas y controles alternativos/multidispositivo pendientes. |
 | 1.92 | 2026-12-10 | Usuario confirma compilación y funcionamiento de 2.18 desde master; pendiente validación específica Free/Premium. Sin cambios de código ni publicación. |
 | 1.93 | 2026-12-10 | ADS-01: acceso a consola recuperado, aprobación y vinculación a tienda pendientes; dependencia oficial AdMob documentada, sin alterar estrategia de lanzamiento. |
+| 1.94 | 2026-12-12 | Usuario acepta cierre provisional ADS-01; prioridad recomendada web, suscripciones y actualizaciones; validaciones finales y aprobación comercial pendientes. |

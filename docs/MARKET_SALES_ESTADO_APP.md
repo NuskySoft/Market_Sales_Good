@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.219**
+**Versión del documento: 1.220**
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -631,3 +631,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.217 | 2026-12-12 | Destino webhook Stripe Test creado y activo según captura; secreto privado, autenticación Firebase y entregas pendientes de comprobar. |
 | 1.218 | 2026-12-12 | Secreto webhook Stripe Test guardado con permisos 0600; constante wp-config.php visible pero guardado pendiente de confirmar; Firebase Web API y prueba de contratación pendientes. |
 | 1.219 | 2026-12-12 | Guardado de constante del webhook confirmado por usuario; clave Web API Firebase y prueba integral pendientes. |
+| 1.220 | 2026-12-12 | Captura de Checkout Test 0.2.0 confirma «Secreto webhook disponible» tras guardar la constante MSC_STRIPE_TEST_WEBHOOK_FILE en wp-config.php. Webhook configurado para checkout.session.completed; UID de prueba continúa «Sin reserva». Pendiente añadir MSC_FIREBASE_TEST_WEB_API_KEY con la clave Web API de la app Firebase Debug y realizar contratación de prueba. No se ha acreditado aún entrega efectiva del webhook, pago completado ni activación automática Premium. |

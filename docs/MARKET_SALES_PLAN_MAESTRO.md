@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.123**  
+**Versión del documento: 1.124**  
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -196,6 +196,8 @@ Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricc
 **T13 — destino webhook Stripe Test creado (12/12/2026):** capturas del usuario confirman destino activo Market Sales WordPress Test, ámbito Tu cuenta, estilo Snapshot (Resumen), versión API 2026-11-18.endive, evento checkout.session.completed y URL https://marketsalesapp.es/wp-json/market-sales-stripe/v1/webhook. Cero entregas observadas; compatibilidad efectiva de versión API y recepción aún no verificadas. Se indica guardar secreto whsec_ en stripe-webhook-test.key fuera de raíz pública con permisos 0600 y definir MSC_STRIPE_TEST_WEBHOOK_FILE en wp-config.php; pendiente confirmación. No se registra el secreto. Siguiente: configurar secreto y clave Web API Firebase Debug, comprobar panel y realizar primera contratación simulada auténtica; no enviar eventos sintéticos como sustituto de pago vinculado. Sin cambios de código ni cobros reales.
 
 **T13 — secreto de webhook Stripe Test guardado (12/12/2026):** captura cPanel confirma `stripe-webhook-test.key` con contenido (38 bytes) en `market-sales-private` y permisos `0600`; el secreto no se expone ni registra. Captura del editor wp-config.php muestra la constante `MSC_STRIPE_TEST_WEBHOOK_FILE` apuntando a `/home/rooiydpl/market-sales-private/stripe-webhook-test.key`, pero no se ha confirmado expresamente que wp-config.php se haya guardado. Siguiente: confirmar guardado de wp-config.php, configurar `MSC_FIREBASE_TEST_WEB_API_KEY` con la clave Web API del proyecto Firebase Debug, comprobar que el panel Checkout Test detecta ambas credenciales y realizar una contratación simulada auténtica. No se ha recibido ningún evento webhook ni creado pago/suscripción; no hay cobros reales.
+
+**T13 — guardado de configuración webhook confirmado (12/12/2026):** usuario confirma guardado de wp-config.php con MSC_STRIPE_TEST_WEBHOOK_FILE. Pendiente comprobar lectura efectiva del secreto en Checkout Test, configurar MSC_FIREBASE_TEST_WEB_API_KEY del proyecto market-sales-2168b y probar autenticación y contratación simulada. No se ha recibido ningún evento ni realizado pago; sin cambios de código ni producción.
 
 ## 2. Fases y dependencias
 
@@ -404,3 +406,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.121 | 2026-12-12 | Stripe 0.2.0 instalado y panel operativo según captura; webhook y autenticación Firebase pendientes de configuración. |
 | 1.122 | 2026-12-12 | Destino webhook Stripe Test creado y activo según captura; secreto privado, autenticación Firebase y entregas pendientes de comprobar. |
 | 1.123 | 2026-12-12 | Secreto webhook Stripe Test guardado con permisos 0600; constante wp-config.php visible pero guardado pendiente de confirmar; Firebase Web API y prueba de contratación pendientes. |
+| 1.124 | 2026-12-12 | Guardado de constante del webhook confirmado por usuario; clave Web API Firebase y prueba integral pendientes. |

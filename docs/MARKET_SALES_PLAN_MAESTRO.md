@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.98**  
+**Versión del documento: 1.99**  
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -146,6 +146,8 @@ Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricc
 **T13 — conexión Firebase, fase de lectura (12/12/2026):** el usuario confirma instalado y funcionando el prototipo Suscripciones 0.1.0; WPVibe confirma su archivo instalado y que únicamente registra derechos locales. Se prepara complemento auxiliar market-sales-firebase-0.1.0.zip, menú Market Sales > Conexión Firebase, exclusivamente para comprobar OAuth de cuenta de servicio y leer el booleano usuarios/{uid}.esPremium en el proyecto Debug market-sales-2168b; no escribe ni concede derechos, no reproduce registros antiguos, no accede a Release. Credencial dedicada de solo lectura, archivo privado fuera de la raíz web, permisos 0600/0400, configuración MSC_FIREBASE_TEST_KEY_FILE; no incorporar claves a repositorio ni chat. PHP lint e integridad ZIP correctos; no instalado ni probado en alojamiento, credencial y UID ficticio pendientes. Decisión técnica conservadora: verificar conexión antes de habilitar mutaciones. Siguiente: instalar complemento auxiliar, configurar cuenta de servicio de pruebas con permisos de lectura, comprobar UID existente y resultado; después implementar concesión/renovación/revocación auditadas, caducidad y reconciliación, y validar Android. No se modificaron reglas, código Android, datos reales ni pagos.
 
 **T13 — instalación auxiliar Firebase (12/12/2026):** usuario confirma instalación del complemento 0.1.0; WPVibe verifica archivo instalado y código de diagnóstico de lectura, sin confirmar activación de forma independiente. Pendiente crear cuenta de servicio dedicada de solo lectura (Cloud Datastore Viewer) en Debug, configurar archivo privado y constante, comprobar UID ficticio. No se ha autenticado contra Firebase ni realizado escrituras. No se modifica producción.
+
+**T13 — credencial Firebase Debug configurada (12/12/2026):** capturas del usuario confirman creación de cuenta Market Sales WordPress en el proyecto market-sales-2168b, selección del rol Lector de Cloud Datastore y generación de clave JSON según confirmación del usuario. Captura cPanel verifica archivo privado firebase-debug.json fuera de la raíz pública, permisos 0600; permiso 0700 de carpeta solicitado, no comprobado visualmente después del cambio. Captura del panel Conexión Firebase confirma que el complemento está activo y reconoce la credencial configurada mediante MSC_FIREBASE_TEST_KEY_FILE; no se ha compartido ni inspeccionado la clave privada. El acceso OAuth y lectura remota siguen sin probarse, y la concesión efectiva del rol no se ha verificado mediante consulta IAM independiente. Siguiente: introducir UID existente de cuenta de pruebas, comprobar respuesta Firestore esPremium y contrastarla con Firebase. Sin escrituras, cambios Android ni producción.
 
 ## 2. Fases y dependencias
 
@@ -329,3 +331,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.96 | 2026-12-12 | T13: paquete prototipo administrativo 0.1.0 generado; lint PHP e integridad ZIP correctos; instalación e integración pendientes. |
 | 1.97 | 2026-12-12 | Usuario confirma instalación del gestor de suscripciones; complemento auxiliar Firebase Debug de solo lectura preparado y comprobado localmente; configuración, instalación y prueba remota pendientes. |
 | 1.98 | 2026-12-12 | Complemento auxiliar Firebase instalado según usuario; archivo y código comprobados mediante WPVibe. Credencial y prueba remota pendientes. |
+| 1.99 | 2026-12-12 | Cuenta de servicio y credencial Debug configuradas por usuario; panel WordPress confirma disponibilidad local. Pendiente prueba OAuth y lectura Firestore. |

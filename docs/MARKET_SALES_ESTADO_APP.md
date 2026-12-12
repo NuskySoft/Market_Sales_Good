@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.195**
+**Versión del documento: 1.196**
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -196,6 +196,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **T13 — credencial Firebase Debug configurada (12/12/2026):** capturas del usuario confirman creación de cuenta Market Sales WordPress en el proyecto market-sales-2168b, selección del rol Lector de Cloud Datastore y generación de clave JSON según confirmación del usuario. Captura cPanel verifica archivo privado firebase-debug.json fuera de la raíz pública, permisos 0600; permiso 0700 de carpeta solicitado, no comprobado visualmente después del cambio. Captura del panel Conexión Firebase confirma que el complemento está activo y reconoce la credencial configurada mediante MSC_FIREBASE_TEST_KEY_FILE; no se ha compartido ni inspeccionado la clave privada. El acceso OAuth y lectura remota siguen sin probarse, y la concesión efectiva del rol no se ha verificado mediante consulta IAM independiente. Siguiente: introducir UID existente de cuenta de pruebas, comprobar respuesta Firestore esPremium y contrastarla con Firebase. Sin escrituras, cambios Android ni producción.
 
 **T13 — conexión Firebase Debug validada (12/12/2026):** captura del usuario del panel WordPress Conexión Firebase muestra «Conexión correcta. El usuario de prueba es Free.» El código 0.1.0 solo devuelve este éxito tras obtener token OAuth y respuesta Firestore HTTP 200 con booleano esPremium=false en usuarios/{uid} del proyecto market-sales-2168b. Autenticación y lectura verificadas en alojamiento por evidencia visual; no se ha contrastado independientemente el documento en consola ni probado un usuario Premium. El texto fijo de disponibilidad de credencial sigue indicando que falta comprobar acceso remoto incluso tras éxito: defecto informativo menor, no fallo de conexión. Siguiente: preparar gestión administrativa real de concesión, renovación, revocación y caducidad en Debug, con permisos mínimos, auditoría y reconciliación; comprobar transición en Android con cuenta de prueba. No se han realizado escrituras, modificado reglas ni activado cobros/producción. Mantener separación entre eventos locales de prototipo y derechos reales.
+
+**T13 — permisos de actualización Debug (12/12/2026):** capturas del usuario verifican creación del rol personalizado Market Sales Suscripciones (MarketSalesSubscriptions, disponibilidad general, único permiso datastore.entities.update) y asignación a Market Sales WordPress junto con Lector de Cloud Datastore en market-sales-2168b. No incluye permisos adicionales de creación o eliminación. IAM permite actualizar documentos existentes del proyecto, no limita por campo ni colección; el complemento deberá restringir rutas, campos y cuentas de prueba, usar precondiciones y auditar resultados. La escritura efectiva aún no se ha probado; gestor remoto, expiración y reconciliación pendientes de programación y pruebas. Sin cambios en Android, reglas ni producción.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -559,3 +561,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.193 | 2026-12-12 | Complemento auxiliar Firebase instalado según usuario; archivo y código comprobados mediante WPVibe. Credencial y prueba remota pendientes. |
 | 1.194 | 2026-12-12 | Cuenta de servicio y credencial Debug configuradas por usuario; panel WordPress confirma disponibilidad local. Pendiente prueba OAuth y lectura Firestore. |
 | 1.195 | 2026-12-12 | OAuth y lectura Firestore Debug correctos según captura del usuario; esPremium=false. Siguiente: gestión administrativa real y prueba Android. |
+| 1.196 | 2026-12-12 | Rol personalizado de actualización Debug creado y asignado según capturas; escritura efectiva e implementación del gestor pendientes. |

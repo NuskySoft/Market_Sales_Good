@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.197**
+**Versión del documento: 1.198**
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -200,6 +200,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **T13 — permisos de actualización Debug (12/12/2026):** capturas del usuario verifican creación del rol personalizado Market Sales Suscripciones (MarketSalesSubscriptions, disponibilidad general, único permiso datastore.entities.update) y asignación a Market Sales WordPress junto con Lector de Cloud Datastore en market-sales-2168b. No incluye permisos adicionales de creación o eliminación. IAM permite actualizar documentos existentes del proyecto, no limita por campo ni colección; el complemento deberá restringir rutas, campos y cuentas de prueba, usar precondiciones y auditar resultados. La escritura efectiva aún no se ha probado; gestor remoto, expiración y reconciliación pendientes de programación y pruebas. Sin cambios en Android, reglas ni producción.
 
 **T13 — gestor Suscripciones 0.2.0 programado (12/12/2026):** paquete ZIP de reemplazo del plugin existente, depende de Conexión Firebase 0.1.0 y su credencial Debug. Lista paginada de perfiles Firestore (no inventario completo Authentication), UID/estado/vigencia; escrituras solo sobre usuarios existentes autorizados mediante constante MSC_FIREBASE_TEST_UIDS en wp-config.php; concede/renueva/revoca con PATCH limitado a esPremium, mscPremiumExpiresAt y mscPremiumOperation, precondición updateTime, bloqueo MySQL por UID, nonce, manage_options y HTTPS. Auditoría local separada del prototipo, estado pendiente/confirmado/incierto, lectura posterior y reconciliación por marcador sin reenvío automático; discrepancias requieren revisión manual. Caducidad mediante WP-Cron de cinco minutos, condicionada al marcador de la concesión previa, no garantiza tiempo exacto y requiere cron servidor fiable; no verificada compatibilidad de campos adicionales con sincronización Android ni reglas desplegadas. Se preserva tabla histórica 0.1.0, sin reproducir sus registros. PHP lint 8.4 y prueba de integridad ZIP correctos; no instalación, pruebas funcionales ni escrituras efectuadas. No se corrige todavía mensaje fijo del complemento auxiliar. Sin Stripe, producción, cambios Android ni reglas. Siguiente: instalar reemplazo, configurar UID de prueba explícito, comprobar lista y concesión/revocación con lectura Firestore y Android, comprobar conservación de campos y caducidad; después resolver discrepancias y cron fiable antes de uso comercial.
+
+**T13 — instalación Suscripciones 0.2.0 (12/12/2026):** usuario confirma instalación del reemplazo. Activación y funcionamiento remoto aún no verificados. Inspección del ZIP confirma que MSC_FIREBASE_TEST_UIDS debe ser un array PHP de UID exactos; configurar únicamente cuenta de pruebas, comprobar listado y después concesión/revocación, conservación de datos y Android. No se realizaron escrituras remotas ni cambios en producción.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -565,3 +567,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.195 | 2026-12-12 | OAuth y lectura Firestore Debug correctos según captura del usuario; esPremium=false. Siguiente: gestión administrativa real y prueba Android. |
 | 1.196 | 2026-12-12 | Rol personalizado de actualización Debug creado y asignado según capturas; escritura efectiva e implementación del gestor pendientes. |
 | 1.197 | 2026-12-12 | Suscripciones 0.2.0 programado y empaquetado; lint e integridad ZIP correctos. Instalación, autorización UID y pruebas remotas pendientes. |
+| 1.198 | 2026-12-12 | Usuario confirma instalación de Suscripciones 0.2.0; autorización de UID mediante array PHP y pruebas pendientes. |

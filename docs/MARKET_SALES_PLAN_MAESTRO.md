@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.115**  
+**Versión del documento: 1.116**  
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -180,6 +180,8 @@ Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricc
 **T13 — alta de cuenta Stripe separada (12/12/2026):** capturas del usuario muestran creación de una cuenta independiente de Tokamadera denominada Market Sales App, país España, y acceso al asistente inicial de Stripe con sitio https://marketsalesapp.es. Descripción propuesta: software de gestión para comerciantes, artesanos y vendedores de mercadillos y ferias, con modalidad gratuita y suscripciones Premium mensual/anual (SaaS, no intermediación de pagos). Alta inicial en curso; no se ha verificado activación comercial, configuración fiscal, entorno Test, productos, tarifas, claves o webhooks. Siguiente: completar asistente, acceder al entorno de pruebas y configurar producto y tarifas recurrentes de prueba; integrar identidad Firebase y contratación segura. No modificar cuenta Tokamadera ni activar cobros reales. Sin cambios de código.
 
 **T13 — catálogo Stripe Test configurado (12/12/2026):** capturas del usuario confirman entorno de prueba de Market Sales App, modelo tarifa plana, selección guiada de Checkout prediseñado y gestión manual de impuestos, y producto activo Market Sales Premium con dos tarifas recurrentes de prueba: 4,99 EUR/mes y 49,99 EUR/año, ambas sin suscripciones activas. Importes provisionales propuestos para pruebas, no precios comerciales aprobados. No se configura prueba gratuita en el producto; se propone controlar elegibilidad única de 15 días en el servidor vinculado a Firebase. No activar Stripe Tax ni Managed Payments por ahora; resolver fiscalidad antes de cobros reales. Siguiente: obtener identificadores price_ de ambos precios Test, preparar identidad cliente y creación segura de Checkout desde WordPress, claves privadas de pruebas y webhooks verificados, portal cliente y simulaciones. Sin cambios de código ni cobros reales; cuenta Tokamadera intacta.
+
+**T13 — identificadores de tarifas Stripe Test recibidos (12/12/2026):** usuario aporta mensual price_1Ulqi2LBXna2VQolssOUyqZJ (4,99 EUR/mes) y anual price_1UlqjiLBXna2VQolXb4qcwz9 (49,99 EUR/año). Identificadores no secretos; importes exclusivamente de prueba. Asociación comunicada por usuario, pendiente verificar mediante API Stripe en modo Test. Siguiente: configurar credencial secreta Test fuera de raíz pública, sin compartirla en chat ni GitHub, verificar precios por API y preparar Checkout autenticado y webhook firmado. No se ha modificado código ni habilitado cobros.
 
 ## 2. Fases y dependencias
 
@@ -380,3 +382,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.113 | 2026-12-12 | Auditoría de siete operaciones confirmadas revisada; dos caducidades con 25 y 3 segundos de demora nominal. Avanzar a portal cliente y Stripe Test, con verificaciones residuales antes de producción. |
 | 1.114 | 2026-12-12 | Cuenta Stripe separada Market Sales App creada; asistente inicial en curso, configuración Test e integración pendientes. |
 | 1.115 | 2026-12-12 | Producto Market Sales Premium y tarifas recurrentes mensual/anual creados en Stripe Test; importes provisionales, integración pendiente. |
+| 1.116 | 2026-12-12 | Identificadores de tarifas Stripe Test recibidos; configuración de credencial y verificación API pendientes. |

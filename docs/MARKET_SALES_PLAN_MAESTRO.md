@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.117**  
+**Versión del documento: 1.118**  
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -184,6 +184,8 @@ Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricc
 **T13 — identificadores de tarifas Stripe Test recibidos (12/12/2026):** usuario aporta mensual price_1Ulqi2LBXna2VQolssOUyqZJ (4,99 EUR/mes) y anual price_1UlqjiLBXna2VQolXb4qcwz9 (49,99 EUR/año). Identificadores no secretos; importes exclusivamente de prueba. Asociación comunicada por usuario, pendiente verificar mediante API Stripe en modo Test. Siguiente: configurar credencial secreta Test fuera de raíz pública, sin compartirla en chat ni GitHub, verificar precios por API y preparar Checkout autenticado y webhook firmado. No se ha modificado código ni habilitado cobros.
 
 **T13 — archivo privado Stripe Test (12/12/2026):** captura cPanel confirma creación de stripe-test.key en la carpeta privada market-sales-private, permisos 0600, sin revelar contenido; la clave corresponde al entorno de pruebas según el procedimiento seguido, pendiente verificar autenticación mediante API. Se indican constantes MSC_STRIPE_TEST_KEY_FILE, MSC_STRIPE_TEST_PRICE_MONTHLY y MSC_STRIPE_TEST_PRICE_YEARLY en wp-config.php; configuración aún no confirmada. Siguiente: preparar módulo de conexión Stripe Test que valide credencial, producto e intervalos e importes de los precios, sin cobros ni cambios remotos, luego Checkout autenticado y webhook firmado. No se ha modificado código ni habilitado cobros.
+
+**T13 — diagnóstico Stripe 0.1.0 programado (12/12/2026):** captura del editor wp-config.php muestra las tres constantes Stripe Test introducidas antes de wp-settings.php, pendiente confirmación de guardado; también muestra DISABLE_WP_CRON=true. Se prepara market-sales-stripe-0.1.0.zip, complemento independiente con submenú Market Sales > Conexión Stripe, acceso manage_options, HTTPS y nonce. Lee clave privada fuera de raíz pública con permisos 0600/0400, exige prefijo sk_test_ o rk_test_, realiza exclusivamente GET HTTPS a API de Stripe, sin redirecciones, y verifica livemode=false, producto activo Market Sales Premium común, tarifas activas recurrentes EUR 499/4999 céntimos, intervalos mes/año, cantidad unitaria no basada en consumo. Importes fijados deliberadamente para esta prueba, no definitivos. No muestra ni registra clave ni cuerpos de error. PHP lint e integridad ZIP correctos; no instalado, no ejecutado en WordPress ni conectado a Stripe. Siguiente: guardar wp-config.php, instalar y activar complemento, comprobar conexión y tarifas; después Checkout autenticado y webhook firmado. No se crean clientes, pagos o suscripciones ni se modifica Firebase, Android o producción.
 
 ## 2. Fases y dependencias
 
@@ -386,3 +388,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.115 | 2026-12-12 | Producto Market Sales Premium y tarifas recurrentes mensual/anual creados en Stripe Test; importes provisionales, integración pendiente. |
 | 1.116 | 2026-12-12 | Identificadores de tarifas Stripe Test recibidos; configuración de credencial y verificación API pendientes. |
 | 1.117 | 2026-12-12 | Archivo privado Stripe Test con permisos 0600 comprobado visualmente; constantes WordPress y prueba API pendientes. |
+| 1.118 | 2026-12-12 | Diagnóstico Stripe Test 0.1.0 programado y empaquetado; lint e integridad ZIP correctos. Guardado de configuración, instalación y prueba API pendientes. |

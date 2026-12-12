@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.200**
+**Versión del documento: 1.201**
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -206,6 +206,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **T13 — listado Debug y autorización de prueba comprobados (12/12/2026):** captura del usuario del panel Suscripciones 0.2.0 confirma complemento activo, listado remoto de cinco perfiles Firestore (tres Premium y dos Free, ninguno con caducidad registrada visible), y exactamente un perfil Free marcado como autorizado mediante MSC_FIREBASE_TEST_UIDS. No se guardan UID personales en maestros. No consta todavía ninguna escritura remota ni prueba Android. Siguiente: conceder Premium al único UID autorizado hasta el 31/12/2026 inclusive, motivo de prueba, verificar resultado remoto y conservación de datos, comprobar Android y después renovación/revocación/caducidad. La fecha es un dato de prueba, no una condición comercial. Producción y Stripe intactos.
 
 **T13 — primera concesión Premium remota comprobada (12/12/2026):** captura del usuario de Suscripciones 0.2.0 tras ejecutar la concesión muestra que el único perfil autorizado anteriormente Free figura Premium en el listado remoto Firestore Debug, con caducidad 01/01/2027 00:00 (último día de vigencia 31/12/2026 inclusive). Los otros cuatro perfiles conservan los estados visibles anteriores; cuatro Premium y un Free en total. Escritura y lectura posterior del estado y fecha verificadas visualmente mediante el panel, sin inspección independiente en consola ni verificación completa de conservación de campos o historial de auditoría. Siguiente: comprobar que Android Debug reconoce Premium en esa cuenta, primero sin reiniciar si ya está abierta; luego verificar renovación, revocación y caducidad automática. No se toca producción ni Stripe. Fecha exclusivamente de prueba.
+
+**T13 — activación Premium en Android confirmada (12/12/2026):** el usuario confirma que la aplicación reconoce como Premium a la cuenta de prueba tras la concesión desde WordPress 0.2.0 y actualización Firestore Debug. Validado el circuito de activación en el escenario comunicado; no consta si el cambio se detectó sin reinicio, ni se ha probado exhaustivamente la habilitación de todas las prestaciones. Siguiente: renovar la misma cuenta hasta el 31/01/2027 inclusive (caducidad esperada 01/02/2027 00:00), verificar estado y fecha, después revocación, caducidad automática, auditoría y conservación de datos. Fechas exclusivamente de prueba. Producción y Stripe intactos.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -574,3 +576,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.198 | 2026-12-12 | Usuario confirma instalación de Suscripciones 0.2.0; autorización de UID mediante array PHP y pruebas pendientes. |
 | 1.199 | 2026-12-12 | Listado Firestore Debug y autorización de un usuario Free comprobados visualmente; primera concesión Premium pendiente. |
 | 1.200 | 2026-12-12 | Primera concesión Premium en Firestore Debug comprobada visualmente desde WordPress; pendiente validación Android, auditoría, renovación, revocación y caducidad. |
+| 1.201 | 2026-12-12 | Usuario confirma reconocimiento Premium en Android tras concesión web Debug; renovación, revocación, caducidad y auditoría pendientes. |

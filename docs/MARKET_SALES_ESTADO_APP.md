@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.201**
+**Versión del documento: 1.202**
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -208,6 +208,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **T13 — primera concesión Premium remota comprobada (12/12/2026):** captura del usuario de Suscripciones 0.2.0 tras ejecutar la concesión muestra que el único perfil autorizado anteriormente Free figura Premium en el listado remoto Firestore Debug, con caducidad 01/01/2027 00:00 (último día de vigencia 31/12/2026 inclusive). Los otros cuatro perfiles conservan los estados visibles anteriores; cuatro Premium y un Free en total. Escritura y lectura posterior del estado y fecha verificadas visualmente mediante el panel, sin inspección independiente en consola ni verificación completa de conservación de campos o historial de auditoría. Siguiente: comprobar que Android Debug reconoce Premium en esa cuenta, primero sin reiniciar si ya está abierta; luego verificar renovación, revocación y caducidad automática. No se toca producción ni Stripe. Fecha exclusivamente de prueba.
 
 **T13 — activación Premium en Android confirmada (12/12/2026):** el usuario confirma que la aplicación reconoce como Premium a la cuenta de prueba tras la concesión desde WordPress 0.2.0 y actualización Firestore Debug. Validado el circuito de activación en el escenario comunicado; no consta si el cambio se detectó sin reinicio, ni se ha probado exhaustivamente la habilitación de todas las prestaciones. Siguiente: renovar la misma cuenta hasta el 31/01/2027 inclusive (caducidad esperada 01/02/2027 00:00), verificar estado y fecha, después revocación, caducidad automática, auditoría y conservación de datos. Fechas exclusivamente de prueba. Producción y Stripe intactos.
+
+**T13 — revocación Premium confirmada por usuario (12/12/2026):** tras la prueba de renovación, el usuario indicó que seguía siendo Premium, sin confirmar expresamente la nueva fecha 01/02/2027 00:00; renovación de fecha pendiente de verificación. Posteriormente confirma que ha funcionado la revocación de la suscripción siguiendo las instrucciones de comprobación en WordPress y Android; no aporta desglose independiente por superficie ni evidencia de tiempo de propagación. Revocación validada en el escenario comunicado. Siguiente: probar caducidad automática en Debug con intervalo corto controlado sin alterar reloj ni datos de producción, comprobar cron fiable, fecha de renovación, historial y conservación de datos. Stripe y producción intactos.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -577,3 +579,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.199 | 2026-12-12 | Listado Firestore Debug y autorización de un usuario Free comprobados visualmente; primera concesión Premium pendiente. |
 | 1.200 | 2026-12-12 | Primera concesión Premium en Firestore Debug comprobada visualmente desde WordPress; pendiente validación Android, auditoría, renovación, revocación y caducidad. |
 | 1.201 | 2026-12-12 | Usuario confirma reconocimiento Premium en Android tras concesión web Debug; renovación, revocación, caducidad y auditoría pendientes. |
+| 1.202 | 2026-12-12 | Revocación Premium confirmada por usuario; renovación mantiene Premium pero fecha no confirmada. Caducidad automática y auditoría pendientes. |

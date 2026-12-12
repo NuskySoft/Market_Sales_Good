@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.107**  
+**Versión del documento: 1.108**  
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -164,6 +164,8 @@ Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricc
 **T13 — activación Premium en Android confirmada (12/12/2026):** el usuario confirma que la aplicación reconoce como Premium a la cuenta de prueba tras la concesión desde WordPress 0.2.0 y actualización Firestore Debug. Validado el circuito de activación en el escenario comunicado; no consta si el cambio se detectó sin reinicio, ni se ha probado exhaustivamente la habilitación de todas las prestaciones. Siguiente: renovar la misma cuenta hasta el 31/01/2027 inclusive (caducidad esperada 01/02/2027 00:00), verificar estado y fecha, después revocación, caducidad automática, auditoría y conservación de datos. Fechas exclusivamente de prueba. Producción y Stripe intactos.
 
 **T13 — revocación Premium confirmada por usuario (12/12/2026):** tras la prueba de renovación, el usuario indicó que seguía siendo Premium, sin confirmar expresamente la nueva fecha 01/02/2027 00:00; renovación de fecha pendiente de verificación. Posteriormente confirma que ha funcionado la revocación de la suscripción siguiendo las instrucciones de comprobación en WordPress y Android; no aporta desglose independiente por superficie ni evidencia de tiempo de propagación. Revocación validada en el escenario comunicado. Siguiente: probar caducidad automática en Debug con intervalo corto controlado sin alterar reloj ni datos de producción, comprobar cron fiable, fecha de renovación, historial y conservación de datos. Stripe y producción intactos.
+
+**T13 — Suscripciones 0.2.1, prueba de caducidad (12/12/2026):** usuario autoriza modalidad temporal de cinco minutos. Se modifica paquete 0.2.0 para añadir opción Premium de prueba (5 minutos), vencimiento calculado en servidor time()+300, registrada como grant con motivo de prueba y conservando controles existentes de UID autorizado, no reducción de vigencia, precondición, auditoría y reconciliación. Se muestran segundos en fecha remota; se conserva tabla y hook WP-Cron de cinco minutos. PHP lint e integridad ZIP correctos; no instalado ni probado remotamente. WP-Cron depende de ejecución de tareas WordPress, no garantiza caducidad exacta ni plazo máximo sin cron fiable. Siguiente: instalar 0.2.1, conceder prueba a cuenta Free autorizada, verificar fecha, tras vencimiento comprobar ejecución automática y estado Free en WordPress y Android, revisar historial expire/confirmed. Renovación por fecha todavía pendiente de confirmar. Sin cambios Android, reglas, Stripe ni producción.
 
 ## 2. Fases y dependencias
 
@@ -356,3 +358,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.105 | 2026-12-12 | Primera concesión Premium en Firestore Debug comprobada visualmente desde WordPress; pendiente validación Android, auditoría, renovación, revocación y caducidad. |
 | 1.106 | 2026-12-12 | Usuario confirma reconocimiento Premium en Android tras concesión web Debug; renovación, revocación, caducidad y auditoría pendientes. |
 | 1.107 | 2026-12-12 | Revocación Premium confirmada por usuario; renovación mantiene Premium pero fecha no confirmada. Caducidad automática y auditoría pendientes. |
+| 1.108 | 2026-12-12 | Suscripciones 0.2.1 con prueba temporal de cinco minutos programada; lint e integridad ZIP correctos. Instalación y caducidad real pendientes. |

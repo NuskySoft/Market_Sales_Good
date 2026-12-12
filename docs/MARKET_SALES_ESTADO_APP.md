@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.236**
+**Versión del documento: 1.237**
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -659,3 +659,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.235 | 2026-12-12 | T13/Stripe Test: primera contratación, entrega webhook inicial y concesión Premium remota verificadas. Se confirma objeto Subscription Activa con ciclo mensual y cobro automático; usuario marca «Exenta» la limpieza automática del modo de prueba. No equivale a cancelación ni renovación. Próximo: implementar portal cliente y webhooks de renovación, cancelación e impago, probar derechos hasta fin del periodo y reconciliación. Solo Debug/Test. |
 
 | 1.236 | 2026-12-12 | Auditoría de solo lectura de plugins Stripe/Suscripciones: se concreta el alcance del backend de ciclo de vida y la política de derechos durante cancelación/impago. Identificada dependencia de los ZIP originales instalados para editar con fidelidad; WPVibe es solo lectura y enmascara fragmentos. Sin cambios de código ni despliegue. Siguiente: recibir ambos ZIP y desarrollar/testear versiones nuevas en Debug. |
+| 1.237 | 2026-12-12 | Recibidos y examinados los ZIP originales `market-sales-subscriptions` 0.2.1 y `market-sales-stripe` 0.2.1; ambos contienen los archivos PHP necesarios para continuar desde la base instalada sin reconstruirlos. Estado: paquetes recibidos y código inspeccionado; todavía no hay cambios de código, nuevas versiones, instalación ni pruebas. Siguiente paso: implementar en Stripe Test el ciclo de vida de suscripción (renovación solo tras `invoice.paid`, cancelación al final del periodo, impago sin retirar anticipadamente el tiempo pagado, cancelación efectiva y reconciliación idempotente), persistir relación UID–Customer–Subscription y deduplicar `event.id`; añadir portal autenticado para que el cliente gestione método de pago, renovación/cancelación y reactivación. Mantener el proyecto exclusivamente en Debug/Test. |

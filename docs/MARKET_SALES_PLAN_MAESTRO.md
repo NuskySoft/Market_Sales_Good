@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.126**  
+**Versión del documento: 1.127**  
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -198,6 +198,9 @@ Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricc
 **T13 — secreto de webhook Stripe Test guardado (12/12/2026):** captura cPanel confirma `stripe-webhook-test.key` con contenido (38 bytes) en `market-sales-private` y permisos `0600`; el secreto no se expone ni registra. Captura del editor wp-config.php muestra la constante `MSC_STRIPE_TEST_WEBHOOK_FILE` apuntando a `/home/rooiydpl/market-sales-private/stripe-webhook-test.key`, pero no se ha confirmado expresamente que wp-config.php se haya guardado. Siguiente: confirmar guardado de wp-config.php, configurar `MSC_FIREBASE_TEST_WEB_API_KEY` con la clave Web API del proyecto Firebase Debug, comprobar que el panel Checkout Test detecta ambas credenciales y realizar una contratación simulada auténtica. No se ha recibido ningún evento webhook ni creado pago/suscripción; no hay cobros reales.
 
 **T13 — guardado de configuración webhook confirmado (12/12/2026):** usuario confirma guardado de wp-config.php con MSC_STRIPE_TEST_WEBHOOK_FILE. Pendiente comprobar lectura efectiva del secreto en Checkout Test, configurar MSC_FIREBASE_TEST_WEB_API_KEY del proyecto market-sales-2168b y probar autenticación y contratación simulada. No se ha recibido ningún evento ni realizado pago; sin cambios de código ni producción.
+
+**T13 — Firebase Web API reconocida; reserva Checkout pendiente de reconciliación (12/12/2026):** El panel Checkout Test 0.2.0 deja de mostrar el aviso de falta de MSC_FIREBASE_TEST_WEB_API_KEY y presenta el formulario. La lectura de solo lectura de la opción privada de Checkout muestra una única reserva `creating` sin ID de sesión Stripe persistido. El código conserva reservas ante resultados inciertos y bloquea un segundo intento; no repetir la contratación ni borrar la reserva. No se acredita apertura de Checkout, pago, entrega webhook ni activación Premium. Siguiente: revisar en Stripe Workbench los registros de `POST /v1/checkout/sessions` y reconciliar el intento antes de cualquier reintento.
+
 
 ## 2. Fases y dependencias
 
@@ -409,3 +412,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.124 | 2026-12-12 | Guardado de constante del webhook confirmado por usuario; clave Web API Firebase y prueba integral pendientes. |
 | 1.125 | 2026-12-12 | Stripe Test 0.2.0: usuario confirma que el secreto del webhook está disponible en el panel. Pendiente configurar Firebase Web API y ejecutar la prueba integral de contratación; aún no se acredita un pago de prueba ni la provisión Premium vía webhook. |
 | 1.126 | 2026-12-12 | Auditoría remota de Suscripciones: siete operaciones (concesión inicial, renovación, revocación, dos concesiones temporales y dos caducidades) aparecen `confirmed`; la lectura posterior de Firestore es correcta. El usuario confirma la prueba de caducidad automática. El panel indica que el modo temporal de cinco minutos ignora la fecha y que la caducidad depende de WP-Cron; existe cron de servidor cPanel cada minuto y se había comprobado ejecución con WordPress cerrado. El historial local no sincronizado está vacío, sin invalidar la auditoría remota. Queda pendiente el flujo integral Stripe Test: completar Checkout, recibir `checkout.session.completed`, verificar pago y provisión automática Premium; no confundir esta auditoría con las reservas de Checkout. |
+| 1.127 | 2026-12-12 | Checkout Test 0.2.0 reconoce la clave Web API Firebase: el aviso de configuración desaparece y el formulario queda disponible. La lectura del registro privado de Checkout muestra una única reserva en estado `creating`, sin ID de sesión Stripe guardado. El código conserva las reservas ante respuestas inciertas y bloquea un segundo intento; no repetir la contratación ni borrar la reserva. Aún no se acredita apertura de Checkout, pago, entrega webhook ni activación Premium. Siguiente: revisar en Stripe Workbench los registros de la petición POST /v1/checkout/sessions y reconciliar el intento antes de cualquier reintento. |

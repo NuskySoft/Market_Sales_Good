@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.186**
+**Versión del documento: 1.187**
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -178,6 +178,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **ADS-01 — recuperación programada 11/12/2026:** master actualizado a 982e182c08a7dca0a846f0673827af704a8912cb, tres archivos: AdsConsentManager, MainActivity y AdsInterstitialController. Reintentos acotados del flujo UMP en actividad RESUMED, exclusión de solicitudes simultáneas, inicialización reactiva al permiso SDK, diagnóstico de intersticiales y geografía de prueba NOT_EEA exclusivamente BuildConfig.DEBUG para aislar carga de anuncios de prueba sin formulario europeo. Debug conserva IDs oficiales de muestra (no los bloques reales solicitados, para evitar tráfico inválido y separar aprobación de cuenta); Release conserva ambos bloques reales y consentimiento sin geografía simulada. No forzar canRequestAds ni anuncios Premium. Fuentes https://developers.google.com/admob/android/test-ads y https://developers.google.com/admob/android/privacy. No se ha compilado ni probado; pendiente Run Debug y Release, validar logs y aprobación externa AdMob. No se garantiza entrega de anuncios por código. No se cambia versión funcional ni datos. Incidencia abierta.
 
 **ADS-01 — validación parcial 12/12/2026:** usuario confirma anuncios en Debug y aporta captura del calendario en emulador con banner «Test Ad» visible tras cambios 982e182. Carga y visualización de banner de prueba verificadas por usuario; no acredita intersticial, consentimiento europeo ni publicidad Release. Siguiente: ejecutar Release en emulador con cuenta Free, comprobar consentimiento y banner, revisar Logcat si falla. Mantener IDs reales y protección UMP en Release; aprobación externa pendiente de confirmar. Sin cambios de código en esta actuación.
+
+**ADS-01 — validación Debug 12/12/2026:** usuario confirma también anuncio intersticial y aporta captura del anuncio oficial de prueba a pantalla completa. Banner e intersticial Debug validados visualmente. Pendientes consentimiento europeo, publicidad Release y ausencia de publicidad en Premium; no cerrar incidencia hasta comprobarlos. Sin cambios de código.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -532,3 +534,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.184 | 2026-12-11 | ADS-01: comparación de archivos publicitarios de 22 ramas y revisión histórica focalizada; Debug reproduce timeout UMP; causa raíz no demostrada. |
 | 1.185 | 2026-12-11 | ADS-01: reintentos UMP y diagnóstico Debug aislado programados en master 982e182; pendiente compilación/pruebas y aprobación AdMob. |
 | 1.186 | 2026-12-12 | ADS-01: banner Debug validado visualmente por usuario; intersticial, consentimiento europeo y Release pendientes. |
+| 1.187 | 2026-12-12 | ADS-01: intersticial Debug validado visualmente; ambos formatos de prueba funcionan. Release y consentimiento pendientes. |

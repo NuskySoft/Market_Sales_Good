@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.112**  
+**Versión del documento: 1.113**  
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -174,6 +174,8 @@ Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricc
 **T13 — cron de servidor configurado (12/12/2026):** captura cPanel confirma alta de tarea cada minuto (* * * * *) con comando curl -fsS --max-time 50 https://marketsalesapp.es/wp-cron.php > /dev/null. No se modifican las demás tareas. Alta confirmada, ejecución efectiva aún pendiente; prueba propuesta deshabilitando disparo por visitas con DISABLE_WP_CRON=true y concediendo Premium temporal al UID Debug autorizado, cerrando web y verificando caducidad en Android antes de reabrir WordPress, después comprobar auditoría expire/confirmed. Si falla, restaurar disparo interno y diagnosticar cron. La periodicidad de expiración del complemento sigue siendo cinco minutos y no garantiza vencimiento exacto. No consta todavía edición de wp-config.php ni prueba independiente del cron. Sin cambios Android, reglas ni Stripe.
 
 **T13 — ejecución cron con WordPress cerrado confirmada (12/12/2026):** usuario confirma que el estado se actualizó correctamente con WordPress cerrado tras la prueba propuesta de caducidad temporal. Se acepta la ejecución en el escenario comunicado; no consta verificación independiente de DISABLE_WP_CRON, ausencia de otras visitas, logs del cron, plazo exacto ni disponibilidad continuada. Pendientes confirmar historial expire/confirmed, fecha de renovación y zona horaria Madrid, conservación de datos y comprobaciones de seguridad antes de producción. Siguiente: cerrar revisión mínima de historial y renovación, preparar portal cliente y Stripe Test. Sin cambios de código, reglas ni cobros reales.
+
+**T13 — auditoría administrativa Debug comprobada (12/12/2026):** captura del historial de Suscripciones 0.2.1 muestra siete operaciones confirmed con «Lectura posterior correcta»: concesión 13:57:02, renovación grant 14:03:52, revocación 14:06:45, prueba temporal grant 14:11:27, expire 14:16:52, segunda prueba grant 14:26:59 y expire 14:32:02. Operaciones manuales actor 1 y automáticas actor 0; demoras observadas de 25 y 3 segundos tras los cinco minutos nominales, respectivamente. Renovación confirmada como operación remota auditada, pero fecha exacta de vigencia no visible en esta captura. No almacenar UID. Horas mostradas compatibles con Madrid, ajuste explícito no inspeccionado. Se acepta cierre de pruebas funcionales básicas del gestor Debug para avanzar a portal cliente y Stripe Test, manteniendo pendientes comprobaciones de fecha exacta de renovación, conservación de campos, seguridad y fiabilidad continuada antes de producción. No se modifican código, reglas ni cobros reales.
 
 ## 2. Fases y dependencias
 
@@ -371,3 +373,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.110 | 2026-12-12 | Usuario confirma revocación automática por vencimiento en Debug 0.2.1; fiabilidad cron, auditoría y comprobaciones residuales pendientes. |
 | 1.111 | 2026-12-12 | Cron de cPanel cada minuto añadido según captura; ejecución independiente de visitas pendiente de prueba. |
 | 1.112 | 2026-12-12 | Usuario confirma actualización por caducidad con WordPress cerrado; cron validado en escenario comunicado, revisión residual y Stripe Test pendientes. |
+| 1.113 | 2026-12-12 | Auditoría de siete operaciones confirmadas revisada; dos caducidades con 25 y 3 segundos de demora nominal. Avanzar a portal cliente y Stripe Test, con verificaciones residuales antes de producción. |

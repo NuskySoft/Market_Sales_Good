@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.192**
+**Versión del documento: 1.193**
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -190,6 +190,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **T13 — prototipo administrativo 12/12/2026:** preparado paquete instalable market-sales-subscriptions-0.1.0.zip como extensión independiente de Market Sales Connect 1.0.0, para no sobrescribir código de distribución existente ni reconstruir fuentes redactadas. Submenú Market Sales > Suscripciones, registro local por UID de prueba, concesión/renovación hasta fecha inclusiva en zona WP, revocación local, estado calculado y registro de eventos con administrador/motivo, permiso manage_options y nonce. PHP lint y prueba de integridad ZIP correctos; no instalado ni probado en WordPress, no sincroniza Firebase, no lista usuarios reales, no tiene portal cliente, Stripe ni periodo gratuito automático. WPVibe no escribe archivos de plugins; instalación manual del ZIP requerida. No activar derechos reales ni confundir prototipo local con autoridad Premium. Siguiente: instalar y verificar menú con UID ficticio, implementar conexión administrativa Firebase y reconciliación, después portal y Stripe test. No se modificó Android ni datos reales.
 
 **T13 — conexión Firebase, fase de lectura (12/12/2026):** el usuario confirma instalado y funcionando el prototipo Suscripciones 0.1.0; WPVibe confirma su archivo instalado y que únicamente registra derechos locales. Se prepara complemento auxiliar market-sales-firebase-0.1.0.zip, menú Market Sales > Conexión Firebase, exclusivamente para comprobar OAuth de cuenta de servicio y leer el booleano usuarios/{uid}.esPremium en el proyecto Debug market-sales-2168b; no escribe ni concede derechos, no reproduce registros antiguos, no accede a Release. Credencial dedicada de solo lectura, archivo privado fuera de la raíz web, permisos 0600/0400, configuración MSC_FIREBASE_TEST_KEY_FILE; no incorporar claves a repositorio ni chat. PHP lint e integridad ZIP correctos; no instalado ni probado en alojamiento, credencial y UID ficticio pendientes. Decisión técnica conservadora: verificar conexión antes de habilitar mutaciones. Siguiente: instalar complemento auxiliar, configurar cuenta de servicio de pruebas con permisos de lectura, comprobar UID existente y resultado; después implementar concesión/renovación/revocación auditadas, caducidad y reconciliación, y validar Android. No se modificaron reglas, código Android, datos reales ni pagos.
+
+**T13 — instalación auxiliar Firebase (12/12/2026):** usuario confirma instalación del complemento 0.1.0; WPVibe verifica archivo instalado y código de diagnóstico de lectura, sin confirmar activación de forma independiente. Pendiente crear cuenta de servicio dedicada de solo lectura (Cloud Datastore Viewer) en Debug, configurar archivo privado y constante, comprobar UID ficticio. No se ha autenticado contra Firebase ni realizado escrituras. No se modifica producción.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -550,3 +552,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.190 | 2026-12-12 | Inicio T13/T11: inspección WordPress y plugin Market Sales Connect existente; arquitectura reutilizable y siguientes trabajos identificados. Sin cambios de código ni despliegue. |
 | 1.191 | 2026-12-12 | T13: paquete prototipo administrativo 0.1.0 generado; lint PHP e integridad ZIP correctos; instalación e integración pendientes. |
 | 1.192 | 2026-12-12 | Usuario confirma instalación del gestor de suscripciones; complemento auxiliar Firebase Debug de solo lectura preparado y comprobado localmente; configuración, instalación y prueba remota pendientes. |
+| 1.193 | 2026-12-12 | Complemento auxiliar Firebase instalado según usuario; archivo y código comprobados mediante WPVibe. Credencial y prueba remota pendientes. |

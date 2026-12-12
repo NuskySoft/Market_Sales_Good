@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.103**  
+**Versión del documento: 1.104**  
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -156,6 +156,8 @@ Estas mejoras futuras no amplían el alcance de la 1.0. La revisión de restricc
 **T13 — gestor Suscripciones 0.2.0 programado (12/12/2026):** paquete ZIP de reemplazo del plugin existente, depende de Conexión Firebase 0.1.0 y su credencial Debug. Lista paginada de perfiles Firestore (no inventario completo Authentication), UID/estado/vigencia; escrituras solo sobre usuarios existentes autorizados mediante constante MSC_FIREBASE_TEST_UIDS en wp-config.php; concede/renueva/revoca con PATCH limitado a esPremium, mscPremiumExpiresAt y mscPremiumOperation, precondición updateTime, bloqueo MySQL por UID, nonce, manage_options y HTTPS. Auditoría local separada del prototipo, estado pendiente/confirmado/incierto, lectura posterior y reconciliación por marcador sin reenvío automático; discrepancias requieren revisión manual. Caducidad mediante WP-Cron de cinco minutos, condicionada al marcador de la concesión previa, no garantiza tiempo exacto y requiere cron servidor fiable; no verificada compatibilidad de campos adicionales con sincronización Android ni reglas desplegadas. Se preserva tabla histórica 0.1.0, sin reproducir sus registros. PHP lint 8.4 y prueba de integridad ZIP correctos; no instalación, pruebas funcionales ni escrituras efectuadas. No se corrige todavía mensaje fijo del complemento auxiliar. Sin Stripe, producción, cambios Android ni reglas. Siguiente: instalar reemplazo, configurar UID de prueba explícito, comprobar lista y concesión/revocación con lectura Firestore y Android, comprobar conservación de campos y caducidad; después resolver discrepancias y cron fiable antes de uso comercial.
 
 **T13 — instalación Suscripciones 0.2.0 (12/12/2026):** usuario confirma instalación del reemplazo. Activación y funcionamiento remoto aún no verificados. Inspección del ZIP confirma que MSC_FIREBASE_TEST_UIDS debe ser un array PHP de UID exactos; configurar únicamente cuenta de pruebas, comprobar listado y después concesión/revocación, conservación de datos y Android. No se realizaron escrituras remotas ni cambios en producción.
+
+**T13 — listado Debug y autorización de prueba comprobados (12/12/2026):** captura del usuario del panel Suscripciones 0.2.0 confirma complemento activo, listado remoto de cinco perfiles Firestore (tres Premium y dos Free, ninguno con caducidad registrada visible), y exactamente un perfil Free marcado como autorizado mediante MSC_FIREBASE_TEST_UIDS. No se guardan UID personales en maestros. No consta todavía ninguna escritura remota ni prueba Android. Siguiente: conceder Premium al único UID autorizado hasta el 31/12/2026 inclusive, motivo de prueba, verificar resultado remoto y conservación de datos, comprobar Android y después renovación/revocación/caducidad. La fecha es un dato de prueba, no una condición comercial. Producción y Stripe intactos.
 
 ## 2. Fases y dependencias
 
@@ -344,3 +346,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.101 | 2026-12-12 | Rol personalizado de actualización Debug creado y asignado según capturas; escritura efectiva e implementación del gestor pendientes. |
 | 1.102 | 2026-12-12 | Suscripciones 0.2.0 programado y empaquetado; lint e integridad ZIP correctos. Instalación, autorización UID y pruebas remotas pendientes. |
 | 1.103 | 2026-12-12 | Usuario confirma instalación de Suscripciones 0.2.0; autorización de UID mediante array PHP y pruebas pendientes. |
+| 1.104 | 2026-12-12 | Listado Firestore Debug y autorización de un usuario Free comprobados visualmente; primera concesión Premium pendiente. |

@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.141**  
+**Versión del documento: 1.142**  
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -436,3 +436,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.140 | 2026-12-12 | T13/Stripe Test: objeto de suscripción inspeccionado; Activa, 4,99 EUR/mes, periodo 12/12/2026–12/01/2027 y cobro automático. Usuario marca la suscripción como Exenta de la limpieza automática del modo de prueba; no es cancelación comercial ni prueba de renovación. G06 pasa a en desarrollo. Siguiente: implementar eventos de ciclo de vida y portal cliente, probar renovación/cancelación/impago y conservar Premium hasta fin del periodo pagado. Solo Debug/Test. |
 
 | 1.141 | 2026-12-12 | Auditoría de solo lectura del backend Stripe y Suscripciones: Checkout 0.2.1 solo procesa el primer pago; faltan webhooks de ciclo de vida, renovación, cancelación, impago y portal. Se define reconciliación con Stripe, mapeo UID/Customer/Subscription y deduplicación por event.id; respetar derechos hasta fin del periodo pagado y extender solo tras invoice.paid. Para modificar de forma segura se requieren los ZIP originales instalados de ambos plugins, porque WPVibe permite lectura pero no escritura de plugins y redacta partes del código. No se modificó ni desplegó código. |
+| 1.142 | 2026-12-12 | T13: recibidos y examinados los ZIP originales `market-sales-subscriptions` 0.2.1 y `market-sales-stripe` 0.2.1. Se confirma que el siguiente bloque es completar el ciclo Stripe Test: relación UID–Customer–Subscription, deduplicación de eventos, webhooks de renovación/cancelación/impago y portal autenticado. Política vigente: cancelación al final del periodo conserva Premium hasta la fecha pagada; cancelación efectiva revoca; renovación amplía solo tras pago confirmado; impago no retira derechos antes del fin del periodo pagado. No se han modificado, instalado ni probado nuevas versiones. Siguiente: desarrollar versiones nuevas en local y validar sintaxis, integridad e idempotencia antes de instalar en Debug. Sin producción ni cobros reales. |

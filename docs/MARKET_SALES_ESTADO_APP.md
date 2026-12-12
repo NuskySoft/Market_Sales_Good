@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.220**
+**Versión del documento: 1.221**
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -632,3 +632,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.218 | 2026-12-12 | Secreto webhook Stripe Test guardado con permisos 0600; constante wp-config.php visible pero guardado pendiente de confirmar; Firebase Web API y prueba de contratación pendientes. |
 | 1.219 | 2026-12-12 | Guardado de constante del webhook confirmado por usuario; clave Web API Firebase y prueba integral pendientes. |
 | 1.220 | 2026-12-12 | Captura de Checkout Test 0.2.0 confirma «Secreto webhook disponible» tras guardar la constante MSC_STRIPE_TEST_WEBHOOK_FILE en wp-config.php. Webhook configurado para checkout.session.completed; UID de prueba continúa «Sin reserva». Pendiente añadir MSC_FIREBASE_TEST_WEB_API_KEY con la clave Web API de la app Firebase Debug y realizar contratación de prueba. No se ha acreditado aún entrega efectiva del webhook, pago completado ni activación automática Premium. |
+| 1.221 | 2026-12-12 | Auditoría remota del gestor de suscripciones revisada visualmente: siete operaciones con estado `confirmed` (concesión inicial, renovación, revocación, dos concesiones temporales y dos caducidades automáticas); el resultado/lectura posterior de Firestore es correcto. El panel aclara que la prueba de cinco minutos ignora el campo de fecha y no acorta derechos vigentes; muestra caducidad mediante WP-Cron cada cinco minutos cuando WordPress ejecuta tareas y advierte que no garantiza hora exacta. Se mantiene la configuración de cron de servidor cPanel cada minuto, cuya ejecución con WordPress cerrado ya fue confirmada por el usuario. «Historial local 0.1.0 (no sincronizado)» aparece vacío; no invalida la auditoría remota. Estado: concesión, renovación, revocación y caducidad automática comprobadas en Debug; integración de pago Stripe Test aún pendiente de prueba integral. Siguiente paso: configurar Firebase Web API en Checkout Test 0.2.0 y probar pago, entrega webhook y activación Premium de extremo a extremo. |

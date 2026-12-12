@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.211**
+**Versión del documento: 1.212**
 **Última actualización: 2026-12-12**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -228,6 +228,8 @@ T09 (borrado completo de cuenta y datos) se aplaza a versiones posteriores por d
 **T13 — catálogo Stripe Test configurado (12/12/2026):** capturas del usuario confirman entorno de prueba de Market Sales App, modelo tarifa plana, selección guiada de Checkout prediseñado y gestión manual de impuestos, y producto activo Market Sales Premium con dos tarifas recurrentes de prueba: 4,99 EUR/mes y 49,99 EUR/año, ambas sin suscripciones activas. Importes provisionales propuestos para pruebas, no precios comerciales aprobados. No se configura prueba gratuita en el producto; se propone controlar elegibilidad única de 15 días en el servidor vinculado a Firebase. No activar Stripe Tax ni Managed Payments por ahora; resolver fiscalidad antes de cobros reales. Siguiente: obtener identificadores price_ de ambos precios Test, preparar identidad cliente y creación segura de Checkout desde WordPress, claves privadas de pruebas y webhooks verificados, portal cliente y simulaciones. Sin cambios de código ni cobros reales; cuenta Tokamadera intacta.
 
 **T13 — identificadores de tarifas Stripe Test recibidos (12/12/2026):** usuario aporta mensual price_1Ulqi2LBXna2VQolssOUyqZJ (4,99 EUR/mes) y anual price_1UlqjiLBXna2VQolXb4qcwz9 (49,99 EUR/año). Identificadores no secretos; importes exclusivamente de prueba. Asociación comunicada por usuario, pendiente verificar mediante API Stripe en modo Test. Siguiente: configurar credencial secreta Test fuera de raíz pública, sin compartirla en chat ni GitHub, verificar precios por API y preparar Checkout autenticado y webhook firmado. No se ha modificado código ni habilitado cobros.
+
+**T13 — archivo privado Stripe Test (12/12/2026):** captura cPanel confirma creación de stripe-test.key en la carpeta privada market-sales-private, permisos 0600, sin revelar contenido; la clave corresponde al entorno de pruebas según el procedimiento seguido, pendiente verificar autenticación mediante API. Se indican constantes MSC_STRIPE_TEST_KEY_FILE, MSC_STRIPE_TEST_PRICE_MONTHLY y MSC_STRIPE_TEST_PRICE_YEARLY en wp-config.php; configuración aún no confirmada. Siguiente: preparar módulo de conexión Stripe Test que valide credencial, producto e intervalos e importes de los precios, sin cobros ni cambios remotos, luego Checkout autenticado y webhook firmado. No se ha modificado código ni habilitado cobros.
 
 ## 3. Alcance mínimo para primera producción
 
@@ -607,3 +609,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.209 | 2026-12-12 | Cuenta Stripe separada Market Sales App creada; asistente inicial en curso, configuración Test e integración pendientes. |
 | 1.210 | 2026-12-12 | Producto Market Sales Premium y tarifas recurrentes mensual/anual creados en Stripe Test; importes provisionales, integración pendiente. |
 | 1.211 | 2026-12-12 | Identificadores de tarifas Stripe Test recibidos; configuración de credencial y verificación API pendientes. |
+| 1.212 | 2026-12-12 | Archivo privado Stripe Test con permisos 0600 comprobado visualmente; constantes WordPress y prueba API pendientes. |

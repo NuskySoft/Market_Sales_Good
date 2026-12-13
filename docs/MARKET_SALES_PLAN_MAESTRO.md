@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.163**  
+**Versión del documento: 1.164**  
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -318,6 +318,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — incidencia autenticación Google web (13/12/2026):** usuario informa que al pulsar acceso Google la ventana se abre y se cierra rápidamente. Causa no determinada; no consta código de error ni autenticación exitosa. Siguiente: verificar dominio marketsalesapp.es autorizado en Firebase Authentication Debug, proveedor Google y, si persiste, mensaje del formulario/consola del navegador sin exponer tokens. No modificar código ni Stripe antes del diagnóstico. Solo Test/Debug.
 
+**T13 — dominio autorizado para Google (13/12/2026):** usuario confirma alta de marketsalesapp.es en dominios autorizados de Firebase Authentication Debug; captura acredita su presencia como dominio Custom junto a los dominios predeterminados del proyecto market-sales-2168b. Falta repetir acceso Google con Stripe 0.3.3; no se acredita resolución del popup ni autenticación exitosa. Siguiente: recargar Checkout Test y probar Google con segundo usuario autorizado; si falla, obtener código de error sin exponer credenciales ni tokens. Sin cambios de código ni cobros reales.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -490,3 +492,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.161 | 2026-12-13 | T13: segundo usuario utiliza Google según aclaración del usuario; Checkout actual solo admite contraseña. Pendiente añadir autenticación Google preservando UID en Checkout y portal, y probar simulación. |
 | 1.162 | 2026-12-13 | T13: ZIP Stripe 0.3.3 generado con acceso Google, correo/contraseña y recuperación en Checkout y portal; PHP/JS e integridad ZIP comprobados. Pendiente instalación, dominios/OAuth y validación funcional con UID simulado. |
 | 1.163 | 2026-12-13 | T13: ventana Google se cierra rápidamente según usuario; autenticación web pendiente de validación, diagnóstico de dominios autorizados y error Firebase pendiente. |
+| 1.164 | 2026-12-13 | T13: marketsalesapp.es añadido a dominios autorizados Firebase Debug, confirmado por captura. Pendiente repetir acceso Google y verificar resultado. |

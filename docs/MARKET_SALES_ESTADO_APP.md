@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.244**
+**Versión del documento: 1.245**
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -418,6 +418,8 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 **T13 — cancelación programada Test (13/12/2026):** capturas confirman selección de los cinco eventos requeridos en la edición del destino existente, sin evidencia directa de guardado, y suscripción activa con cancelación prevista el 12/01/2027. Pendiente comprobar entrega HTTP del evento customer.subscription.updated y conservación de Premium y vencimiento original en Firebase. No se acredita cancelación efectiva ni renovación. Siguiente: revisar entregas del webhook y derechos en gestor/Android antes de reactivar. Solo Test/Debug.
 
+**T13 — entrega de cancelación programada (13/12/2026):** captura Stripe Workbench confirma entrega automática de customer.subscription.updated al destino Market Sales WordPress Test, HTTP 200, fecha de origen 13/12/2026 13:51:30 UTC. Se acredita recepción del evento de actualización, no todavía conservación de derechos ni procesamiento interno completo. Siguiente: verificar en Suscripciones de WordPress/Firebase Debug que sigue Premium y conserva vencimiento del 12/01/2027; después probar reactivación. Sin cobros reales.
+
 ## 8. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -671,3 +673,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.242 | 2026-12-12 | Incidencia en vinculación Stripe 0.3.0: formulario devuelve «Periodo actual de Stripe no válido». Causa localizada en incompatibilidad de lectura del campo de periodo: el código consultaba solo `subscription.current_period_end`; en versiones recientes de Stripe API el campo puede encontrarse en `subscription.items.data[].current_period_end`. Se ha generado Stripe 0.3.1 con helper `subscription_period_end()` y se ha aplicado a vinculación, Checkout inicial y eventos de facturación/ciclo de vida. Validaciones locales: PHP lint correcto en ambos PHP, estructura ZIP con una única carpeta plugin y comprobación estática de usos del helper. No instalado ni probado remotamente; no afirmar corrección funcional hasta repetir la vinculación. La suscripción existente y los derechos Firestore permanecen intactos. Siguiente: actualizar únicamente el plugin Stripe en Debug a 0.3.1 y repetir la vinculación con el mismo UID y `sub_...`; no crear otra contratación ni tocar la suscripción activa. |
 | 1.243 | 2026-12-13 | T13: vinculación existente confirmada por captura de éxito; sin modificación de derechos Firestore según panel. Corrección del periodo validada en este escenario. Rótulo 0.3.0 pendiente de armonizar. Siguiente: ampliar eventos del destino Test existente y validar ciclo comercial; sin cobros reales. |
 | 1.244 | 2026-12-13 | T13: cancelación al final del periodo confirmada en Stripe Test para el 12/01/2027; suscripción aún activa. Cinco eventos seleccionados, guardado y entrega webhook pendientes de comprobación; verificar conservación de Premium antes de reactivar. |
+| 1.245 | 2026-12-13 | T13: webhook customer.subscription.updated entregado HTTP 200 en Test tras cancelación programada; pendiente verificar Premium y vencimiento original en Firebase Debug antes de validar el escenario. |

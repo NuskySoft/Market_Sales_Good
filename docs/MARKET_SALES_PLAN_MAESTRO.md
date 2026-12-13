@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.150**  
+**Versión del documento: 1.151**  
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -292,6 +292,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — entrega de cancelación programada (13/12/2026):** captura Stripe Workbench confirma entrega automática de customer.subscription.updated al destino Market Sales WordPress Test, HTTP 200, fecha de origen 13/12/2026 13:51:30 UTC. Se acredita recepción del evento de actualización, no todavía conservación de derechos ni procesamiento interno completo. Siguiente: verificar en Suscripciones de WordPress/Firebase Debug que sigue Premium y conserva vencimiento del 12/01/2027; después probar reactivación. Sin cobros reales.
 
+**T13 — cancelación programada validada (13/12/2026):** captura del gestor WordPress de perfiles Firestore confirma que el UID de prueba vinculado conserva Premium y caducidad original 12/01/2027 18:33:07 después de programar cancelación en Stripe Test y recibir customer.subscription.updated HTTP 200. Se valida conservación de derechos en el escenario observado; no acredita todavía cancelación efectiva, renovación, impago ni portal. Siguiente: reactivar renovación automática antes del vencimiento, comprobar evento y derechos sin nuevo pago. Solo Test/Debug.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -451,3 +453,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.148 | 2026-12-13 | T13: vinculación existente confirmada por captura de éxito; sin modificación de derechos Firestore según panel. Corrección del periodo validada en este escenario. Rótulo 0.3.0 pendiente de armonizar. Siguiente: ampliar eventos del destino Test existente y validar ciclo comercial; sin cobros reales. |
 | 1.149 | 2026-12-13 | T13: cancelación al final del periodo confirmada en Stripe Test para el 12/01/2027; suscripción aún activa. Cinco eventos seleccionados, guardado y entrega webhook pendientes de comprobación; verificar conservación de Premium antes de reactivar. |
 | 1.150 | 2026-12-13 | T13: webhook customer.subscription.updated entregado HTTP 200 en Test tras cancelación programada; pendiente verificar Premium y vencimiento original en Firebase Debug antes de validar el escenario. |
+| 1.151 | 2026-12-13 | T13: cancelación programada validada en Stripe Test y Firestore Debug: webhook HTTP 200 y Premium conserva caducidad 12/01/2027 18:33:07. Siguiente: reactivación de renovación sin nuevo pago; pendientes restantes del ciclo comercial. |

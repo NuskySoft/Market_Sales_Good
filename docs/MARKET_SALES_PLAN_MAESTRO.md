@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.171**  
+**Versión del documento: 1.172**  
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -334,6 +334,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — webhook de renovación simulada (13/12/2026):** captura de entregas Stripe Test muestra invoice.paid HTTP 200 a las 17:21:22 y customer.subscription.updated HTTP 200 a las 17:21:15, tras el avance del reloj. Junto con la ampliación de vigencia del segundo UID en Firestore Debug hasta 13/02/2027 16:15:01, se confirma el resultado funcional observado de renovación automática. Pendiente corroborar la factura de renovación de 4,99 EUR y su estado pagado en la ficha de la suscripción simulada para cerrar la prueba integral. Siguiente: consultar facturas de esa suscripción, después preparar impago simulado. No modificar derechos manualmente ni finalizar simulación. Solo Test/Debug.
 
+**T13 — renovación simulada validada (13/12/2026):** captura Stripe Test del cliente de simulación muestra suscripción activa, dos pagos exitosos de 4,99 EUR (creación y actualización de suscripción), gasto neto 9,98 EUR y próxima factura 13/02/2027. Junto con las entregas invoice.paid y customer.subscription.updated HTTP 200 y la ampliación de Premium en Firestore Debug hasta 13/02/2027 16:15:01, se valida el escenario de renovación automática. La captura muestra pagos, no detalle individual de facturas. Pendiente impago, cancelación efectiva, idempotencia y portal. Siguiente: preparar método de pago ficticio que falle en el siguiente cobro del cliente simulado, verificar método efectivo antes de avanzar reloj y comprobar que el impago no amplía derechos. El cron WordPress usa tiempo real y requiere prueba separada de caducidad. Solo Test/Debug; sin cobros reales ni cambios en suscripción original.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -514,3 +516,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.169 | 2026-12-13 | T13: reloj Stripe Test avanzado al 14/01/2027 18:00 UTC según captura; pendiente confirmar factura, webhook y nueva vigencia Firestore. |
 | 1.170 | 2026-12-13 | T13: ampliación automática de vigencia Premium del segundo UID hasta 13/02/2027 16:15:01 observada en Firestore Debug tras avanzar reloj; primer UID intacto. Pendiente corroborar factura pagada y webhook invoice.paid antes de cerrar prueba integral. |
 | 1.171 | 2026-12-13 | T13: entregas invoice.paid y customer.subscription.updated HTTP 200 tras avance del reloj; ampliación Premium ya comprobada en Firestore. Pendiente corroborar factura de renovación pagada y preparar impago simulado. |
+| 1.172 | 2026-12-13 | T13: renovación automática simulada validada: dos pagos exitosos de 4,99 EUR, webhook HTTP 200 y vigencia Premium ampliada hasta 13/02/2027. Pendiente impago, cancelación efectiva, idempotencia y portal. |

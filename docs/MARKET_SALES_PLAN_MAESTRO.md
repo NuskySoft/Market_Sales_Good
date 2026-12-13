@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.148**  
+**Versión del documento: 1.149**  
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -288,6 +288,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — vinculación Stripe Test confirmada (13/12/2026):** captura del usuario muestra aviso verde «Suscripción Stripe Test vinculada al UID. No se han modificado los derechos Firestore». Se valida funcionalmente la vinculación existente y la corrección de lectura del periodo; el encabezado visible sigue siendo 0.3.0 por rótulo no actualizado, sin comprobación independiente de la versión instalada. Pendiente comprobar eventos de renovación, impago, cancelación, portal e idempotencia. Siguiente: editar el destino existente Market Sales WordPress Test, conservar URL y secreto, añadir invoice.paid, invoice.payment_failed, customer.subscription.updated y customer.subscription.deleted al evento checkout.session.completed; no realizar cobros reales ni nuevas contrataciones.
 
+**T13 — cancelación programada Test (13/12/2026):** capturas confirman selección de los cinco eventos requeridos en la edición del destino existente, sin evidencia directa de guardado, y suscripción activa con cancelación prevista el 12/01/2027. Pendiente comprobar entrega HTTP del evento customer.subscription.updated y conservación de Premium y vencimiento original en Firebase. No se acredita cancelación efectiva ni renovación. Siguiente: revisar entregas del webhook y derechos en gestor/Android antes de reactivar. Solo Test/Debug.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -445,3 +447,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.146 | 2026-12-12 | T13: instalación de `market-sales-stripe` 0.3.0 corregido confirmada por captura del usuario: WordPress reconoce el complemento y muestra la página «Conexión Stripe 0.3.0» con archivo privado disponible y formulario de vinculación de suscripción existente. La instalación ya no presenta el error «No se encontraron plugins». Aún no se ha ejecutado la vinculación ni se ha probado el ciclo de vida; no se han modificado los derechos Firestore ni la suscripción Stripe. Siguiente: introducir el UID Firebase autorizado y el ID de la suscripción Stripe Test existente en el formulario de vinculación; verificar respuesta y relación guardada antes de configurar los eventos adicionales. Mantener Suscripciones 0.2.1 y no crear otra contratación. |
 | 1.147 | 2026-12-12 | T13: tras instalar Stripe 0.3.0, el intento de vincular la suscripción existente devuelve «Periodo actual de Stripe no válido». Inspección del código identifica que el candidato leía `current_period_end` solo en el objeto Subscription raíz; Stripe API recientes pueden exponerlo en `items.data[].current_period_end`. Se corrige el lector para aceptar el campo raíz o el elemento único de suscripción, y se genera `market-sales-stripe-0.3.1.zip`. PHP lint correcto y estructura ZIP comprobada; no se ha instalado ni probado remotamente 0.3.1. La vinculación sigue sin realizarse; no se han modificado Stripe ni Firestore. Siguiente: actualizar Stripe a 0.3.1 en WordPress Debug y repetir la vinculación con el mismo UID y Subscription ID; verificar confirmación antes de seguir con webhooks. |
 | 1.148 | 2026-12-13 | T13: vinculación existente confirmada por captura de éxito; sin modificación de derechos Firestore según panel. Corrección del periodo validada en este escenario. Rótulo 0.3.0 pendiente de armonizar. Siguiente: ampliar eventos del destino Test existente y validar ciclo comercial; sin cobros reales. |
+| 1.149 | 2026-12-13 | T13: cancelación al final del periodo confirmada en Stripe Test para el 12/01/2027; suscripción aún activa. Cinco eventos seleccionados, guardado y entrega webhook pendientes de comprobación; verificar conservación de Premium antes de reactivar. |

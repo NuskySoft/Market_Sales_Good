@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.158**  
+**Versión del documento: 1.159**  
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -308,6 +308,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — autorización segunda cuenta Debug (13/12/2026):** usuario confirma guardado y comprobación de MSC_FIREBASE_TEST_UIDS con dos UID, manteniendo el original y añadiendo el perfil Free destinado a pruebas. No se acredita aún lectura efectiva de la configuración por el Checkout ni contratación simulada. Inspección del ZIP 0.3.2 confirma que MSC_STRIPE_TEST_SIMULATION acepta claves uid, customer y clock y verifica autorización, pertenencia al reloj y ausencia de suscripciones. Siguiente: añadir esta constante en wp-config.php con identificadores exactos de Stripe Test, comprobar configuración y realizar Checkout mensual autenticado del segundo UID; no adelantar reloj hasta verificar primer pago, vínculo y Premium. En producción, el alta y vinculación de clientes ordinarios deberán ser automáticas con autenticación y controles de servidor, sin listas manuales de UID ni IDs de simulación. Sin cobros reales.
 
+**T13 — configuración de simulación guardada (13/12/2026):** usuario confirma guardado del bloque MSC_STRIPE_TEST_SIMULATION en wp-config.php y funcionamiento de WordPress. No se ha contrastado independientemente el ID del reloj ni la lectura efectiva de la constante por Checkout. Siguiente: iniciar Checkout Test autenticado con el segundo UID Free autorizado y tarifa mensual; verificar cliente/reloj y reserva antes de confirmar el pago simulado. No avanzar reloj ni alterar suscripción anterior. Solo Test/Debug.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -475,3 +477,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.156 | 2026-12-13 | T13: candidato Stripe 0.3.2 generado desde ZIP 0.3.1 con Checkout para cliente simulado autorizado por configuración servidor, verificación de reloj/cliente y ajustes de lectura de vigencia. PHP lint e integridad ZIP correctos; instalación y pruebas remotas pendientes. Siguiente: configurar UID Free y Customer/reloj Test; primer pago y validación antes de avanzar reloj. Cron WordPress independiente del reloj Stripe. |
 | 1.157 | 2026-12-13 | T13: instalación 0.3.2 confirmada visualmente; pendiente configuración UID Free autorizado, Customer y reloj, Checkout y pruebas de simulación. |
 | 1.158 | 2026-12-13 | T13: segundo UID Debug autorizado según confirmación del usuario; pendiente configurar cliente/reloj simulado y probar Checkout. Confirmado requisito de alta/vinculación automática para producción, sin configuración manual por cliente. |
+| 1.159 | 2026-12-13 | T13: configuración de simulación guardada y WordPress operativo según usuario; pendiente validar IDs y Checkout autenticado mensual del segundo UID. |

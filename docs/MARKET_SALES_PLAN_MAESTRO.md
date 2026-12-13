@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.155**  
+**Versión del documento: 1.156**  
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -302,6 +302,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — preparación de simulación de renovación (13/12/2026):** usuario crea reloj de prueba independiente Market Sales - Renovación Premium (captura) y confirma creación de cliente simulado. No se acredita suscripción ni pago simulado. El Checkout actual requiere reserva autenticada por UID autorizado y vinculación verificada; crear una suscripción manualmente no acredita integración extremo a extremo. Siguiente: preparar UID Free independiente autorizado y adaptar Checkout Test para reutilizar exclusivamente el Customer simulado validado, conservando reserva y metadata; revisar compatibilidad del reloj simulado con caducidad del backend antes de avanzar el tiempo. No tocar suscripción anterior ni producción.
 
+**T13 — candidato Stripe 0.3.2 (13/12/2026):** generado ZIP desde el paquete 0.3.1 real, manteniendo Suscripciones 0.2.1. Añade configuración opcional de servidor MSC_STRIPE_TEST_SIMULATION con UID Free autorizado, Customer y test clock; comprueba identidad del cliente Test, pertenencia al reloj y ausencia de suscripciones antes de crear reserva autenticada y reutilizar Customer en Checkout. Verifica Customer/reloj al confirmar pago, conserva flujo normal para otros UID, actualiza rótulos 0.3.2, separa periodo informado por Stripe de vencimiento pagado y exige última factura para ampliar derechos. PHP lint de los dos archivos, estructura/cabecera e integridad ZIP comprobados. No instalado ni probado remotamente: compatibilidad real de Checkout con cliente simulado pendiente. El reloj Stripe no adelanta cron de WordPress; impago/caducidad por cron requieren prueba diferenciada. Siguiente: instalar candidato, autorizar UID Free exclusivamente de prueba y configurar IDs exactos del cliente y reloj en wp-config.php; realizar primer Checkout Test y verificar vínculo y Premium antes de adelantar reloj. No alterar suscripción anterior ni producción.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -466,3 +468,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.153 | 2026-12-13 | T13: webhook de reactivación customer.subscription.updated entregado HTTP 200 en Test; pendiente confirmar conservación de derechos y vencimiento en Firestore Debug antes de cerrar escenario. |
 | 1.154 | 2026-12-13 | T13: reactivación validada en Stripe Test y Firestore Debug: webhook HTTP 200, Premium conserva vencimiento 12/01/2027 18:33:07. Siguiente: preparar renovación pagada mediante simulación sin alterar suscripción actual. |
 | 1.155 | 2026-12-13 | T13: reloj independiente creado y cliente simulado confirmado por usuario; pendiente preparar Checkout autenticado compatible con simulación y UID Free autorizado. Sin nueva suscripción ni prueba de renovación acreditada. |
+| 1.156 | 2026-12-13 | T13: candidato Stripe 0.3.2 generado desde ZIP 0.3.1 con Checkout para cliente simulado autorizado por configuración servidor, verificación de reloj/cliente y ajustes de lectura de vigencia. PHP lint e integridad ZIP correctos; instalación y pruebas remotas pendientes. Siguiente: configurar UID Free y Customer/reloj Test; primer pago y validación antes de avanzar reloj. Cron WordPress independiente del reloj Stripe. |

@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.243**
+**Versión del documento: 1.244**
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -416,6 +416,8 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 **T13 — vinculación Stripe Test confirmada (13/12/2026):** captura del usuario muestra aviso verde «Suscripción Stripe Test vinculada al UID. No se han modificado los derechos Firestore». Se valida funcionalmente la vinculación existente y la corrección de lectura del periodo; el encabezado visible sigue siendo 0.3.0 por rótulo no actualizado, sin comprobación independiente de la versión instalada. Pendiente comprobar eventos de renovación, impago, cancelación, portal e idempotencia. Siguiente: editar el destino existente Market Sales WordPress Test, conservar URL y secreto, añadir invoice.paid, invoice.payment_failed, customer.subscription.updated y customer.subscription.deleted al evento checkout.session.completed; no realizar cobros reales ni nuevas contrataciones.
 
+**T13 — cancelación programada Test (13/12/2026):** capturas confirman selección de los cinco eventos requeridos en la edición del destino existente, sin evidencia directa de guardado, y suscripción activa con cancelación prevista el 12/01/2027. Pendiente comprobar entrega HTTP del evento customer.subscription.updated y conservación de Premium y vencimiento original en Firebase. No se acredita cancelación efectiva ni renovación. Siguiente: revisar entregas del webhook y derechos en gestor/Android antes de reactivar. Solo Test/Debug.
+
 ## 8. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -668,3 +670,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.241 | 2026-12-12 | Instalación de `market-sales-stripe` 0.3.0 corregido confirmada mediante captura: WordPress carga «Conexión Stripe 0.3.0», muestra «Archivo privado disponible» y el formulario «Vincular la suscripción Test ya existente». Se considera resuelto el error de empaquetado/ detección del plugin. No se ha pulsado todavía la vinculación, no se ha comprobado el mapeo UID–Customer–Subscription y no se ha ejecutado ninguna prueba de renovación/cancelación/impago/portal. Suscripciones 0.2.1 permanece instalado. Siguiente paso: copiar el UID autorizado desde Firebase Authentication y el ID `sub_...` desde el objeto de suscripción Stripe Test; introducir ambos en Conexión Stripe y pulsar «Verificar y vincular suscripción existente». Esta acción solo persiste la relación y no concede/revoca Premium. No repetir contratación ni tocar la suscripción activa. |
 | 1.242 | 2026-12-12 | Incidencia en vinculación Stripe 0.3.0: formulario devuelve «Periodo actual de Stripe no válido». Causa localizada en incompatibilidad de lectura del campo de periodo: el código consultaba solo `subscription.current_period_end`; en versiones recientes de Stripe API el campo puede encontrarse en `subscription.items.data[].current_period_end`. Se ha generado Stripe 0.3.1 con helper `subscription_period_end()` y se ha aplicado a vinculación, Checkout inicial y eventos de facturación/ciclo de vida. Validaciones locales: PHP lint correcto en ambos PHP, estructura ZIP con una única carpeta plugin y comprobación estática de usos del helper. No instalado ni probado remotamente; no afirmar corrección funcional hasta repetir la vinculación. La suscripción existente y los derechos Firestore permanecen intactos. Siguiente: actualizar únicamente el plugin Stripe en Debug a 0.3.1 y repetir la vinculación con el mismo UID y `sub_...`; no crear otra contratación ni tocar la suscripción activa. |
 | 1.243 | 2026-12-13 | T13: vinculación existente confirmada por captura de éxito; sin modificación de derechos Firestore según panel. Corrección del periodo validada en este escenario. Rótulo 0.3.0 pendiente de armonizar. Siguiente: ampliar eventos del destino Test existente y validar ciclo comercial; sin cobros reales. |
+| 1.244 | 2026-12-13 | T13: cancelación al final del periodo confirmada en Stripe Test para el 12/01/2027; suscripción aún activa. Cinco eventos seleccionados, guardado y entrega webhook pendientes de comprobación; verificar conservación de Premium antes de reactivar. |

@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.254**
+**Versión del documento: 1.255**
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -438,6 +438,8 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 **T13 — configuración de simulación guardada (13/12/2026):** usuario confirma guardado del bloque MSC_STRIPE_TEST_SIMULATION en wp-config.php y funcionamiento de WordPress. No se ha contrastado independientemente el ID del reloj ni la lectura efectiva de la constante por Checkout. Siguiente: iniciar Checkout Test autenticado con el segundo UID Free autorizado y tarifa mensual; verificar cliente/reloj y reserva antes de confirmar el pago simulado. No avanzar reloj ni alterar suscripción anterior. Solo Test/Debug.
 
+**T13 — bloqueo de autenticación del segundo usuario (13/12/2026):** captura Checkout Test 0.3.2 muestra ambos UID autorizados, primero confirmed/Stripe active y segundo Sin reserva/Stripe sin vínculo. Formulario devuelve «No se pudo identificar la cuenta Firebase». No se acredita creación de Checkout ni pago del segundo usuario; la causa concreta de autenticación no está determinada. Siguiente: comprobar en Firebase Authentication Debug que correo, UID y proveedor corresponden al segundo perfil de prueba y verificar credenciales localmente, sin compartir contraseñas; si persiste, diagnosticar respuesta de Identity Toolkit sin exponer tokens. No modificar Stripe ni adelantar reloj. Solo Test/Debug.
+
 ## 8. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -701,3 +703,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.252 | 2026-12-13 | T13: instalación 0.3.2 confirmada visualmente; pendiente configuración UID Free autorizado, Customer y reloj, Checkout y pruebas de simulación. |
 | 1.253 | 2026-12-13 | T13: segundo UID Debug autorizado según confirmación del usuario; pendiente configurar cliente/reloj simulado y probar Checkout. Confirmado requisito de alta/vinculación automática para producción, sin configuración manual por cliente. |
 | 1.254 | 2026-12-13 | T13: configuración de simulación guardada y WordPress operativo según usuario; pendiente validar IDs y Checkout autenticado mensual del segundo UID. |
+| 1.255 | 2026-12-13 | T13: segundo UID visible y sin reserva; fallo de identificación Firebase en Checkout 0.3.2. Pendiente comprobar identidad/proveedor/credenciales Debug y diagnosticar si persiste; simulación sin pago acreditado. |

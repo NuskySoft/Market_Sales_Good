@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.165**  
+**Versión del documento: 1.166**  
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -322,6 +322,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — acceso Google y apertura Checkout simulado (13/12/2026):** tras autorizar marketsalesapp.es en Firebase Debug, usuario confirma que al seleccionar cuenta Google se abre Stripe Checkout Test. Captura muestra suscripción mensual 4,99 EUR, correo de cliente simulado renovacion@example.com y formulario de tarjeta. Se valida acceso Google en Checkout y apertura de sesión con correo esperado del cliente simulado; falta verificar identificadores Stripe y reloj en los objetos resultantes, pago, webhook y concesión Premium. Portal Google aún no probado. Siguiente: completar pago con tarjeta ficticia Stripe 4242, verificar primer pago, vínculo, reloj y Firestore antes de adelantar simulación. Sin cobros reales.
 
+**T13 — contratación simulada mediante Google (13/12/2026):** captura Checkout Test 0.3.3 con retorno result=success muestra segundo UID confirmed, Stripe active, periodo 13/01/2027 16:15; primer UID permanece confirmed, active, periodo 12/01/2027 18:33. Pendiente corroborar derechos Premium en Firestore, entrega de eventos del pago y asociación efectiva al reloj antes de adelantarlo. Se observa autocompletado del formulario de correo/contraseña con usuario admin; evitar enviar esas credenciales a Firebase y revisar separación de autocompletado administrativo y cliente. Sin cobros reales. Siguiente: comprobar segundo perfil en Suscripciones y verificar objeto Stripe simulado y webhooks, después probar renovación.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -496,3 +498,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.163 | 2026-12-13 | T13: ventana Google se cierra rápidamente según usuario; autenticación web pendiente de validación, diagnóstico de dominios autorizados y error Firebase pendiente. |
 | 1.164 | 2026-12-13 | T13: marketsalesapp.es añadido a dominios autorizados Firebase Debug, confirmado por captura. Pendiente repetir acceso Google y verificar resultado. |
 | 1.165 | 2026-12-13 | T13: acceso Google en Checkout y apertura de Stripe Test con correo del cliente simulado confirmados por captura; pendiente pago, webhook, verificación de reloj/vínculo y Premium. |
+| 1.166 | 2026-12-13 | T13: segundo Checkout mediante Google confirmado y activo según panel, periodo 13/01/2027 16:15; original intacto. Pendiente corroborar Firestore, eventos y reloj antes de simular renovación. Observado autocompletado administrativo en formulario Firebase, pendiente revisión. |

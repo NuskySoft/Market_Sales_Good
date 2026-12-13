@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.154**  
+**Versión del documento: 1.155**  
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -300,6 +300,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — reactivación validada (13/12/2026):** captura del gestor WordPress confirma que el usuario de prueba vinculado conserva Premium y vencimiento original 12/01/2027 18:33:07 después de anular cancelación programada en Stripe Test y recibir customer.subscription.updated HTTP 200. Se valida conservación de derechos en el escenario observado. Pendientes renovación pagada, impago, cancelación efectiva, idempotencia y portal. Siguiente: preparar prueba de renovación mediante simulaciones Stripe Test, comprobando si es posible usar la suscripción existente o si se requiere una cuenta de prueba independiente asociada a un reloj de prueba; no alterar artificialmente fechas de la suscripción actual ni realizar cobros reales.
 
+**T13 — preparación de simulación de renovación (13/12/2026):** usuario crea reloj de prueba independiente Market Sales - Renovación Premium (captura) y confirma creación de cliente simulado. No se acredita suscripción ni pago simulado. El Checkout actual requiere reserva autenticada por UID autorizado y vinculación verificada; crear una suscripción manualmente no acredita integración extremo a extremo. Siguiente: preparar UID Free independiente autorizado y adaptar Checkout Test para reutilizar exclusivamente el Customer simulado validado, conservando reserva y metadata; revisar compatibilidad del reloj simulado con caducidad del backend antes de avanzar el tiempo. No tocar suscripción anterior ni producción.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -463,3 +465,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.152 | 2026-12-13 | T13: reactivación de renovación confirmada visualmente en Stripe Test; próxima factura 4,99 EUR el 12/01/2027, periodo intacto. Pendiente comprobar nuevo webhook y derechos Firestore antes de cerrar escenario. |
 | 1.153 | 2026-12-13 | T13: webhook de reactivación customer.subscription.updated entregado HTTP 200 en Test; pendiente confirmar conservación de derechos y vencimiento en Firestore Debug antes de cerrar escenario. |
 | 1.154 | 2026-12-13 | T13: reactivación validada en Stripe Test y Firestore Debug: webhook HTTP 200, Premium conserva vencimiento 12/01/2027 18:33:07. Siguiente: preparar renovación pagada mediante simulación sin alterar suscripción actual. |
+| 1.155 | 2026-12-13 | T13: reloj independiente creado y cliente simulado confirmado por usuario; pendiente preparar Checkout autenticado compatible con simulación y UID Free autorizado. Sin nueva suscripción ni prueba de renovación acreditada. |

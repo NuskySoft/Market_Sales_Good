@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.257**
+**Versión del documento: 1.258**
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -444,6 +444,8 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 **T13 — candidato Stripe 0.3.3 (13/12/2026):** generado desde ZIP real 0.3.2, incorpora formulario compartido Checkout/portal con Google como opción principal mediante Firebase Auth signInWithPopup, correo/contraseña y recuperación de contraseña. SDK modular Firebase 11.10.0 desde gstatic, proyecto Debug fijo, authDomain market-sales-2168b.firebaseapp.com, persistencia en memoria, token Firebase remitido a los endpoints existentes con verificación de servidor y UID autorizado intactos. No enlaza cuentas por correo; Firebase puede crear identidad Auth para una cuenta Google nueva, pero UID no autorizado no puede contratar. No modifica webhooks ni gestor Suscripciones. PHP lint, node --check e integridad ZIP correctos; no hay prueba funcional navegador/Stripe/Firebase. Pendiente comprobar proveedor Google, dominio marketsalesapp.es autorizado y configuración OAuth web, instalar candidato y probar segundo UID mediante Google y primer Checkout de simulación. Acceso Google es requisito de lanzamiento según conversación. Sin producción ni cobros reales.
 
+**T13 — incidencia autenticación Google web (13/12/2026):** usuario informa que al pulsar acceso Google la ventana se abre y se cierra rápidamente. Causa no determinada; no consta código de error ni autenticación exitosa. Siguiente: verificar dominio marketsalesapp.es autorizado en Firebase Authentication Debug, proveedor Google y, si persiste, mensaje del formulario/consola del navegador sin exponer tokens. No modificar código ni Stripe antes del diagnóstico. Solo Test/Debug.
+
 ## 8. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -710,3 +712,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.255 | 2026-12-13 | T13: segundo UID visible y sin reserva; fallo de identificación Firebase en Checkout 0.3.2. Pendiente comprobar identidad/proveedor/credenciales Debug y diagnosticar si persiste; simulación sin pago acreditado. |
 | 1.256 | 2026-12-13 | T13: segundo usuario utiliza Google según aclaración del usuario; Checkout actual solo admite contraseña. Pendiente añadir autenticación Google preservando UID en Checkout y portal, y probar simulación. |
 | 1.257 | 2026-12-13 | T13: ZIP Stripe 0.3.3 generado con acceso Google, correo/contraseña y recuperación en Checkout y portal; PHP/JS e integridad ZIP comprobados. Pendiente instalación, dominios/OAuth y validación funcional con UID simulado. |
+| 1.258 | 2026-12-13 | T13: ventana Google se cierra rápidamente según usuario; autenticación web pendiente de validación, diagnóstico de dominios autorizados y error Firebase pendiente. |

@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.166**  
+**Versión del documento: 1.167**  
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -324,6 +324,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — contratación simulada mediante Google (13/12/2026):** captura Checkout Test 0.3.3 con retorno result=success muestra segundo UID confirmed, Stripe active, periodo 13/01/2027 16:15; primer UID permanece confirmed, active, periodo 12/01/2027 18:33. Pendiente corroborar derechos Premium en Firestore, entrega de eventos del pago y asociación efectiva al reloj antes de adelantarlo. Se observa autocompletado del formulario de correo/contraseña con usuario admin; evitar enviar esas credenciales a Firebase y revisar separación de autocompletado administrativo y cliente. Sin cobros reales. Siguiente: comprobar segundo perfil en Suscripciones y verificar objeto Stripe simulado y webhooks, después probar renovación.
 
+**T13 — activación Premium del segundo usuario confirmada (13/12/2026):** captura del gestor Suscripciones 0.2.1 confirma que el segundo UID autorizado, anteriormente Free y autenticado mediante Google, figura Premium en Firestore Debug con caducidad 13/01/2027 16:15:01; el usuario original conserva Premium y vencimiento 12/01/2027 18:33:07. Junto al panel Checkout 0.3.3 confirmado/activo y retorno success, se valida el resultado de contratación y provisión Premium en el escenario observado. Pendiente corroborar entregas Stripe y asociación de la nueva suscripción al reloj de simulación, antes de adelantarlo y comprobar renovación pagada y ampliación hasta 13/02/2027. No se acredita todavía renovación, impago ni cancelación efectiva. Sin cambios de código ni cobros reales.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -499,3 +501,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.164 | 2026-12-13 | T13: marketsalesapp.es añadido a dominios autorizados Firebase Debug, confirmado por captura. Pendiente repetir acceso Google y verificar resultado. |
 | 1.165 | 2026-12-13 | T13: acceso Google en Checkout y apertura de Stripe Test con correo del cliente simulado confirmados por captura; pendiente pago, webhook, verificación de reloj/vínculo y Premium. |
 | 1.166 | 2026-12-13 | T13: segundo Checkout mediante Google confirmado y activo según panel, periodo 13/01/2027 16:15; original intacto. Pendiente corroborar Firestore, eventos y reloj antes de simular renovación. Observado autocompletado administrativo en formulario Firebase, pendiente revisión. |
+| 1.167 | 2026-12-13 | T13: segundo usuario autenticado mediante Google figura Premium en Firestore Debug hasta 13/01/2027 16:15:01; original intacto. Contratación y provisión verificadas visualmente; pendiente corroborar reloj y entregas Stripe antes de probar renovación pagada. |

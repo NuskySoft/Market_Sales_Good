@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.160**  
+**Versión del documento: 1.161**  
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -312,6 +312,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — bloqueo de autenticación del segundo usuario (13/12/2026):** captura Checkout Test 0.3.2 muestra ambos UID autorizados, primero confirmed/Stripe active y segundo Sin reserva/Stripe sin vínculo. Formulario devuelve «No se pudo identificar la cuenta Firebase». No se acredita creación de Checkout ni pago del segundo usuario; la causa concreta de autenticación no está determinada. Siguiente: comprobar en Firebase Authentication Debug que correo, UID y proveedor corresponden al segundo perfil de prueba y verificar credenciales localmente, sin compartir contraseñas; si persiste, diagnosticar respuesta de Identity Toolkit sin exponer tokens. No modificar Stripe ni adelantar reloj. Solo Test/Debug.
 
+**T13 — identificación mediante Google (13/12/2026):** el usuario aclara que la segunda cuenta Debug se identifica mediante Google y no correo/contraseña. El formulario Checkout Test 0.3.2 usa signInWithPassword, por lo que existe una incompatibilidad de método de acceso; no se ha contrastado la respuesta concreta de Firebase. Propuesta técnica: incorporar acceso Google mediante Firebase Authentication en Checkout y portal, preservar UID original, verificar token en servidor y mantener autorización Debug. No crear otra identidad ni cambiar proveedor de la cuenta para sortear el problema. Pendiente implementación y pruebas, incluida configuración web de Firebase y dominios autorizados. Siguiente: preparar 0.3.3 compatible con ambos métodos y retomar simulación. Sin cobros reales.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -481,3 +483,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.158 | 2026-12-13 | T13: segundo UID Debug autorizado según confirmación del usuario; pendiente configurar cliente/reloj simulado y probar Checkout. Confirmado requisito de alta/vinculación automática para producción, sin configuración manual por cliente. |
 | 1.159 | 2026-12-13 | T13: configuración de simulación guardada y WordPress operativo según usuario; pendiente validar IDs y Checkout autenticado mensual del segundo UID. |
 | 1.160 | 2026-12-13 | T13: segundo UID visible y sin reserva; fallo de identificación Firebase en Checkout 0.3.2. Pendiente comprobar identidad/proveedor/credenciales Debug y diagnosticar si persiste; simulación sin pago acreditado. |
+| 1.161 | 2026-12-13 | T13: segundo usuario utiliza Google según aclaración del usuario; Checkout actual solo admite contraseña. Pendiente añadir autenticación Google preservando UID en Checkout y portal, y probar simulación. |

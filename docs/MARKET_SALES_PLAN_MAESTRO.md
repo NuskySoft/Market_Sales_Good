@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.168**  
+**Versión del documento: 1.169**  
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -328,6 +328,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — asociación al reloj confirmada (13/12/2026):** captura Stripe Test de Market Sales - Renovación Premium muestra cliente renovacion@example.com y suscripción Market Sales Premium como objetos registrados del mismo reloj, aún en 13/12/2026 15:15 UTC. Se acredita asociación visual al reloj, no renovación pagada. Siguiente: adelantar reloj al 14/01/2027 18:00 UTC, comprobar factura pagada, entregas invoice.paid y actualización de derechos Firestore hasta 13/02/2027. Conservar suscripción original; no finalizar simulación ni realizar cobros reales. Cron WordPress sigue utilizando tiempo real.
 
+**T13 — avance del reloj de renovación (13/12/2026):** captura confirma reloj Stripe Test avanzado al 14/01/2027 18:00 UTC, conservando cliente y suscripción simulados. No acredita todavía factura pagada ni renovación de derechos. Siguiente: consultar Firestore Debug mediante Suscripciones WordPress y comprobar ampliación al 13/02/2027, contrastar factura pagada y entrega invoice.paid HTTP 200. No modificar derechos manualmente ni finalizar simulación. Solo Test/Debug.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -505,3 +507,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.166 | 2026-12-13 | T13: segundo Checkout mediante Google confirmado y activo según panel, periodo 13/01/2027 16:15; original intacto. Pendiente corroborar Firestore, eventos y reloj antes de simular renovación. Observado autocompletado administrativo en formulario Firebase, pendiente revisión. |
 | 1.167 | 2026-12-13 | T13: segundo usuario autenticado mediante Google figura Premium en Firestore Debug hasta 13/01/2027 16:15:01; original intacto. Contratación y provisión verificadas visualmente; pendiente corroborar reloj y entregas Stripe antes de probar renovación pagada. |
 | 1.168 | 2026-12-13 | T13: cliente y suscripción Premium registrados en el reloj Stripe Test según captura; pendiente adelantar reloj y verificar renovación, webhook y Firestore. |
+| 1.169 | 2026-12-13 | T13: reloj Stripe Test avanzado al 14/01/2027 18:00 UTC según captura; pendiente confirmar factura, webhook y nueva vigencia Firestore. |

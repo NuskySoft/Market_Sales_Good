@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.256**
+**Versión del documento: 1.257**
 **Última actualización: 2026-12-13**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -442,6 +442,8 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 **T13 — identificación mediante Google (13/12/2026):** el usuario aclara que la segunda cuenta Debug se identifica mediante Google y no correo/contraseña. El formulario Checkout Test 0.3.2 usa signInWithPassword, por lo que existe una incompatibilidad de método de acceso; no se ha contrastado la respuesta concreta de Firebase. Propuesta técnica: incorporar acceso Google mediante Firebase Authentication en Checkout y portal, preservar UID original, verificar token en servidor y mantener autorización Debug. No crear otra identidad ni cambiar proveedor de la cuenta para sortear el problema. Pendiente implementación y pruebas, incluida configuración web de Firebase y dominios autorizados. Siguiente: preparar 0.3.3 compatible con ambos métodos y retomar simulación. Sin cobros reales.
 
+**T13 — candidato Stripe 0.3.3 (13/12/2026):** generado desde ZIP real 0.3.2, incorpora formulario compartido Checkout/portal con Google como opción principal mediante Firebase Auth signInWithPopup, correo/contraseña y recuperación de contraseña. SDK modular Firebase 11.10.0 desde gstatic, proyecto Debug fijo, authDomain market-sales-2168b.firebaseapp.com, persistencia en memoria, token Firebase remitido a los endpoints existentes con verificación de servidor y UID autorizado intactos. No enlaza cuentas por correo; Firebase puede crear identidad Auth para una cuenta Google nueva, pero UID no autorizado no puede contratar. No modifica webhooks ni gestor Suscripciones. PHP lint, node --check e integridad ZIP correctos; no hay prueba funcional navegador/Stripe/Firebase. Pendiente comprobar proveedor Google, dominio marketsalesapp.es autorizado y configuración OAuth web, instalar candidato y probar segundo UID mediante Google y primer Checkout de simulación. Acceso Google es requisito de lanzamiento según conversación. Sin producción ni cobros reales.
+
 ## 8. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -707,3 +709,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.254 | 2026-12-13 | T13: configuración de simulación guardada y WordPress operativo según usuario; pendiente validar IDs y Checkout autenticado mensual del segundo UID. |
 | 1.255 | 2026-12-13 | T13: segundo UID visible y sin reserva; fallo de identificación Firebase en Checkout 0.3.2. Pendiente comprobar identidad/proveedor/credenciales Debug y diagnosticar si persiste; simulación sin pago acreditado. |
 | 1.256 | 2026-12-13 | T13: segundo usuario utiliza Google según aclaración del usuario; Checkout actual solo admite contraseña. Pendiente añadir autenticación Google preservando UID en Checkout y portal, y probar simulación. |
+| 1.257 | 2026-12-13 | T13: ZIP Stripe 0.3.3 generado con acceso Google, correo/contraseña y recuperación en Checkout y portal; PHP/JS e integridad ZIP comprobados. Pendiente instalación, dominios/OAuth y validación funcional con UID simulado. |

@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.189**  
+**Versión del documento: 1.190**  
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -568,3 +568,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.187 | 2026-12-14 | T13: 0.2.4 instalada; diagnóstico INSUFFICIENT_PERMISSION confirmado, pendiente permiso IAM de lectura y validación. |
 | 1.188 | 2026-12-14 | T13: columnas de identidad 0.2.4 validadas visualmente; incidencia de permisos resuelta. Siguiente: adaptación segura a producción. |
 | 1.189 | 2026-12-14 | T13: candidatos Stripe 0.3.6 y Suscripciones 0.2.5, recontratación segura y preparación de entornos separados; 17 aserciones locales simuladas y comprobaciones de sintaxis/ZIP correctas. Real bloqueado; instalación y validación remota pendientes. |
+| 1.190 | 2026-12-14 | T13: iniciado el enlace operativo Android–web desde Perfil. En la candidata `feature/v2.7-recibos-pdf` se añadió acceso contextual: Free abre `/contratar-premium/` y Premium abre `/mi-cuenta/`; la web vuelve a autenticar Firebase y utiliza el UID como identidad de suscripción. En WordPress se creó y publicó `/contratar-premium/` con `[market_sales_checkout]` y se publicó `/mi-cuenta/` (antes privada) con el portal `[market_sales_portal]`. Verificado por REST que ambas páginas están publicadas y los plugins Stripe 0.3.6/Suscripciones 0.2.5 activos. No se ha compilado ni probado la candidata Android. La contratación pública continúa bloqueada mientras el modo comercial permanezca en Test y producción no esté habilitada; no se activaron cobros reales. Siguiente: validar navegación desde Android, autenticar con la misma cuenta Firebase y probar checkout/portal en entorno autorizado; después adaptar y verificar producción sin abrir ventas reales antes de autorización. |

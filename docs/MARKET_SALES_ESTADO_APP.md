@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.278**
+**Versión del documento: 1.279**
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -486,6 +486,8 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 **T13 — eliminar altas manuales en wp-config.php (14/12/2026):** usuario ordena no volver a editar wp-config.php para incorporar usuarios de prueba. Generados candidatos Suscripciones 0.2.2 y Stripe 0.3.5 desde ZIP originales 0.2.1/0.3.4: botón Autorizar prueba en tabla de perfiles Free Debug, exige administrador HTTPS, nonce y existencia/estado Free comprobados remotamente; guarda autorización persistente individual en opciones WordPress sin modificar derechos. Conserva compatibilidad con UID previamente autorizados por constante, sin editar archivo; Stripe usa enumeración unificada para webhooks y panel. No abre acceso indiscriminado ni modifica proyecto, secretos, simulación previa o producción. PHP lint, Node check e integridad ZIP correctos; no instalados ni probados remotamente. Siguiente: instalar primero Suscripciones 0.2.2 y después Stripe 0.3.5, autorizar nuevo perfil Free con un clic y ejecutar prueba gratuita y repetición. Configuración de simulación existente permanece; producción debe automatizar altas autenticadas sin autorización manual por cliente. Usuario exige evitar cambios manuales de wp-config.php para pruebas.
 
+**T13 — activación prueba gratuita comprobada (14/12/2026):** capturas confirman instalación Stripe 0.3.5 y Suscripciones 0.2.2, tercer UID autorizado visible en Checkout sin reserva ni vínculo Stripe, y perfil Premium en Firestore Debug hasta 29/12/2026 13:53:35. Alta desde panel y activación gratuita comprobadas en flujo observado; no consta evidencia específica de repetición de solicitud ni de caducidad de esta prueba. Siguiente: repetir solicitud antes de convertir si no se hizo, comprobar fecha invariable, contratar mensual Test con misma cuenta y verificar vigencia y suscripción activa. No editar wp-config.php ni tocar producción. Mantener versiones actuales.
+
 ## 8. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -773,3 +775,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.276 | 2026-12-14 | T13: candidato 0.3.4 generado con prueba única de 15 días sin cobro, reserva por UID y concesión auditada; sintaxis e integridad comprobadas, instalación y pruebas pendientes. |
 | 1.277 | 2026-12-14 | T13: instalación 0.3.4 y nueva cuenta Free confirmadas por usuario; pendiente prueba funcional de activación única. |
 | 1.278 | 2026-12-14 | T13: candidatos Suscripciones 0.2.2 y Stripe 0.3.5 con autorización de cuentas Free Debug desde panel, sin editar wp-config.php; comprobaciones estáticas correctas, instalación y prueba pendientes. |
+| 1.279 | 2026-12-14 | T13: 0.3.5 y 0.2.2 instalados; autorización desde panel y Premium gratuito hasta 29/12/2026 comprobados. Pendiente repetición y conversión a pago. |

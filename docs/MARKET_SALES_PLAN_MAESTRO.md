@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.192**  
+**Versión del documento: 1.193**  
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -570,3 +570,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.189 | 2026-12-14 | T13: candidatos Stripe 0.3.6 y Suscripciones 0.2.5, recontratación segura y preparación de entornos separados; 17 aserciones locales simuladas y comprobaciones de sintaxis/ZIP correctas. Real bloqueado; instalación y validación remota pendientes. |
 | 1.190 | 2026-12-14 | T13: enlace operativo Android–web desde Perfil incorporado directamente en `master`, commit `3123407c520485be293fb7b9b00e5633f3d28783`. Se corrige el commit previo accidental en `feature/v2.7-recibos-pdf`: esa rama no es la rama de trabajo vigente y no debe utilizarse para nuevos cambios. En `master`, Perfil muestra acceso contextual: Free abre `/contratar-premium/` y Premium abre `/mi-cuenta/`. Las páginas están publicadas en WordPress y verificadas por REST. No se ha compilado ni probado Android. Checkout sigue en Test; producción no habilitada. Siguiente: validar navegación y autenticación compartida, luego completar pruebas de portal/checkout sin activar cobros reales.
 | 1.192 | 2026-12-14 | T13: usuario compiló e instaló Debug en dispositivo externo; acceso Free a /contratar-premium/ comprobado. Incidencia: formulario no visible fuera de administrador WP por public_form() de Stripe 0.3.6. Prioridad inmediata: habilitar flujo Debug para UID Firebase autorizado sin activar Live, con separación explícita de entornos; pendiente parche del plugin original y prueba integral. |
+| 1.193 | 2026-12-14 | T13: generado Stripe 0.3.7 desde ZIP original 0.3.6. Formularios web Test accesibles sin sesión WordPress, manteniendo verificación Firebase y autorización Debug por UID; regreso desde Checkout Test a página pública, aviso contextual de pruebas y bloqueo Live intacto. PHP/JS/ZIP y seis comprobaciones simuladas correctas. Pendiente instalar 0.3.7, purgar caché y repetir acceso desde APK Debug ya instalada; no requiere recompilar para esta corrección. |

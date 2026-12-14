@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.283**
+**Versión del documento: 1.284**
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -496,6 +496,8 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 **T13 — consulta Authentication validada (14/12/2026):** captura confirma Suscripciones 0.2.4 con correos y proveedores Google/correo y contraseña visibles en los cinco perfiles Firestore Debug, sin aviso de permisos y con derechos y caducidades intactos. Incidencia INSUFFICIENT_PERMISSION resuelta funcionalmente; no se inspeccionó la política IAM directamente. Mantener Stripe 0.3.5. Siguiente: adaptación segura a producción con selector centralizado de entorno, contratación autenticada automática sin autorización manual por cliente, separación de credenciales y datos, revisión de elegibilidad única y reservas de recontratación, sin activar cobros reales hasta validación. Evitar edición manual de wp-config.php.
 
+**T13 — candidatos Stripe 0.3.6 y Suscripciones 0.2.5 (14/12/2026):** generados desde ZIP originales 0.3.5 y 0.2.4. Recontratación con cancelación terminal verificada en Stripe, perfil Free remoto y ausencia de operaciones pendientes u otras suscripciones no terminales; reutiliza Customer, archiva intento/sesión/suscripción previos, mantiene historial de prueba única y reutiliza Checkout abierto. Intentos inciertos no se liberan a ciegas; webhooks archivados no alteran derechos nuevos, bloqueo compartido por UID y deduplicación. Nuevo menú Entornos con configuración Release guardada desde WordPress (proyecto, clave pública web, rutas privadas, precios e importes explícitos), diagnóstico real de solo lectura y selector Pruebas/Real; entorno por solicitud, credenciales separadas, opciones/auditoría/locks independientes, ruta webhook real /wp-json/market-sales-stripe/v1/live/webhook; menú Suscripciones reales de solo lectura; registro durable de elegibilidad única previsto para Release en msc_trial_claims. El entorno Test conserva ruta webhook, datos y autorizaciones existentes. Real deliberadamente bloqueado en código, incluidas escrituras Stripe y Firebase, hasta verificar seguridad de reglas Release, identidad web, webhook y condiciones comerciales; no se activan pagos reales. Comprobaciones locales: 17 aserciones con dobles simulados (recontratación tras cancelación, reutilización Customer y sesión, archivo y eventos antiguos, bloqueo de suscripción activa/no terminal, conservación de prueba, aislamiento y bloqueo Real), PHP lint, Node check e integridad ZIP correctos; no se han probado APIs remotas, pago de recontratación ni instalación. Siguiente: instalar primero Suscripciones 0.2.5 y después Stripe 0.3.6, probar recontratación con UID simulado cancelado/Free y verificar Premium remoto y ausencia de duplicados; comprobar menú Entornos. Después completar configuración Release y validar requisitos de lanzamiento antes de habilitar Real. Sin cambios en web desplegada, Android, reglas ni wp-config.php.
+
 ## 8. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -788,3 +790,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.281 | 2026-12-14 | T13: 0.2.3 instalada; Authentication HTTP 400, fallback correcto. Candidato 0.2.4 revisa endpoint, OAuth y diagnóstico; PHP/ZIP correctos, pendiente validación remota. |
 | 1.282 | 2026-12-14 | T13: 0.2.4 instalada; diagnóstico INSUFFICIENT_PERMISSION confirmado, pendiente permiso IAM de lectura y validación. |
 | 1.283 | 2026-12-14 | T13: columnas de identidad 0.2.4 validadas visualmente; incidencia de permisos resuelta. Siguiente: adaptación segura a producción. |
+| 1.284 | 2026-12-14 | T13: candidatos Stripe 0.3.6 y Suscripciones 0.2.5, recontratación segura y preparación de entornos separados; 17 aserciones locales simuladas y comprobaciones de sintaxis/ZIP correctas. Real bloqueado; instalación y validación remota pendientes. |

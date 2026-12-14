@@ -16,9 +16,14 @@ service cloud.firestore {
     function validGeneration() { return !deleting() && request.resource.data.get('_generation','legacy') == generation(); }
     match /usuarios/{uid} {
       allow get: if self(uid);
-      allow create: if self(uid) && request.resource.data.uid == uid && request.resource.data.esPremium == false;
+      function serverFields() {
+        return ['esPremium','mscPremiumExpiresAt','mscPremiumOperation','mscSubscriptionStatus',
+          'mscSubscriptionCancelAtPeriodEnd','mscSubscriptionCurrentPeriodEnd','mscSubscriptionUpdatedAt'];
+      }
+      allow create: if self(uid) && request.resource.data.uid == uid && request.resource.data.esPremium == false &&
+        !request.resource.data.keys().hasAny(serverFields().removeAll(['esPremium']));
       allow update: if self(uid) && request.resource.data.uid == uid &&
-        request.resource.data.esPremium == resource.data.get('esPremium',false);
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(serverFields());
       allow delete, list: if false;
     }
     match /account_data_state/{uid} {

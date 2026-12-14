@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.286**
+**Versión del documento: 1.287**
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -792,3 +792,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.283 | 2026-12-14 | T13: columnas de identidad 0.2.4 validadas visualmente; incidencia de permisos resuelta. Siguiente: adaptación segura a producción. |
 | 1.284 | 2026-12-14 | T13: candidatos Stripe 0.3.6 y Suscripciones 0.2.5, recontratación segura y preparación de entornos separados; 17 aserciones locales simuladas y comprobaciones de sintaxis/ZIP correctas. Real bloqueado; instalación y validación remota pendientes. |
 | 1.285 | 2026-12-14 | T13/Integración Android–web: corrección de rama: el cambio definitivo está comprometido directamente en `master`, commit `3123407c520485be293fb7b9b00e5633f3d28783`; el commit previo `31fa288` se había guardado por error en `feature/v2.7-recibos-pdf`. En `master`, Perfil ofrece Contratar Premium a Free y Gestionar suscripción a Premium. WordPress: `/contratar-premium/` y `/mi-cuenta/` publicadas; REST confirma ambas. Pendiente compilar y validar Android, navegación, login Google/correo y checkout/portal. Entorno comercial continúa Test; producción y cobros reales no habilitados.
+| 1.287 | 2026-12-14 | T13: navegación Android Debug a checkout web validada por captura de dispositivo externo; mensaje Servicio temporalmente no disponible. Inspección remota confirma que public_form() restringe Test a manage_options. No se ha modificado plugin: WPVibe solo permite leer su código y no se localizó ZIP original 0.3.6. Pendiente corrección segura del acceso Debug, sin habilitar cobros reales. |

@@ -294,6 +294,12 @@ fun PantallaPerfil(
                     }
                 }
 
+                // Free: acceso comercial inmediatamente después de Información de cuenta.
+                // Mientras se consulta el derecho, no se ofrece una acción de otro plan.
+                if (!esPremiumReady || !esPremium) {
+                    TarjetaSuscripcionPerfil(esPremium, esPremiumReady)
+                }
+
                 // Mensajes de estado (arriba para mejor visibilidad)
                 if (showError && errorMessage.isNotEmpty()) {
                     Card(
@@ -609,55 +615,64 @@ fun PantallaPerfil(
                         }
                     }
                 }
-                // Gestión comercial Premium: el checkout y el portal viven en la web.
-                // La autenticación web vuelve a validar Firebase y conserva el mismo UID.
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(4.dp)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Text(
-                            text = "Market Sales Premium",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = if (!esPremiumReady) "Consultando tu suscripción…"
-                            else if (esPremium) "Tu cuenta tiene Premium. Puedes gestionar la renovación, cancelar o actualizar el método de pago desde la web."
-                            else "Contrata Premium desde la web con la misma cuenta que utilizas en la aplicación.",
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                        Button(
-                            onClick = {
-                                val url = if (esPremium) "https://marketsalesapp.es/mi-cuenta/"
-                                else "https://marketsalesapp.es/contratar-premium/"
-                                runCatching {
-                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                                }.onFailure { Log.e("PantallaPerfil", "No se pudo abrir la gestión Premium", it) }
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                            enabled = esPremiumReady
-                        ) {
-                            Text(if (esPremium) "Gestionar suscripción" else "Contratar Premium")
-                        }
-                        if (!esPremium && esPremiumReady) {
-                            Text(
-                                "La contratación se realiza de forma segura en marketsalesapp.es.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-                            )
-                        }
-                    }
+                if (esPremiumReady && esPremium) {
+                    TarjetaSuscripcionPerfil(esPremium, esPremiumReady)
                 }
                 BotonOpcionesPrivacidad(modifier = Modifier.padding(16.dp))
             }
             AdsBottomBar()
             // Footer
             FooterMarca()
+        }
+    }
+}
+
+/** Tarjeta compartida: una sola interfaz para ambos planes, sin duplicar la lógica. */
+@Composable
+private fun TarjetaSuscripcionPerfil(esPremium: Boolean, esPremiumReady: Boolean) {
+    val context = LocalContext.current
+    // Gestión comercial Premium: el checkout y el portal viven en la web.
+    // La autenticación web vuelve a validar Firebase y conserva el mismo UID.
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(4.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Text(
+                text = "Market Sales Premium",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = if (!esPremiumReady) "Consultando tu suscripción…"
+                else if (esPremium) "Tu cuenta tiene Premium. Puedes gestionar la renovación, cancelar o actualizar el método de pago desde la web."
+                else "Contrata Premium desde la web con la misma cuenta que utilizas en la aplicación.",
+                style = MaterialTheme.typography.bodyMedium
+            )
+            Button(
+                onClick = {
+                    val url = if (esPremium) "https://marketsalesapp.es/mi-cuenta/"
+                    else "https://marketsalesapp.es/contratar-premium/"
+                    runCatching {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    }.onFailure { Log.e("PantallaPerfil", "No se pudo abrir la gestión Premium", it) }
+                },
+                modifier = Modifier.fillMaxWidth(),
+                enabled = esPremiumReady
+            ) {
+                Text(if (esPremium) "Gestionar suscripción" else "Contratar Premium")
+            }
+            if (!esPremium && esPremiumReady) {
+                Text(
+                    "La contratación se realiza de forma segura en marketsalesapp.es.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                )
+            }
         }
     }
 }

@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.182**  
+**Versión del documento: 1.183**  
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -356,6 +356,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — instalación 0.3.4 (14/12/2026):** usuario confirma instalación del candidato y creación de una cuenta Free nueva. Pendiente autorizar UID Debug, activar prueba gratuita autenticada, repetir solicitud y verificar que se conserva el vencimiento original de 15 días, auditoría y ausencia de contratación Stripe. No se acredita aún funcionamiento de la prueba gratuita. Mantener Suscripciones 0.2.1 y entorno Test/Debug. Agrupar comprobaciones sin repetir pruebas anteriores.
 
+**T13 — eliminar altas manuales en wp-config.php (14/12/2026):** usuario ordena no volver a editar wp-config.php para incorporar usuarios de prueba. Generados candidatos Suscripciones 0.2.2 y Stripe 0.3.5 desde ZIP originales 0.2.1/0.3.4: botón Autorizar prueba en tabla de perfiles Free Debug, exige administrador HTTPS, nonce y existencia/estado Free comprobados remotamente; guarda autorización persistente individual en opciones WordPress sin modificar derechos. Conserva compatibilidad con UID previamente autorizados por constante, sin editar archivo; Stripe usa enumeración unificada para webhooks y panel. No abre acceso indiscriminado ni modifica proyecto, secretos, simulación previa o producción. PHP lint, Node check e integridad ZIP correctos; no instalados ni probados remotamente. Siguiente: instalar primero Suscripciones 0.2.2 y después Stripe 0.3.5, autorizar nuevo perfil Free con un clic y ejecutar prueba gratuita y repetición. Configuración de simulación existente permanece; producción debe automatizar altas autenticadas sin autorización manual por cliente. Usuario exige evitar cambios manuales de wp-config.php para pruebas.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -547,3 +549,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.180 | 2026-12-14 | T13: diseño Mi cuenta aprobado y acceso a portal, monedero e historial comprobados; gestión de suscripción activa y descarga pendientes. Siguiente: prueba gratuita. |
 | 1.181 | 2026-12-14 | T13: candidato 0.3.4 generado con prueba única de 15 días sin cobro, reserva por UID y concesión auditada; sintaxis e integridad comprobadas, instalación y pruebas pendientes. |
 | 1.182 | 2026-12-14 | T13: instalación 0.3.4 y nueva cuenta Free confirmadas por usuario; pendiente prueba funcional de activación única. |
+| 1.183 | 2026-12-14 | T13: candidatos Suscripciones 0.2.2 y Stripe 0.3.5 con autorización de cuentas Free Debug desde panel, sin editar wp-config.php; comprobaciones estáticas correctas, instalación y prueba pendientes. |

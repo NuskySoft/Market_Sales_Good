@@ -27,6 +27,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Source
 import es.nuskysoftware.marketsales.R
+import es.nuskysoftware.marketsales.BuildConfig
 import es.nuskysoftware.marketsales.utils.DemoAccess
 import kotlinx.coroutines.tasks.await
 import java.time.Instant
@@ -66,8 +67,26 @@ object SubscriptionNoticeScheduler {
         return true
     }
 
+    /** Prueba explícita de entrega con la cuenta actual; no cambia fechas ni derechos. */
+    suspend fun testNotices(context: Context, uid: String): Boolean {
+        if (!BuildConfig.DEBUG || !DemoAccess.canSync(uid)) return false
+        val doc = FirebaseFirestore.getInstance().collection("usuarios").document(uid).get(Source.SERVER).await()
+        val expiry = doc.getTimestamp("mscPremiumExpiresAt")?.toDate()?.time ?: 0L
+        if (doc.getBoolean("esPremium") != true || doc.getBoolean("mscSubscriptionCancelAtPeriodEnd") != true || expiry <= System.currentTimeMillis()) return false
+        for ((type, seconds) in listOf(THREE_DAYS to 10L, LAST_DAY to 30L)) {
+            val request = OneTimeWorkRequestBuilder<SubscriptionExpiryNoticeWorker>()
+                .setInputData(workDataOf("uid" to uid, "expiry" to expiry, "notice_type" to type, "debug_test" to true))
+                .setInitialDelay(seconds, TimeUnit.SECONDS)
+                .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+                .build()
+            WorkManager.getInstance(context).enqueueUniqueWork(workName(uid, type) + "_debug", ExistingWorkPolicy.REPLACE, request)
+        }
+        return true
+    }
+
     private fun schedule(context: Context, uid: String, expiry: Long, type: String, daysBefore: Long) {
         val now = System.currentTimeMillis()
+        if (context.getSharedPreferences("premium_notice_sent", Context.MODE_PRIVATE).getBoolean("$uid:$expiry:$type", false)) return
         if (type == THREE_DAYS && now >= expiry - DAY_MILLIS) {
             WorkManager.getInstance(context).cancelUniqueWork(workName(uid, type))
             return
@@ -93,6 +112,8 @@ object SubscriptionNoticeScheduler {
     private fun cancel(context: Context, uid: String) {
         WorkManager.getInstance(context).cancelUniqueWork(workName(uid, THREE_DAYS))
         WorkManager.getInstance(context).cancelUniqueWork(workName(uid, LAST_DAY))
+        WorkManager.getInstance(context).cancelUniqueWork(workName(uid, THREE_DAYS) + "_debug")
+        WorkManager.getInstance(context).cancelUniqueWork(workName(uid, LAST_DAY) + "_debug")
     }
 
     private fun workName(uid: String, type: String) = WORK_PREFIX + Integer.toHexString(uid.hashCode()) + "_" + type
@@ -119,11 +140,17 @@ class SubscriptionExpiryNoticeWorker(context: Context, params: WorkerParameters)
             val currentExpiry = snapshot.getTimestamp("mscPremiumExpiresAt")?.toDate()?.time ?: 0L
             val now = System.currentTimeMillis()
             if (!snapshot.exists() || !premium || !cancelAtPeriodEnd || currentExpiry != expectedExpiry || now >= expectedExpiry) return Result.success()
-            if (type == SubscriptionNoticeScheduler.threeDaysType() && now >= expectedExpiry - 24L * 60L * 60L * 1000L) return Result.success()
+            if (!inputData.getBoolean("debug_test", false) && type == SubscriptionNoticeScheduler.threeDaysType() && now >= expectedExpiry - 24L * 60L * 60L * 1000L) return Result.success()
             if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(applicationContext, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return Result.success()
             if (!NotificationManagerCompat.from(applicationContext).areNotificationsEnabled()) return Result.success()
 
-            showNotice(uid, expectedExpiry, type)
+            val test = inputData.getBoolean("debug_test", false)
+            if (test && !BuildConfig.DEBUG) return Result.failure()
+            if (FirebaseAuth.getInstance().currentUser?.uid != uid) return Result.success()
+            val prefs = applicationContext.getSharedPreferences("premium_notice_sent", Context.MODE_PRIVATE)
+            val key = "$uid:$expectedExpiry:$type"
+            if (!test && prefs.getBoolean(key, false)) return Result.success()
+            if (showNotice(uid, expectedExpiry, type, test) && !test) prefs.edit().putBoolean(key, true).apply()
             Result.success()
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
@@ -133,7 +160,7 @@ class SubscriptionExpiryNoticeWorker(context: Context, params: WorkerParameters)
     }
 
     @SuppressLint("MissingPermission")
-    private fun showNotice(uid: String, expiry: Long, type: String) {
+    private fun showNotice(uid: String, expiry: Long, type: String, test: Boolean): Boolean {
         val context = applicationContext
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         manager.createNotificationChannel(
@@ -156,7 +183,7 @@ class SubscriptionExpiryNoticeWorker(context: Context, params: WorkerParameters)
         val body = "Tu acceso Premium termina el $date. Renueva tu suscripción para seguir disfrutando de todas las funciones."
         val notification = NotificationCompat.Builder(context, SubscriptionNoticeScheduler.channelId())
             .setSmallIcon(R.drawable.ic_notification_premium)
-            .setContentTitle(title)
+            .setContentTitle(if (test) "PRUEBA — $title" else title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
@@ -165,9 +192,11 @@ class SubscriptionExpiryNoticeWorker(context: Context, params: WorkerParameters)
             .addAction(0, "Renovar Premium", openPortal)
             .build()
         try {
-            NotificationManagerCompat.from(context).notify(uid.hashCode() xor type.hashCode(), notification)
+            NotificationManagerCompat.from(context).notify(uid.hashCode() xor type.hashCode() xor (if (test) 0x40000000 else 0), notification)
+            return true
         } catch (_: SecurityException) {
             // El permiso puede revocarse entre la comprobación y el envío.
+            return false
         }
     }
 }

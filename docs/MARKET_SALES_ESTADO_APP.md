@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.280**
+**Versión del documento: 1.281**
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -490,6 +490,8 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 **T13 — conversión a pago y administración de cuentas (14/12/2026):** capturas confirman nueva suscripción activa en Stripe Test y vigencia Premium del mismo UID ampliada hasta 14/01/2027 13:56:21 en Firestore Debug; resto de perfiles conserva estados. Conversión funcional comprobada visualmente, sin evidencia separada de repetición de prueba gratuita. Usuario solicita mostrar correo y proveedor de identificación junto al UID, como Firebase Authentication. Candidato Suscripciones 0.2.3 generado desde 0.2.2: consulta agrupada de solo lectura a Identity Toolkit accounts:lookup por UID del listado, OAuth con cuenta de servicio existente y scope identitytoolkit, muestra correo y proveedores vinculados reales (Google, correo/contraseña, otros), fallback correo de perfil Firestore identificado como tal y proveedor no disponible si falla consulta. No modifica derechos, Stripe ni wp-config.php. PHP lint e integridad ZIP correctos; instalación y permisos IAM de lectura Authentication pendientes de verificar. Siguiente: instalar solo Suscripciones 0.2.3, comprobar columnas y avanzar adaptación a producción; conservar Stripe 0.3.5. No activar cobros reales.
 
+**T13 — incidencia consulta Authentication (14/12/2026):** captura confirma Suscripciones 0.2.3 instalada, correos de perfil Firestore visibles y estados intactos, pero consulta de proveedores devuelve HTTP 400. No se acredita que sea un problema IAM. Generado candidato 0.2.4 desde ZIP 0.2.3: usa endpoint v1/accounts:lookup con targetProjectId explícito en cuerpo, añade scope cloud-platform al token OAuth y muestra código de error sanitizado; distingue HTTP 403 para revisión de firebaseauth.users.get. PHP lint e integridad ZIP correctos; no instalado ni validado remotamente. Sin cambios en derechos, Stripe 0.3.5, secretos o wp-config.php. Siguiente: instalar 0.2.4 y comprobar proveedores o diagnóstico exacto, después adaptación a producción.
+
 ## 8. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -779,3 +781,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.278 | 2026-12-14 | T13: candidatos Suscripciones 0.2.2 y Stripe 0.3.5 con autorización de cuentas Free Debug desde panel, sin editar wp-config.php; comprobaciones estáticas correctas, instalación y prueba pendientes. |
 | 1.279 | 2026-12-14 | T13: 0.3.5 y 0.2.2 instalados; autorización desde panel y Premium gratuito hasta 29/12/2026 comprobados. Pendiente repetición y conversión a pago. |
 | 1.280 | 2026-12-14 | T13: conversión gratuita a mensual Test comprobada; candidato Suscripciones 0.2.3 añade correo y proveedor real de Authentication, PHP/ZIP correctos; pendiente instalación y lectura remota. |
+| 1.281 | 2026-12-14 | T13: 0.2.3 instalada; Authentication HTTP 400, fallback correcto. Candidato 0.2.4 revisa endpoint, OAuth y diagnóstico; PHP/ZIP correctos, pendiente validación remota. |

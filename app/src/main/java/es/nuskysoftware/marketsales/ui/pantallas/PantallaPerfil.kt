@@ -33,6 +33,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import kotlinx.coroutines.launch
 import android.util.Log
+import android.content.Intent
+import android.net.Uri
 import es.nuskysoftware.marketsales.R
 import es.nuskysoftware.marketsales.ads.AdsBottomBar
 import es.nuskysoftware.marketsales.data.repository.AuthState
@@ -63,6 +65,8 @@ fun PantallaPerfil(
     val currentLanguage by ConfigurationManager.idioma.collectAsState()
     val usuarioEmail by ConfigurationManager.usuarioEmail.collectAsState()
     val displayName by ConfigurationManager.displayName.collectAsState()
+    val esPremium by ConfigurationManager.esPremium.collectAsState()
+    val esPremiumReady by ConfigurationManager.esPremiumReady.collectAsState()
 
     // Estados locales del formulario
     var nombre by remember { mutableStateOf(displayName ?: "") }
@@ -602,6 +606,53 @@ fun PantallaPerfil(
                             } else {
                                 Text(StringResourceManager.getString("cambiar_contrasena_btn", currentLanguage))
                             }
+                        }
+                    }
+                }
+                // Gestión comercial Premium: el checkout y el portal viven en la web.
+                // La autenticación web vuelve a validar Firebase y conserva el mismo UID.
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.cardElevation(4.dp)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            text = "Market Sales Premium",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = if (!esPremiumReady) "Consultando tu suscripción…"
+                            else if (esPremium) "Tu cuenta tiene Premium. Puedes gestionar la renovación, cancelar o actualizar el método de pago desde la web."
+                            else "Contrata Premium desde la web con la misma cuenta que utilizas en la aplicación.",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Button(
+                            onClick = {
+                                val url = if (esPremium) "https://marketsalesapp.es/mi-cuenta/"
+                                else "https://marketsalesapp.es/contratar-premium/"
+                                runCatching {
+                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                                }.onFailure { Log.e("PantallaPerfil", "No se pudo abrir la gestión Premium", it) }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            enabled = esPremiumReady
+                        ) {
+                            Text(
+                                if (esPremium) "Gestionar suscripción"
+                                else "Contratar Premium"
+                            )
+                        }
+                        if (!esPremium && esPremiumReady) {
+                            Text(
+                                "La contratación se realiza de forma segura en marketsalesapp.es.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                            )
                         }
                     }
                 }

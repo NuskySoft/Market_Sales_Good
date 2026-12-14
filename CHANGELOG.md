@@ -5,6 +5,7 @@
 - Cada aviso vuelve a comprobar en Firestore el estado Premium, la cancelación y la fecha exacta de vencimiento; la reactivación o un cambio de periodo invalida los avisos pendientes.
 - Añade permiso Android 13+ para notificaciones; se solicita cuando existe una cancelación programada.
 - La sincronización de metadatos de Stripe con Firestore se realiza desde webhooks firmados; no modifica el derecho Premium ni activa cobros.
+- Corrige el worker para usar cuerpo de función compatible con retornos anticipados, propaga la cancelación de coroutine y controla la posible revocación del permiso al enviar; elimina la comprobación de versión redundante para minSdk 26.
 - versionCode 23; Room permanece en 23. Pendiente compilación y prueba Android real de cancelación, avisos y reactivación.
 
 # 2.18 — 10-12-2026 — modalidades Free y Premium

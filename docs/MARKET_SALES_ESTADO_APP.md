@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.271**
+**Versión del documento: 1.272**
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -472,6 +472,8 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 **T13 — cierre aceptado del bloque de pruebas de ciclo Stripe 0.3.3 (14/12/2026):** cinco capturas confirman invoice.paid y payment_succeeded de recuperación a las 11:46:03 UTC, suscripción simulada cancelada y original activa, Firestore Debug esPremium=false y mscPremiumExpiresAt reiniciado a epoch, auditoría revoke confirmed administrador 0 por cancelación efectiva a las 12:55:58 y grant confirmed por invoice.paid a las 12:46:06. La auditoría muestra también dos expire confirmed del 12/12/2026, pruebas previas de caducidad automática. Stripe muestra finalización 14/02/2027 18:00 y factura de 4,99 EUR pagada para periodo 13/02–13/03: acredita cancelación efectiva y revocación, no cancelación al vencimiento de marzo. No se aporta evidencia específica del reenvío/HTTP de evento duplicado ni HTTP del impago; usuario acepta cerrar el bloque sin más pruebas. No confundir aceptación con verificación técnica de escenarios no acreditados. Mantener Stripe 0.3.3 y Suscripciones 0.2.1, Test/Debug exclusivamente. Siguiente: portal autenticado del cliente con suscripción original activa, prueba agrupada de acceso y gestión; después prueba gratuita única de 15 días y adaptación segura a producción según prioridades. No repetir pruebas ya verificadas sin motivo.
 
+**T13 — portal cliente preparado (14/12/2026):** creada mediante WPVibe página WordPress Mi cuenta, ID 23, slug mi-cuenta, con shortcode market_sales_portal; verificada lectura REST y renderizado del formulario Google/correo de Stripe 0.3.3 en borrador, posteriormente cambiado a privado y verificado enlace https://marketsalesapp.es/mi-cuenta/. No se publica al público, no se modifica menú, complementos, Stripe ni Firestore. Pendiente acceso interactivo con administrador WordPress y cuenta Firebase original de suscripción activa, configuración Billing Portal Test si fuera necesaria y comprobación agrupada de acceso, facturas, método de pago y opciones de cancelación, sin repetir cancelaciones ya probadas. Después prueba gratuita única y adaptación a producción. Usuario solicita reducir informes y ejecutar más operaciones directamente.
+
 ## 8. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -752,3 +754,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.269 | 2026-12-14 | T13: impago simulado genera invoice.payment_failed y estado past_due; Firestore conserva caducidad pagada 13/02/2027 16:15:01 sin ampliación. Pendiente entrega HTTP y factura, recuperación y caducidad efectiva. |
 | 1.270 | 2026-12-14 | T13: recuperación de impago validada visualmente en Stripe Test y Firestore Debug, vigencia ampliada al 13/03/2027 16:15:01. Agrupar pruebas siguientes: idempotencia y cancelación efectiva; pendiente portal y cron real. |
 | 1.271 | 2026-12-14 | T13: recuperación pagada y revocación automática por cancelación efectiva confirmadas; auditoría acredita caducidad automática previa. Usuario acepta cierre del bloque de ciclo 0.3.3, con idempotencia no acreditada específicamente y cancelación efectiva anterior al vencimiento pagado. Siguiente: portal cliente, prueba gratuita y adaptación a producción. |
+| 1.272 | 2026-12-14 | T13: página privada Mi cuenta creada y verificada por REST, shortcode portal renderizado; pendiente autenticación interactiva y funciones Stripe Billing Portal Test. |

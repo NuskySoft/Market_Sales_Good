@@ -617,6 +617,29 @@ fun PantallaPerfil(
                 }
                 if (esPremiumReady && esPremium) {
                     TarjetaSuscripcionPerfil(esPremium, esPremiumReady)
+                    if (es.nuskysoftware.marketsales.BuildConfig.DEBUG) {
+                        var testing by remember { mutableStateOf(false) }
+                        var testMessage by remember { mutableStateOf("") }
+                        OutlinedButton(
+                            modifier = Modifier.fillMaxWidth(),
+                            enabled = !testing,
+                            onClick = {
+                                testing = true
+                                scope.launch {
+                                    try {
+                                        val uid = ConfigurationManager.getUsuarioId().orEmpty()
+                                        val ok = es.nuskysoftware.marketsales.work.SubscriptionNoticeScheduler.testNotices(context, uid)
+                                        testMessage = if (ok) "Pruebas programadas en 10 y 30 segundos." else "Se necesita Premium con renovación cancelada."
+                                    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                                        throw cancelled
+                                    } catch (_: Exception) {
+                                        testMessage = "No se pudo consultar la suscripción."
+                                    } finally { testing = false }
+                                }
+                            }
+                        ) { Text("Probar avisos Premium (Debug)") }
+                        if (testMessage.isNotEmpty()) Text(testMessage, style = MaterialTheme.typography.bodySmall)
+                    }
                 }
                 BotonOpcionesPrivacidad(modifier = Modifier.padding(16.dp))
             }

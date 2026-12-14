@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.276**
+**Versión del documento: 1.277**
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -482,6 +482,8 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 **T13 — candidato Stripe 0.3.4 (14/12/2026):** generado ZIP desde 0.3.3 original; añade endpoint trial autenticado Firebase Debug, bloqueo compartido por UID, reserva persistente única en WordPress, concesión auditada de 15 días mediante Suscripciones 0.2.1, sin crear cobros ni suscripciones Stripe; permite contratación durante prueba confirmada sin acortar vigencia, formulario administrativo y shortcode market_sales_trial. Excluye perfiles Premium, cuentas con reserva Stripe previa y operaciones pendientes; repetición durante prueba devuelve vencimiento original, resultado incierto requiere revisión. Texto introductorio comercial neutro. PHP lint, Node check e integridad ZIP correctos; no instalado ni probado funcionalmente. Decisión técnica provisional: prueba sin tarjeta y sin renovación automática; elegibilidad persistente local al WordPress, pendiente endurecer para producción y revisar reservas antiguas/recontratación. Siguiente: instalar y probar con UID Free Debug nuevo autorizado, repetir solicitud y verificar fecha y auditoría; después validar caducidad y conversión a pago sin repetir ciclo completo. Mantener Suscripciones 0.2.1. Usuario pide entregar resultados en vez de anuncios de versiones futuras.
 
+**T13 — instalación 0.3.4 (14/12/2026):** usuario confirma instalación del candidato y creación de una cuenta Free nueva. Pendiente autorizar UID Debug, activar prueba gratuita autenticada, repetir solicitud y verificar que se conserva el vencimiento original de 15 días, auditoría y ausencia de contratación Stripe. No se acredita aún funcionamiento de la prueba gratuita. Mantener Suscripciones 0.2.1 y entorno Test/Debug. Agrupar comprobaciones sin repetir pruebas anteriores.
+
 ## 8. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -767,3 +769,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.274 | 2026-12-14 | T13: directriz de textos comerciales sin rótulos de pruebas permanentes; aviso del portal privado oculto por CSS, pendiente corrección en origen y validación. |
 | 1.275 | 2026-12-14 | T13: diseño Mi cuenta aprobado y acceso a portal, monedero e historial comprobados; gestión de suscripción activa y descarga pendientes. Siguiente: prueba gratuita. |
 | 1.276 | 2026-12-14 | T13: candidato 0.3.4 generado con prueba única de 15 días sin cobro, reserva por UID y concesión auditada; sintaxis e integridad comprobadas, instalación y pruebas pendientes. |
+| 1.277 | 2026-12-14 | T13: instalación 0.3.4 y nueva cuenta Free confirmadas por usuario; pendiente prueba funcional de activación única. |

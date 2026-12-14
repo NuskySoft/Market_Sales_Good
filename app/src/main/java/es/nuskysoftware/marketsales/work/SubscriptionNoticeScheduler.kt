@@ -3,6 +3,7 @@ package es.nuskysoftware.marketsales.work
 // Responsabilidad: programa y entrega los dos avisos Premium cuando el usuario ha cancelado la renovación.
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -103,42 +104,45 @@ object SubscriptionNoticeScheduler {
 
 /** Verifica de nuevo Firebase antes de mostrar cada aviso, evitando mensajes tras reactivar o vencer. */
 class SubscriptionExpiryNoticeWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
-    override suspend fun doWork(): Result = try {
-        val uid = inputData.getString("uid") ?: return Result.failure()
-        val expectedExpiry = inputData.getLong("expiry", 0L)
-        val type = inputData.getString("notice_type") ?: return Result.failure()
-        if (expectedExpiry <= 0L || type !in setOf(SubscriptionNoticeScheduler.threeDaysType(), SubscriptionNoticeScheduler.lastDayType())) return Result.failure()
-        if (FirebaseAuth.getInstance().currentUser?.uid != uid) return Result.success()
+    override suspend fun doWork(): Result {
+        return try {
+            val uid = inputData.getString("uid") ?: return Result.failure()
+            val expectedExpiry = inputData.getLong("expiry", 0L)
+            val type = inputData.getString("notice_type") ?: return Result.failure()
+            if (expectedExpiry <= 0L || type !in setOf(SubscriptionNoticeScheduler.threeDaysType(), SubscriptionNoticeScheduler.lastDayType())) return Result.failure()
+            if (FirebaseAuth.getInstance().currentUser?.uid != uid) return Result.success()
 
-        val snapshot = FirebaseFirestore.getInstance().collection("usuarios").document(uid)
-            .get(Source.SERVER).await()
-        val premium = snapshot.getBoolean("esPremium") == true
-        val cancelAtPeriodEnd = snapshot.getBoolean("mscSubscriptionCancelAtPeriodEnd") == true
-        val currentExpiry = snapshot.getTimestamp("mscPremiumExpiresAt")?.toDate()?.time ?: 0L
-        val now = System.currentTimeMillis()
-        if (!snapshot.exists() || !premium || !cancelAtPeriodEnd || currentExpiry != expectedExpiry || now >= expectedExpiry) return Result.success()
-        if (type == SubscriptionNoticeScheduler.threeDaysType() && now >= expectedExpiry - 24L * 60L * 60L * 1000L) return Result.success()
-        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(applicationContext, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return Result.success()
-        if (!NotificationManagerCompat.from(applicationContext).areNotificationsEnabled()) return Result.success()
+            val snapshot = FirebaseFirestore.getInstance().collection("usuarios").document(uid)
+                .get(Source.SERVER).await()
+            val premium = snapshot.getBoolean("esPremium") == true
+            val cancelAtPeriodEnd = snapshot.getBoolean("mscSubscriptionCancelAtPeriodEnd") == true
+            val currentExpiry = snapshot.getTimestamp("mscPremiumExpiresAt")?.toDate()?.time ?: 0L
+            val now = System.currentTimeMillis()
+            if (!snapshot.exists() || !premium || !cancelAtPeriodEnd || currentExpiry != expectedExpiry || now >= expectedExpiry) return Result.success()
+            if (type == SubscriptionNoticeScheduler.threeDaysType() && now >= expectedExpiry - 24L * 60L * 60L * 1000L) return Result.success()
+            if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(applicationContext, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return Result.success()
+            if (!NotificationManagerCompat.from(applicationContext).areNotificationsEnabled()) return Result.success()
 
-        showNotice(uid, expectedExpiry, type)
-        Result.success()
-    } catch (failure: Exception) {
-        Result.retry()
+            showNotice(uid, expectedExpiry, type)
+            Result.success()
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            Result.retry()
+        }
     }
 
+    @SuppressLint("MissingPermission")
     private fun showNotice(uid: String, expiry: Long, type: String) {
         val context = applicationContext
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            manager.createNotificationChannel(
-                NotificationChannel(
-                    SubscriptionNoticeScheduler.channelId(),
-                    "Avisos de suscripción Premium",
-                    NotificationManager.IMPORTANCE_DEFAULT
-                ).apply { description = "Recordatorios del vencimiento de Premium cuando se ha cancelado la renovación." }
-            )
-        }
+        manager.createNotificationChannel(
+            NotificationChannel(
+                SubscriptionNoticeScheduler.channelId(),
+                "Avisos de suscripción Premium",
+                NotificationManager.IMPORTANCE_DEFAULT
+            ).apply { description = "Recordatorios del vencimiento de Premium cuando se ha cancelado la renovación." }
+        )
         val url = Uri.parse("https://marketsalesapp.es/mi-cuenta/")
         val openPortal = PendingIntent.getActivity(
             context,
@@ -160,6 +164,10 @@ class SubscriptionExpiryNoticeWorker(context: Context, params: WorkerParameters)
             .setContentIntent(openPortal)
             .addAction(0, "Renovar Premium", openPortal)
             .build()
-        NotificationManagerCompat.from(context).notify(uid.hashCode() xor type.hashCode(), notification)
+        try {
+            NotificationManagerCompat.from(context).notify(uid.hashCode() xor type.hashCode(), notification)
+        } catch (_: SecurityException) {
+            // El permiso puede revocarse entre la comprobación y el envío.
+        }
     }
 }

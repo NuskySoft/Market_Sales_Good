@@ -2,7 +2,11 @@ package es.nuskysoftware.marketsales
 
 // Responsabilidad: Punto de entrada Android: inicializa servicios y sincronización, observa la sesión y aloja la navegación Compose.
 
+import android.Manifest
 import android.annotation.SuppressLint
+import android.content.pm.PackageManager
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -92,6 +96,20 @@ class MainActivity : ComponentActivity() {
 
     companion object { private const val TAG = "MainActivity" }
 
+    private val subscriptionNotificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            Log.i(TAG, "Permiso de avisos de suscripción: $granted")
+        }
+
+    private fun requestSubscriptionNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT < 33) return
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return
+        val preferences = getSharedPreferences("subscription_notice_permissions", MODE_PRIVATE)
+        if (preferences.getBoolean("requested", false)) return
+        preferences.edit().putBoolean("requested", true).apply()
+        subscriptionNotificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+
     @RequiresApi(Build.VERSION_CODES.O)
     // Inicializa los servicios de la actividad y establece su contenido Compose.
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -170,6 +188,11 @@ class MainActivity : ComponentActivity() {
                     if (owner.isNullOrBlank()) return@collectLatest
                     es.nuskysoftware.marketsales.data.repository.CatalogDefaults.ensure(AppDatabase.getDatabase(applicationContext), owner)
                     if (owner == AppModePolicy.DEMO_USER_ID) return@collectLatest
+                    runCatching {
+                        val cancellationPending = es.nuskysoftware.marketsales.work.SubscriptionNoticeScheduler
+                            .refreshAndSchedule(applicationContext, owner)
+                        if (cancellationPending) requestSubscriptionNotificationPermissionIfNeeded()
+                    }.onFailure { Log.w(TAG, "No se pudieron actualizar los avisos de vencimiento Premium", it) }
                     runCatching { es.nuskysoftware.marketsales.work.ReceiptWorker.request(applicationContext) }
                     // Refrescar al entrar en primer plano o cambiar de cuenta, no cada minuto.
                     es.nuskysoftware.marketsales.work.BusinessSyncScheduler.request(applicationContext)

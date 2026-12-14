@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.298**
+**Versión del documento: 1.299**
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -805,3 +805,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.296 | 2026-12-14 | T13: usuario confirma web y app actualizadas, compilación y ejecución correctas de candidata Android 2.19 tras corregir worker. Pendiente validar funcionalmente los avisos: cancelar renovación Test de cuenta vinculada, verificar metadatos Firebase y permiso Android, comprobar ventanas de aviso y reactivación sin modificar manualmente derechos ni fechas de producción. No se considera validada entrega de avisos ni Release. |
 | 1.297 | 2026-12-14 | T13: Android no solicita permiso de avisos tras cancelar renovación. Captura Stripe confirma cancelación programada 14/01/2027; doble lectura WordPress mantiene cancel_at_period_end=false en registro de Pepe. Incidencia de sincronización Stripe–WordPress pendiente de diagnóstico: inspeccionar entrega y respuesta del evento customer.subscription.updated, comprobar cancel_at y cancel_at_period_end y escritura Firestore. No se modifican derechos ni código hasta identificar causa. |
 | 1.298 | 2026-12-14 | T13: webhook aportado por usuario confirma HTTP 200, facturación flexible y cancel_at=1799945949 con cancel_at_period_end=false; causa identificada en interpretación del estado. Generado Stripe 0.3.10 desde ZIP 0.3.9 con función común que reconoce ambas representaciones de cancelación, excluye estados terminales y actualiza registro local y metadatos Firebase sin cambiar derechos. PHP lint, Node check, ZIP y cuatro casos de detección correctos. Pendiente instalar 0.3.10, reactivar y cancelar nuevamente para generar eventos nuevos (el anterior ya está procesado), volver a Android y verificar permiso/avisos. No requiere recompilar Android ni habilitar Live. |
+| 1.299 | 2026-12-14 | T13: captura del dispositivo confirma solicitud nativa de permiso de notificaciones al regresar a Perfil con Pepe tras corrección Stripe 0.3.10. Detección Android de cancelación pendiente validada visualmente; no consta aún aceptación del permiso, entrega de avisos ni ausencia de duplicados. Siguiente: permitir notificaciones y preparar prueba acelerada aislada de ambos avisos y reactivación, sin alterar derechos ni fechas de producción. |

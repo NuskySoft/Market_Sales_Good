@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.186**  
+**Versión del documento: 1.187**  
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -364,6 +364,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — incidencia consulta Authentication (14/12/2026):** captura confirma Suscripciones 0.2.3 instalada, correos de perfil Firestore visibles y estados intactos, pero consulta de proveedores devuelve HTTP 400. No se acredita que sea un problema IAM. Generado candidato 0.2.4 desde ZIP 0.2.3: usa endpoint v1/accounts:lookup con targetProjectId explícito en cuerpo, añade scope cloud-platform al token OAuth y muestra código de error sanitizado; distingue HTTP 403 para revisión de firebaseauth.users.get. PHP lint e integridad ZIP correctos; no instalado ni validado remotamente. Sin cambios en derechos, Stripe 0.3.5, secretos o wp-config.php. Siguiente: instalar 0.2.4 y comprobar proveedores o diagnóstico exacto, después adaptación a producción.
 
+**T13 — diagnóstico de permisos Authentication (14/12/2026):** captura confirma Suscripciones 0.2.4 instalada y error HTTP 400 INSUFFICIENT_PERMISSION; correos de perfil y estados Premium/Free conservados. Siguiente: identificar cuenta de servicio del backend Debug y añadir rol de solo lectura Firebase Authentication Viewer (roles/firebaseauth.viewer, incluye firebaseauth.users.get) únicamente en market-sales-2168b, conservando roles existentes; verificar tabla tras propagación. No ampliar a administrador, no editar wp-config.php ni cambiar plugins. Permiso aún no aplicado ni validado. Stripe 0.3.5 intacto.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -559,3 +561,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.184 | 2026-12-14 | T13: 0.3.5 y 0.2.2 instalados; autorización desde panel y Premium gratuito hasta 29/12/2026 comprobados. Pendiente repetición y conversión a pago. |
 | 1.185 | 2026-12-14 | T13: conversión gratuita a mensual Test comprobada; candidato Suscripciones 0.2.3 añade correo y proveedor real de Authentication, PHP/ZIP correctos; pendiente instalación y lectura remota. |
 | 1.186 | 2026-12-14 | T13: 0.2.3 instalada; Authentication HTTP 400, fallback correcto. Candidato 0.2.4 revisa endpoint, OAuth y diagnóstico; PHP/ZIP correctos, pendiente validación remota. |
+| 1.187 | 2026-12-14 | T13: 0.2.4 instalada; diagnóstico INSUFFICIENT_PERMISSION confirmado, pendiente permiso IAM de lectura y validación. |

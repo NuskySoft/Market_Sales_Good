@@ -283,11 +283,11 @@ class SyncEngine(context: Context) {
             check(DemoAccess.canSync(uid))
             val snap = tx.get(ref)
             val raw = snap.data
-            val remote = raw?.let { defaults(t) + it + mapOf("uid" to uid, "lastModified" to ((it["lastModified"] as? Number)?.toLong() ?: 0L)) }
+            val profileFields = fields(t).map { it.name }.toSet()
+            val remote = raw?.let { defaults(t) + it.filterKeys { key -> key in profileFields } + mapOf("uid" to uid, "lastModified" to ((it["lastModified"] as? Number)?.toLong() ?: 0L)) }
             val selected = if (local != null && (remote == null || newer(local, remote))) local else remote ?: return@runTransaction null
             // El plan remoto es autoridad: una revisión local del perfil nunca puede cambiarlo.
             val serverPremium = raw?.get("esPremium") as? Boolean ?: false
-            val profileFields = fields(t).map { it.name }.toSet()
             val result = selected.filterKeys { it in profileFields } +
                 mapOf("sincronizadoFirebase" to true, "esPremium" to serverPremium)
             // Solo se escriben los campos del perfil; los metadatos de suscripción

@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.296**
+**Versión del documento: 1.297**
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -803,3 +803,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 | 1.295 | 2026-12-14 | Captura Android Studio informa seis errores por retornos anticipados en función con cuerpo expresión y avisos por catch no usado, SDK_INT redundante y permiso de notificaciones. Corregido en master `d21f91cfc231003f617d7729fcd9fa9bdc5655d2`: doWork() usa cuerpo de bloque; CancellationException se propaga; otras excepciones devuelven retry; showNotice controla la posible SecurityException tras comprobar permiso; se retira la comprobación redundante de NotificationChannel por minSdk 26. Código releído en GitHub; sin compilación local ni validación de que el panel Problems quede limpio. Build 2.19/versionCode 23, Room 23 se mantiene. Siguiente: sincronizar master, ejecutar compilación Debug y compartir cualquier error residual; después probar permisos, aviso de tres días, aviso del último día y cancelación de avisos tras reactivar. |
 | 1.296 | 2026-12-14 | T13: usuario confirma web y app actualizadas, compilación y ejecución correctas de candidata Android 2.19 tras corregir worker. Pendiente validar funcionalmente los avisos: cancelar renovación Test de cuenta vinculada, verificar metadatos Firebase y permiso Android, comprobar ventanas de aviso y reactivación sin modificar manualmente derechos ni fechas de producción. No se considera validada entrega de avisos ni Release. |
+| 1.297 | 2026-12-14 | T13: Android no solicita permiso de avisos tras cancelar renovación. Captura Stripe confirma cancelación programada 14/01/2027; doble lectura WordPress mantiene cancel_at_period_end=false en registro de Pepe. Incidencia de sincronización Stripe–WordPress pendiente de diagnóstico: inspeccionar entrega y respuesta del evento customer.subscription.updated, comprobar cancel_at y cancel_at_period_end y escritura Firestore. No se modifican derechos ni código hasta identificar causa. |

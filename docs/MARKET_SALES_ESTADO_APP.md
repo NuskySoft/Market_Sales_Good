@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.274**
+**Versión del documento: 1.275**
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -478,6 +478,8 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 **T13 — textos de cara al cliente (14/12/2026):** por indicación del usuario, evitar rótulos de pruebas incrustados permanentemente en páginas comerciales; mantener avisos técnicos en administración y señalización de entorno cuando proceda. En página privada Mi cuenta ID 23 se oculta mediante CSS acotado el párrafo introductorio «Solo pruebas» generado por shortcode; backend, restricciones Test/Debug y estado privado no cambian. El texto sigue en el código del complemento 0.3.3; sustituir por texto neutro o aviso condicionado al entorno en próxima versión, antes de publicar. Diseño terracota/crema aplicado previamente. Pendiente validación visual y funcional del portal.
 
+**T13 — portal cliente (14/12/2026):** usuario aprueba diseño Mi cuenta. Capturas del portal Stripe Test del cliente simulado cancelado confirman acceso, monedero con métodos de pago, perfil de facturación e historial de tres facturas pagadas de 4,99 EUR. No se acredita gestión de suscripción activa ni descarga efectiva de facturas; quedan pendientes sin repetir ciclo. Página privada y Test/Debug intactos. Siguiente: preparar prueba gratuita de 15 días según requisitos aprobados y adaptación a producción. Sin cambios de plugins.
+
 ## 8. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -761,3 +763,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.272 | 2026-12-14 | T13: página privada Mi cuenta creada y verificada por REST, shortcode portal renderizado; pendiente autenticación interactiva y funciones Stripe Billing Portal Test. |
 | 1.273 | 2026-12-14 | T13: rediseño visual de Mi cuenta según identidad del tema, verificado por REST; pendiente validación visual y funcional. |
 | 1.274 | 2026-12-14 | T13: directriz de textos comerciales sin rótulos de pruebas permanentes; aviso del portal privado oculto por CSS, pendiente corrección en origen y validación. |
+| 1.275 | 2026-12-14 | T13: diseño Mi cuenta aprobado y acceso a portal, monedero e historial comprobados; gestión de suscripción activa y descarga pendientes. Siguiente: prueba gratuita. |

@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.279**
+**Versión del documento: 1.280**
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -488,6 +488,8 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 **T13 — activación prueba gratuita comprobada (14/12/2026):** capturas confirman instalación Stripe 0.3.5 y Suscripciones 0.2.2, tercer UID autorizado visible en Checkout sin reserva ni vínculo Stripe, y perfil Premium en Firestore Debug hasta 29/12/2026 13:53:35. Alta desde panel y activación gratuita comprobadas en flujo observado; no consta evidencia específica de repetición de solicitud ni de caducidad de esta prueba. Siguiente: repetir solicitud antes de convertir si no se hizo, comprobar fecha invariable, contratar mensual Test con misma cuenta y verificar vigencia y suscripción activa. No editar wp-config.php ni tocar producción. Mantener versiones actuales.
 
+**T13 — conversión a pago y administración de cuentas (14/12/2026):** capturas confirman nueva suscripción activa en Stripe Test y vigencia Premium del mismo UID ampliada hasta 14/01/2027 13:56:21 en Firestore Debug; resto de perfiles conserva estados. Conversión funcional comprobada visualmente, sin evidencia separada de repetición de prueba gratuita. Usuario solicita mostrar correo y proveedor de identificación junto al UID, como Firebase Authentication. Candidato Suscripciones 0.2.3 generado desde 0.2.2: consulta agrupada de solo lectura a Identity Toolkit accounts:lookup por UID del listado, OAuth con cuenta de servicio existente y scope identitytoolkit, muestra correo y proveedores vinculados reales (Google, correo/contraseña, otros), fallback correo de perfil Firestore identificado como tal y proveedor no disponible si falla consulta. No modifica derechos, Stripe ni wp-config.php. PHP lint e integridad ZIP correctos; instalación y permisos IAM de lectura Authentication pendientes de verificar. Siguiente: instalar solo Suscripciones 0.2.3, comprobar columnas y avanzar adaptación a producción; conservar Stripe 0.3.5. No activar cobros reales.
+
 ## 8. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -776,3 +778,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.277 | 2026-12-14 | T13: instalación 0.3.4 y nueva cuenta Free confirmadas por usuario; pendiente prueba funcional de activación única. |
 | 1.278 | 2026-12-14 | T13: candidatos Suscripciones 0.2.2 y Stripe 0.3.5 con autorización de cuentas Free Debug desde panel, sin editar wp-config.php; comprobaciones estáticas correctas, instalación y prueba pendientes. |
 | 1.279 | 2026-12-14 | T13: 0.3.5 y 0.2.2 instalados; autorización desde panel y Premium gratuito hasta 29/12/2026 comprobados. Pendiente repetición y conversión a pago. |
+| 1.280 | 2026-12-14 | T13: conversión gratuita a mensual Test comprobada; candidato Suscripciones 0.2.3 añade correo y proveedor real de Authentication, PHP/ZIP correctos; pendiente instalación y lectura remota. |

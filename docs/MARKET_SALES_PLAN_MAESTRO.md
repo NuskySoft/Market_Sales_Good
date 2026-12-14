@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.177**  
+**Versión del documento: 1.178**  
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -346,6 +346,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — portal cliente preparado (14/12/2026):** creada mediante WPVibe página WordPress Mi cuenta, ID 23, slug mi-cuenta, con shortcode market_sales_portal; verificada lectura REST y renderizado del formulario Google/correo de Stripe 0.3.3 en borrador, posteriormente cambiado a privado y verificado enlace https://marketsalesapp.es/mi-cuenta/. No se publica al público, no se modifica menú, complementos, Stripe ni Firestore. Pendiente acceso interactivo con administrador WordPress y cuenta Firebase original de suscripción activa, configuración Billing Portal Test si fuera necesaria y comprobación agrupada de acceso, facturas, método de pago y opciones de cancelación, sin repetir cancelaciones ya probadas. Después prueba gratuita única y adaptación a producción. Usuario solicita reducir informes y ejecutar más operaciones directamente.
 
+**T13 — diseño Mi cuenta (14/12/2026):** rediseñada página privada ID 23 mediante WPVibe con tarjeta centrada adaptable, paleta terracota/crema del tema Market Sales, campos y botones de ancho completo y estados de foco/carga. CSS limitado a la página, shortcode y autenticación intactos. Verificación REST confirma estilos, shortcode renderizado y estado privado; pendiente validación visual y acceso interactivo por usuario. Sin cambios de versión de plugins. Siguiente: validar portal Stripe Test y continuar prueba gratuita.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -532,3 +534,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.175 | 2026-12-14 | T13: recuperación de impago validada visualmente en Stripe Test y Firestore Debug, vigencia ampliada al 13/03/2027 16:15:01. Agrupar pruebas siguientes: idempotencia y cancelación efectiva; pendiente portal y cron real. |
 | 1.176 | 2026-12-14 | T13: recuperación pagada y revocación automática por cancelación efectiva confirmadas; auditoría acredita caducidad automática previa. Usuario acepta cierre del bloque de ciclo 0.3.3, con idempotencia no acreditada específicamente y cancelación efectiva anterior al vencimiento pagado. Siguiente: portal cliente, prueba gratuita y adaptación a producción. |
 | 1.177 | 2026-12-14 | T13: página privada Mi cuenta creada y verificada por REST, shortcode portal renderizado; pendiente autenticación interactiva y funciones Stripe Billing Portal Test. |
+| 1.178 | 2026-12-14 | T13: rediseño visual de Mi cuenta según identidad del tema, verificado por REST; pendiente validación visual y funcional. |

@@ -287,10 +287,16 @@ class SyncEngine(context: Context) {
             val selected = if (local != null && (remote == null || newer(local, remote))) local else remote ?: return@runTransaction null
             // El plan remoto es autoridad: una revisión local del perfil nunca puede cambiarlo.
             val serverPremium = raw?.get("esPremium") as? Boolean ?: false
-            val result = selected + mapOf("sincronizadoFirebase" to true, "esPremium" to serverPremium)
-            // No facturar una escritura si todos los campos que enviamos ya coinciden.
-            // La comparación usa los valores Firestore originales, no los defaults inventados.
-            if (raw == null || result.any { (key, value) -> !raw.containsKey(key) || raw[key] != value }) tx.set(ref, result)
+            val profileFields = fields(t).map { it.name }.toSet()
+            val result = selected.filterKeys { it in profileFields } +
+                mapOf("sincronizadoFirebase" to true, "esPremium" to serverPremium)
+            // Solo se escriben los campos del perfil; los metadatos de suscripción
+            // y cualquier otro campo exclusivo del servidor permanecen intactos.
+            if (raw == null) tx.set(ref, result)
+            else {
+                val changes = result.filter { (key, value) -> key != "esPremium" && (!raw.containsKey(key) || raw[key] != value) }
+                if (changes.isNotEmpty()) tx.set(ref, changes, com.google.firebase.firestore.SetOptions.merge())
+            }
             result
         }.await() ?: return
         if (!DemoAccess.canSync(uid)) return

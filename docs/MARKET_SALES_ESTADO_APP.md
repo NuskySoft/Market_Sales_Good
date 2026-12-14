@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.273**
+**Versión del documento: 1.274**
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -476,6 +476,8 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 **T13 — diseño Mi cuenta (14/12/2026):** rediseñada página privada ID 23 mediante WPVibe con tarjeta centrada adaptable, paleta terracota/crema del tema Market Sales, campos y botones de ancho completo y estados de foco/carga. CSS limitado a la página, shortcode y autenticación intactos. Verificación REST confirma estilos, shortcode renderizado y estado privado; pendiente validación visual y acceso interactivo por usuario. Sin cambios de versión de plugins. Siguiente: validar portal Stripe Test y continuar prueba gratuita.
 
+**T13 — textos de cara al cliente (14/12/2026):** por indicación del usuario, evitar rótulos de pruebas incrustados permanentemente en páginas comerciales; mantener avisos técnicos en administración y señalización de entorno cuando proceda. En página privada Mi cuenta ID 23 se oculta mediante CSS acotado el párrafo introductorio «Solo pruebas» generado por shortcode; backend, restricciones Test/Debug y estado privado no cambian. El texto sigue en el código del complemento 0.3.3; sustituir por texto neutro o aviso condicionado al entorno en próxima versión, antes de publicar. Diseño terracota/crema aplicado previamente. Pendiente validación visual y funcional del portal.
+
 ## 8. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -758,3 +760,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.271 | 2026-12-14 | T13: recuperación pagada y revocación automática por cancelación efectiva confirmadas; auditoría acredita caducidad automática previa. Usuario acepta cierre del bloque de ciclo 0.3.3, con idempotencia no acreditada específicamente y cancelación efectiva anterior al vencimiento pagado. Siguiente: portal cliente, prueba gratuita y adaptación a producción. |
 | 1.272 | 2026-12-14 | T13: página privada Mi cuenta creada y verificada por REST, shortcode portal renderizado; pendiente autenticación interactiva y funciones Stripe Billing Portal Test. |
 | 1.273 | 2026-12-14 | T13: rediseño visual de Mi cuenta según identidad del tema, verificado por REST; pendiente validación visual y funcional. |
+| 1.274 | 2026-12-14 | T13: directriz de textos comerciales sin rótulos de pruebas permanentes; aviso del portal privado oculto por CSS, pendiente corrección en origen y validación. |

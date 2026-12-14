@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.285**
+**Versión del documento: 1.286**
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -791,4 +791,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.282 | 2026-12-14 | T13: 0.2.4 instalada; diagnóstico INSUFFICIENT_PERMISSION confirmado, pendiente permiso IAM de lectura y validación. |
 | 1.283 | 2026-12-14 | T13: columnas de identidad 0.2.4 validadas visualmente; incidencia de permisos resuelta. Siguiente: adaptación segura a producción. |
 | 1.284 | 2026-12-14 | T13: candidatos Stripe 0.3.6 y Suscripciones 0.2.5, recontratación segura y preparación de entornos separados; 17 aserciones locales simuladas y comprobaciones de sintaxis/ZIP correctas. Real bloqueado; instalación y validación remota pendientes. |
-| 1.285 | 2026-12-14 | T13/Integración Android–web: cambio de código comprometido en `feature/v2.7-recibos-pdf` (commit `31fa28842d13072235168348fbd50af8bc445c0f`): Perfil muestra acción Premium según el derecho Firebase actual; Free abre checkout web `/contratar-premium/` y Premium abre portal `/mi-cuenta/` para renovación, cancelación y método de pago. WordPress: página Contratar Premium ID 34 creada/publicada con `[market_sales_checkout]`; página Mi cuenta ID 23 cambiada de privada a publicada con portal existente. REST confirma ambas publicadas; plugins Stripe 0.3.6 y Suscripciones 0.2.5 activos. Pendiente compilar y validar Android, navegación externa, login Google/correo en Firebase y flujos reales de checkout/portal. El checkout público no puede contratar mientras `sales_mode` siga en Test; producción permanece bloqueada y no se han activado cobros reales. |
+| 1.285 | 2026-12-14 | T13/Integración Android–web: corrección de rama: el cambio definitivo está comprometido directamente en `master`, commit `3123407c520485be293fb7b9b00e5633f3d28783`; el commit previo `31fa288` se había guardado por error en `feature/v2.7-recibos-pdf`. En `master`, Perfil ofrece Contratar Premium a Free y Gestionar suscripción a Premium. WordPress: `/contratar-premium/` y `/mi-cuenta/` publicadas; REST confirma ambas. Pendiente compilar y validar Android, navegación, login Google/correo y checkout/portal. Entorno comercial continúa Test; producción y cobros reales no habilitados.

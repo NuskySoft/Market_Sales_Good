@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.282**
+**Versión del documento: 1.283**
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -494,6 +494,8 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 **T13 — diagnóstico de permisos Authentication (14/12/2026):** captura confirma Suscripciones 0.2.4 instalada y error HTTP 400 INSUFFICIENT_PERMISSION; correos de perfil y estados Premium/Free conservados. Siguiente: identificar cuenta de servicio del backend Debug y añadir rol de solo lectura Firebase Authentication Viewer (roles/firebaseauth.viewer, incluye firebaseauth.users.get) únicamente en market-sales-2168b, conservando roles existentes; verificar tabla tras propagación. No ampliar a administrador, no editar wp-config.php ni cambiar plugins. Permiso aún no aplicado ni validado. Stripe 0.3.5 intacto.
 
+**T13 — consulta Authentication validada (14/12/2026):** captura confirma Suscripciones 0.2.4 con correos y proveedores Google/correo y contraseña visibles en los cinco perfiles Firestore Debug, sin aviso de permisos y con derechos y caducidades intactos. Incidencia INSUFFICIENT_PERMISSION resuelta funcionalmente; no se inspeccionó la política IAM directamente. Mantener Stripe 0.3.5. Siguiente: adaptación segura a producción con selector centralizado de entorno, contratación autenticada automática sin autorización manual por cliente, separación de credenciales y datos, revisión de elegibilidad única y reservas de recontratación, sin activar cobros reales hasta validación. Evitar edición manual de wp-config.php.
+
 ## 8. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -785,3 +787,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.280 | 2026-12-14 | T13: conversión gratuita a mensual Test comprobada; candidato Suscripciones 0.2.3 añade correo y proveedor real de Authentication, PHP/ZIP correctos; pendiente instalación y lectura remota. |
 | 1.281 | 2026-12-14 | T13: 0.2.3 instalada; Authentication HTTP 400, fallback correcto. Candidato 0.2.4 revisa endpoint, OAuth y diagnóstico; PHP/ZIP correctos, pendiente validación remota. |
 | 1.282 | 2026-12-14 | T13: 0.2.4 instalada; diagnóstico INSUFFICIENT_PERMISSION confirmado, pendiente permiso IAM de lectura y validación. |
+| 1.283 | 2026-12-14 | T13: columnas de identidad 0.2.4 validadas visualmente; incidencia de permisos resuelta. Siguiente: adaptación segura a producción. |

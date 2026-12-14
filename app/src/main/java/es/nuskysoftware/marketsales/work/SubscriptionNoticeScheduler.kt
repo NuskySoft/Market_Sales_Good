@@ -94,7 +94,7 @@ object SubscriptionNoticeScheduler {
         WorkManager.getInstance(context).cancelUniqueWork(workName(uid, LAST_DAY))
     }
 
-    private fun workName(uid: String, type: String) = WORK_PREFIX + uid.hashCode().toUInt().toString(16) + "_" + type
+    private fun workName(uid: String, type: String) = WORK_PREFIX + Integer.toHexString(uid.hashCode()) + "_" + type
 
     internal fun channelId() = CHANNEL_ID
     internal fun threeDaysType() = THREE_DAYS
@@ -151,7 +151,7 @@ class SubscriptionExpiryNoticeWorker(context: Context, params: WorkerParameters)
         val title = if (isLastDay) "Hoy termina tu Premium" else "Tu Premium termina en 3 días"
         val body = "Tu acceso Premium termina el $date. Renueva tu suscripción para seguir disfrutando de todas las funciones."
         val notification = NotificationCompat.Builder(context, SubscriptionNoticeScheduler.channelId())
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_notification_premium)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))

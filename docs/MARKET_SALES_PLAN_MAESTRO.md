@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.173**  
+**Versión del documento: 1.174**  
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -338,6 +338,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — simulación de impago (14/12/2026):** capturas muestran incorporación de tarjeta ficticia 0341, selección como predeterminada del cliente y posteriormente como método específico de la suscripción simulada. Tras avanzar reloj al 14/02/2027 18:00 UTC, Stripe muestra suscripción Vencida y periodo 13/02–13/03/2027. Pendiente corroborar factura impagada, entrega invoice.payment_failed HTTP 200 y conservación de vencimiento pagado 13/02/2027 16:15:01 en Firestore Debug, sin ampliación a marzo. El reloj WordPress no avanza con Stripe; caducidad efectiva por cron requiere prueba separada. Siguiente: verificar Firestore, webhook y factura; después recuperación de impago. Mantener Stripe 0.3.3 y Suscripciones 0.2.1, sin cambios de código ni cobros reales.
 
+**T13 — impago y conservación de vigencia comprobados (14/12/2026):** capturas de Firestore Debug y Stripe Workbench confirman que el segundo UID conserva Premium con caducidad 13/02/2027 16:15:01, sin ampliación a marzo; primer UID intacto. Stripe genera invoice.payment_failed y customer.subscription.past_due a las 11:36:07 UTC. La captura corresponde a Eventos generales, no a entregas del destino; pendiente confirmar HTTP 200 y revisar factura impagada. La caducidad efectiva sigue pendiente de prueba separada porque WordPress usa tiempo real. Siguiente: verificar entrega del webhook y factura, después recuperación del impago. Mantener Stripe 0.3.3 y Suscripciones 0.2.1, sin cambios de código ni cobros reales.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -520,3 +522,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.171 | 2026-12-13 | T13: entregas invoice.paid y customer.subscription.updated HTTP 200 tras avance del reloj; ampliación Premium ya comprobada en Firestore. Pendiente corroborar factura de renovación pagada y preparar impago simulado. |
 | 1.172 | 2026-12-13 | T13: renovación automática simulada validada: dos pagos exitosos de 4,99 EUR, webhook HTTP 200 y vigencia Premium ampliada hasta 13/02/2027. Pendiente impago, cancelación efectiva, idempotencia y portal. |
 | 1.173 | 2026-12-14 | T13: tarjeta ficticia 0341 seleccionada y reloj avanzado; Stripe muestra Vencida. Pendiente confirmar factura impagada, webhook y no ampliación de derechos Firestore. |
+| 1.174 | 2026-12-14 | T13: impago simulado genera invoice.payment_failed y estado past_due; Firestore conserva caducidad pagada 13/02/2027 16:15:01 sin ampliación. Pendiente entrega HTTP y factura, recuperación y caducidad efectiva. |

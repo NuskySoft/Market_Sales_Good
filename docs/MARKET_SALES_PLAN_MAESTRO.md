@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.180**  
+**Versión del documento: 1.181**  
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -352,6 +352,8 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 **T13 — portal cliente (14/12/2026):** usuario aprueba diseño Mi cuenta. Capturas del portal Stripe Test del cliente simulado cancelado confirman acceso, monedero con métodos de pago, perfil de facturación e historial de tres facturas pagadas de 4,99 EUR. No se acredita gestión de suscripción activa ni descarga efectiva de facturas; quedan pendientes sin repetir ciclo. Página privada y Test/Debug intactos. Siguiente: preparar prueba gratuita de 15 días según requisitos aprobados y adaptación a producción. Sin cambios de plugins.
 
+**T13 — candidato Stripe 0.3.4 (14/12/2026):** generado ZIP desde 0.3.3 original; añade endpoint trial autenticado Firebase Debug, bloqueo compartido por UID, reserva persistente única en WordPress, concesión auditada de 15 días mediante Suscripciones 0.2.1, sin crear cobros ni suscripciones Stripe; permite contratación durante prueba confirmada sin acortar vigencia, formulario administrativo y shortcode market_sales_trial. Excluye perfiles Premium, cuentas con reserva Stripe previa y operaciones pendientes; repetición durante prueba devuelve vencimiento original, resultado incierto requiere revisión. Texto introductorio comercial neutro. PHP lint, Node check e integridad ZIP correctos; no instalado ni probado funcionalmente. Decisión técnica provisional: prueba sin tarjeta y sin renovación automática; elegibilidad persistente local al WordPress, pendiente endurecer para producción y revisar reservas antiguas/recontratación. Siguiente: instalar y probar con UID Free Debug nuevo autorizado, repetir solicitud y verificar fecha y auditoría; después validar caducidad y conversión a pago sin repetir ciclo completo. Mantener Suscripciones 0.2.1. Usuario pide entregar resultados en vez de anuncios de versiones futuras.
+
 ## 5. Historial del documento
 
 | Versión | Fecha | Cambio |
@@ -541,3 +543,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.178 | 2026-12-14 | T13: rediseño visual de Mi cuenta según identidad del tema, verificado por REST; pendiente validación visual y funcional. |
 | 1.179 | 2026-12-14 | T13: directriz de textos comerciales sin rótulos de pruebas permanentes; aviso del portal privado oculto por CSS, pendiente corrección en origen y validación. |
 | 1.180 | 2026-12-14 | T13: diseño Mi cuenta aprobado y acceso a portal, monedero e historial comprobados; gestión de suscripción activa y descarga pendientes. Siguiente: prueba gratuita. |
+| 1.181 | 2026-12-14 | T13: candidato 0.3.4 generado con prueba única de 15 días sin cobro, reserva por UID y concesión auditada; sintaxis e integridad comprobadas, instalación y pruebas pendientes. |

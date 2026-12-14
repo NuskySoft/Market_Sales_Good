@@ -1,3 +1,12 @@
+# 2.19 — 14-12-2026 — avisos de vencimiento Premium
+
+- Al detectar en Firestore una suscripción cancelada al final del periodo y con Premium vigente, programa avisos locales tres días antes y el último día, a las 10:00 hora local cuando sea posible.
+- Ambos avisos incluyen acceso directo al portal web para renovar/reactivar.
+- Cada aviso vuelve a comprobar en Firestore el estado Premium, la cancelación y la fecha exacta de vencimiento; la reactivación o un cambio de periodo invalida los avisos pendientes.
+- Añade permiso Android 13+ para notificaciones; se solicita cuando existe una cancelación programada.
+- La sincronización de metadatos de Stripe con Firestore se realiza desde webhooks firmados; no modifica el derecho Premium ni activa cobros.
+- versionCode 23; Room permanece en 23. Pendiente compilación y prueba Android real de cancelación, avisos y reactivación.
+
 # 2.18 — 10-12-2026 — modalidades Free y Premium
 
 - Cupos de catálogo activo, exclusión de categoría protegida y cómputo de líneas de venta, no unidades.

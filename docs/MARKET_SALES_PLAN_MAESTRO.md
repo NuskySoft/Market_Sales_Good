@@ -1,10 +1,12 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.275**  
+**Versión del documento: 1.276**  
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
 **Fuente canónica de ambos: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
+
+**Seguimiento del 15/12/2026 · 1.276** La captura confirma bloqueo por detección de automatización en la verificación bancaria. El titular no observa cargo y Play Console sigue esperando. Pago y alta sin confirmar. No se repitió la operación. Comprobar estado en Google Payments y resolver el intento pendiente antes de reanudar el alta desde un navegador personal.
 
 **Seguimiento del 15/12/2026 · 1.275** Google Payments solicita completar verificación bancaria en una ventana emergente. Pendiente comprobar resultado de la operación ya iniciada y alta de NuskySoft. No repetir el pago mientras se desconozca su estado.
 
@@ -788,3 +790,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.273 | 2026-12-15 | Google aceptó el formulario de contacto con el teléfono aportado por el titular. Alcanzado el paso Términos. Pendiente lectura y aceptación personal de los acuerdos, cuota única de 25 USD y verificaciones posteriores. Sin casillas marcadas, pago ni alta confirmada. |
 | 1.274 | 2026-12-15 | El titular marcó los dos acuerdos obligatorios y solicitó pulsar Crear cuenta y pagar por solapamiento con la navegación móvil. Se abrió una vez el formulario de Google Payments para añadir tarjeta. Pendiente completar el pago único de 25 USD y confirmar alta. Sin cobro confirmado. |
 | 1.275 | 2026-12-15 | Google Payments solicita completar verificación bancaria en una ventana emergente. Pendiente comprobar resultado de la operación ya iniciada y alta de NuskySoft. No repetir el pago mientras se desconozca su estado. |
+| 1.276 | 2026-12-15 | La captura confirma bloqueo por detección de automatización en la verificación bancaria. El titular no observa cargo y Play Console sigue esperando. Pago y alta sin confirmar. No se repitió la operación. Comprobar estado en Google Payments y resolver el intento pendiente antes de reanudar el alta desde un navegador personal. |

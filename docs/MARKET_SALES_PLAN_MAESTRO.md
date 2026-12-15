@@ -1,10 +1,12 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.260**  
+**Versión del documento: 1.261**  
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
 **Fuente canónica de ambos: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
+
+**Seguimiento del 15/12/2026 · 1.261** Play Console muestra el alta de desarrollador con la sesión de Tokamadera, sin panel de aplicaciones accesible. No se creó cuenta. Pendiente identificar la cuenta propietaria de Market Sales antes de continuar y comprobar pruebas cerradas aplicables.
 
 **Seguimiento del 15/12/2026 · 1.260** Publicado tema 1.1.1. Portada y /descargar/ proponen Market-Sales-2.19.apk mediante atributo download dinámico y explican la firma verificada y el aviso de Chrome. Se conserva URL original. Seis pruebas de plantilla correctas, ambos enlaces y aviso verificados en producción y descarga con SHA-256 original. Pendiente comprobar nombre final en Chrome Android. El titular pide acelerar Play en paralelo. Ficha española redactada, targetSdk 36 confirmado. Siguiente paso: verificar cuenta y pista en Play Console, firma compatible, AAB, pagos, actualizaciones, borrado de cuenta y pruebas exigibles. Sin envío a Google.
 
@@ -743,3 +745,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.258 | 2026-12-15 | El titular confirma funcionamiento en móvil de la APK Release 2.19 (23). Publicada en producción desde Market Sales Connect el 15/12/2026. WordPress confirma publicación y purga de cachés. Verificados botón de versión y QR en https://marketsalesapp.es/descargar/ y descarga efectiva con SHA-256 idéntico al original firmado (17b3220ea25aa2bebc5a747198f2c549c4793f8278deba8cb2bfbc7da2460c7e). Siguiente comprobación pendiente: instalación desde el QR en otro dispositivo y actualización desde una versión anterior compatible. |
 | 1.259 | 2026-12-15 | Incidencia comunicada mediante captura en Chrome Android al descargar 2.19 desde marketsalesapp.es. Aviso de posible daño y nombre largo de APK, con riesgo de abandono sin cuantificar. No hay diagnóstico de malware en la captura. Pendiente evaluar nombre de descarga reconocible e información previa y continuar Google Play en paralelo. Se mantiene la descarga directa y la planificación vigente. |
 | 1.260 | 2026-12-15 | Publicado tema 1.1.1. Portada y /descargar/ proponen Market-Sales-2.19.apk mediante atributo download dinámico y explican la firma verificada y el aviso de Chrome. Se conserva URL original. Seis pruebas de plantilla correctas, ambos enlaces y aviso verificados en producción y descarga con SHA-256 original. Pendiente comprobar nombre final en Chrome Android. El titular pide acelerar Play en paralelo. Ficha española redactada, targetSdk 36 confirmado. Siguiente paso: verificar cuenta y pista en Play Console, firma compatible, AAB, pagos, actualizaciones, borrado de cuenta y pruebas exigibles. Sin envío a Google. |
+| 1.261 | 2026-12-15 | Play Console muestra el alta de desarrollador con la sesión de Tokamadera, sin panel de aplicaciones accesible. No se creó cuenta. Pendiente identificar la cuenta propietaria de Market Sales antes de continuar y comprobar pruebas cerradas aplicables. |

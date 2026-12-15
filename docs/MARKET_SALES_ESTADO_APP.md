@@ -1,10 +1,12 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.373**
+**Versión del documento: 1.374**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
+
+**Seguimiento del 15/12/2026 · 1.374** Pausa solicitada por el titular. Confirma que no hay pagos pendientes y su captura muestra el inicio del alta con la cuenta elegida. Retomar el 16/12 desde su navegador en https://play.google.com/console/signup con Para ti y NuskySoft. No hay pago confirmado ni alta final.
 
 **Seguimiento del 15/12/2026 · 1.373** La captura confirma bloqueo por detección de automatización en la verificación bancaria. El titular no observa cargo y Play Console sigue esperando. Pago y alta sin confirmar. No se repitió la operación. Comprobar estado en Google Payments y resolver el intento pendiente antes de reanudar el alta desde un navegador personal.
 
@@ -1016,3 +1018,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.371 | 2026-12-15 | El titular marcó los dos acuerdos obligatorios y solicitó pulsar Crear cuenta y pagar por solapamiento con la navegación móvil. Se abrió una vez el formulario de Google Payments para añadir tarjeta. Pendiente completar el pago único de 25 USD y confirmar alta. Sin cobro confirmado. |
 | 1.372 | 2026-12-15 | Google Payments solicita completar verificación bancaria en una ventana emergente. Pendiente comprobar resultado de la operación ya iniciada y alta de NuskySoft. No repetir el pago mientras se desconozca su estado. |
 | 1.373 | 2026-12-15 | La captura confirma bloqueo por detección de automatización en la verificación bancaria. El titular no observa cargo y Play Console sigue esperando. Pago y alta sin confirmar. No se repitió la operación. Comprobar estado en Google Payments y resolver el intento pendiente antes de reanudar el alta desde un navegador personal. |
+| 1.374 | 2026-12-15 | Pausa solicitada por el titular. Confirma que no hay pagos pendientes y su captura muestra el inicio del alta con la cuenta elegida. Retomar el 16/12 desde su navegador en https://play.google.com/console/signup con Para ti y NuskySoft. No hay pago confirmado ni alta final. |

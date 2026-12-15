@@ -1,12 +1,14 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.219**  
+**Versión del documento: 1.220**  
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
 **Fuente canónica de ambos: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
 
 ## 1. Misión y decisiones vigentes
+
+**Avance catálogo Stripe Live (15/12/2026):** captura del usuario confirma que se ha creado el producto activo `Market Sales Premium` en la cuenta Live con una tarifa recurrente mensual de 4,99 EUR. Aún falta añadir al mismo producto la tarifa recurrente anual de 49,99 EUR y recuperar los Price IDs Live de ambas tarifas para registrarlos en Entornos. No duplicar el producto. Mantener el entorno comercial en Pruebas y Live bloqueado.
 
 **Decisión comercial aprobada (15/12/2026):** Premium mensual 4,99 EUR/mes (499 céntimos) y Premium anual 49,99 EUR/año (4999 céntimos), ambos recurrentes. El usuario confirma los precios definitivos. Pendiente crear/verificar el catálogo Stripe Live, guardar los Price IDs e importes en Entornos, corregir la URL del destino Live a `https://marketsalesapp.es/wp-json/market-sales-stripe/v1/live/webhook` y repetir el preflight de solo lectura. Mantener Pruebas y Live bloqueado hasta autorización de lanzamiento. No se han creado aún las tarifas Live ni activado cobros.
 
@@ -614,3 +616,5 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.218 | 2026-12-15 | T13 producción: instalados y verificados visualmente en cPanel `stripe-live.key` (107 bytes) y `stripe-webhook-live.key` (38 bytes), ambos `0600`. Se crea el destino webhook Stripe Live `Market Sales WordPress Live` con cinco eventos y API `2026-11-18.endive`, pero la captura de Entornos revela que Market Sales Connect separa los endpoints Test (`/wp-json/market-sales-stripe/v1/webhook`) y Live (`/wp-json/market-sales-stripe/v1/live/webhook`): el destino recién creado apunta al endpoint Test y debe corregirse antes de validar webhooks. El preflight de solo lectura devuelve «Importe de tarifa no configurado»; los IDs de tarifa Live siguen vacíos y los importes en cero. Crear precios recurrentes Live y registrar sus Price IDs e importes en WordPress. Precio mensual de referencia/decisión previa: 4,99 €/mes; precio anual de 49,99 €/año fue usado en Test y debe tratarse como provisional hasta confirmar su vigencia comercial. Mantener Pruebas y Live bloqueado; sin cobros reales. |
 
 | 1.219 | 2026-12-15 | T13 producción: usuario aprueba definitivamente las tarifas Premium recurrentes de 4,99 EUR/mes y 49,99 EUR/año. Pendiente crear las tarifas Live y registrar IDs e importes (499 y 4999 céntimos), corregir endpoint Live y repetir preflight. Sin activación de cobros reales. |
+
+| 1.220 | 2026-12-15 | T13 producción: captura confirma producto Stripe Live activo `Market Sales Premium` creado con tarifa recurrente mensual 4,99 EUR. Pendiente añadir tarifa anual recurrente 49,99 EUR al mismo producto, obtener los dos Price IDs Live y guardarlos en Entornos. No duplicar producto ni activar cobros reales. |

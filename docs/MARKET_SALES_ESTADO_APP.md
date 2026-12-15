@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.332**
+**Versión del documento: 1.333**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -902,3 +902,5 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 | 1.331 | 2026-12-15 | Tras ajustar la clave restringida Stripe Live, el usuario ejecuta el preflight de solo lectura. Captura confirma «Lectura de Firestore y Authentication Release y catálogo Stripe Real comprobados». No se han creado pagos, suscripciones ni derechos Premium. Entorno comercial continúa en Pruebas; servicio real Bloqueado. Próximo: validar las reglas Firestore efectivamente desplegadas en `market-sales-release` y corregir/probar el flujo `account_data_state` identificado en auditoría antes de autenticación interactiva y prueba de webhook Live. |
 | 1.332 | 2026-12-15 | Auditoría directa adicional: comparadas las reglas enviadas en el chat con `master:firestore.rules` y el flujo real Android (`RecoveryGate.kt`, `SyncEngine.kt`). La versión pegada carece de protección de los metadatos de autoridad Premium que sí contiene el archivo del repositorio; no debe publicarse. El cliente Android puede finalizar la generación después de sus borrados, pero las reglas no verifican que la generación anterior haya quedado completamente vacía; requiere finalización confiable del lado servidor o una estrategia segura equivalente. La captura de Firebase sitúa la versión histórica seleccionada en 7-dic-2026, pero no permite certificar todo el contenido desplegado. Sin cambios en Firebase, app ni plugins. Siguiente: implementar y probar el flujo de borrado autorizado por servidor y contrastar las reglas Release completas antes de cualquier publicación. Cobros Live siguen bloqueados. |
+
+| 1.333 | 2026-12-15 | Se modifica `RecoveryGate.kt` en rama `fix/release-generation-reset-verification` (commit `600f48641e30121d1341d254e2363c3a02fc3b05`): antes de finalizar un reinicio Release se releen desde servidor las colecciones comerciales del usuario y se exige que no quede ningún documento de la generación retirada, incluidos legacy sin `_generation`; si queda alguno, se conserva el bloqueo y se puede reintentar. Cambio verificado por relectura GitHub. Estado: programado en rama, no integrado, no compilado, no probado ni publicado. No se modifican reglas Firebase ni datos. Pendiente compilación, pruebas de reinicio con emulador y análisis de autoridad server-side para impedir finalización anticipada por cliente manipulado. Live sigue bloqueado. |

@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.337**
+**Versión del documento: 1.338**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -909,4 +909,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 | 1.336 | 2026-12-15 | Captura posterior a la corrección Stripe 0.3.12: pantalla Entornos conserva Pruebas y servicio real Bloqueado; desaparece el campo de confirmación de activación que se mostraba con 0.3.11. Configuración Release/Live permanece visible. La captura no identifica el número de versión instalado; no se afirma validación de instalación exacta. Sin pagos ni suscripciones reales. Próximo: seguir auditoría de reglas Firestore, autenticación interactiva y webhook; mantener Live bloqueado. |
 
-| 1.337 | 2026-12-15 | Abierto PR borrador #11 `fix/release-generation-reset-verification` → `master`. Añade en `RecoveryGate.kt` verificación server-side por lectura de las colecciones para impedir que Release finalice el reinicio si quedan documentos de la generación anterior; mantiene el bloqueo para reintentar. PR no integrado, no compilado ni probado. Auditoría de reglas: `account_data_state` permite al cliente realizar la transición de `deleting` a generación finalizada sin demostrar la eliminación completa; la comprobación del cliente no es barrera frente a cliente manipulado. Pendiente implementar autoridad de servidor para finalizar, pruebas de reglas/emulador, autenticación y webhook. Live permanece bloqueado. |
+| 1.337 | 2026-12-15 | Rectificación: PR #11 modifica Android `RecoveryGate.kt`; la verificación añadida es cliente-side, no server-side, y no resuelve la activación Stripe Live. Inspección directa de WordPress confirma Stripe 0.3.12 instalado y `production_launch_reviewed()` devuelve false incondicionalmente; por eso el selector Real está bloqueado incluso tras preflight correcto. El preflight solo comprueba lectura Firestore/Auth y catálogo Stripe. Pendiente desarrollar y probar el gate de producción y las validaciones reales de reglas, autenticación interactiva y webhook. No se ha cambiado código ni configuración web y Live sigue bloqueado. |

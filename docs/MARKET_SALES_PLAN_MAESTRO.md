@@ -1,12 +1,14 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.223**  
+**Versión del documento: 1.224**  
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
 **Fuente canónica de ambos: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
 
 ## 1. Misión y decisiones vigentes
+
+**Preflight de producción completado parcialmente (15/12/2026):** captura del usuario confirma resultado satisfactorio para lectura de Firestore Release, Authentication Release y catálogo Stripe Live. El sistema informa expresamente que no se han creado pagos, suscripciones ni derechos. La activación permanece bloqueada hasta validar seguridad, autenticación interactiva, webhook real y condiciones comerciales. Siguiente paso: resolver discrepancia del endpoint webhook Live creado en Stripe frente a la ruta Live publicada por WordPress; después verificar firma/entrega y realizar pruebas controladas de autenticación y seguridad. No seleccionar entorno Real ni habilitar cobros.
 
 **Configuración de tarifas Stripe Live guardada (15/12/2026):** captura de WordPress Entornos muestra aviso verde «Configuración guardada. No se han activado cobros reales». Entorno comercial continúa en Pruebas y servicio real Bloqueado. Se han introducido los Price IDs Live mensual `price_1Umt2NL4bTPGgzsd4A2hn52Y` (4,99 EUR/mes, 499 céntimos) y anual `price_1Umt4FL4bTPGgzsdRma2tV86` (49,99 EUR/año, 4999 céntimos), conforme a confirmación del usuario al guardar. Pendiente ejecutar comprobación de conexiones y tarifas reales (solo lectura), y corregir/validar el destino webhook Live: el endpoint Live mostrado por WordPress es `/wp-json/market-sales-stripe/v1/live/webhook`, mientras el destino creado en Stripe apunta al endpoint Test `/wp-json/market-sales-stripe/v1/webhook`. No cambiar a Real ni autorizar cobros.
 
@@ -630,3 +632,5 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.222 | 2026-12-15 | T13 producción: identificados en Stripe Live los Price IDs del producto Market Sales Premium: mensual 4,99 EUR/mes `price_1Umt2NL4bTPGgzsd4A2hn52Y`; anual 49,99 EUR/año `price_1Umt4FL4bTPGgzsdRma2tV86`. Siguiente: introducir IDs y precios (499/4999 céntimos) en Entornos, guardar y repetir preflight de solo lectura. Mantener Pruebas y Live bloqueado; corregir URL del webhook Live antes de validar eventos. |
 
 | 1.223 | 2026-12-15 | T13 producción: captura confirma guardado de configuración de tarifas Live en WordPress Entornos; mensaje verde indica «Configuración guardada. No se han activado cobros reales». Price IDs Live y precios registrados: mensual 4,99 EUR/mes (`price_1Umt2NL4bTPGgzsd4A2hn52Y`, 499 céntimos); anual 49,99 EUR/año (`price_1Umt4FL4bTPGgzsdRma2tV86`, 4999 céntimos). Selector permanece en Pruebas y servicio real Bloqueado. Próximo: ejecutar comprobación de solo lectura y corregir discrepancia del endpoint webhook Live (/wp-json/market-sales-stripe/v1/live/webhook frente al destino Stripe actualmente creado con ruta Test). Sin cobros reales. |
+
+| 1.224 | 2026-12-15 | T13 producción: captura confirma preflight satisfactorio de lectura Firestore Release, Authentication Release y catálogo Stripe Live. No se crearon pagos, suscripciones ni derechos Premium. Activación sigue bloqueada: pendientes seguridad, autenticación interactiva, webhook Live y condiciones comerciales. Próximo: corregir y validar endpoint/firma del webhook Live y continuar pruebas controladas; mantener entorno en Pruebas y cobros reales deshabilitados. |

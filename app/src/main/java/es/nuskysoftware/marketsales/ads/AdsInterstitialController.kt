@@ -4,7 +4,6 @@ package es.nuskysoftware.marketsales.ads
 
 import android.app.Activity
 import android.content.Context
-import android.content.Context.MODE_PRIVATE
 import android.util.Log
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
@@ -15,7 +14,6 @@ import com.google.android.gms.ads.LoadAdError
 import es.nuskysoftware.marketsales.BuildConfig
 import es.nuskysoftware.marketsales.R
 import es.nuskysoftware.marketsales.utils.ConfigurationManager
-import kotlinx.coroutines.flow.StateFlow
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -25,7 +23,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Interstitial unificado:
  * - Usa test unit en DEBUG y el id real en release.
  * - Respeta consentimiento (UMP) y estado Premium.
- * - Control de frecuencia (intervalo mínimo + tope diario).
+ * - Control de frecuencia (intervalo mínimo + objetivo diario configurable).
  * - Precarga automática tras mostrar/fallar.
  *
  * Uso típico:
@@ -36,11 +34,8 @@ object AdsInterstitialController {
 
     private const val TAG = "AdsInterstitial"
 
-    // ======= POLÍTICA DE FRECUENCIA =======
-    /** Si quieres que salga "siempre", pon 0L (no recomendado para publicación). */
-    private const val MIN_INTERVAL_MS = 0L        // p.ej. 30_000L para 30s
-    /** Tope diario. Sube/baja según tus pruebas (¡ojo con políticas!). */
-    private const val MAX_PER_DAY = 1          // p.ej. 6 para producción
+    private var showing = false
+    private var loadedAt = 0L
 
     // ======= PREFERENCIAS (conteo/fecha) =======
     private const val PREFS = "ads_prefs"
@@ -63,8 +58,11 @@ object AdsInterstitialController {
 
     /** Llama tras MobileAds.initialize() y cada vez que quieras tener uno preparado. */
     // Solicita un anuncio intersticial si las condiciones permiten hacerlo y no hay otro preparado.
-    fun preload(context: Context) {
-        if (isLoading.get() || interstitial != null) return
+    fun preload(context: Context, requested: Boolean = false) {
+        if (showing || isLoading.get()) return
+        if (!FreeAdSettings.policy.value.shouldLoad(todayCount(context), requested)) return
+        if (interstitial != null && android.os.SystemClock.elapsedRealtime() - loadedAt >= 3_300_000L) interstitial = null
+        if (interstitial != null) return
         if (!canServeAds()) return
 
         val appCtx = context.applicationContext
@@ -77,8 +75,10 @@ object AdsInterstitialController {
             AdRequest.Builder().build(),
             object : InterstitialAdLoadCallback() {
                 override fun onAdLoaded(ad: InterstitialAd) {
-                    interstitial = ad
                     isLoading.set(false)
+                    if (!canServeAds()) return
+                    loadedAt = android.os.SystemClock.elapsedRealtime()
+                    interstitial = ad
                     attachCallbacks(appCtx, ad)
                     Log.d(TAG, "Interstitial cargado.")
                 }
@@ -96,42 +96,63 @@ object AdsInterstitialController {
      * Muestra el interstitial si:
      *  - hay consentimiento UMP,
      *  - NO es premium,
-     *  - respeta intervalo mínimo y tope diario,
+     *  - respeta intervalo mínimo y política diaria,
      *  - y está precargado.
      * Si no cumple, ejecuta inmediatamente [onFinished].
      */
     // Intenta mostrar el intersticial respetando modalidad, consentimiento y frecuencia.
     fun maybeShow(activity: Activity, onFinished: () -> Unit = {}) {
-        if (!canServeAds() || !isWithinPolicy(activity)) {
-            preload(activity)
+        if (showing || activity.isFinishing || activity.isDestroyed || !canServeAds() || !isWithinPolicy(activity)) {
             onFinished()
             return
         }
 
+        if (android.os.SystemClock.elapsedRealtime() - loadedAt >= 3_300_000L) interstitial = null
         val ad = interstitial
         if (ad == null) {
-            preload(activity)
+            preload(activity, requested = true)
             onFinished()
             return
         }
 
-        // Marca uso y registra callback de cierre
-        markShown(activity)
+        interstitial = null
+        showing = true
         onAfterClose = onFinished
-        ad.show(activity)
+        try {
+            ad.show(activity)
+        } catch (_: RuntimeException) {
+            finish(activity.applicationContext)
+        }
     }
 
     // 💡 NUEVO: permitir “tirar” el interstitial precargado (cuando el usuario pasa a premium)
     // Descarta la referencia al anuncio preparado.
     fun dropPreloaded() {
         interstitial = null
-        isLoading.set(false)
     }
 
     // ======= Internos =======
 
+    private fun finish(context: Context) {
+        if (!showing) return
+        showing = false
+        val cb = onAfterClose
+        onAfterClose = null
+        preload(context)
+        cb?.invoke()
+    }
+
     private fun attachCallbacks(context: Context, ad: InterstitialAd) {
         ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+            private var counted = false
+
+            override fun onAdImpression() {
+                if (!counted) {
+                    counted = true
+                    markShown(context)
+                }
+            }
+
             override fun onAdShowedFullScreenContent() {
                 Log.d(TAG, "Interstitial mostrado.")
                 interstitial = null // invalidar referencia para forzar nueva precarga
@@ -139,18 +160,12 @@ object AdsInterstitialController {
 
             override fun onAdDismissedFullScreenContent() {
                 Log.d(TAG, "Interstitial cerrado.")
-                val cb = onAfterClose
-                onAfterClose = null
-                preload(context)
-                cb?.invoke()
+                finish(context)
             }
 
             override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                 Log.w(TAG, "Error al mostrar interstitial: ${adError.message}")
-                val cb = onAfterClose
-                onAfterClose = null
-                preload(context)
-                cb?.invoke()
+                finish(context)
             }
         }
     }
@@ -162,34 +177,27 @@ object AdsInterstitialController {
             AdsConsentManager.canRequestAds.value
         } catch (_: Throwable) { false }
 
-        val isPremium = try {
-            (ConfigurationManager.esPremium as? StateFlow<Boolean>)?.value ?: false
-        } catch (_: Throwable) { false }
+        val isPremium = ConfigurationManager.esPremium.value
 
         // No servir anuncios mientras se resuelve el plan, ni a Premium.
-        return consentOk && ConfigurationManager.esPremiumReady.value && !isPremium
+        return FreeAdSettings.policy.value.interstitials && consentOk && ConfigurationManager.esPremiumReady.value && !isPremium
     }
 
-    /** Política de frecuencia: intervalo mínimo + tope diario. */
+    private fun todayCount(context: Context): Int {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        return if (todayKey() == prefs.getString(KEY_DAY, null)) prefs.getInt(KEY_COUNT_DAY, 0) else 0
+    }
+
     private fun isWithinPolicy(context: Context): Boolean {
-        if (MIN_INTERVAL_MS <= 0L && MAX_PER_DAY >= 9999) return true // modo "siempre"
-
-        val prefs = context.getSharedPreferences(PREFS, MODE_PRIVATE)
-        val now = System.currentTimeMillis()
-        val last = prefs.getLong(KEY_LAST_MS, 0L)
-        if (now - last < MIN_INTERVAL_MS) return false
-
-        val todayKey = todayKey()
-        val savedDay = prefs.getString(KEY_DAY, null)
-        val count = if (todayKey == savedDay) prefs.getInt(KEY_COUNT_DAY, 0) else 0
-        if (count >= MAX_PER_DAY) return false
-
-        return true
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        return FreeAdSettings.policy.value.canShow(
+            todayCount(context), prefs.getLong(KEY_LAST_MS, 0L), System.currentTimeMillis()
+        )
     }
 
     /** Guarda el último momento y el conteo del día. */
     private fun markShown(context: Context) {
-        val prefs = context.getSharedPreferences(PREFS, MODE_PRIVATE)
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val todayKey = todayKey()
         val savedDay = prefs.getString(KEY_DAY, null)
         val currentCount = if (todayKey == savedDay) prefs.getInt(KEY_COUNT_DAY, 0) else 0

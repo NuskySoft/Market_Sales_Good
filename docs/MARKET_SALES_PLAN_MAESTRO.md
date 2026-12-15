@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.232**  
+**Versión del documento: 1.233**  
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -9,6 +9,8 @@
 
 
 **Auditoría de plugins de producción (15/12/2026):** se reciben y revisan estáticamente los cuatro paquetes Connect 1.0.0, Stripe 0.3.10, Suscripciones 0.2.5 y Firebase 0.1.0. Los ZIP están íntegros; ocho PHP pasan `php -l` y `auth.js` pasa `node --check`. La ruta webhook Live del código coincide con la ruta configurada en Stripe. No constan entregas Live. Se mantiene el bloqueo intencional `production_launch_reviewed() = false`; no se autoriza retirarlo todavía. El preflight de solo lectura no sustituye pruebas de reglas Firestore, autenticación interactiva ni entrega/firma webhook. Siguiente trabajo: auditar las reglas Firestore Release realmente desplegadas y pruebas de acceso, validar autenticación/webhook sin pagos reales y revisar el alcance de permisos de la clave Stripe Live (141 permisos). No modificar ni instalar plugins hasta cerrar hallazgos. Mantener el lanzamiento inicial acotado y Live bloqueado.
+
+**Matriz mínima de permisos Stripe Live derivada del código 0.3.10 (15/12/2026):** inspección directa del ZIP `market-sales-stripe-0.3.10` confirma estas operaciones API: GET `/v1/prices/{id}?expand[]=product`; GET `/v1/customers/{id}`; GET `/v1/subscriptions` (consulta paginada por cliente) y GET `/v1/subscriptions/{id}`; GET `/v1/checkout/sessions/{id}`; POST `/v1/checkout/sessions` y POST `/v1/checkout/sessions/{id}/expire`; POST `/v1/billing_portal/sessions`. Por tanto, configurar en la clave restringida: Customers = Read; Prices = Read; Products = Read (el precio se consulta expandiendo su producto y el código valida nombre/estado del producto); Subscriptions = Read; Checkout Sessions = Write (crear, recuperar y expirar sesiones); Customer Portal = Write (crear sesiones de portal). Dejar todos los demás permisos en None, incluidos Events (el webhook entra directamente al endpoint WordPress y verifica su firma; el plugin no consulta Events API), Customers Write, Subscriptions Write, Prices Write, Products Write, Payment Intents Write y permisos globales de sección. No se usa la API de Stripe para crear/editar clientes ni para crear/cancelar suscripciones: la suscripción nace mediante Checkout Session y la gestión posterior se realiza en el portal alojado de Stripe. La clave actual de 141 permisos no debe usarse sin reducirla. Editar la clave existente si Stripe permite cambiar permisos; no es necesario crear otra ni copiar otra clave. Después ejecutar solo la comprobación de conexión y tarifas, sin activar Live ni crear cobros.
 
 ## 1. Misión y decisiones vigentes
 
@@ -669,3 +671,5 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.231 | 2026-12-15 | Ejecución local sobre los cuatro ZIP: PHP lint 8/8 y JavaScript 1/1 correctos. Pruebas aisladas de firma webhook 6/6 PASS y de idempotencia/reintento 3/3 PASS. No son pruebas de integración remota. Confirmado que `production_launch_reviewed()` permanece false y bloquea Live. Revisado el alcance real de endpoints Stripe; 141 permisos de la clave exceden las operaciones observadas y requieren reducción controlada. Sin cambios en plugins, Firebase o producción. |
 
 | 1.232 | 2026-12-15 | Repetición de pruebas: PHP 8/8, JS 1/1, firma webhook 6/6 e idempotencia 3/3 PASS. Matriz de operaciones Stripe obtenida directamente del código y guardada en informe técnico. No son pruebas end-to-end. No se modificó código/configuración y Live sigue bloqueado por `production_launch_reviewed() = false`. |
+
+| 1.233 | 2026-12-15 | Inspección directa del ZIP Stripe 0.3.10 adjuntado de nuevo. Se determina la matriz mínima de permisos: Customers Read, Prices Read, Products Read, Subscriptions Read, Checkout Sessions Write y Customer Portal Write; todo lo demás None. Se aclara que no se requiere Events API porque el webhook se recibe directamente y se verifica localmente. Pendiente aplicar la reducción a la clave existente y ejecutar comprobación de solo lectura. Sin cambios en plugin ni activación Live. |

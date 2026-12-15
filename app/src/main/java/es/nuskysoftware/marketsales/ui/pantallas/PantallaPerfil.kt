@@ -1,6 +1,8 @@
 // app/src/main/java/es/nuskysoftware/marketsales/ui/pantallas/PantallaPerfil.kt
 package es.nuskysoftware.marketsales.ui.pantallas
 
+import es.nuskysoftware.marketsales.SubscriptionLinks
+
 // Responsabilidad: Interfaz de consulta y edición del perfil y de la cuenta registrada.
 
 import androidx.compose.foundation.layout.*
@@ -678,8 +680,8 @@ private fun TarjetaSuscripcionPerfil(esPremium: Boolean, esPremiumReady: Boolean
             )
             Button(
                 onClick = {
-                    val url = if (esPremium) "https://marketsalesapp.es/mi-cuenta/"
-                    else "https://marketsalesapp.es/contratar-premium/"
+                    val url = if (esPremium) SubscriptionLinks.portal
+                    else SubscriptionLinks.checkout
                     runCatching {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                     }.onFailure { Log.e("PantallaPerfil", "No se pudo abrir la gestión Premium", it) }

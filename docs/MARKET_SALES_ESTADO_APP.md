@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.339**
+**Versión del documento: 1.340**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -912,3 +912,6 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.337 | 2026-12-15 | Rectificación: PR #11 modifica Android `RecoveryGate.kt`; la verificación añadida es cliente-side, no server-side, y no resuelve la activación Stripe Live. Inspección directa de WordPress confirma Stripe 0.3.12 instalado y `production_launch_reviewed()` devuelve false incondicionalmente; por eso el selector Real está bloqueado incluso tras preflight correcto. El preflight solo comprueba lectura Firestore/Auth y catálogo Stripe. Pendiente desarrollar y probar el gate de producción y las validaciones reales de reglas, autenticación interactiva y webhook. No se ha cambiado código ni configuración web y Live sigue bloqueado. |
 
 | 1.339 | 2026-12-15 | Nueva inspección del ZIP Stripe 0.3.12: `checkout.php::route_operation()` exige `live_enabled()` también para `webhook` Live. Esto bloquea la recepción del webhook antes de la activación del servicio y hace imposible validar la entrega previa al lanzamiento. Siguiente corrección en Stripe 0.3.13: permitir solo webhook Live firmado mientras checkout/trial/portal siguen bloqueados; validar firma, `livemode`, idempotencia y coincidencia de sesión/metadata antes de cualquier cambio Premium. El gate `production_launch_reviewed()` continúa `return false`; no se debe eliminar sin sustituirlo por evidencias comprobadas. No se ha generado ni instalado 0.3.13. |
+
+
+| 1.340 | 2026-12-15 | Generado paquete Market Sales Stripe 0.3.13 para corregir el bloqueo circular del webhook Live. En `route_operation()`, la operación `webhook` Live ya no exige que `live_enabled()` esté activo; sigue exigiendo coincidencia del proyecto Release. Checkout, trial y portal Live continúan bloqueados mientras el servicio no esté habilitado. Se mantienen validaciones del handler: HTTPS, secreto webhook privado, firma/timestamp, `livemode`, event ID, bloqueo/idempotencia y validación de la operación antes de conceder Premium. Pruebas locales: PHP lint 3/3, JS 1/1, firma 6/6 PASS, idempotencia 3/3 PASS, ZIP íntegro. Archivo generado, aún no instalado ni probado en WordPress. Gate `production_launch_reviewed()` continúa false; entorno Pruebas activo, Live bloqueado, sin cobros reales. Siguiente: instalar 0.3.13 y validar recepción de un evento Live inocuo; después completar seguridad Firestore, autenticación interactiva y gate final. |

@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.330**
+**Versión del documento: 1.331**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -899,3 +899,5 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.329 | 2026-12-15 | Repetición de pruebas: PHP 8/8, JS 1/1, firma webhook 6/6 e idempotencia 3/3 PASS. Matriz de operaciones Stripe obtenida directamente del código y guardada en informe técnico. No son pruebas end-to-end. No se modificó código/configuración y Live sigue bloqueado por `production_launch_reviewed() = false`. |
 
 | 1.330 | 2026-12-15 | ZIP Stripe 0.3.10 adjuntado de nuevo e inspeccionado directamente. Permisos mínimos identificados: Customers Read, Prices Read, Products Read, Subscriptions Read, Checkout Sessions Write y Customer Portal Write; todos los demás en None. Events API no se necesita: el webhook entrante se valida por firma en WordPress. Pendiente ajustar la clave restringida ya creada y ejecutar comprobación de catálogo/clave en modo de solo lectura. No se modifica código ni se activa Live. |
+
+| 1.331 | 2026-12-15 | Tras ajustar la clave restringida Stripe Live, el usuario ejecuta el preflight de solo lectura. Captura confirma «Lectura de Firestore y Authentication Release y catálogo Stripe Real comprobados». No se han creado pagos, suscripciones ni derechos Premium. Entorno comercial continúa en Pruebas; servicio real Bloqueado. Próximo: validar las reglas Firestore efectivamente desplegadas en `market-sales-release` y corregir/probar el flujo `account_data_state` identificado en auditoría antes de autenticación interactiva y prueba de webhook Live. |

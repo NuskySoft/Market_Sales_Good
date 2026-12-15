@@ -1,10 +1,14 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.323**
+**Versión del documento: 1.324**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
+
+
+
+**Auditoría estática de los cuatro plugins web (15/12/2026):** recibidos los ZIP Market Sales Connect 1.0.0, Stripe 0.3.10, Suscripciones 0.2.5 y Firebase 0.1.0. Integridad ZIP correcta en los cuatro; ocho archivos PHP superan `php -l` y `auth.js` supera `node --check`. Revisión estática confirma que Stripe registra los endpoints Test y Live, incluido `/wp-json/market-sales-stripe/v1/live/webhook`, coincidente con el destino Live ya corregido en Stripe. La pestaña Entregas de eventos sigue vacía y no hay evidencia de entrega HTTP Live. El bloqueo `production_launch_reviewed() { return false; }` en Stripe 0.3.10 es intencional y mantiene imposible activar Live; no debe retirarse hasta completar la revisión de seguridad. El preflight solo acredita lecturas de Firestore Release, Authentication Release y catálogo Stripe; no valida autenticación interactiva, entrega/firma webhook, reglas de seguridad Firestore ni condiciones comerciales. Pendiente prioritario: auditar reglas `firestore.rules` efectivamente desplegadas y pruebas de acceso; completar validación de autenticación/webhook Live sin pagos reales; revisar mínimo privilegio de la clave Stripe restringida (actualmente creada con 141 permisos); después decidir los cambios de código necesarios. No se modificaron ni instalaron plugins en esta auditoría. Mantener WordPress en Pruebas y Live bloqueado.
 
 ## 1. Punto de partida verificable
 
@@ -868,3 +872,6 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.322 | 2026-12-15 | Continuidad webhook Live: se comprueba en el historial que `stripe-webhook-live.key` ya estaba instalado con permisos 0600 desde Estado App v1.314; no volver a copiar ni sobrescribir el secreto. En esta sesión se corrige y guarda el endpoint Stripe Live `/wp-json/market-sales-stripe/v1/live/webhook`, manteniendo cinco eventos; Stripe muestra el destino Activo. Pendiente comprobar entrega del evento y respuesta HTTP, sin crear pagos ni suscripciones reales. WordPress permanece en Pruebas y Live bloqueado. |
 
 | 1.323 | 2026-12-15 | Inspección Stripe Workbench: destino Live Activo y URL correcta, pero «Entregas de eventos» vacío. Los eventos recientes del registro general son product.* y price.*, fuera de los cinco eventos suscritos; no hay entregas que permitan validar HTTP. No generar pagos ni suscripciones reales para probar. Stripe Shell/CLI de prueba corresponde a Sandbox; Live Shell es de solo lectura. Pendiente una validación controlada sin cobro ni concesión Premium, o comprobar en el primer evento comercial autorizado. Mantener WordPress en Pruebas y Live bloqueado. |
+
+
+| 1.324 | 2026-12-15 | Auditoría estática de Connect 1.0.0, Stripe 0.3.10, Suscripciones 0.2.5 y Firebase 0.1.0 recibidos en ZIP. Integridad ZIP correcta; ocho PHP con `php -l` correcto y `auth.js` con `node --check` correcto. Ruta webhook Live registrada en el código coincide con la URL configurada; no hay entregas Live registradas. El bloqueo `production_launch_reviewed() = false` es intencional y no se debe retirar antes de cerrar seguridad. Preflight no cubre reglas Firestore, autenticación interactiva ni entrega webhook. Pendiente revisar reglas desplegadas, validar autenticación/webhook sin pagos y revisar mínimo privilegio de la clave Stripe (141 permisos). Sin cambios ni instalación de código. Pruebas activo; Live bloqueado. |

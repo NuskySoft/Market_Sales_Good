@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.310**
+**Versión del documento: 1.311**
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -824,3 +824,5 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.309 | 2026-12-14 | T13 producción: se identifica la causa del error al guardar Entornos. Market Sales Connect 1.0.0 usa un ajuste independiente `msc_settings_v1.firebase_project_id`, que no existe todavía; debe configurarse como `market-sales-release`. La ruta Firebase del plugin de Entornos ya apunta al JSON backend nuevo y fue verificada. La conexión aún no ha pasado preflight. Live permanece bloqueado; sin cobros reales. |
 
 | 1.310 | 2026-12-14 | T13 producción: proyecto Release configurado también en Market Sales Connect; desaparece el error de discrepancia de proyecto. Preflight devuelve error genérico de archivo privado/permisos. El código requiere Firebase JSON, `stripe-live.key` y `stripe-webhook-live.key`; la captura de cPanel lista el JSON Release y claves Stripe Test, pero no los dos archivos Stripe Live. Se identifican como causa más probable, aún por confirmar con creación y nuevo preflight. Tarifas Live siguen sin configurar. Pruebas activo; Live bloqueado; sin cobros reales. |
+
+| 1.311 | 2026-12-15 | T13 producción: onboarding de Stripe Live completado; el panel confirma «Ya estás en tu cuenta activa». Datos de Market Sales: categoría SaaS, descriptor MARKET SALES APP, correo admin@marketsalesapp.es y cuenta de abono Openbank terminada en 1868. Radar Standard activado con coste indicado por Stripe de 0,05 € por transacción analizada; Stripe Tax y Climate desactivados. Aún no se ha generado/guardado la clave secreta Live ni el secreto de firma webhook; tarifas Live sin configurar y preflight pendiente. WordPress permanece en Pruebas, Live bloqueado y sin cobros reales. Próximo paso: generar clave secreta Live y custodiarla directamente en cPanel, sin compartirla por chat; luego configurar webhook Live. |

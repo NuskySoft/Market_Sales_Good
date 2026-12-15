@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.240**  
+**Versión del documento: 1.241**  
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -684,3 +684,6 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 **Verificación visual posterior a Stripe 0.3.12 (15/12/2026):** captura de WordPress → Market Sales → Entornos muestra el entorno comercial en Pruebas y el servicio real Bloqueado; ya no aparece el campo de confirmación «ACTIVAR PRODUCCIÓN» observado en 0.3.11. La configuración de Firebase Release y Stripe Live permanece visible/conservada. La captura no muestra el número de versión del plugin, por lo que acredita el estado de pantalla, no la versión instalada. No se han creado cobros ni suscripciones reales. Siguiente: continuar auditoría de seguridad de Firestore y pruebas de autenticación/webhook; no activar Live.
 
 **Pull request de validación del reinicio Release (15/12/2026):** se abre PR #11 (`fix/release-generation-reset-verification` → `master`) con una corrección aislada en `RecoveryGate.kt`: después de borrar documentos, Release vuelve a consultar el servidor y no finaliza el cambio de generación mientras quede cualquier documento de la generación anterior; si quedan restos, mantiene el bloqueo y permite reanudar. PR abierto como borrador, no integrado, no compilado ni probado. La auditoría confirma que las reglas actuales de `account_data_state` permiten al cliente cerrar directamente el estado `deleting`; la comprobación en Android no constituye una garantía frente a un cliente manipulado. Antes de activar Live hay que trasladar la finalización a una autoridad de servidor y probar reglas/emulador, autenticación y webhook.
+
+
+**Rectificación de diagnóstico (15/12/2026):** se inspeccionó el código activo de WordPress mediante WPVibe. Market Sales Stripe instalado es 0.3.12; `production.php` contiene `production_launch_reviewed(){ return false; }`, por lo que Live está bloqueado deliberadamente de forma incondicional. El preflight solo valida lectura de Firestore/Auth y catálogo Stripe; el texto de estado confirma que no prueba reglas, autenticación interactiva, webhook ni condiciones comerciales. El trabajo prioritario para desbloquear Live es implementar una revisión runtime verificable y pruebas end-to-end controladas en los plugins de WordPress. El PR Android #11 no resuelve este bloqueo y su comprobación es cliente-side, no server-side. No se ha modificado la web ni activado cobros.

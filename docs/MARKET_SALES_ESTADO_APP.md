@@ -1,10 +1,12 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.365**
+**Versión del documento: 1.366**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
+
+**Seguimiento del 15/12/2026 · 1.366** Conformidad del perfil público autorizada por el titular y marcada en Play Console. Alta en Información sobre ti. Pendiente confirmar declaración de experiencia y cuentas utilizadas en los últimos seis meses antes de introducirla. Sin pago ni alta final.
 
 **Seguimiento del 15/12/2026 · 1.365** Perfil de pagos personal vinculado en Play Console y dirección de NuskySoft verificada por Google para el perfil público. Pendiente conformidad del titular sobre visibilidad del nombre legal, país y correo y del domicilio completo en caso de monetización. Sin pago, alta final ni publicación.
 
@@ -992,3 +994,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.363 | 2026-12-15 | Google confirmó la activación autorizada de la verificación en dos pasos. Alta personal iniciada en Play Console con el correo designado. Google rechaza Nusky Software por estar registrado. Pendiente elegir otro nombre público y comprobar disponibilidad. Sin cuenta de desarrollador nueva, pago ni envío. |
 | 1.364 | 2026-12-15 | Nombre aprobado NuskySoft. Play Console permite avanzar al perfil de pagos personal, sin perfil previo disponible. Seleccionada España en el formulario sin guardar. Pendiente completar nombre legal y domicilio del titular, verificar datos y finalizar alta. Sin cobro ni publicación. |
 | 1.365 | 2026-12-15 | Perfil de pagos personal vinculado en Play Console y dirección de NuskySoft verificada por Google para el perfil público. Pendiente conformidad del titular sobre visibilidad del nombre legal, país y correo y del domicilio completo en caso de monetización. Sin pago, alta final ni publicación. |
+| 1.366 | 2026-12-15 | Conformidad del perfil público autorizada por el titular y marcada en Play Console. Alta en Información sobre ti. Pendiente confirmar declaración de experiencia y cuentas utilizadas en los últimos seis meses antes de introducirla. Sin pago ni alta final. |

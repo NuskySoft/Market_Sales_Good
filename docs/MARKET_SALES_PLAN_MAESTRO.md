@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.234**  
+**Versión del documento: 1.235**  
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -675,3 +675,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.233 | 2026-12-15 | Inspección directa del ZIP Stripe 0.3.10 adjuntado de nuevo. Se determina la matriz mínima de permisos: Customers Read, Prices Read, Products Read, Subscriptions Read, Checkout Sessions Write y Customer Portal Write; todo lo demás None. Se aclara que no se requiere Events API porque el webhook se recibe directamente y se verifica localmente. Pendiente aplicar la reducción a la clave existente y ejecutar comprobación de solo lectura. Sin cambios en plugin ni activación Live. |
 
 | 1.234 | 2026-12-15 | Preflight de producción repetido tras reducir permisos de la clave Stripe Live. Captura de WordPress confirma lectura correcta de Firestore Release, Authentication Release y catálogo Stripe Real; no se han creado pagos, suscripciones ni derechos Premium. WordPress sigue en Pruebas y Live bloqueado. Siguiente bloque de seguridad: verificar las reglas Firestore efectivamente publicadas en `market-sales-release` y cerrar el hallazgo de `account_data_state` antes de autenticación interactiva y prueba webhook Live. |
+| 1.235 | 2026-12-15 | Contraste del código Firestore pegado por el usuario con `master:firestore.rules`, `RecoveryGate.kt` y `SyncEngine.kt`. El código pegado omite la protección de campos de autoridad Premium (`mscPremium*`) presente en las reglas del repositorio. El flujo Android permite que el cliente cierre `account_data_state` tras recorrer/eliminar documentos, pero las reglas no pueden demostrar por sí solas que no quedan documentos de la generación anterior; riesgo de pérdida de accesibilidad por finalización prematura. La captura de Firebase muestra historial seleccionado del 7-dic-2026; no acredita el contenido íntegro actualmente publicado. No se modifica ni publica Firebase. Siguiente trabajo: diseñar y probar autoridad servidor para finalización de borrado y asegurar que Release usa reglas con campos Premium protegidos; mantener Live bloqueado. |

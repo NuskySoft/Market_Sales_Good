@@ -1,12 +1,14 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.311**
-**Última actualización: 2026-12-14**  
+**Versión del documento: 1.312**
+**Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
 
 ## 1. Punto de partida verificable
+
+**Actualización de producción (15/12/2026):** en Stripe Live se ha creado la clave secreta restringida `Market Sales App - Backend Live`, con la plantilla «Acceso completo (excepto operaciones confidenciales)» y 141 permisos (34 de lectura y 107 de escritura). El prefijo `rk_live_` es el formato esperado para una clave restringida de servidor; no es una clave pública. La captura confirma que figura como «Limitado», que describe sus permisos restringidos y no un fallo de creación. El valor secreto completo no aparece en la captura y no se ha confirmado que se haya copiado ni instalado. Pendiente guardarlo directamente en `/home/rooiydpl/market-sales-private/stripe-live.key` con permisos `0600`, crear el endpoint webhook Live y guardar su firma en `stripe-webhook-live.key` con permisos `0600`. Después repetir preflight de solo lectura. No activar cobros reales: WordPress sigue en Pruebas y Live bloqueado.
 
 - Android: repositorio NuskySoft/Market_Sales_Good, rama `master`. Candidata 2.19, versionCode 23, Room 23. Añade avisos Premium tres días antes y el último día tras cancelación al fin del periodo. El commit `d21f91cfc231003f617d7729fcd9fa9bdc5655d2` corrigió `SubscriptionExpiryNoticeWorker`; el usuario confirma que la app actualizada compila y ejecuta correctamente. En Debug concedió el permiso de notificaciones y recibió los dos avisos acelerados; tras reactivar renovación, la prueba Debug rechaza programar nuevos avisos. Validación funcional acelerada Debug cerrada según evidencia del usuario; no acredita entrega en fechas reales ni validación Release. La Release estable instalada sigue siendo una referencia separada.
 - Android versionName 2.19, versionCode 23, Room 23. La candidata mantiene minSdk 26 y targetSdk 36.
@@ -826,3 +828,5 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.310 | 2026-12-14 | T13 producción: proyecto Release configurado también en Market Sales Connect; desaparece el error de discrepancia de proyecto. Preflight devuelve error genérico de archivo privado/permisos. El código requiere Firebase JSON, `stripe-live.key` y `stripe-webhook-live.key`; la captura de cPanel lista el JSON Release y claves Stripe Test, pero no los dos archivos Stripe Live. Se identifican como causa más probable, aún por confirmar con creación y nuevo preflight. Tarifas Live siguen sin configurar. Pruebas activo; Live bloqueado; sin cobros reales. |
 
 | 1.311 | 2026-12-15 | T13 producción: onboarding de Stripe Live completado; el panel confirma «Ya estás en tu cuenta activa». Datos de Market Sales: categoría SaaS, descriptor MARKET SALES APP, correo admin@marketsalesapp.es y cuenta de abono Openbank terminada en 1868. Radar Standard activado con coste indicado por Stripe de 0,05 € por transacción analizada; Stripe Tax y Climate desactivados. Aún no se ha generado/guardado la clave secreta Live ni el secreto de firma webhook; tarifas Live sin configurar y preflight pendiente. WordPress permanece en Pruebas, Live bloqueado y sin cobros reales. Próximo paso: generar clave secreta Live y custodiarla directamente en cPanel, sin compartirla por chat; luego configurar webhook Live. |
+
+| 1.312 | 2026-12-15 | T13 producción: creada en Stripe Live la clave secreta restringida `Market Sales App - Backend Live`, permisos «Acceso completo (excepto operaciones confidenciales)» (141: 34 lectura, 107 escritura), prefijo `rk_live_`. Captura confirma creación y permisos; no confirma copia del valor completo ni instalación en cPanel. Pendiente custodiar en `stripe-live.key` con permisos `0600`, crear endpoint y secreto de firma webhook Live, y repetir preflight. WordPress permanece en Pruebas, Live bloqueado y sin cobros reales. |

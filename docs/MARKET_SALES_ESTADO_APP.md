@@ -1,12 +1,14 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.321**
+**Versión del documento: 1.322**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
 
 ## 1. Punto de partida verificable
+
+**Corrección de continuidad webhook Live (15/12/2026):** revisión del historial maestro confirma que `stripe-webhook-live.key` ya se había creado e instalado el 15/12 con 38 bytes y permisos `0600` (Estado App v1.314), junto con `stripe-live.key`; por tanto, NO hay que volver a copiar ni sobrescribir el secreto `whsec_`. En esta sesión solo se ha corregido y guardado la URL del destino Stripe Live a `https://marketsalesapp.es/wp-json/market-sales-stripe/v1/live/webhook`, conservando los cinco eventos. El destino figura Activo en Stripe. Aún no consta una entrega de evento Live ni una respuesta HTTP correcta: pendiente verificar en Entregas de eventos o mediante envío de evento de prueba sin crear pagos/suscripciones reales. Entorno WordPress sigue en Pruebas y servicio real bloqueado.
 
 **Preflight de producción completado parcialmente (15/12/2026):** captura del usuario confirma resultado satisfactorio para lectura de Firestore Release, Authentication Release y catálogo Stripe Live. El sistema informa expresamente que no se han creado pagos, suscripciones ni derechos. La activación permanece bloqueada hasta validar seguridad, autenticación interactiva, webhook real y condiciones comerciales. Siguiente paso: resolver discrepancia del endpoint webhook Live creado en Stripe frente a la ruta Live publicada por WordPress; después verificar firma/entrega y realizar pruebas controladas de autenticación y seguridad. No seleccionar entorno Real ni habilitar cobros.
 
@@ -860,3 +862,5 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.320 | 2026-12-15 | T13 producción: captura confirma guardado de configuración de tarifas Live en WordPress Entornos; mensaje verde indica «Configuración guardada. No se han activado cobros reales». Price IDs Live y precios registrados: mensual 4,99 EUR/mes (`price_1Umt2NL4bTPGgzsd4A2hn52Y`, 499 céntimos); anual 49,99 EUR/año (`price_1Umt4FL4bTPGgzsdRma2tV86`, 4999 céntimos). Selector permanece en Pruebas y servicio real Bloqueado. Próximo: ejecutar comprobación de solo lectura y corregir discrepancia del endpoint webhook Live (/wp-json/market-sales-stripe/v1/live/webhook frente al destino Stripe actualmente creado con ruta Test). Sin cobros reales. |
 
 | 1.321 | 2026-12-15 | T13 producción: captura confirma preflight satisfactorio de lectura Firestore Release, Authentication Release y catálogo Stripe Live. No se crearon pagos, suscripciones ni derechos Premium. Activación sigue bloqueada: pendientes seguridad, autenticación interactiva, webhook Live y condiciones comerciales. Próximo: corregir y validar endpoint/firma del webhook Live y continuar pruebas controladas; mantener entorno en Pruebas y cobros reales deshabilitados. |
+
+| 1.322 | 2026-12-15 | Continuidad webhook Live: se comprueba en el historial que `stripe-webhook-live.key` ya estaba instalado con permisos 0600 desde Estado App v1.314; no volver a copiar ni sobrescribir el secreto. En esta sesión se corrige y guarda el endpoint Stripe Live `/wp-json/market-sales-stripe/v1/live/webhook`, manteniendo cinco eventos; Stripe muestra el destino Activo. Pendiente comprobar entrega del evento y respuesta HTTP, sin crear pagos ni suscripciones reales. WordPress permanece en Pruebas y Live bloqueado. |

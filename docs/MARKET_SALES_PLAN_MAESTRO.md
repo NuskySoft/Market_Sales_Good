@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.233**  
+**Versión del documento: 1.234**  
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -673,3 +673,5 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.232 | 2026-12-15 | Repetición de pruebas: PHP 8/8, JS 1/1, firma webhook 6/6 e idempotencia 3/3 PASS. Matriz de operaciones Stripe obtenida directamente del código y guardada en informe técnico. No son pruebas end-to-end. No se modificó código/configuración y Live sigue bloqueado por `production_launch_reviewed() = false`. |
 
 | 1.233 | 2026-12-15 | Inspección directa del ZIP Stripe 0.3.10 adjuntado de nuevo. Se determina la matriz mínima de permisos: Customers Read, Prices Read, Products Read, Subscriptions Read, Checkout Sessions Write y Customer Portal Write; todo lo demás None. Se aclara que no se requiere Events API porque el webhook se recibe directamente y se verifica localmente. Pendiente aplicar la reducción a la clave existente y ejecutar comprobación de solo lectura. Sin cambios en plugin ni activación Live. |
+
+| 1.234 | 2026-12-15 | Preflight de producción repetido tras reducir permisos de la clave Stripe Live. Captura de WordPress confirma lectura correcta de Firestore Release, Authentication Release y catálogo Stripe Real; no se han creado pagos, suscripciones ni derechos Premium. WordPress sigue en Pruebas y Live bloqueado. Siguiente bloque de seguridad: verificar las reglas Firestore efectivamente publicadas en `market-sales-release` y cerrar el hallazgo de `account_data_state` antes de autenticación interactiva y prueba webhook Live. |

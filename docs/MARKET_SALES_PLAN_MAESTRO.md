@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.227**  
+**Versión del documento: 1.228**  
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -11,6 +11,8 @@
 **Auditoría de plugins de producción (15/12/2026):** se reciben y revisan estáticamente los cuatro paquetes Connect 1.0.0, Stripe 0.3.10, Suscripciones 0.2.5 y Firebase 0.1.0. Los ZIP están íntegros; ocho PHP pasan `php -l` y `auth.js` pasa `node --check`. La ruta webhook Live del código coincide con la ruta configurada en Stripe. No constan entregas Live. Se mantiene el bloqueo intencional `production_launch_reviewed() = false`; no se autoriza retirarlo todavía. El preflight de solo lectura no sustituye pruebas de reglas Firestore, autenticación interactiva ni entrega/firma webhook. Siguiente trabajo: auditar las reglas Firestore Release realmente desplegadas y pruebas de acceso, validar autenticación/webhook sin pagos reales y revisar el alcance de permisos de la clave Stripe Live (141 permisos). No modificar ni instalar plugins hasta cerrar hallazgos. Mantener el lanzamiento inicial acotado y Live bloqueado.
 
 ## 1. Misión y decisiones vigentes
+
+**Hallazgo adicional en Market Sales Firebase 0.1.0 (15/12/2026):** el ZIP recibido no es un conector Release; su cabecera lo describe como conexión de solo lectura al proyecto de pruebas y fija `PROJECT = market-sales-2168b`, además de exigir `MSC_FIREBASE_TEST_KEY_FILE`. Solo lee `esPremium` de un UID de prueba y no modifica datos. Por tanto, este plugin no acredita ni implementa el flujo Firebase Release; no debe instalarse como conector de producción ni confundirse con la integración Release de Market Sales Connect/Stripe. Para completar la auditoría de seguridad falta inspeccionar las reglas Firestore publicadas en el proyecto `market-sales-release`. Siguiente acción: obtener el contenido íntegro de Firestore Database → Rules del proyecto Release; no publicar ni cambiar reglas todavía.
 
 **Resultado de inspección de entregas Live (15/12/2026):** Stripe Workbench muestra el destino `Market Sales WordPress Live` como Activo, con URL `/wp-json/market-sales-stripe/v1/live/webhook`, pero la pestaña «Entregas de eventos» está vacía (ninguna entrega correcta ni fallida). Esto no demuestra un fallo del endpoint: los eventos visibles en el registro general eran `product.*` y `price.*`, no pertenecen a los cinco eventos suscritos y se generaron antes de comprobar el destino; Stripe no entrega retroactivamente eventos anteriores a la creación/selección del destino. No efectuar pagos ni crear suscripciones reales para forzar una prueba. La generación de eventos de prueba mediante Stripe Shell/CLI corresponde al entorno de pruebas; la Shell de Live es de solo lectura. Pendiente: verificar la ruta y el procesamiento Live mediante un procedimiento controlado que no otorgue Premium ni genere un cobro real, o dejar la comprobación de entrega para el primer evento comercial autorizado. Mantener el selector WordPress en Pruebas y el servicio Live bloqueado.
 
@@ -649,3 +651,5 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 
 
 | 1.227 | 2026-12-15 | Auditoría estática de los cuatro plugins web. ZIP íntegros, ocho PHP sin errores de sintaxis y JavaScript válido. La ruta webhook Live coincide con Stripe, pero no hay entregas Live registradas. El bloqueo de producción sigue siendo intencional. El siguiente paso se concreta en revisar reglas Firestore Release desplegadas, autenticación interactiva, webhook y mínimo privilegio Stripe; no se instala ni modifica código durante la auditoría. Live continúa bloqueado. |
+
+| 1.228 | 2026-12-15 | Hallazgo ZIP Firebase 0.1.0: es un verificador de solo lectura fijado al proyecto Test `market-sales-2168b`, no una integración Release. No usarlo como conector de producción. Pendiente inspeccionar las reglas Firestore efectivamente publicadas en `market-sales-release`; obtenerlas desde Firestore Database → Rules sin modificarlas. |

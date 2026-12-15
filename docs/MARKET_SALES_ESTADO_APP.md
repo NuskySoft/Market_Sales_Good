@@ -1,10 +1,12 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.367**
+**Versión del documento: 1.368**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
+
+**Seguimiento del 15/12/2026 · 1.368** Google confirmó el correo anterior y se avanzó a la sección de aplicaciones. Pendiente confirmar previsión de publicaciones en los próximos 12 meses, monetización y categorías especiales para toda la cuenta. Sin pago ni alta final.
 
 **Seguimiento del 15/12/2026 · 1.367** Declaración confirmada por el titular. Introducidas experiencia, web y respuesta afirmativa sobre uso de otra cuenta. Google exige verificar un correo anterior. Pendiente autorización específica de la dirección para solicitar su verificación. Sin pago ni alta final.
 
@@ -998,3 +1000,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.365 | 2026-12-15 | Perfil de pagos personal vinculado en Play Console y dirección de NuskySoft verificada por Google para el perfil público. Pendiente conformidad del titular sobre visibilidad del nombre legal, país y correo y del domicilio completo en caso de monetización. Sin pago, alta final ni publicación. |
 | 1.366 | 2026-12-15 | Conformidad del perfil público autorizada por el titular y marcada en Play Console. Alta en Información sobre ti. Pendiente confirmar declaración de experiencia y cuentas utilizadas en los últimos seis meses antes de introducirla. Sin pago ni alta final. |
 | 1.367 | 2026-12-15 | Declaración confirmada por el titular. Introducidas experiencia, web y respuesta afirmativa sobre uso de otra cuenta. Google exige verificar un correo anterior. Pendiente autorización específica de la dirección para solicitar su verificación. Sin pago ni alta final. |
+| 1.368 | 2026-12-15 | Google confirmó el correo anterior y se avanzó a la sección de aplicaciones. Pendiente confirmar previsión de publicaciones en los próximos 12 meses, monetización y categorías especiales para toda la cuenta. Sin pago ni alta final. |

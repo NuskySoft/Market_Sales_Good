@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.215**  
+**Versión del documento: 1.216**  
 **Última actualización: 2026-12-14**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -601,3 +601,5 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.214 | 2026-12-14 | T13 producción: al guardar Entornos aparece discrepancia entre el proyecto Release y Market Sales Connect. Inspección de solo lectura del plugin 1.0.0 confirma que Market Sales Connect mantiene un ajuste independiente `msc_settings_v1.firebase_project_id`; la opción no existe aún. La ruta de credencial Firebase en `msc_live_config_v1` ya apunta al nuevo JSON. No es un error de permisos o del JSON; falta configurar `market-sales-release` en la pantalla principal de Market Sales Connect. Siguiente: establecer el ID de proyecto allí y repetir preflight de solo lectura. Sin cobros reales; Live bloqueado. |
 
 | 1.215 | 2026-12-14 | T13 producción: el proyecto Release ya coincide con Market Sales Connect y desaparece la discrepancia de proyecto. El preflight devuelve error genérico de archivo privado/permisos. El código de `production.php` comprueba Firebase JSON, clave Stripe Live y secreto webhook Live; la captura de cPanel muestra el JSON Release y claves Stripe Test, pero no muestra los archivos `stripe-live.key` ni `stripe-webhook-live.key` requeridos por las rutas configuradas. Causa más probable: faltan ambos archivos Live. Los IDs e importes de tarifas Live siguen vacíos/cero. Próximo paso: crear los archivos con sus secretos obtenidos desde Stripe Live, fuera de la raíz pública y con permisos `0600`; nunca compartirlos por chat. Mantener Pruebas y Live bloqueado. |
+
+| 1.216 | 2026-12-15 | T13 producción: el usuario completa el onboarding de la cuenta Stripe Live de Market Sales App y Stripe muestra el panel «Ya estás en tu cuenta activa». Se declara categoría Software como servicio (SaaS), descriptor público MARKET SALES APP, correo de soporte admin@marketsalesapp.es y cuenta de abono Openbank terminada en 1868. Radar Standard queda activado (0,05 € por transacción analizada); Stripe Tax y Climate desactivados. No se han creado/guardado aún `stripe-live.key` ni `stripe-webhook-live.key`, no se han configurado tarifas Live y no se ha ejecutado preflight correcto. Entorno WordPress continúa en Pruebas y Live bloqueado; no activar cobros reales. Siguiente: crear clave secreta Live y guardarla directamente en cPanel sin exponerla; después crear endpoint webhook Live y guardar su secreto de firma. |

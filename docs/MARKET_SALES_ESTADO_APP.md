@@ -1,6 +1,6 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.334**
+**Versión del documento: 1.335**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
@@ -905,3 +905,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 
 | 1.333 | 2026-12-15 | Se modifica `RecoveryGate.kt` en rama `fix/release-generation-reset-verification` (commit `600f48641e30121d1341d254e2363c3a02fc3b05`): antes de finalizar un reinicio Release se releen desde servidor las colecciones comerciales del usuario y se exige que no quede ningún documento de la generación retirada, incluidos legacy sin `_generation`; si queda alguno, se conserva el bloqueo y se puede reintentar. Cambio verificado por relectura GitHub. Estado: programado en rama, no integrado, no compilado, no probado ni publicado. No se modifican reglas Firebase ni datos. Pendiente compilación, pruebas de reinicio con emulador y análisis de autoridad server-side para impedir finalización anticipada por cliente manipulado. Live sigue bloqueado. |
 | 1.334 | 2026-12-15 | Generado plugin Stripe 0.3.11 a partir del ZIP 0.3.10 adjuntado por el usuario. La función de bloqueo permanente se reemplaza por comprobaciones runtime: preflight vigente, proyecto Release, credenciales/rutas, precios, esquema, cron de caducidad y secreto webhook Live privado; se incorpora confirmación explícita antes de habilitar servicio y modo Live. Verificación local: PHP lint 3/3, JavaScript 1/1 y ZIP sin errores. Archivo entregado; todavía no instalado ni ejecutado en WordPress. El modo Live sigue desactivado hasta instalación, preflight renovado y comprobación de la pantalla de activación. |
+| 1.335 | 2026-12-15 | Corrección urgente de seguridad: la captura tras instalar Stripe 0.3.11 mostró el campo «Confirmación de activación» aunque solo se había completado el preflight de lectura. Auditoría del código confirma que `production_launch_reviewed()` consideraba suficientes configuración, preflight, esquema, cron y secreto webhook, sin exigir revisión de reglas Firestore, autenticación interactiva, entrega/firma webhook ni condiciones comerciales. Se genera 0.3.12 fail-closed: el gate Live vuelve a permanecer cerrado y la pantalla informa de las validaciones pendientes. ZIP íntegro; PHP lint 3/3 correcto. Pendiente instalar 0.3.12. Estado real sin cambios: Pruebas activo, servicio Live bloqueado, sin cobros reales.

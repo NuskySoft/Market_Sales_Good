@@ -1,10 +1,12 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.363**
+**Versión del documento: 1.364**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
+
+**Seguimiento del 15/12/2026 · 1.364** Nombre aprobado NuskySoft. Play Console permite avanzar al perfil de pagos personal, sin perfil previo disponible. Seleccionada España en el formulario sin guardar. Pendiente completar nombre legal y domicilio del titular, verificar datos y finalizar alta. Sin cobro ni publicación.
 
 **Seguimiento del 15/12/2026 · 1.363** Google confirmó la activación autorizada de la verificación en dos pasos. Alta personal iniciada en Play Console con el correo designado. Google rechaza Nusky Software por estar registrado. Pendiente elegir otro nombre público y comprobar disponibilidad. Sin cuenta de desarrollador nueva, pago ni envío.
 
@@ -986,3 +988,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.361 | 2026-12-15 | Alta autorizada con correo personal y nombre Nusky Software si está disponible. Al seleccionarlo en el registro oficial, Google devuelve al selector con la única cuenta cerrada. La sesión de Tokamadera ofrece alta, sin usarla. Pendiente elegir otro correo propietario y confirmar si publica como particular o empresa. Requisitos explicados, sin alta, cobro ni envío. Una cuenta personal nueva exige prueba cerrada con 12 participantes durante 14 días consecutivos antes de solicitar producción. Mantener el lanzamiento web. |
 | 1.362 | 2026-12-15 | El usuario elige la cuenta de Google lanuskysoftware@gmail.com y publicación como particular, con nombre Nusky Software si está disponible. Se descarta el alta con la sesión de Tokamadera. Siguiente paso: verificar acceso a Play Console con el correo designado y completar el registro personal si procede. Sin pago ni publicación en Play. |
 | 1.363 | 2026-12-15 | Google confirmó la activación autorizada de la verificación en dos pasos. Alta personal iniciada en Play Console con el correo designado. Google rechaza Nusky Software por estar registrado. Pendiente elegir otro nombre público y comprobar disponibilidad. Sin cuenta de desarrollador nueva, pago ni envío. |
+| 1.364 | 2026-12-15 | Nombre aprobado NuskySoft. Play Console permite avanzar al perfil de pagos personal, sin perfil previo disponible. Seleccionada España en el formulario sin guardar. Pendiente completar nombre legal y domicilio del titular, verificar datos y finalizar alta. Sin cobro ni publicación. |

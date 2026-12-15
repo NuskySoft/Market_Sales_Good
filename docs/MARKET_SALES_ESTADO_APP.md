@@ -1,10 +1,12 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.358**
+**Versión del documento: 1.359**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
+
+**Seguimiento del 15/12/2026 · 1.359** La captura del titular confirma que su correo personal permite seleccionar Nusky Software en Google Play Console. Usar esta cuenta existente y evitar un alta duplicada. Pendiente comprobar estado, permisos, ficha de Market Sales y requisitos de pruebas en el panel. No se ha enviado ninguna versión a Play.
 
 **Seguimiento del 15/12/2026 · 1.358** Play Console muestra el alta de desarrollador con la sesión de Tokamadera, sin panel de aplicaciones accesible. No se creó cuenta. Pendiente identificar la cuenta propietaria de Market Sales antes de continuar y comprobar pruebas cerradas aplicables.
 
@@ -971,3 +973,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.356 | 2026-12-15 | Incidencia comunicada mediante captura en Chrome Android al descargar 2.19 desde marketsalesapp.es. Aviso de posible daño y nombre largo de APK, con riesgo de abandono sin cuantificar. No hay diagnóstico de malware en la captura. Pendiente evaluar nombre de descarga reconocible e información previa y continuar Google Play en paralelo. Se mantiene la descarga directa y la planificación vigente. |
 | 1.357 | 2026-12-15 | Publicado tema 1.1.1. Portada y /descargar/ proponen Market-Sales-2.19.apk mediante atributo download dinámico y explican la firma verificada y el aviso de Chrome. Se conserva URL original. Seis pruebas de plantilla correctas, ambos enlaces y aviso verificados en producción y descarga con SHA-256 original. Pendiente comprobar nombre final en Chrome Android. El titular pide acelerar Play en paralelo. Ficha española redactada, targetSdk 36 confirmado. Siguiente paso: verificar cuenta y pista en Play Console, firma compatible, AAB, pagos, actualizaciones, borrado de cuenta y pruebas exigibles. Sin envío a Google. |
 | 1.358 | 2026-12-15 | Play Console muestra el alta de desarrollador con la sesión de Tokamadera, sin panel de aplicaciones accesible. No se creó cuenta. Pendiente identificar la cuenta propietaria de Market Sales antes de continuar y comprobar pruebas cerradas aplicables. |
+| 1.359 | 2026-12-15 | La captura del titular confirma que su correo personal permite seleccionar Nusky Software en Google Play Console. Usar esta cuenta existente y evitar un alta duplicada. Pendiente comprobar estado, permisos, ficha de Market Sales y requisitos de pruebas en el panel. No se ha enviado ninguna versión a Play. |

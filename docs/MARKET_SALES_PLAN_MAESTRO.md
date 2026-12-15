@@ -1,10 +1,12 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.263**  
+**Versión del documento: 1.264**  
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
 **Fuente canónica de ambos: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
+
+**Seguimiento del 15/12/2026 · 1.264** Alta autorizada con correo personal y nombre Nusky Software si está disponible. Al seleccionarlo en el registro oficial, Google devuelve al selector con la única cuenta cerrada. La sesión de Tokamadera ofrece alta, sin usarla. Pendiente elegir otro correo propietario y confirmar si publica como particular o empresa. Requisitos explicados, sin alta, cobro ni envío. Una cuenta personal nueva exige prueba cerrada con 12 participantes durante 14 días consecutivos antes de solicitar producción. Mantener el lanzamiento web.
 
 **Seguimiento del 15/12/2026 · 1.263** Acceso directo a Play Console verificado. Nusky Software figura cerrada por inactividad el 08/11/2026, con aviso del 01/09 y plazo hasta el 31/10. Google indica crear una cuenta nueva para publicar. Pendiente decidir titular y tipo de cuenta antes del alta. Sin alta, pago ni envío. Distribución web sin cambios.
 
@@ -752,3 +754,4 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 | 1.261 | 2026-12-15 | Play Console muestra el alta de desarrollador con la sesión de Tokamadera, sin panel de aplicaciones accesible. No se creó cuenta. Pendiente identificar la cuenta propietaria de Market Sales antes de continuar y comprobar pruebas cerradas aplicables. |
 | 1.262 | 2026-12-15 | La captura del titular confirma que su correo personal permite seleccionar Nusky Software en Google Play Console. Usar esta cuenta existente y evitar un alta duplicada. Pendiente comprobar estado, permisos, ficha de Market Sales y requisitos de pruebas en el panel. No se ha enviado ninguna versión a Play. |
 | 1.263 | 2026-12-15 | Acceso directo a Play Console verificado. Nusky Software figura cerrada por inactividad el 08/11/2026, con aviso del 01/09 y plazo hasta el 31/10. Google indica crear una cuenta nueva para publicar. Pendiente decidir titular y tipo de cuenta antes del alta. Sin alta, pago ni envío. Distribución web sin cambios. |
+| 1.264 | 2026-12-15 | Alta autorizada con correo personal y nombre Nusky Software si está disponible. Al seleccionarlo en el registro oficial, Google devuelve al selector con la única cuenta cerrada. La sesión de Tokamadera ofrece alta, sin usarla. Pendiente elegir otro correo propietario y confirmar si publica como particular o empresa. Requisitos explicados, sin alta, cobro ni envío. Una cuenta personal nueva exige prueba cerrada con 12 participantes durante 14 días consecutivos antes de solicitar producción. Mantener el lanzamiento web. |

@@ -61,6 +61,7 @@ import es.nuskysoftware.marketsales.utils.ConfigurationManager
 import es.nuskysoftware.marketsales.data.repository.MetodoPago as MetodoPagoRepo
 import es.nuskysoftware.marketsales.utils.safePopBackStack
 import es.nuskysoftware.marketsales.ads.AdsConsentManager
+import es.nuskysoftware.marketsales.ads.FreeAdSettings
 import com.google.android.gms.ads.MobileAds
 
 import androidx.compose.material3.AlertDialog
@@ -135,6 +136,20 @@ class MainActivity : ComponentActivity() {
         }
 
         // 1) Inicializa el gestor UMP
+        FreeAdSettings.restore(applicationContext)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (isActive) {
+                    val wait = FreeAdSettings.refresh(applicationContext)
+                    if (!FreeAdSettings.policy.value.interstitials) {
+                        AdsInterstitialController.dropPreloaded()
+                    } else {
+                        AdsInterstitialController.preload(applicationContext)
+                    }
+                    delay(wait)
+                }
+            }
+        }
         AdsConsentManager.init(this)
 
         Log.d(TAG, "🚀 MainActivity iniciada")
@@ -221,7 +236,7 @@ fun NavigationSystem(configuracionViewModel: ConfiguracionViewModel) {
     val navController = rememberNavController()
     var showSplash by remember { mutableStateOf(true) }
 
-    // ▼▼ Mostrar interstitial en cada cambio de pantalla (GATE por premium resuelto) ▼▼
+    // ▼▼ Evaluar intersticial solo al entrar en pantallas permitidas (GATE por premium resuelto) ▼▼
     val activity = LocalContext.current as? ComponentActivity
     val canRequestAds by AdsConsentManager.canRequestAds.collectAsState()
     val esPremium by ConfigurationManager.esPremium.collectAsState()

@@ -1,10 +1,12 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.370**
+**Versión del documento: 1.371**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
+
+**Seguimiento del 15/12/2026 · 1.371** El titular marcó los dos acuerdos obligatorios y solicitó pulsar Crear cuenta y pagar por solapamiento con la navegación móvil. Se abrió una vez el formulario de Google Payments para añadir tarjeta. Pendiente completar el pago único de 25 USD y confirmar alta. Sin cobro confirmado.
 
 **Seguimiento del 15/12/2026 · 1.370** Google aceptó el formulario de contacto con el teléfono aportado por el titular. Alcanzado el paso Términos. Pendiente lectura y aceptación personal de los acuerdos, cuota única de 25 USD y verificaciones posteriores. Sin casillas marcadas, pago ni alta confirmada.
 
@@ -1007,3 +1009,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.368 | 2026-12-15 | Google confirmó el correo anterior y se avanzó a la sección de aplicaciones. Pendiente confirmar previsión de publicaciones en los próximos 12 meses, monetización y categorías especiales para toda la cuenta. Sin pago ni alta final. |
 | 1.369 | 2026-12-15 | Play Console avanzó con las previsiones aprobadas de 2 a 5 aplicaciones, anuncios, suscripciones y ninguna categoría especial. Contacto preparado con el nombre del titular, correo de NuskySoft verificado y español seleccionado. Pendiente teléfono de contacto privado con prefijo internacional, verificación posterior y finalizar el alta. Sin pago. |
 | 1.370 | 2026-12-15 | Google aceptó el formulario de contacto con el teléfono aportado por el titular. Alcanzado el paso Términos. Pendiente lectura y aceptación personal de los acuerdos, cuota única de 25 USD y verificaciones posteriores. Sin casillas marcadas, pago ni alta confirmada. |
+| 1.371 | 2026-12-15 | El titular marcó los dos acuerdos obligatorios y solicitó pulsar Crear cuenta y pagar por solapamiento con la navegación móvil. Se abrió una vez el formulario de Google Payments para añadir tarjeta. Pendiente completar el pago único de 25 USD y confirmar alta. Sin cobro confirmado. |

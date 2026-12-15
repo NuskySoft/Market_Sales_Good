@@ -1,12 +1,14 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.315**
+**Versión del documento: 1.316**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
 
 ## 1. Punto de partida verificable
+
+**Decisión comercial aprobada (15/12/2026):** Premium mensual 4,99 EUR/mes (499 céntimos) y Premium anual 49,99 EUR/año (4999 céntimos), ambos recurrentes. El usuario confirma los precios definitivos. Pendiente crear/verificar el catálogo Stripe Live, guardar los Price IDs e importes en Entornos, corregir la URL del destino Live a `https://marketsalesapp.es/wp-json/market-sales-stripe/v1/live/webhook` y repetir el preflight de solo lectura. Mantener Pruebas y Live bloqueado hasta autorización de lanzamiento. No se han creado aún las tarifas Live ni activado cobros.
 
 **Actualización de producción (15/12/2026):** en Stripe Live se ha creado la clave secreta restringida `Market Sales App - Backend Live`, con la plantilla «Acceso completo (excepto operaciones confidenciales)» y 141 permisos (34 de lectura y 107 de escritura), prefijo `rk_live_`. La captura de cPanel confirma `/home/rooiydpl/market-sales-private/stripe-live.key` (107 bytes) con permisos `0600`. También se ha creado en Stripe Live el destino webhook `Market Sales WordPress Live`, ámbito «Tu cuenta», formato de carga útil «Resumen» (Snapshot), versión API `2026-11-18.endive`, cinco eventos (`checkout.session.completed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.updated`, `customer.subscription.deleted`) y endpoint `https://marketsalesapp.es/wp-json/market-sales-stripe/v1/webhook`. La nueva captura de cPanel confirma `/home/rooiydpl/market-sales-private/stripe-webhook-live.key` (38 bytes) con permisos `0600`. Los valores secretos no se han compartido en el chat. Siguiente: ejecutar preflight de solo lectura para validar archivos, credenciales e identidad Stripe Live; resolver cualquier discrepancia antes de probar la entrega de eventos Live. WordPress permanece en Pruebas y Live bloqueado; no se han iniciado cobros reales.
 
@@ -836,3 +838,5 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.314 | 2026-12-15 | T13 producción: captura de cPanel confirma la creación de `/home/rooiydpl/market-sales-private/stripe-webhook-live.key`, 38 bytes, permisos `0600`. Quedan instalados los dos archivos secretos Live (`stripe-live.key` y `stripe-webhook-live.key`) fuera del directorio público. Próximo paso: ejecutar preflight de solo lectura y comprobar conexión/identidad y configuración de Stripe Live. No iniciar cobros reales; WordPress permanece en Pruebas y Live bloqueado. |
 
 | 1.315 | 2026-12-15 | T13 producción: preflight de solo lectura ejecutado tras instalar ambos secretos Live; resultado visible: «Importe de tarifa no configurado». La captura previa de Entornos mostraba los IDs de tarifa mensual/anual Real vacíos y ambos importes en 0 céntimos; la siguiente tarea es crear las tarifas recurrentes en Stripe Live y registrar sus Price IDs/importes. Además, se detecta discrepancia crítica de webhook: el destino Live creado apunta a `/wp-json/market-sales-stripe/v1/webhook`, pero la pantalla Entornos publica endpoint Live independiente `/wp-json/market-sales-stripe/v1/live/webhook`; corregir URL del destino Stripe Live antes de probar entregas. No cambiar entorno a Real ni activar cobros. Precio mensual conocido: 4,99 €/mes; precio anual 49,99 €/año consta en pruebas, pero requiere confirmar si sigue siendo el precio comercial definitivo. |
+
+| 1.316 | 2026-12-15 | T13 producción: usuario aprueba definitivamente las tarifas Premium recurrentes de 4,99 EUR/mes y 49,99 EUR/año. Pendiente crear las tarifas Live y registrar IDs e importes (499 y 4999 céntimos), corregir endpoint Live y repetir preflight. Sin activación de cobros reales. |

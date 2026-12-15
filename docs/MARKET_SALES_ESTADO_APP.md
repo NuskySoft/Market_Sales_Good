@@ -1,12 +1,14 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.322**
+**Versión del documento: 1.323**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
 
 ## 1. Punto de partida verificable
+
+**Resultado de inspección de entregas Live (15/12/2026):** Stripe Workbench muestra el destino `Market Sales WordPress Live` como Activo, con URL `/wp-json/market-sales-stripe/v1/live/webhook`, pero la pestaña «Entregas de eventos» está vacía (ninguna entrega correcta ni fallida). Esto no demuestra un fallo del endpoint: los eventos visibles en el registro general eran `product.*` y `price.*`, no pertenecen a los cinco eventos suscritos y se generaron antes de comprobar el destino; Stripe no entrega retroactivamente eventos anteriores a la creación/selección del destino. No efectuar pagos ni crear suscripciones reales para forzar una prueba. La generación de eventos de prueba mediante Stripe Shell/CLI corresponde al entorno de pruebas; la Shell de Live es de solo lectura. Pendiente: verificar la ruta y el procesamiento Live mediante un procedimiento controlado que no otorgue Premium ni genere un cobro real, o dejar la comprobación de entrega para el primer evento comercial autorizado. Mantener el selector WordPress en Pruebas y el servicio Live bloqueado.
 
 **Corrección de continuidad webhook Live (15/12/2026):** revisión del historial maestro confirma que `stripe-webhook-live.key` ya se había creado e instalado el 15/12 con 38 bytes y permisos `0600` (Estado App v1.314), junto con `stripe-live.key`; por tanto, NO hay que volver a copiar ni sobrescribir el secreto `whsec_`. En esta sesión solo se ha corregido y guardado la URL del destino Stripe Live a `https://marketsalesapp.es/wp-json/market-sales-stripe/v1/live/webhook`, conservando los cinco eventos. El destino figura Activo en Stripe. Aún no consta una entrega de evento Live ni una respuesta HTTP correcta: pendiente verificar en Entregas de eventos o mediante envío de evento de prueba sin crear pagos/suscripciones reales. Entorno WordPress sigue en Pruebas y servicio real bloqueado.
 
@@ -864,3 +866,5 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.321 | 2026-12-15 | T13 producción: captura confirma preflight satisfactorio de lectura Firestore Release, Authentication Release y catálogo Stripe Live. No se crearon pagos, suscripciones ni derechos Premium. Activación sigue bloqueada: pendientes seguridad, autenticación interactiva, webhook Live y condiciones comerciales. Próximo: corregir y validar endpoint/firma del webhook Live y continuar pruebas controladas; mantener entorno en Pruebas y cobros reales deshabilitados. |
 
 | 1.322 | 2026-12-15 | Continuidad webhook Live: se comprueba en el historial que `stripe-webhook-live.key` ya estaba instalado con permisos 0600 desde Estado App v1.314; no volver a copiar ni sobrescribir el secreto. En esta sesión se corrige y guarda el endpoint Stripe Live `/wp-json/market-sales-stripe/v1/live/webhook`, manteniendo cinco eventos; Stripe muestra el destino Activo. Pendiente comprobar entrega del evento y respuesta HTTP, sin crear pagos ni suscripciones reales. WordPress permanece en Pruebas y Live bloqueado. |
+
+| 1.323 | 2026-12-15 | Inspección Stripe Workbench: destino Live Activo y URL correcta, pero «Entregas de eventos» vacío. Los eventos recientes del registro general son product.* y price.*, fuera de los cinco eventos suscritos; no hay entregas que permitan validar HTTP. No generar pagos ni suscripciones reales para probar. Stripe Shell/CLI de prueba corresponde a Sandbox; Live Shell es de solo lectura. Pendiente una validación controlada sin cobro ni concesión Premium, o comprobar en el primer evento comercial autorizado. Mantener WordPress en Pruebas y Live bloqueado. |

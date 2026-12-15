@@ -1,6 +1,6 @@
 # MARKET SALES — PLAN MAESTRO
 
-**Versión del documento: 1.239**  
+**Versión del documento: 1.240**  
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_PLAN_MAESTRO.md**  
 **Documento complementario: MARKET_SALES_ESTADO_APP.md**  
@@ -682,3 +682,5 @@ Documentación activa del proyecto: estos dos maestros en `docs/maestros`; el Es
 **Corrección de seguridad de Stripe 0.3.12 (15/12/2026):** al revisar la pantalla tras instalar 0.3.11 se detecta que `production_launch_reviewed()` devolvía true con condiciones insuficientes, mostrando el campo de activación tras un preflight de solo lectura. Se considera un defecto de seguridad de 0.3.11. Se genera 0.3.12 en modo fail-closed: `production_launch_reviewed()` vuelve a devolver false y la pantalla explica que faltan validar reglas Firestore, autenticación interactiva, entrega/firma webhook y condiciones comerciales. ZIP íntegro y PHP lint 3/3 correcto. Pendiente instalar 0.3.12 y continuar las pruebas; WordPress debe permanecer en Pruebas y Live bloqueado. No se habilitaron cobros ni se modificaron reglas/datos.
 
 **Verificación visual posterior a Stripe 0.3.12 (15/12/2026):** captura de WordPress → Market Sales → Entornos muestra el entorno comercial en Pruebas y el servicio real Bloqueado; ya no aparece el campo de confirmación «ACTIVAR PRODUCCIÓN» observado en 0.3.11. La configuración de Firebase Release y Stripe Live permanece visible/conservada. La captura no muestra el número de versión del plugin, por lo que acredita el estado de pantalla, no la versión instalada. No se han creado cobros ni suscripciones reales. Siguiente: continuar auditoría de seguridad de Firestore y pruebas de autenticación/webhook; no activar Live.
+
+**Pull request de validación del reinicio Release (15/12/2026):** se abre PR #11 (`fix/release-generation-reset-verification` → `master`) con una corrección aislada en `RecoveryGate.kt`: después de borrar documentos, Release vuelve a consultar el servidor y no finaliza el cambio de generación mientras quede cualquier documento de la generación anterior; si quedan restos, mantiene el bloqueo y permite reanudar. PR abierto como borrador, no integrado, no compilado ni probado. La auditoría confirma que las reglas actuales de `account_data_state` permiten al cliente cerrar directamente el estado `deleting`; la comprobación en Android no constituye una garantía frente a un cliente manipulado. Antes de activar Live hay que trasladar la finalización a una autoridad de servidor y probar reglas/emulador, autenticación y webhook.

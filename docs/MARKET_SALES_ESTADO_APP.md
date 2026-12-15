@@ -1,12 +1,14 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.317**
+**Versión del documento: 1.318**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
 
 ## 1. Punto de partida verificable
+
+**Actualización catálogo Stripe Live (15/12/2026):** el usuario confirma que ya ha corregido la tarifa anual a 49,99 EUR/año y ha archivado la tarifa errónea de 49,90 EUR/año. El producto `Market Sales Premium` conserva las tarifas recurrentes aprobadas de 4,99 EUR/mes y 49,99 EUR/año. Pendiente recuperar y registrar los Price IDs Live de ambas tarifas en WordPress Entornos; corregir el destino webhook Live a `/wp-json/market-sales-stripe/v1/live/webhook` y repetir preflight. Mantener Pruebas y Live bloqueado.
 
 **Avance catálogo Stripe Live (15/12/2026):** captura del usuario confirma que se ha creado el producto activo `Market Sales Premium` en la cuenta Live con una tarifa recurrente mensual de 4,99 EUR. Aún falta añadir al mismo producto la tarifa recurrente anual de 49,99 EUR y recuperar los Price IDs Live de ambas tarifas para registrarlos en Entornos. No duplicar el producto. Mantener el entorno comercial en Pruebas y Live bloqueado.
 
@@ -844,3 +846,5 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.316 | 2026-12-15 | T13 producción: usuario aprueba definitivamente las tarifas Premium recurrentes de 4,99 EUR/mes y 49,99 EUR/año. Pendiente crear las tarifas Live y registrar IDs e importes (499 y 4999 céntimos), corregir endpoint Live y repetir preflight. Sin activación de cobros reales. |
 
 | 1.317 | 2026-12-15 | T13 producción: captura confirma producto Stripe Live activo `Market Sales Premium` creado con tarifa recurrente mensual 4,99 EUR. Pendiente añadir tarifa anual recurrente 49,99 EUR al mismo producto, obtener los dos Price IDs Live y guardarlos en Entornos. No duplicar producto ni activar cobros reales. |
+
+| 1.318 | 2026-12-15 | T13 producción: usuario confirma corregida la tarifa anual Stripe Live a 49,99 EUR/año y archivada la tarifa errónea de 49,90 EUR/año. Catálogo Premium queda con precios correctos 4,99 EUR/mes y 49,99 EUR/año. Pendiente obtener Price IDs Live y configurarlos en Entornos; resolver discrepancia del endpoint webhook Live y repetir preflight. Sin cobros reales. |

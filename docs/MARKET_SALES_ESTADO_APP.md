@@ -1,10 +1,12 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.355**
+**Versión del documento: 1.356**
 **Última actualización: 2026-12-15**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
+
+**Seguimiento del 15/12/2026 · 1.356** Incidencia comunicada mediante captura en Chrome Android al descargar 2.19 desde marketsalesapp.es. Aviso de posible daño y nombre largo de APK, con riesgo de abandono sin cuantificar. No hay diagnóstico de malware en la captura. Pendiente evaluar nombre de descarga reconocible e información previa y continuar Google Play en paralelo. Se mantiene la descarga directa y la planificación vigente.
 
 **Seguimiento del 15/12/2026 · 1.355** El titular confirma funcionamiento en móvil de la APK Release 2.19 (23). Publicada en producción desde Market Sales Connect el 15/12/2026. WordPress confirma publicación y purga de cachés. Verificados botón de versión y QR en https://marketsalesapp.es/descargar/ y descarga efectiva con SHA-256 idéntico al original firmado (17b3220ea25aa2bebc5a747198f2c549c4793f8278deba8cb2bfbc7da2460c7e). Siguiente comprobación pendiente: instalación desde el QR en otro dispositivo y actualización desde una versión anterior compatible.
 
@@ -962,3 +964,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.353 | 2026-12-15 | Recibido paquete de publicación 2.19 (23), SDK mínimo 26. Asistente Windows ejecutado. Verificados firma RSA del manifiesto, tamaño, SHA-256 de la APK, firma Android v2 y coincidencia del certificado. Pendiente configurar WordPress, confirmar pruebas funcionales de esta compilación y publicar. Falta verificar descarga e instalación reales. |
 | 1.354 | 2026-12-15 | WordPress confirmó la configuración de firma. Releídos PEM y SHA-256 coincidentes con el paquete, proyecto market-sales-release. Seleccionados APK, JSON y SIG en el formulario. Sin publicar. El plugin exige declarar probada esta Release 2.19 (23). Pendiente confirmación funcional del titular, publicación y verificación de descarga. |
 | 1.355 | 2026-12-15 | El titular confirma funcionamiento en móvil de la APK Release 2.19 (23). Publicada en producción desde Market Sales Connect el 15/12/2026. WordPress confirma publicación y purga de cachés. Verificados botón de versión y QR en https://marketsalesapp.es/descargar/ y descarga efectiva con SHA-256 idéntico al original firmado (17b3220ea25aa2bebc5a747198f2c549c4793f8278deba8cb2bfbc7da2460c7e). Siguiente comprobación pendiente: instalación desde el QR en otro dispositivo y actualización desde una versión anterior compatible. |
+| 1.356 | 2026-12-15 | Incidencia comunicada mediante captura en Chrome Android al descargar 2.19 desde marketsalesapp.es. Aviso de posible daño y nombre largo de APK, con riesgo de abandono sin cuantificar. No hay diagnóstico de malware en la captura. Pendiente evaluar nombre de descarga reconocible e información previa y continuar Google Play en paralelo. Se mantiene la descarga directa y la planificación vigente. |

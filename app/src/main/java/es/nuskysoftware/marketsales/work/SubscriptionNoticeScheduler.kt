@@ -1,5 +1,7 @@
 package es.nuskysoftware.marketsales.work
 
+import es.nuskysoftware.marketsales.SubscriptionLinks
+
 // Responsabilidad: programa y entrega los dos avisos Premium cuando el usuario ha cancelado la renovación.
 
 import android.Manifest
@@ -170,7 +172,7 @@ class SubscriptionExpiryNoticeWorker(context: Context, params: WorkerParameters)
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply { description = "Recordatorios del vencimiento de Premium cuando se ha cancelado la renovación." }
         )
-        val url = Uri.parse("https://marketsalesapp.es/mi-cuenta/")
+        val url = Uri.parse(SubscriptionLinks.portal)
         val openPortal = PendingIntent.getActivity(
             context,
             uid.hashCode() xor type.hashCode(),

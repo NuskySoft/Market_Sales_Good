@@ -35,7 +35,18 @@ fun TecladoNumerico(
     onClearClick: () -> Unit,
     onDoubleZeroClick: () -> Unit
 ) {
-    val size = 64.dp
+    TecladoImporte(onDigitClick, onClearClick, onDoubleZeroClick, compacto = false)
+}
+
+@Composable
+internal fun TecladoImporte(
+    onDigitClick: (String) -> Unit,
+    onClearClick: () -> Unit,
+    onDoubleZeroClick: () -> Unit,
+    compacto: Boolean
+) {
+    val size = if (compacto) 48.dp else 64.dp
+    val espacio = if (compacto) 4.dp else 12.dp
     val textSize = 22.sp
     val currentLanguage by ConfigurationManager.idioma.collectAsState()
 
@@ -77,7 +88,7 @@ fun TecladoNumerico(
             Spacer(Modifier.width(12.dp))
             Numero("3") { onDigitClick("3") }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(espacio))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Numero("4") { onDigitClick("4") }
             Spacer(Modifier.width(12.dp))
@@ -85,7 +96,7 @@ fun TecladoNumerico(
             Spacer(Modifier.width(12.dp))
             Numero("6") { onDigitClick("6") }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(espacio))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Numero("7") { onDigitClick("7") }
             Spacer(Modifier.width(12.dp))
@@ -93,7 +104,7 @@ fun TecladoNumerico(
             Spacer(Modifier.width(12.dp))
             Numero("9") { onDigitClick("9") }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(espacio))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Numero("00") { onDoubleZeroClick() }
             Spacer(Modifier.width(12.dp))

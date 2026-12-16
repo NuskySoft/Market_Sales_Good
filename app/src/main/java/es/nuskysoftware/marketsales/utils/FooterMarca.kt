@@ -6,7 +6,7 @@ package es.nuskysoftware.marketsales.utils
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -25,11 +25,21 @@ fun FooterMarca() {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "© La Nusky Software",
+            text = "© Nusky Software",
             fontSize = 12.sp,
             fontWeight = FontWeight.Normal,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
             textAlign = TextAlign.Center
+        )
+    }
+}
+@Composable
+fun FlechaVolver(enabled: Boolean = true, onClick: () -> Unit) {
+    val language by ConfigurationManager.idioma.collectAsState()
+    androidx.compose.material3.IconButton(enabled = enabled, onClick = onClick) {
+        androidx.compose.material3.Icon(
+            androidx.compose.ui.res.painterResource(es.nuskysoftware.marketsales.R.drawable.ic_arrow_left),
+            contentDescription = StringResourceManager.getString("volver", language)
         )
     }
 }

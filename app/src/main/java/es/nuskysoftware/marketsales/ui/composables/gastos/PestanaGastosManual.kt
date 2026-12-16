@@ -4,6 +4,8 @@ package es.nuskysoftware.marketsales.ui.composables.gastos
 // Responsabilidad: Permite introducir gastos manuales, incluyendo descripción e importe.
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.*
@@ -38,34 +40,42 @@ fun PestanaGastosManual(
             .fillMaxSize()
             .padding(8.dp)
     ) {
-        // Importe (solo lectura + grande)
-        Box(
-            modifier = Modifier.fillMaxWidth(),
-            contentAlignment = Alignment.Center
-        ) {
-            CampoImporte(importe = ui.importeActual, modifier = Modifier.fillMaxWidth())
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+            val compacto = maxHeight < 510.dp
+            Column(
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
+            ) {
+                // Importe (solo lectura + grande)
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CampoImporte(importe = ui.importeActual, modifier = Modifier.fillMaxWidth())
+                }
+
+                Spacer(Modifier.height(4.dp))
+
+                // Descripción
+                CampoDescripcion(
+                    descripcion = ui.descripcionActual,
+                    onDescripcionChange = gastosViewModel::actualizarDescripcion,
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholderText = if (currentLanguage == "en") "Coffee / Water / Other" else "Café / Agua / Otros"
+                )
+
+                Spacer(Modifier.height(4.dp))
+
+                // Teclado numérico
+                es.nuskysoftware.marketsales.ui.composables.TecladoImporte(
+                    compacto = compacto,
+                    onDigitClick = gastosViewModel::onDigitoPresionado,
+                    onClearClick = gastosViewModel::onBorrarDigito,
+                    onDoubleZeroClick = gastosViewModel::onDobleDecimalPresionado
+                )
+            }
         }
 
-        Spacer(Modifier.height(8.dp))
-
-        // Descripción
-        CampoDescripcion(
-            descripcion = ui.descripcionActual,
-            onDescripcionChange = gastosViewModel::actualizarDescripcion,
-            modifier = Modifier.fillMaxWidth(),
-            placeholderText = if (currentLanguage == "en") "Coffee / Water / Other" else "Café / Agua / Otros"
-        )
-
-        Spacer(Modifier.height(8.dp))
-
-        // Teclado numérico
-        es.nuskysoftware.marketsales.ui.composables.TecladoNumerico(
-            onDigitClick = gastosViewModel::onDigitoPresionado,
-            onClearClick = gastosViewModel::onBorrarDigito,
-            onDoubleZeroClick = gastosViewModel::onDobleDecimalPresionado
-        )
-
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(4.dp))
 
         // Botón Añadir gasto
         Button(
@@ -73,7 +83,7 @@ fun PestanaGastosManual(
             enabled = ui.descripcionActual.isNotBlank() && gastosViewModel.obtenerImporteComoDouble() > 0.0,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(56.dp)
+                .heightIn(min = 48.dp)
         ) {
             Icon(Icons.Default.Add, contentDescription = null)
             Spacer(Modifier.width(8.dp))
@@ -83,7 +93,7 @@ fun PestanaGastosManual(
             )
         }
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(4.dp))
 
         // Acciones inferiores (sin tarjeta de “Total gastos”)
         val totalFmt = MonedaUtils.formatearImporte(ui.totalCarrito, moneda)

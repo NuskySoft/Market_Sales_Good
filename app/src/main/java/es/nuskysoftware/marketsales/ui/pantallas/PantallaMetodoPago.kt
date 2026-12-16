@@ -32,7 +32,7 @@ fun PantallaMetodoPago(
             TopAppBar(
                 title = {
                     Text(
-                        text = StringResourceManager.getString("metodo_pago", currentLanguage),
+                        text = if (currentLanguage.startsWith("en", ignoreCase = true)) "Payment method" else "Método de pago",
                         fontWeight = FontWeight.Bold
                     )
                 },

@@ -44,7 +44,6 @@ import es.nuskysoftware.marketsales.ui.viewmodel.ArticuloViewModelFactory
 import es.nuskysoftware.marketsales.ui.viewmodel.CategoriaViewModel
 import es.nuskysoftware.marketsales.ui.viewmodel.CategoriaViewModelFactory
 import es.nuskysoftware.marketsales.utils.ConfigurationManager
-import es.nuskysoftware.marketsales.utils.FooterMarca
 import es.nuskysoftware.marketsales.utils.StringResourceManager
 import es.nuskysoftware.marketsales.utils.generarColorAleatorioPastel
 import kotlinx.coroutines.launch
@@ -601,7 +600,7 @@ fun PantallaArticulos(
                 }
             }
                 AdsBottomBar()
-            FooterMarca()
+
         }
     }
 

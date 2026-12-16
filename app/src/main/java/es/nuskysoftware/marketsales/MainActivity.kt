@@ -265,6 +265,8 @@ fun NavigationSystem(configuracionViewModel: ConfiguracionViewModel) {
         showSplash = false
     }
 
+    androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
+    androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
     DemoChrome(navController, ready = !showSplash) {
     if (showSplash) {
         PantallaSplash()
@@ -629,10 +631,17 @@ fun NavigationSystem(configuracionViewModel: ConfiguracionViewModel) {
                 )
             }
 
+            composable("historial_mercadillos") {
+                es.nuskysoftware.marketsales.ui.pantallas.HistorialMercadillos(navController)
+            }
+
             // Subgrafo Arqueo
             addArqueoGraph(navController)
         }
     }
+    }
+    }
+    es.nuskysoftware.marketsales.utils.FooterMarca()
     }
 }
 

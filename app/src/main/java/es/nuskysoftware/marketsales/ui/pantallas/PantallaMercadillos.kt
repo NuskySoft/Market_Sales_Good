@@ -195,6 +195,7 @@ fun PantallaMercadillos(
                     }
                 },
                 bottomBar = {
+                    androidx.compose.foundation.layout.Column {
                     if (mostrarBottomBar) {
                         BottomBarMercadillo(
                             mercadilloActivo = mercadilloActivoParaOperaciones,
@@ -235,8 +236,8 @@ fun PantallaMercadillos(
                             currentLanguage = currentLanguage,
                             mostrarBotonCambiar = (mercadilloActivoParaOperaciones != null && mercadillosEnCurso.size > 1)
                         )
-                    } else {
-                        AdsBottomBar()
+                    }
+                    AdsBottomBar()
                     }
                 }
             ) { paddingValues ->

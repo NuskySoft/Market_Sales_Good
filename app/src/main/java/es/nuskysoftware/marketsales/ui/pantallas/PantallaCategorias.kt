@@ -37,7 +37,6 @@ import es.nuskysoftware.marketsales.data.local.entity.CategoriaEntity
 import es.nuskysoftware.marketsales.ui.viewmodel.CategoriaViewModel
 import es.nuskysoftware.marketsales.ui.viewmodel.CategoriaViewModelFactory
 import es.nuskysoftware.marketsales.utils.ConfigurationManager
-import es.nuskysoftware.marketsales.utils.FooterMarca
 import es.nuskysoftware.marketsales.utils.StringResourceManager
 import es.nuskysoftware.marketsales.utils.generarColorAleatorioPastel
 import es.nuskysoftware.marketsales.utils.safePopBackStack
@@ -349,7 +348,7 @@ fun PantallaCategorias(
             AdsBottomBar()
 
             // ========== FOOTER ==========
-            FooterMarca()
+
         }
     }
 

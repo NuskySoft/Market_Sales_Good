@@ -200,6 +200,12 @@ fun PantallaLogin(
         }
     }
 
+    androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
+        if (navController?.previousBackStackEntry != null) {
+            es.nuskysoftware.marketsales.utils.FlechaVolver(enabled = authState !is AuthState.Loading) {
+                navController.popBackStack()
+            }
+        }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -552,6 +558,7 @@ fun PantallaLogin(
                 }
             }
         }
+    }
     }
 }
 

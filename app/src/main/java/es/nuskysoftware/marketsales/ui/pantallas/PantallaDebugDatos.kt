@@ -48,6 +48,8 @@ fun PantallaDebugDatos(navController: NavController) {
         }
     }
 
+    Column {
+        es.nuskysoftware.marketsales.utils.FlechaVolver { navController.popBackStack() }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -63,6 +65,6 @@ fun PantallaDebugDatos(navController: NavController) {
             Text(texto, style = MaterialTheme.typography.bodyMedium)
         }
         Spacer(Modifier.height(16.dp))
-        Button(onClick = { navController.popBackStack() }) { Text(StringResourceManager.getString("volver", currentLanguage)) }
+    }
     }
 }

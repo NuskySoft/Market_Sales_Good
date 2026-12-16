@@ -251,7 +251,7 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
         }else{busy=false;message=t(en,"No se seleccionó una cuenta.","No account selected.")}
     }
     Scaffold(topBar={TopAppBar(title={Text(t(en,"Configuración de correo","Mail settings"))},
-        navigationIcon={TextButton(onClick={nav.safePopBackStack()}){Text("←")}},
+        navigationIcon={es.nuskysoftware.marketsales.utils.FlechaVolver { nav.safePopBackStack() }},
         colors=TopAppBarDefaults.topAppBarColors(containerColor=MaterialTheme.colorScheme.primary,titleContentColor=MaterialTheme.colorScheme.onPrimary,navigationIconContentColor=MaterialTheme.colorScheme.onPrimary))}){padding->
         Column(Modifier.fillMaxSize().padding(padding).padding(16.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(10.dp)){
             previous?.takeIf{it.usable}?.let { saved -> Text(t(en,"Cuenta configurada en este dispositivo: ","Configured account on this device: ")+saved.address,style=MaterialTheme.typography.bodySmall) }
@@ -472,7 +472,7 @@ private fun t(en:Boolean,es:String,english:String)=if(en)english else es
     var retrySender by remember(owner){mutableStateOf("")}
     var retryError by remember(owner){mutableStateOf("")}
     var retryBusy by remember(owner){mutableStateOf(false)}
-    Scaffold(topBar={TopAppBar(title={Text(t(en,"Envíos de recibos","Receipt deliveries"))},navigationIcon={TextButton(onClick={nav.safePopBackStack()}){Text("←")}})}){padding->
+    Scaffold(topBar={TopAppBar(title={Text(t(en,"Envíos de recibos","Receipt deliveries"))},navigationIcon={es.nuskysoftware.marketsales.utils.FlechaVolver { nav.safePopBackStack() }})}){padding->
         LazyColumn(Modifier.fillMaxSize().padding(padding).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             if(rows.isEmpty())item{Text(t(en,"No hay solicitudes de envío.","No mail requests."))}
             items(rows,key={it.id}){mail->

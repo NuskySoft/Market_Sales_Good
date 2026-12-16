@@ -25,7 +25,6 @@ import es.nuskysoftware.marketsales.R
 import es.nuskysoftware.marketsales.ads.AdsBottomBar
 import es.nuskysoftware.marketsales.data.repository.AuthRepository
 import es.nuskysoftware.marketsales.utils.ConfigurationManager
-import es.nuskysoftware.marketsales.utils.FooterMarca
 import es.nuskysoftware.marketsales.utils.StringResourceManager
 import es.nuskysoftware.marketsales.utils.safePopBackStack
 import kotlinx.coroutines.launch
@@ -226,17 +225,11 @@ fun PantallaConfiguracion(
                 // Preferencias locales de recibos solo para Premium.
                 if (premiumReady && esPremium) item { es.nuskysoftware.marketsales.ui.recibos.ReceiptPreferences() }
 
-                // Promoción Premium para usuarios FREE
-                if (premiumReady && !esPremium) {
-                    item {
-                        TarjetaPromocionPremium(language = currentLanguage)
-                    }
-                }
             }
             AdsBottomBar()
 
             // Footer
-            FooterMarca()
+
         }
     }
     // 🔍 LOG TEMPORAL para debugging
@@ -421,39 +414,6 @@ private fun TarjetaInformacionCuenta(
                     .replace("{version}", version),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-            )
-        }
-    }
-}
-
-@Composable
-private fun TarjetaPromocionPremium(language: String) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFFFD700).copy(alpha = 0.3f)),
-        elevation = CardDefaults.cardElevation(6.dp)
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_info),
-                contentDescription = StringResourceManager.getString("premium", language),
-                tint = Color(0xFFFFD700),
-                modifier = Modifier.size(32.dp)
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = StringResourceManager.getString("promocion_premium", language),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Text(
-                text = StringResourceManager.getString("desbloquea_funciones", language),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
             )
         }
     }

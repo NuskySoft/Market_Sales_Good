@@ -265,6 +265,8 @@ fun NavigationSystem(configuracionViewModel: ConfiguracionViewModel) {
         showSplash = false
     }
 
+    androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
+    androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
     DemoChrome(navController, ready = !showSplash) {
     if (showSplash) {
         PantallaSplash()
@@ -300,7 +302,7 @@ fun NavigationSystem(configuracionViewModel: ConfiguracionViewModel) {
             composable("perfil") { DemoRestricted(navController) { PantallaPerfil(navController) } }
             composable("categorias") { PantallaCategorias(navController) }
             composable("articulos") { PantallaArticulos(navController) }
-            composable("inventario") { PremiumRoute(navController) { es.nuskysoftware.marketsales.ui.pantallas.PantallaInventario(navController) } }
+            composable("inventario") { es.nuskysoftware.marketsales.ui.pantallas.PantallaInventario(navController) }
             composable("listados") { DemoRestricted(navController) { es.nuskysoftware.marketsales.ui.pantallas.PantallaListados(navController) } }
             composable("utilidades") { DemoRestricted(navController) { PantallaUtilidades(navController) } }
             composable("saldos_pendientes") { PremiumRoute(navController) { PantallaSaldosPendientes(navController) } }
@@ -629,10 +631,17 @@ fun NavigationSystem(configuracionViewModel: ConfiguracionViewModel) {
                 )
             }
 
+            composable("historial_mercadillos") {
+                es.nuskysoftware.marketsales.ui.pantallas.HistorialMercadillos(navController)
+            }
+
             // Subgrafo Arqueo
             addArqueoGraph(navController)
         }
     }
+    }
+    }
+    es.nuskysoftware.marketsales.utils.FooterMarca()
     }
 }
 

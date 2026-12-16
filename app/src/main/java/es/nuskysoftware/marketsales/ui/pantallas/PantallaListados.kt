@@ -44,15 +44,17 @@ fun PantallaListados(navController: NavController? = null) {
     val context = LocalContext.current
     val language by ConfigurationManager.idioma.collectAsState()
     val currency by ConfigurationManager.moneda.collectAsState()
-    val isPremium by ConfigurationManager.esPremium.collectAsState()
+    val premium by ConfigurationManager.esPremium.collectAsState()
+    val ready by ConfigurationManager.esPremiumReady.collectAsState()
+    val isPremium = ready && premium
     val uid by ConfigurationManager.usuarioLogueado.collectAsState()
     val currentYear = remember { LocalDate.now().year }
     var showAllYears by remember { mutableStateOf(false) }
     val marketViewModel: MercadilloViewModel = viewModel(factory = MercadilloViewModelFactory(context))
     val markets by marketViewModel.mercadillos.collectAsState()
 
-    val startDay = if (showAllYears) Long.MIN_VALUE else LocalDate.of(currentYear, 1, 1).toEpochDay()
-    val endDay = if (showAllYears) Long.MAX_VALUE else LocalDate.of(currentYear + 1, 1, 1).toEpochDay()
+    val startDay = if (isPremium && showAllYears) Long.MIN_VALUE else LocalDate.of(currentYear, 1, 1).toEpochDay()
+    val endDay = if (isPremium && showAllYears) Long.MAX_VALUE else LocalDate.of(currentYear + 1, 1, 1).toEpochDay()
     val salesDao = remember(context) { AppDatabase.getDatabase(context).lineasVentaDao() }
     val totalsFlow = remember(uid, startDay, endDay) {
         salesDao.observarTotalesInforme(uid.orEmpty(), startDay, endDay)
@@ -234,4 +236,65 @@ private fun localizedPaymentMethod(method: String, t: (String) -> String): Strin
     "BIZUM" -> "Bizum"
     "TARJETA" -> t("tarjeta")
     else -> method
+}
+
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun HistorialMercadillos(navController: NavController) {
+    val context = LocalContext.current
+    val language by ConfigurationManager.idioma.collectAsState()
+    val currency by ConfigurationManager.moneda.collectAsState()
+    val isPremium by ConfigurationManager.esPremium.collectAsState()
+    val ready by ConfigurationManager.esPremiumReady.collectAsState()
+    val allYears = ready && isPremium
+    val currentYear = LocalDate.now().year
+    val marketViewModel: MercadilloViewModel = viewModel(factory = MercadilloViewModelFactory(context))
+    val markets by marketViewModel.mercadillos.collectAsState()
+    val t: (String) -> String = { key -> StringResourceManager.getString(key, language) }
+    val amount: (Double) -> String = { value -> formatAmount(value, currency, language) }
+    val groups = remember(markets, currentYear, allYears) {
+        markets.mapNotNull { market ->
+            val day = market.fechaEpochDay ?: return@mapNotNull null
+            val year = LocalDate.ofEpochDay(day).year
+            if (allYears || year == currentYear) year to market else null
+        }.sortedByDescending { it.second.fechaEpochDay }
+            .groupBy({ it.first }, { it.second })
+    }
+    Scaffold(
+        bottomBar = { AdsBottomBar() },
+        topBar = {
+            TopAppBar(
+                title = { Text(t("mercadillos"), fontWeight = FontWeight.Bold) },
+                navigationIcon = {
+                    IconButton(onClick = { navController.safePopBackStack() }) {
+                        Icon(painterResource(R.drawable.ic_arrow_left), contentDescription = t("volver"))
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
+                )
+            )
+        }
+    ) { padding ->
+        LazyColumn(
+            modifier = Modifier.fillMaxSize().padding(padding),
+            contentPadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            if (groups.isEmpty()) {
+                item { Text(t("informe_sin_mercadillos")) }
+            }
+            groups.forEach { (year, entries) ->
+                item(key = "year-$year") {
+                    Text(year.toString(), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                }
+                items(entries, key = { it.idMercadillo }) { market ->
+                    MarketListingCard(market, t, amount, includeTotals = allYears)
+                }
+            }
+        }
+    }
 }

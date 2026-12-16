@@ -37,7 +37,7 @@ fun PantallaMetodoPago(
                     )
                 },
                 navigationIcon = {
-                    TextButton(onClick = onBack) { Text("←") }
+                    es.nuskysoftware.marketsales.utils.FlechaVolver(onClick = onBack)
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,

@@ -203,6 +203,13 @@ fun PantallaAltaMercadillo(
     Scaffold(
         topBar = {
             TopAppBar(
+                navigationIcon = {
+                    es.nuskysoftware.marketsales.utils.FlechaVolver {
+                        if (esEdicion) mercadilloViewModel.limpiarMercadilloParaEditar()
+                        mercadilloViewModel.recargarDatos()
+                        navController.safePopBackStack()
+                    }
+                },
                 title = {
                     Text(
                         text = if (soloLectura)
@@ -218,6 +225,7 @@ fun PantallaAltaMercadillo(
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
                     titleContentColor = MaterialTheme.colorScheme.onPrimary
                 )
             )

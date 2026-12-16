@@ -4,6 +4,8 @@ package es.nuskysoftware.marketsales.ui.composables
 // Responsabilidad: Permite introducir conceptos de venta que no pertenecen al catálogo.
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -37,42 +39,53 @@ fun PestanaVentaManual(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(6.dp)
+            .padding(bottom = 8.dp)
     ) {
-        // Importe grande
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(2.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            CampoImporte(
-                importe = uiState.importeActual,
-                modifier = Modifier.fillMaxWidth()
-            )
+        // Solo el formulario se desplaza. Añadir, cobrar y abrir el carrito quedan fijos.
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+            val compacto = maxHeight < 510.dp
+            Column(
+                Modifier.fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 6.dp)
+            ) {
+                // Importe grande
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(2.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CampoImporte(
+                        importe = uiState.importeActual,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+
+                Spacer(Modifier.height(6.dp))
+
+                // Descripción
+                CampoDescripcion(
+                    descripcion = uiState.descripcionActual,
+                    onDescripcionChange = ventasViewModel::actualizarDescripcion,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 4.dp)
+                )
+
+                Spacer(Modifier.height(6.dp))
+
+                // Teclado numérico
+                TecladoImporte(
+                    compacto = compacto,
+                    onDigitClick = ventasViewModel::onDigitoPresionado,
+                    onClearClick = ventasViewModel::onBorrarDigito,
+                    onDoubleZeroClick = ventasViewModel::onDobleDecimalPresionado
+                )
+            }
         }
 
-        Spacer(Modifier.height(6.dp))
-
-        // Descripción
-        CampoDescripcion(
-            descripcion = uiState.descripcionActual,
-            onDescripcionChange = ventasViewModel::actualizarDescripcion,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp)
-        )
-
-        Spacer(Modifier.height(6.dp))
-
-        // Teclado numérico
-        TecladoNumerico(
-            onDigitClick = ventasViewModel::onDigitoPresionado,
-            onClearClick = ventasViewModel::onBorrarDigito,
-            onDoubleZeroClick = ventasViewModel::onDobleDecimalPresionado
-        )
-
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(4.dp))
 
         // Botón "Añadir venta"
         Button(
@@ -85,7 +98,8 @@ fun PestanaVentaManual(
             },
             modifier = Modifier
                 .fillMaxWidth()
-                .height(56.dp),
+                .padding(horizontal = 6.dp)
+                .height(48.dp),
             enabled = uiState.descripcionActual.isNotBlank() &&
                     ventasViewModel.obtenerImporteComoDouble() > 0,
             shape = RoundedCornerShape(12.dp),
@@ -105,7 +119,7 @@ fun PestanaVentaManual(
             )
         }
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(8.dp))
 
         // Botones inferiores (Realizar cargo + Carrito)
         val totalFmt = MonedaUtils.formatearImporte(uiState.totalTicket, moneda)
@@ -117,6 +131,6 @@ fun PestanaVentaManual(
             onAbrirCarrito = { navController.navigate("carrito/${mercadilloActivo.idMercadillo}") }
         )
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(8.dp))
     }
 }

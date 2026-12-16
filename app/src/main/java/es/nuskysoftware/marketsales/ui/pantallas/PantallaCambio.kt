@@ -4,6 +4,8 @@ package es.nuskysoftware.marketsales.ui.pantallas
 // Responsabilidad: Interfaz auxiliar para calcular o mostrar el cambio de efectivo.
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -47,6 +49,7 @@ fun PantallaCambio(
     val cambio = (entregado - total).coerceAtLeast(0.0)
 
     Scaffold(
+        bottomBar = { AdsBottomBar() },
         topBar = {
             TopAppBar(
                 title = {
@@ -74,52 +77,61 @@ fun PantallaCambio(
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Total
-            Text(
-                StringResourceManager.getString("total", currentLanguage),
-                fontSize = 18.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Text(
-                MonedaUtils.formatearImporte(total, moneda),
-                fontSize = 32.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color = MaterialTheme.colorScheme.primary
-            )
+            BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+                val compacto = maxHeight < 480.dp
+                Column(
+                    modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    // Total
+                    Text(
+                        StringResourceManager.getString("total", currentLanguage),
+                        fontSize = 18.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        MonedaUtils.formatearImporte(total, moneda),
+                        fontSize = 32.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
 
-            Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(6.dp))
 
-            // Entregado
-            Text(
-                StringResourceManager.getString("entregado", currentLanguage),
-                fontSize = 18.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            TextoImporteGrande(importe = entregadoRaw)
+                    // Entregado
+                    Text(
+                        StringResourceManager.getString("entregado", currentLanguage),
+                        fontSize = 18.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    TextoImporteGrande(importe = entregadoRaw)
 
-            Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(6.dp))
 
-            // Teclado numérico
-            TecladoNumericoPago(
-                onDigitClick = { d ->
-                    val solo = entregadoRaw.replace(",", "").replace(".", "")
-                    val nuevo = (solo + d).takeLast(7).padStart(3, '0')
-                    val ent = nuevo.dropLast(2).toLongOrNull()?.toString() ?: "0"
-                    val dec = nuevo.takeLast(2)
-                    entregadoRaw = "$ent,$dec"
-                },
-                onClearClick = {
-                    val solo = entregadoRaw.replace(",", "").replace(".", "")
-                    entregadoRaw = if (solo.length <= 1) "0,00" else {
-                        val s = solo.dropLast(1).padStart(3, '0')
-                        val ent = s.dropLast(2).toLongOrNull()?.toString() ?: "0"
-                        val dec = s.takeLast(2)
-                        "$ent,$dec"
-                    }
+                    // Teclado numérico
+                    TecladoNumericoPago(
+                        compacto = compacto,
+                        onDigitClick = { d ->
+                            val solo = entregadoRaw.replace(",", "").replace(".", "")
+                            val nuevo = (solo + d).takeLast(7).padStart(3, '0')
+                            val ent = nuevo.dropLast(2).toLongOrNull()?.toString() ?: "0"
+                            val dec = nuevo.takeLast(2)
+                            entregadoRaw = "$ent,$dec"
+                        },
+                        onClearClick = {
+                            val solo = entregadoRaw.replace(",", "").replace(".", "")
+                            entregadoRaw = if (solo.length <= 1) "0,00" else {
+                                val s = solo.dropLast(1).padStart(3, '0')
+                                val ent = s.dropLast(2).toLongOrNull()?.toString() ?: "0"
+                                val dec = s.takeLast(2)
+                                "$ent,$dec"
+                            }
+                        }
+                    )
                 }
-            )
+            }
 
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(6.dp))
 
             // Cambio
             Text(
@@ -134,13 +146,13 @@ fun PantallaCambio(
                 color = MaterialTheme.colorScheme.primary
             )
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(6.dp))
 
             Button(
                 onClick = { onConfirmarCambio(entregado) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(64.dp),
+                    .heightIn(min = 56.dp),
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Text(
@@ -151,7 +163,6 @@ fun PantallaCambio(
             }
         }
     }
-    AdsBottomBar()
 }
 
 @Composable

@@ -121,9 +121,11 @@ internal fun TecladoImporte(
 @Composable
 fun TecladoNumericoPago(
     onDigitClick: (String) -> Unit,
-    onClearClick: () -> Unit
+    onClearClick: () -> Unit,
+    compacto: Boolean = false
 ) {
-    TecladoNumerico(
+    TecladoImporte(
+        compacto = compacto,
         onDigitClick = onDigitClick,
         onClearClick = onClearClick,
         onDoubleZeroClick = { onDigitClick("0"); onDigitClick("0") }

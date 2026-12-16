@@ -43,7 +43,6 @@ import es.nuskysoftware.marketsales.data.repository.AuthState
 import es.nuskysoftware.marketsales.ui.viewmodel.AuthViewModel
 import es.nuskysoftware.marketsales.ui.viewmodel.AuthViewModelFactory
 import es.nuskysoftware.marketsales.utils.ConfigurationManager
-import es.nuskysoftware.marketsales.utils.FooterMarca
 import es.nuskysoftware.marketsales.utils.StringResourceManager
 import es.nuskysoftware.marketsales.utils.findActivity
 import es.nuskysoftware.marketsales.utils.safePopBackStack
@@ -647,7 +646,7 @@ fun PantallaPerfil(
             }
             AdsBottomBar()
             // Footer
-            FooterMarca()
+
         }
     }
 }

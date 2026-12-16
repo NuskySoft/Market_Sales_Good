@@ -300,7 +300,7 @@ fun NavigationSystem(configuracionViewModel: ConfiguracionViewModel) {
             composable("perfil") { DemoRestricted(navController) { PantallaPerfil(navController) } }
             composable("categorias") { PantallaCategorias(navController) }
             composable("articulos") { PantallaArticulos(navController) }
-            composable("inventario") { PremiumRoute(navController) { es.nuskysoftware.marketsales.ui.pantallas.PantallaInventario(navController) } }
+            composable("inventario") { es.nuskysoftware.marketsales.ui.pantallas.PantallaInventario(navController) }
             composable("listados") { DemoRestricted(navController) { es.nuskysoftware.marketsales.ui.pantallas.PantallaListados(navController) } }
             composable("utilidades") { DemoRestricted(navController) { PantallaUtilidades(navController) } }
             composable("saldos_pendientes") { PremiumRoute(navController) { PantallaSaldosPendientes(navController) } }

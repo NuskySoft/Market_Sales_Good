@@ -18,7 +18,7 @@ fun PantallaEnviarRecibo(totalFormateado:String, metodo:String, onBack:()->Unit,
     fun t(key:String)=StringResourceManager.getString(key,language)
     var pressed by remember { mutableStateOf(false) }
     Scaffold(topBar={TopAppBar(title={Text(t("recibo"),fontWeight=FontWeight.Bold)},
-        navigationIcon={TextButton(enabled=!pressed,onClick=onBack){Text("←")}},
+        navigationIcon={es.nuskysoftware.marketsales.utils.FlechaVolver(enabled = !pressed, onClick = onBack)},
         colors=TopAppBarDefaults.topAppBarColors(containerColor=MaterialTheme.colorScheme.primary,
             titleContentColor=MaterialTheme.colorScheme.onPrimary,navigationIconContentColor=MaterialTheme.colorScheme.onPrimary))}){padding->
         Column(Modifier.fillMaxSize().padding(padding).padding(16.dp),horizontalAlignment=Alignment.CenterHorizontally,

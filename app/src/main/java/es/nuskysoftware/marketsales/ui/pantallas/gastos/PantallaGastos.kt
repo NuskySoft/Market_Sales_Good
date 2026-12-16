@@ -45,6 +45,7 @@ fun PantallaGastos(
     var selectedTab by rememberSaveable { mutableStateOf(0) }
 
     Scaffold(
+        bottomBar = { AdsBottomBar() },
         topBar = {
             TopAppBar(
                 title = {
@@ -102,7 +103,6 @@ fun PantallaGastos(
                 )
             }
         }
-        AdsBottomBar()
     }
 }
 

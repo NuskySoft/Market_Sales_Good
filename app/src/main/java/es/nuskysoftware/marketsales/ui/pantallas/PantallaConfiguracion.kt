@@ -25,7 +25,6 @@ import es.nuskysoftware.marketsales.R
 import es.nuskysoftware.marketsales.ads.AdsBottomBar
 import es.nuskysoftware.marketsales.data.repository.AuthRepository
 import es.nuskysoftware.marketsales.utils.ConfigurationManager
-import es.nuskysoftware.marketsales.utils.FooterMarca
 import es.nuskysoftware.marketsales.utils.StringResourceManager
 import es.nuskysoftware.marketsales.utils.safePopBackStack
 import kotlinx.coroutines.launch
@@ -230,7 +229,7 @@ fun PantallaConfiguracion(
             AdsBottomBar()
 
             // Footer
-            FooterMarca()
+
         }
     }
     // 🔍 LOG TEMPORAL para debugging

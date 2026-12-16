@@ -65,6 +65,46 @@ import es.nuskysoftware.marketsales.utils.safePopBackStack
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaInventario(navController: NavController? = null) {
+    val ready by ConfigurationManager.esPremiumReady.collectAsState()
+    val premium by ConfigurationManager.esPremium.collectAsState()
+    if (!ready || !premium) {
+        val idioma by ConfigurationManager.idioma.collectAsState()
+        Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        StringResourceManager.getString("inventario", idioma),
+                        fontWeight = FontWeight.Bold
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = { navController?.safePopBackStack() }) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.ic_arrow_left),
+                            contentDescription = StringResourceManager.getString("volver", idioma)
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+                    titleContentColor = androidx.compose.material3.MaterialTheme.colorScheme.onPrimary,
+                    navigationIconContentColor = androidx.compose.material3.MaterialTheme.colorScheme.onPrimary
+                )
+            )
+        },
+        bottomBar = { AdsBottomBar() }
+        ) { padding ->
+            androidx.compose.foundation.layout.Box(
+                Modifier.fillMaxSize().padding(padding).padding(24.dp),
+                contentAlignment = androidx.compose.ui.Alignment.Center
+            ) {
+                if (ready) Text(StringResourceManager.getString("utilidades_premium_msg", idioma))
+                else androidx.compose.material3.CircularProgressIndicator()
+            }
+        }
+        return
+    }
     val context = LocalContext.current
     val articuloViewModel: ArticuloViewModel = viewModel(factory = ArticuloViewModelFactory(context))
     val idioma by ConfigurationManager.idioma.collectAsState()

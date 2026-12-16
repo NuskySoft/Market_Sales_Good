@@ -29,7 +29,7 @@ fun PantallaSaldosPendientes(navController: NavController? = null) {
     var assign by remember { mutableStateOf<SaldoGuardadoEntity?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     fun tr(key: String) = StringResourceManager.getString(key, lang)
-    Scaffold(topBar = { TopAppBar(title = { Text(tr("saldos_pendientes_asignar")) }, navigationIcon = { TextButton(onClick = { navController?.popBackStack() }) { Text(tr("volver")) } }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text(tr("saldos_pendientes_asignar")) }, navigationIcon = { es.nuskysoftware.marketsales.utils.FlechaVolver { navController?.popBackStack() } }) }) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (balances.isEmpty()) item { Text(tr("no_pending_balances")) }
             items(balances, key = { it.idRegistro }) { balance ->

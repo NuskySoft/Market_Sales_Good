@@ -120,8 +120,7 @@ fun MenuHamburguesa(
                         title = StringResourceManager.getString("mercadillos", currentLanguage),
                         onClick = {
                             scope.launch { drawerState.close() }
-                            navController.navigate("mercadillos") {
-                                popUpTo("mercadillos") { inclusive = true }
+                            navController.navigate("historial_mercadillos") {
                                 launchSingleTop = true
                             }
                         }

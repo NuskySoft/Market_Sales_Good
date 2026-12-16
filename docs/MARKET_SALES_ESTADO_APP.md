@@ -1,10 +1,12 @@
 # MARKET SALES — ESTADO DE LA APLICACIÓN
 
-**Versión del documento: 1.375**
+**Versión del documento: 1.376**
 **Última actualización: 2026-12-16**  
 **Nombre permanente: MARKET_SALES_ESTADO_APP.md**  
 **Complementario: MARKET_SALES_PLAN_MAESTRO.md**  
 **Fuente canónica: NuskySoft/Market_Sales_Good, rama docs/maestros, directorio docs/**
+
+**Seguimiento del 16/12/2026 · 1.376** Publicada en https://marketsalesapp.es/#guia la guía de uso con diez apartados y tres vídeos MP4 ilustrados de 16 segundos sobre alta de jornada, cambio y arqueo. Revisado el código Android de ventas, calendario y cobro. Verificados los diez desplegables y los tres archivos íntegros en el HTML público, y su decodificación local. Pendiente comprobar la experiencia móvil y completar la guía con capturas y grabaciones de la Release con datos ficticios. El alta en Google Play sigue en verificación.
 
 **Seguimiento del 16/12/2026 · 1.375** La captura de Play Console del titular confirma el alta de la cuenta personal NuskySoft. No repetir el registro ni el pago. Documentos de identidad recibidos y en revisión por Google. La verificación del teléfono depende de su aprobación. Pendiente completar esa verificación tras el aviso de Google y comprobar los demás requisitos del panel. Market Sales sigue disponible en la web, sin publicación confirmada en Play.
 
@@ -1022,3 +1024,4 @@ Leer ambos maestros antes de trabajar y antes de editar. Guardar siempre en docs
 | 1.373 | 2026-12-15 | La captura confirma bloqueo por detección de automatización en la verificación bancaria. El titular no observa cargo y Play Console sigue esperando. Pago y alta sin confirmar. No se repitió la operación. Comprobar estado en Google Payments y resolver el intento pendiente antes de reanudar el alta desde un navegador personal. |
 | 1.374 | 2026-12-15 | Pausa solicitada por el titular. Confirma que no hay pagos pendientes y su captura muestra el inicio del alta con la cuenta elegida. Retomar el 16/12 desde su navegador en https://play.google.com/console/signup con Para ti y NuskySoft. No hay pago confirmado ni alta final. |
 | 1.375 | 2026-12-16 | La captura de Play Console del titular confirma el alta de la cuenta personal NuskySoft. No repetir el registro ni el pago. Documentos de identidad recibidos y en revisión por Google. La verificación del teléfono depende de su aprobación. Pendiente completar esa verificación tras el aviso de Google y comprobar los demás requisitos del panel. Market Sales sigue disponible en la web, sin publicación confirmada en Play. |
+| 1.376 | 2026-12-16 | Publicada en https://marketsalesapp.es/#guia la guía de uso con diez apartados y tres vídeos MP4 ilustrados de 16 segundos sobre alta de jornada, cambio y arqueo. Revisado el código Android de ventas, calendario y cobro. Verificados los diez desplegables y los tres archivos íntegros en el HTML público, y su decodificación local. Pendiente comprobar la experiencia móvil y completar la guía con capturas y grabaciones de la Release con datos ficticios. El alta en Google Play sigue en verificación. |

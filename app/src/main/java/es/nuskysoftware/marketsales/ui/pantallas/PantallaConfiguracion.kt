@@ -222,6 +222,8 @@ fun PantallaConfiguracion(
                     )
                 }
 
+                item { EnlacesLegalesMarketSales(mostrarEliminacion = isAuthenticated) }
+
                 // Preferencias locales de recibos solo para Premium.
                 if (premiumReady && esPremium) item { es.nuskysoftware.marketsales.ui.recibos.ReceiptPreferences() }
 

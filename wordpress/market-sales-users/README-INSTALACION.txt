@@ -1,4 +1,4 @@
-Market Sales — Gestión de usuarios 1.1.1
+Market Sales — Gestión de usuarios 1.1.2
 
 ACTUALIZACIÓN
 Subir el ZIP desde Plugins > Añadir plugin > Subir plugin. Elegir reemplazar la versión existente 1.1.0. No desinstalar: el expediente registrado debe conservarse.

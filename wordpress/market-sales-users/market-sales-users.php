@@ -48,7 +48,7 @@ function token($project){
  $d=json_decode(wp_remote_retrieve_body($r),true);if(!is_string($d['access_token']??null)||$d['access_token']==='')fail('Autorización no válida.');
  return $d['access_token'];
 }
-function auth_api($t,$p,$op,$body){return http('POST','https://identitytoolkit.googleapis.com/v1/accounts:'.$op,$t,array_merge($body,['targetProjectId'=>$p]));}
+function auth_api($t,$p,$op,$body){return http('POST','https://identitytoolkit.googleapis.com/v1/projects/'.rawurlencode($p).'/accounts:'.$op,$t,$body);}
 function lookup($t,$p,$field,$value){
  $r=auth_api($t,$p,'lookup',[$field=>[$value]]);
  $users=$r['users']??[];if(!is_array($users)||count($users)>1)fail('Identidad ambigua. No continuar.');

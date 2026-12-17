@@ -38,7 +38,7 @@ Market Sales registra los cobros. Para recibir pagos con tarjeta o por Bizum uti
 
 ## Configuración propuesta
 
-- Aplicación gratuita, categoría Empresa, idioma es-ES, con anuncios. Sitio https://marketsalesapp.es/. Confirmar el buzón público de asistencia y el mercado inicial.
+- Aplicación gratuita, categoría Empresa, idioma es-ES, con anuncios. Sitio https://marketsalesapp.es/. Soporte público confirmado: lanuskysoftware@gmail.com. Mercado inicial pendiente de confirmar.
 - Preparar icono PNG de 512 × 512 y gráfico de 1024 × 500. Capturas reales con datos de prueba en este orden sugerido: arqueo, calendario, venta manual, catálogo, gastos y resumen por forma de pago.
 - Texto sugerido para el gráfico: «¿Te cuadra la caja?». Subtítulo: «Tu mercadillo, con o sin conexión».
 - Revisar la ficha contra la compilación final antes de enviarla.
@@ -47,7 +47,7 @@ Market Sales registra los cobros. Para recibir pagos con tarjeta o por Bizum uti
 
 - [ ] En NuskySoft comprobar la verificación de dispositivo y el estado de la ficha. Evitar duplicados.
 - [ ] Revisar SubscriptionLinks, PantallaPerfil y SubscriptionNoticeScheduler. Propuesta para Play: acceso a derechos Premium existentes sin enlaces ni avisos que dirijan a contratar por Stripe. Alternativa: integrar Google Play Billing con validación en servidor. Mantener el canal web independiente. Comprobar enlaces indirectos y cualquier programa regional aplicable.
-- [ ] Publicar la política de privacidad real y enlazarla desde la app. Probar la solicitud de eliminación de cuenta y datos dentro y fuera de la aplicación. Documentar la conservación de datos y el efecto sobre la suscripción. El control de consentimiento de anuncios no sustituye estos pasos.
+- [ ] Revisar los borradores de WordPress 55 (privacidad) y 56 (eliminación de cuenta). Publicar la política de privacidad real y enlazarla desde la app. Probar la solicitud de eliminación de cuenta y datos dentro y fuera de la aplicación. Documentar la conservación de datos y el efecto sobre la suscripción. El control de consentimiento de anuncios no sustituye estos pasos.
 - [ ] Inventariar Firebase Auth, Firestore, AdMob, UMP y correo opcional. Revisar datos recogidos y compartidos, fines, cifrado, tratamiento local y borrado. Completar en consola Seguridad de los datos, acceso para revisión, anuncios, público, clasificación y demás declaraciones según la compilación real.
 - [ ] Comprobar el certificado de la APK web y usar la misma clave de firma de aplicación en Play si se mantienen paquete y actualizaciones cruzadas. Diferenciar clave de subida y clave de firma. No guardar claves, contraseñas ni credenciales de revisión en Git.
 - [ ] Reservar un versionCode superior a todos los distribuidos. Generar el AAB de la variante Play en el equipo de firma. La tarea actual de Gradle es gradlew.bat :app:bundleRelease y empaqueta el flujo web hasta que se adapte. Verificar el paquete y la firma antes de subir. Comprobar huellas de firma en Firebase y Google.

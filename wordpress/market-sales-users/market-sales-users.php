@@ -1,0 +1,180 @@
+<?php
+/**
+ * Plugin Name: Market Sales — Gestión de usuarios
+ * Description: Consulta de cuentas y tramitación administrativa controlada de solicitudes de eliminación.
+ * Version: 1.0.0
+ * Requires PHP: 7.4
+ * Author: Nusky Software
+ */
+namespace MarketSalesUsers;
+if (!defined('ABSPATH')) exit;
+const VERSION = '1.0.0';
+const PREFIX = 'msc_user_case_v1_';
+const OWNED = ['categorias'=>'userId','articulos'=>'userId','mercadillos'=>'userId','empresa'=>'userId','recibos'=>'idUsuario','lineas_venta'=>'idUsuario','LineasGastos'=>'idUsuario','saldosGuardados'=>'idUsuario','stock_movements'=>'idUsuario'];
+const DIRECT = ['usuarios','account_data_state','healthchecks','msc_trial_claims'];
+function guard(){if(!current_user_can('manage_options')||!is_ssl())wp_die('Acceso administrativo HTTPS obligatorio.','',['response'=>403]);}
+function fail($s){throw new \RuntimeException($s);}
+function val($key){$v=wp_unslash($_POST[$key]??'');return is_string($v)?trim($v):'';}
+function uid_ok($v){return is_string($v)&&preg_match('/\A[A-Za-z0-9_-]{1,128}\z/D',$v);}
+function email_ok($v){return is_string($v)&&strlen($v)<=254&&is_email($v);}
+function case_key($p,$u){return PREFIX.hash_hmac('sha256',$p.'/'.$u,wp_salt('auth'));}
+function save($key,$c){$c['updated']=time();$c['actor']=get_current_user_id();if(!update_option($key,$c,false)&&get_option($key)!==$c)fail('No se pudo guardar el expediente. Detén el proceso.');return $c;}
+function http($method,$url,$token,$body=null,$missing=false){
+ $args=['method'=>$method,'timeout'=>12,'redirection'=>0,'sslverify'=>true,'headers'=>['Authorization'=>'Bearer '.$token,'Content-Type'=>'application/json']];
+ if($body!==null)$args['body']=wp_json_encode($body);
+ $r=wp_remote_request($url,$args);
+ if(is_wp_error($r))fail('Error de conexión. Resultado no confirmado; revisa antes de repetir.');
+ $code=wp_remote_retrieve_response_code($r);
+ if($missing&&$code===404)return null;
+ if($code!==200)fail('Google rechazó la operación (HTTP '.(int)$code.'). No se confirma el resultado.');
+ $v=json_decode(wp_remote_retrieve_body($r),true);
+ if(!is_array($v))fail('Respuesta de Google no válida.');
+ return $v;
+}
+function token($project){
+ $c=\MarketSalesSubscriptions\credentials();
+ if(is_wp_error($c)||!is_array($c)||($c['project_id']??'')!==$project)fail('Credenciales no disponibles para este proyecto.');
+ $b64=function($s){return rtrim(strtr(base64_encode($s),'+/','-_'),'=');};
+ $url='https://oauth2.googleapis.com/token';$now=time();
+ $jwt=$b64(wp_json_encode(['alg'=>'RS256','typ'=>'JWT'])).'.'.$b64(wp_json_encode(['iss'=>$c['client_email'],'scope'=>'https://www.googleapis.com/auth/datastore https://www.googleapis.com/auth/identitytoolkit','aud'=>$url,'iat'=>$now,'exp'=>$now+300]));
+ if(!openssl_sign($jwt,$sig,$c['private_key'],OPENSSL_ALGO_SHA256))fail('No se pudo firmar la conexión.');
+ $r=wp_remote_post($url,['timeout'=>12,'redirection'=>0,'sslverify'=>true,'body'=>['grant_type'=>'urn:ietf:params:oauth:grant-type:jwt-bearer','assertion'=>$jwt.'.'.$b64($sig)]]);
+ if(is_wp_error($r)||wp_remote_retrieve_response_code($r)!==200)fail('No se pudo obtener autorización de Google.');
+ $d=json_decode(wp_remote_retrieve_body($r),true);if(!is_string($d['access_token']??null)||$d['access_token']==='')fail('Autorización no válida.');
+ return $d['access_token'];
+}
+function auth_api($t,$p,$op,$body){return http('POST','https://identitytoolkit.googleapis.com/v1/accounts:'.$op,$t,array_merge($body,['targetProjectId'=>$p]));}
+function lookup($t,$p,$field,$value){
+ $r=auth_api($t,$p,'lookup',[$field=>[$value]]);
+ $users=$r['users']??[];if(!is_array($users)||count($users)>1)fail('Identidad ambigua. No continuar.');
+ if(!$users)return null;
+ $u=$users[0];if(!uid_ok($u['localId']??null)||!email_ok($u['email']??null))fail('La cuenta no tiene identidad verificable por correo.');
+ if($field==='localId'&&$u['localId']!==$value)fail('El UID no coincide.');
+ if($field==='email'&&strcasecmp($u['email'],$value)!==0)fail('El correo no coincide.');
+ return ['uid'=>$u['localId'],'email'=>$u['email'],'disabled'=>!empty($u['disabled']),'since'=>(int)($u['validSince']??0)];
+}
+function root($p){return 'projects/'.$p.'/databases/(default)/documents';}
+function fs($p){return 'https://firestore.googleapis.com/v1/'.root($p);}
+function direct_doc($t,$p,$col,$uid){return http('GET',fs($p).'/'.$col.'/'.rawurlencode($uid),$t,null,true);}
+function roots($t,$p){
+ $r=http('POST',fs($p).':listCollectionIds',$t,['pageSize'=>100]);
+ if(!empty($r['nextPageToken'])||array_diff($r['collectionIds']??[],array_merge(array_keys(OWNED),DIRECT)))fail('Hay colecciones no inventariadas. Revisar esquema antes de borrar.');
+}
+function flat($t,$name){
+ $url='https://firestore.googleapis.com/v1/'.$name.':listCollectionIds';
+ $r=http('POST',$url,$t,['pageSize'=>1]);if(!empty($r['collectionIds'])||!empty($r['nextPageToken']))fail('Subcolección inesperada. Detener y revisar.');
+}
+function owned($t,$p,$col,$uid,$limit=5){
+ $field=OWNED[$col];$r=http('POST',fs($p).':runQuery',$t,['structuredQuery'=>['from'=>[['collectionId'=>$col]],'where'=>['fieldFilter'=>['field'=>['fieldPath'=>$field],'op'=>'EQUAL','value'=>['stringValue'=>$uid]]],'limit'=>$limit]]);
+ $out=[];foreach($r as $row){if(!is_array($row))fail('Consulta inválida.');if(!empty($row['document']))$out[]=$row['document'];}
+ return $out;
+}
+function checked_name($d,$p,$col,$uid,$direct=false){
+ $name=$d['name']??'';$prefix=root($p).'/'.$col.'/';
+ if(!is_string($name)||strpos($name,$prefix)!==0||!preg_match('/\A[A-Za-z0-9_.-]+\z/D',substr($name,strlen($prefix)))||empty($d['updateTime']))fail('Documento inesperado.');
+ if($direct?$name!==$prefix.$uid:($d['fields'][OWNED[$col]]['stringValue']??null)!==$uid)fail('Propietario no coincidente.');
+ return $name;
+}
+function erase_docs($t,$p,$col,$uid,$docs,$direct=false){
+ $writes=[];foreach($docs as $d){$name=checked_name($d,$p,$col,$uid,$direct);flat($t,$name);$writes[]=['delete'=>$name,'currentDocument'=>['updateTime'=>$d['updateTime']]];}
+ if($writes)http('POST',str_replace('/documents','/documents:commit',fs($p)),$t,['writes'=>$writes]);
+}
+function write_enabled($mode,$p,$u){
+ if($mode==='test')return defined('MSC_USERS_TEST_DELETE_UID')&&is_string(MSC_USERS_TEST_DELETE_UID)&&hash_equals(MSC_USERS_TEST_DELETE_UID,$u);
+ return defined('MSC_USERS_LIVE_DELETE_PROJECT')&&is_string(MSC_USERS_LIVE_DELETE_PROJECT)&&hash_equals(MSC_USERS_LIVE_DELETE_PROJECT,$p)&&\MarketSalesSubscriptions\production_project_matches();
+}
+function external_confirm(){if(val('identity')!=='yes'||val('billing')!=='yes'||val('external')!=='yes')fail('Confirma identidad, facturación y revisión de sistemas externos.');}
+function execute($op,$mode,$p,$t,$u,$email){
+ $key=case_key($p,$u); $lock=$key.'_lock';
+ if(!add_option($lock,time(),'',false))fail('Expediente bloqueado por otra operación. Si se interrumpió, revisar antes de desbloquear.');
+ try{
+  $c=get_option($key,false);$a=lookup($t,$p,'localId',$u);
+  if($op==='register'){
+   if(!$a||strcasecmp($a['email'],$email)!==0)fail('No coincide la cuenta.');
+   if($c)fail('Ya existe un expediente para ese UID.');
+   $c=['id'=>wp_generate_uuid4(),'mode'=>$mode,'project'=>$p,'uid'=>$u,'email'=>$a['email'],'received'=>time(),'state'=>'pending','cursor'=>0,'events'=>[]];
+   $c['events'][]=['at'=>time(),'by'=>get_current_user_id(),'action'=>'registrada'];save($key,$c);return 'Solicitud registrada.';
+  }
+  if(!is_array($c)||($c['project']??'')!==$p||($c['mode']??'')!==$mode||($c['uid']??'')!==$u)fail('Registra primero la solicitud.');
+  if(!$a||strcasecmp($a['email'],$email)!==0||strcasecmp($c['email'],$email)!==0)fail('Identidad no coincidente. Si Auth ya no existe, reconciliar manualmente.');
+  if(!write_enabled($mode,$p,$u))fail('Escrituras deshabilitadas. La consulta y el registro siguen disponibles.');
+  if(val('confirm')!==$p.'/'.$u)fail('La confirmación proyecto/UID no coincide.');
+  external_confirm();roots($t,$p);
+  if($op==='freeze'){
+   if($c['state']!=='pending')fail('La solicitud no está pendiente.');
+   $c['state']='freezing';save($key,$c);
+   $stamp=time();auth_api($t,$p,'update',['localId'=>$u,'disableUser'=>true,'validSince'=>(string)$stamp]);
+   $b=lookup($t,$p,'localId',$u);
+   if(!$b||!$b['disabled']||$b['since']<$stamp)fail('Bloqueo no confirmado. Reconciliar manualmente.');
+   $c['state']='frozen';$c['frozen_at']=max(time(),$b['since']);$c['events'][]=['at'=>time(),'by'=>get_current_user_id(),'action'=>'bloqueada'];save($key,$c);
+   return 'Cuenta bloqueada. Espera al menos 65 minutos antes de borrar.';
+  }
+  if($op!=='purge'||!in_array($c['state'],['frozen','purging'],true)||empty($c['frozen_at'])||time()-$c['frozen_at']<3900||!$a['disabled']||time()-$a['since']<3900)fail('Bloquea primero y espera 65 minutos desde la última revocación.');
+  $c['state']='purging';save($key,$c);
+  $cols=array_merge(array_keys(OWNED),DIRECT);$i=(int)$c['cursor'];
+  if($i<count($cols)){
+   $col=$cols[$i];$direct=in_array($col,DIRECT,true);
+   $docs=$direct?array_values(array_filter([direct_doc($t,$p,$col,$u)])):owned($t,$p,$col,$u);
+   erase_docs($t,$p,$col,$u,$docs,$direct);
+   if(!$docs)$c['cursor']=$i+1;
+   save($key,$c);return 'Lote revisado: '.$col.'. Continúa con el siguiente lote.';
+  }
+  // Repeat inventory before deleting Auth last; no automatic removal of external records.
+  if(val('final')!=='yes')fail('Confirma la revisión final de los sistemas externos y que no hay trabajos pendientes.');
+  foreach(OWNED as $col=>$field)if(owned($t,$p,$col,$u,1))fail('Aún existen datos. Reconciliar antes de finalizar.');
+  foreach(DIRECT as $col)if(direct_doc($t,$p,$col,$u))fail('Aún existe un documento directo.');
+  $c['state']='auth_deleting';save($key,$c);
+  auth_api($t,$p,'delete',['localId'=>$u]);
+  if(lookup($t,$p,'localId',$u)!==null)fail('Authentication todavía contiene la cuenta.');
+  $c['state']='deleted';$c['events'][]=['at'=>time(),'by'=>get_current_user_id(),'action'=>'Firebase eliminado'];unset($c['uid'],$c['email']);save($key,$c);
+  return 'Firebase eliminado y verificado. Comunica el resultado y conservación legal al titular.';
+ }finally{delete_option($lock);}
+}
+function field($name,$value){echo '<input type="hidden" name="'.esc_attr($name).'" value="'.esc_attr($value).'">';}
+function page(){
+ guard();echo '<div class="wrap"><h1>Gestión de usuarios <small>'.esc_html(VERSION).'</small></h1><p>Busca una cuenta exacta en Firebase y registra su solicitud. La eliminación no es automática y exige validación previa.</p>';
+ if(!function_exists('MarketSalesSubscriptions\\with_environment')){echo '<div class="notice notice-error"><p>Activa Market Sales — Suscripciones.</p></div></div>';return;}
+ $mode=val('env')==='test'?'test':'live';$email=val('email');$op=val('operation');$notice='';$error=false;$profile=null;$premium='No disponible';$project='';
+ if(($_SERVER['REQUEST_METHOD']??'')==='POST'){
+  check_admin_referer('msc_users_v1');
+  try{
+   if(!in_array(val('env'),['test','live'],true)||!email_ok($email))fail('Selecciona el entorno y un correo válido.');
+   \MarketSalesSubscriptions\with_environment($mode,function()use($mode,$email,$op,&$profile,&$premium,&$project,&$notice){
+    $project=\MarketSalesSubscriptions\project_id();
+    if(!preg_match('/\A[a-z][a-z0-9-]{4,62}\z/D',$project)||($mode==='live'&&!\MarketSalesSubscriptions\production_project_matches()))fail('Proyecto no configurado o no coincidente.');
+    $t=token($project);$profile=lookup($t,$project,'email',$email);
+    if(!$profile){$notice='No existe una cuenta con ese correo en el entorno seleccionado.';return;}
+    if($op!=='search'){
+     if(!in_array($op,['register','freeze','purge'],true)||val('uid')!==$profile['uid']||val('project')!==$project)fail('La cuenta o el proyecto cambió.');
+     $notice=execute($op,$mode,$project,$t,$profile['uid'],$email);
+     $profile=lookup($t,$project,'email',$email);if(!$profile)return;
+    }
+    $d=direct_doc($t,$project,'usuarios',$profile['uid']);$f=$d['fields']['esPremium']['booleanValue']??null;$premium=$f===true?'Premium':($f===false?'Free':'Sin perfil o estado desconocido');
+   });
+  }catch(\Throwable $e){$notice=$e instanceof \RuntimeException?$e->getMessage():'Error interno. No se confirma la operación.';$error=true;}
+ }
+ if($notice!=='')echo '<div class="notice notice-'.($error?'error':'info').'"><p>'.esc_html($notice).'</p></div>';
+ echo '<form method="post">';wp_nonce_field('msc_users_v1');field('operation','search');
+ echo '<label for="msc-env">Entorno</label> <select id="msc-env" name="env"><option value="live" '.selected($mode,'live',false).'>Real / Release</option><option value="test" '.selected($mode,'test',false).'>Pruebas / Debug</option></select> <label for="msc-email">Correo</label> <input id="msc-email" name="email" type="email" maxlength="254" required value="'.esc_attr($email).'"> ';submit_button('Buscar usuario','primary','submit',false);echo '</form>';
+ if($profile){
+  $uid=$profile['uid'];$c=get_option(case_key($project,$uid),false);
+  echo '<h2>Cuenta encontrada</h2><table class="widefat striped" style="max-width:850px"><tbody>';
+  foreach(['Entorno'=>$mode,'Proyecto'=>$project,'Correo'=>$profile['email'],'UID'=>$uid,'Plan'=>$premium,'Acceso'=>$profile['disabled']?'Bloqueado':'Habilitado','Solicitud'=>$c?$c['state']:'Sin expediente','Progreso'=>$c?(string)($c['cursor']??0).'/'.count(array_merge(array_keys(OWNED),DIRECT)):'—'] as $k=>$v)echo '<tr><th>'.esc_html($k).'</th><td>'.esc_html($v).'</td></tr>';
+  echo '</tbody></table><h2>Tramitación</h2><form method="post">';wp_nonce_field('msc_users_v1');field('env',$mode);field('email',$profile['email']);field('uid',$uid);field('project',$project);
+  if(!$c){echo '<button class="button button-primary" name="operation" value="register">Registrar solicitud</button>';}
+  elseif(!write_enabled($mode,$project,$uid))echo '<p>Eliminación deshabilitada hasta la validación y autorización del entorno. Puedes consultar y registrar solicitudes.</p>';
+  elseif(in_array($c['state'],['pending','frozen','purging'],true)){
+   echo '<p><label><input name="identity" type="checkbox" value="yes" required> Identidad verificada por un mecanismo fiable.</label></p><p><label><input name="billing" type="checkbox" value="yes" required> Suscripciones canceladas y futuros cobros revisados.</label></p><p><label><input name="external" type="checkbox" value="yes" required> Revisados WordPress, Stripe, Play, trabajos pendientes y conservación legal; autorizado el borrado de los datos Firebase.</label></p><p><label>Escribe exactamente <code>'.esc_html($project.'/'.$uid).'</code><br><input type="text" name="confirm" class="large-text" required autocomplete="off"></label></p>';
+   if($c['state']==='pending')echo '<button class="button button-primary" name="operation" value="freeze">Bloquear cuenta y revocar sesiones</button>';
+   else{echo '<p><label><input name="final" type="checkbox" value="yes"> Revisión final completada; confirmar eliminación de Authentication cuando no queden datos.</label></p><button class="button" name="operation" value="purge" '.disabled(time()-(int)($c['frozen_at']??0)<3900,true,false).'>Eliminar siguiente lote / finalizar</button>';}
+  }else echo '<p>Operación incierta o finalizada: revisar manualmente el expediente. No repetir sin reconciliación.</p>';
+  echo '</form>';
+ }
+ global $wpdb;$names=$wpdb->get_col($wpdb->prepare("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 200",$wpdb->esc_like(PREFIX).'%'));
+ $cases=[];foreach($names?:[] as $name){if(!preg_match('/\A'.PREFIX.'[a-f0-9]{64}\z/D',$name))continue;$c=get_option($name);if(is_array($c))$cases[]=$c;}
+ usort($cases,function($a,$b){return ($b['updated']??0)<=>($a['updated']??0);});
+ echo '<h2>Registro de solicitudes</h2><p>Hasta 200 expedientes. Los identificadores y correos se retiran del expediente al finalizar Firebase; conserva solo el registro mínimo y revisa sus plazos.</p><table class="widefat striped"><thead><tr><th>Referencia</th><th>Entorno</th><th>Cuenta</th><th>Recepción</th><th>Estado</th><th>Actualización</th></tr></thead><tbody>';
+ foreach($cases as $c){echo '<tr>';foreach([$c['id']??'',$c['mode']??'',$c['email']??'Identidad retirada',wp_date('d/m/Y H:i',(int)($c['received']??0)),$c['state']??'',wp_date('d/m/Y H:i',(int)($c['updated']??0))] as $v)echo '<td>'.esc_html($v).'</td>';echo '</tr>';}
+ echo '</tbody></table><p><a href="'.esc_url(admin_url('admin.php?page=msc-subscriptions-live')).'">Suscripciones reales</a> · <a href="'.esc_url(home_url('/eliminar-cuenta-market-sales/')).'">Página pública de eliminación</a></p></div>';
+}
+add_action('admin_menu',function(){add_submenu_page('market-sales-connect','Gestión de usuarios','Gestión de usuarios','manage_options','msc-users',__NAMESPACE__.'\\page');},110);

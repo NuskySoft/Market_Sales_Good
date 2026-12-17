@@ -1,7 +1,7 @@
-Market Sales — Gestión de usuarios 1.1.0
+Market Sales — Gestión de usuarios 1.1.1
 
 ACTUALIZACIÓN
-Subir el ZIP desde Plugins > Añadir plugin > Subir plugin. Elegir reemplazar la versión existente 1.0.0. No desinstalar: el expediente registrado debe conservarse.
+Subir el ZIP desde Plugins > Añadir plugin > Subir plugin. Elegir reemplazar la versión existente 1.1.0. No desinstalar: el expediente registrado debe conservarse.
 Abrir Market Sales > Gestión de usuarios, buscar correo@pruebas.com en Real / Release.
 El único expediente autorizado para esta validación es el que ya existe para esa cuenta (asociado a proyecto, UID, correo e identificador de solicitud). No se habilita el borrado de otras cuentas.
 Confirmar que es una cuenta ficticia propia, que no tiene cobros pendientes y que se revisaron las integraciones externas. Escribir la confirmación que aparece y pulsar Eliminar cuenta y todos sus datos de Firebase.
@@ -9,7 +9,7 @@ Confirmar que es una cuenta ficticia propia, que no tiene cobros pendientes y qu
 FLUJO AUTOMÁTICO
 1. Bloqueo y revocación de sesiones, con comprobación posterior.
 2. Espera mínima de 65 minutos desde la revocación.
-3. Eliminación por lotes de máximo cinco documentos, con precondición de versión, propietario y proyecto. Se comprueba que no hay colecciones desconocidas ni subcolecciones inesperadas.
+3. Eliminación por lotes de máximo cinco documentos, con precondición de versión, propietario y proyecto. Se comprueba que no hay colecciones desconocidas ni subcolecciones inesperadas. Se reconoce la colección histórica configuraciones exclusivamente si contiene configuracion_global con las preferencias compartidas conocidas, sin referencias al usuario; nunca se elimina ni modifica ese documento. Si aparecen otros documentos, campos o colecciones se detiene el proceso y se identifica el motivo.
 4. Segunda pasada de verificación, eliminación de Firebase Authentication al final y comprobación de ausencia de la cuenta.
 5. Conservar referencia, estado y fechas; retirar UID y correo del expediente.
 No es necesario pulsar más botones salvo que haya error. Los estados y la próxima ejecución se muestran en castellano. El progreso cuenta grupos de documentos, no número de documentos. Se podrán necesitar varios lotes y un periodo adicional tras los 65 minutos.

@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Market Sales — Gestión de usuarios
  * Description: Consulta de cuentas y tramitación administrativa controlada de solicitudes de eliminación.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires PHP: 7.4
  * Author: Nusky Software
  */
 namespace MarketSalesUsers;
 if (!defined('ABSPATH')) exit;
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const JOB = 'msc_users_delete_step_v1';
 const VALIDATION_PROJECT = 'market-sales-release';
 const VALIDATION_EMAIL = 'correo@pruebas.com';
@@ -61,9 +61,28 @@ function lookup($t,$p,$field,$value){
 function root($p){return 'projects/'.$p.'/databases/(default)/documents';}
 function fs($p){return 'https://firestore.googleapis.com/v1/'.root($p);}
 function direct_doc($t,$p,$col,$uid){return http('GET',fs($p).'/'.$col.'/'.rawurlencode($uid),$t,null,true);}
+// Legacy shared preferences (not an owned collection). Never delete or overwrite them.
+// The historical Android code stored the sole document as configuracion_global.
+function check_global_config($t,$p){
+ $r=http('GET',fs($p).'/configuraciones?pageSize=2&showMissing=true',$t);
+ if(!empty($r['nextPageToken'])||count($r['documents']??[])!==1)fail('Configuraciones no contiene exactamente el documento global esperado. Revisar sin borrar.');
+ $d=$r['documents'][0];$name=root($p).'/configuraciones/configuracion_global';
+ if(($d['name']??'')!==$name||empty($d['updateTime'])||!is_array($d['fields']??null))fail('Configuraciones contiene un documento distinto del global histórico. Revisar sin borrar.');
+ $allowed=['dispositivo','fechaUltimaSync','fuente','idioma','lastModified','moneda','numeroVersion','temaOscuro','ultimoDispositivo','version'];
+ $extra=array_diff(array_keys($d['fields']),$allowed);
+ if($extra)fail('Configuración global con campos adicionales: '.implode(', ',$extra).'. Revisar sin borrar.');
+ // Do not assume a shared preference is safe if it contains the deletion target's identity.
+ $serialized=wp_json_encode($d['fields']);
+ if(stripos($serialized,VALIDATION_UID)!==false||stripos($serialized,VALIDATION_EMAIL)!==false)fail('La configuración global contiene una referencia a la cuenta. Revisar sin borrar el documento compartido.');
+ flat($t,$name);
+}
 function roots($t,$p){
  $r=http('POST',fs($p).':listCollectionIds',$t,['pageSize'=>100]);
- if(!empty($r['nextPageToken'])||array_diff($r['collectionIds']??[],array_merge(array_keys(OWNED),DIRECT)))fail('Hay colecciones no inventariadas. Revisar esquema antes de borrar.');
+ if(!empty($r['nextPageToken']))fail('Inventario de colecciones incompleto. Revisar paginación antes de borrar.');
+ $ids=$r['collectionIds']??[];
+ $unknown=array_diff($ids,array_merge(array_keys(OWNED),DIRECT,['configuraciones']));
+ if($unknown)fail('Colecciones no inventariadas: '.implode(', ',$unknown).'. Revisar esquema antes de borrar.');
+ if(in_array('configuraciones',$ids,true))check_global_config($t,$p);
 }
 function flat($t,$name){
  $url='https://firestore.googleapis.com/v1/'.$name.':listCollectionIds';

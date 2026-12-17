@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Market Sales — Gestión de usuarios
  * Description: Consulta de cuentas y tramitación administrativa controlada de solicitudes de eliminación.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Requires PHP: 7.4
  * Author: Nusky Software
  */
 namespace MarketSalesUsers;
 if (!defined('ABSPATH')) exit;
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 const JOB = 'msc_users_delete_step_v1';
 const VALIDATION_PROJECT = 'market-sales-release';
 const VALIDATION_EMAIL = 'correo@pruebas.com';

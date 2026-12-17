@@ -14,6 +14,10 @@ plugins {
 
 }
 
+// Web sigue siendo el canal del publicador de APK. Play comparte la configuración release.
+val msChannel = providers.gradleProperty("marketSalesChannel").orElse("web").get()
+require(msChannel in setOf("web", "play")) { "marketSalesChannel debe ser web o play" }
+
 // Lee la configuración de firma privada si existe. Debug no necesita la clave release.
 val signingProperties = Properties().apply {
     val signingFile = rootProject.file("keystore.properties")
@@ -51,6 +55,7 @@ android {
         // Nivel de API para el que se declara el comportamiento objetivo.
         targetSdk = 36
         // El código numérico aumenta en cada entrega; la interfaz muestra VERSION_NAME.
+        buildConfigField("boolean", "MS_PLAY", (msChannel == "play").toString())
         versionCode = 26
         versionName = "2.22"
         // Identificador público Microsoft Entra, no es una contraseña; vacío hasta registrar el cliente.

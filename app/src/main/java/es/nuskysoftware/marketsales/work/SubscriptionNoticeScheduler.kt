@@ -172,8 +172,8 @@ class SubscriptionExpiryNoticeWorker(context: Context, params: WorkerParameters)
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply { description = "Recordatorios del vencimiento de Premium cuando se ha cancelado la renovación." }
         )
-        val url = Uri.parse(SubscriptionLinks.portal)
-        val openPortal = PendingIntent.getActivity(
+        val url = if (SubscriptionLinks.webEnabled) Uri.parse(SubscriptionLinks.portal) else null
+        val openPortal = if (url == null) null else PendingIntent.getActivity(
             context,
             uid.hashCode() xor type.hashCode(),
             Intent(Intent.ACTION_VIEW, url),
@@ -182,7 +182,8 @@ class SubscriptionExpiryNoticeWorker(context: Context, params: WorkerParameters)
         val date = SimpleDateFormat("d 'de' MMMM 'de' yyyy", Locale("es", "ES")).format(Date(expiry))
         val isLastDay = type == SubscriptionNoticeScheduler.lastDayType()
         val title = if (isLastDay) "Hoy termina tu Premium" else "Tu Premium termina en 3 días"
-        val body = "Tu acceso Premium termina el $date. Renueva tu suscripción para seguir disfrutando de todas las funciones."
+        val body = if (openPortal == null) "Tu acceso Premium termina el $date."
+            else "Tu acceso Premium termina el $date. Renueva tu suscripción para seguir disfrutando de todas las funciones."
         val notification = NotificationCompat.Builder(context, SubscriptionNoticeScheduler.channelId())
             .setSmallIcon(R.drawable.ic_notification_premium)
             .setContentTitle(if (test) "PRUEBA — $title" else title)
@@ -190,8 +191,12 @@ class SubscriptionExpiryNoticeWorker(context: Context, params: WorkerParameters)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
-            .setContentIntent(openPortal)
-            .addAction(0, "Renovar Premium", openPortal)
+            .apply {
+                if (openPortal != null) {
+                    setContentIntent(openPortal)
+                    addAction(0, "Renovar Premium", openPortal)
+                }
+            }
             .build()
         try {
             NotificationManagerCompat.from(context).notify(uid.hashCode() xor type.hashCode() xor (if (test) 0x40000000 else 0), notification)

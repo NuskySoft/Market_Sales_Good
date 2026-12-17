@@ -43,14 +43,22 @@ Market Sales registra los cobros. Para recibir pagos con tarjeta o por Bizum uti
 - Texto sugerido para el gráfico: «¿Te cuadra la caja?». Subtítulo: «Tu mercadillo, con o sin conexión».
 - Revisar la ficha contra la compilación final antes de enviarla.
 
+## Compilaciones desde la raíz en Windows
+
+- APK web con Stripe, sin cambios en el proceso habitual: `gradlew.bat :app:assembleRelease`.
+- AAB para probar Play: `gradlew.bat -PmarketSalesChannel=play :app:bundleRelease`.
+- Ejecutar por separado. El parámetro afecta a toda la invocación. No guardarlo en gradle.properties. Un bundleRelease sin parámetro genera la edición web y no se debe enviar a Play.
+- El AAB de pruebas se genera en app/build/outputs/bundle/release/. No confundirlo con una versión aprobada para producción. Verificar el canal obtenido en el perfil con cuenta Free y Premium antes de distribuir.
+- Ambas ediciones comparten paquete, datos y versión. No se instalan en paralelo en el mismo perfil Android. Validar firma y secuencia de versiones antes de actualizar entre canales.
+
 ## Antes de subir el paquete
 
 - [ ] En NuskySoft comprobar la verificación de dispositivo y el estado de la ficha. Evitar duplicados.
-- [ ] Revisar SubscriptionLinks, PantallaPerfil y SubscriptionNoticeScheduler. Propuesta para Play: acceso a derechos Premium existentes sin enlaces ni avisos que dirijan a contratar por Stripe. Alternativa: integrar Google Play Billing con validación en servidor. Mantener el canal web independiente. Comprobar enlaces indirectos y cualquier programa regional aplicable.
+- [ ] Validar en un dispositivo el perfil y las notificaciones de vencimiento de ambas ediciones. La edición Play de pruebas reconoce Premium sin redirigir a Stripe. Falta integrar Play Billing y validar los derechos en servidor antes de ofrecer compras. Evitar doble suscripción entre canales.
 - [ ] Revisar los borradores de WordPress 55 (privacidad) y 56 (eliminación de cuenta). Publicar la política de privacidad real y enlazarla desde la app. Probar la solicitud de eliminación de cuenta y datos dentro y fuera de la aplicación. Documentar la conservación de datos y el efecto sobre la suscripción. El control de consentimiento de anuncios no sustituye estos pasos.
 - [ ] Inventariar Firebase Auth, Firestore, AdMob, UMP y correo opcional. Revisar datos recogidos y compartidos, fines, cifrado, tratamiento local y borrado. Completar en consola Seguridad de los datos, acceso para revisión, anuncios, público, clasificación y demás declaraciones según la compilación real.
 - [ ] Comprobar el certificado de la APK web y usar la misma clave de firma de aplicación en Play si se mantienen paquete y actualizaciones cruzadas. Diferenciar clave de subida y clave de firma. No guardar claves, contraseñas ni credenciales de revisión en Git.
-- [ ] Reservar un versionCode superior a todos los distribuidos. Generar el AAB de la variante Play en el equipo de firma. La tarea actual de Gradle es gradlew.bat :app:bundleRelease y empaqueta el flujo web hasta que se adapte. Verificar el paquete y la firma antes de subir. Comprobar huellas de firma en Firebase y Google.
+- [ ] Reservar un versionCode superior a todos los distribuidos. Generar el AAB de la variante Play en el equipo de firma. Usar el comando Play indicado arriba. Verificar el paquete y la firma antes de subir. Comprobar huellas de firma en Firebase y Google.
 - [ ] Ensayar actualización desde la APK web sin desinstalar. Verificar cuenta, saldo, ventas pendientes y acceso Premium. Probar también una instalación limpia.
 
 ## Guion para la prueba cerrada

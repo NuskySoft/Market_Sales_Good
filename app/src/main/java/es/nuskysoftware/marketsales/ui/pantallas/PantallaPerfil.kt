@@ -655,6 +655,13 @@ fun PantallaPerfil(
 @Composable
 private fun TarjetaSuscripcionPerfil(esPremium: Boolean, esPremiumReady: Boolean) {
     val context = LocalContext.current
+    // Play reconoce los derechos de la cuenta sin ofrecer contratación externa.
+    if (!SubscriptionLinks.webEnabled) {
+        if (esPremiumReady && esPremium) {
+            Text("Market Sales Premium", style = MaterialTheme.typography.titleMedium)
+        }
+        return
+    }
     // Gestión comercial Premium: el checkout y el portal viven en la web.
     // La autenticación web vuelve a validar Firebase y conserva el mismo UID.
     Card(

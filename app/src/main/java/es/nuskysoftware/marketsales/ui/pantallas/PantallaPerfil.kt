@@ -642,6 +642,7 @@ fun PantallaPerfil(
                         if (testMessage.isNotEmpty()) Text(testMessage, style = MaterialTheme.typography.bodySmall)
                     }
                 }
+                EnlacesLegalesMarketSales(mostrarEliminacion = true)
                 BotonOpcionesPrivacidad(modifier = Modifier.padding(16.dp))
             }
             AdsBottomBar()
@@ -723,5 +724,32 @@ fun BotonOpcionesPrivacidad(modifier: Modifier = Modifier) {
     ) {
 
         Text(StringResourceManager.getString("opciones_de_privacidad", currentLanguage)) // si prefieres i18n, usa tu StringResourceManager aquí
+    }
+}
+
+/** Accesos de privacidad separados del consentimiento publicitario, para ambos canales. */
+@Composable
+internal fun EnlacesLegalesMarketSales(mostrarEliminacion: Boolean) {
+    val context = LocalContext.current
+    val idioma by ConfigurationManager.idioma.collectAsState()
+    val en = idioma == "en"
+    fun abrir(url: String) {
+        try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: android.content.ActivityNotFoundException) {
+            android.widget.Toast.makeText(context,
+                if (en) "No application can open this link. Contact lanuskysoftware@gmail.com" else "No se puede abrir el enlace. Contacta con lanuskysoftware@gmail.com",
+                android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = {
+            abrir("https://marketsalesapp.es/privacidad-market-sales/")
+        }) { Text(if (en) "Privacy policy" else "Política de privacidad") }
+        if (mostrarEliminacion) {
+            OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = {
+                abrir("https://marketsalesapp.es/eliminar-cuenta-market-sales/")
+            }) { Text(if (en) "Request account deletion" else "Solicitar eliminación de cuenta") }
+        }
     }
 }

@@ -89,7 +89,7 @@ object ReceiptFiles {
             page = pdf.startPage(PdfDocument.PageInfo.Builder(595, 842, pageNumber).create())
             y = 45f
             line(if (s.getBoolean("refund")) localizeText("RECIBO DE ABONO","REFUND RECEIPT") else localizeText("RECIBO DE VENTA","SALES RECEIPT"), size=19f,bold=true)
-            y += 22; line(s.getString("id"), size=10f); y += 17; line(s.getString("date")); y += 20
+            y += 22; line(localizeText("IdRecibo: ","Receipt ID: ") + s.getString("id"), size=10f); y += 17; line(s.getString("date")); y += 20
             if(tableStarted) heading()
         }
         fun ensure(height: Float) { if (y + height > 770f) next() }
@@ -119,7 +119,8 @@ object ReceiptFiles {
             }
             val company = s.getJSONArray("company")
             for (i in 0 until company.length()) wrapped(company.getString(i))
-            wrapped(s.getString("market"))
+            val marketName = s.optString("market").trim()
+            if (marketName.isNotEmpty()) wrapped(localizeText("Mercadillo: ","Market: ") + marketName)
             if (s.optString("original").isNotBlank()) wrapped(localizeText("Recibo original: ","Original receipt: ") + s.getString("original"))
             y += 14
             ensure(50f);tableStarted=true;heading()

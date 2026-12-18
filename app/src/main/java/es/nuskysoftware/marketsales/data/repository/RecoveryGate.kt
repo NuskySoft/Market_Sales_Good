@@ -182,8 +182,18 @@ class RecoveryGate(context: Context, private val db: AppDatabase = AppDatabase.g
                 }.await()
             }
         }
-        if (debugReset && !finalized) for ((collection, owner) in collections) {
-            check(fs.collection(collection).whereEqualTo(owner, uid).limit(1).get(Source.SERVER).await().isEmpty) { "Remaining data in $collection" }
+        // En Release no se finaliza la generación basándose únicamente en que las
+        // operaciones delete hayan respondido correctamente: se vuelve a leer el servidor
+        // y se exige que no quede ningún documento de la generación que se está retirando.
+        // Si queda alguno, se conserva el bloqueo y el siguiente intento puede reanudarlo.
+        if (!finalized) for ((collection, owner) in collections) {
+            val remaining = fs.collection(collection)
+                .whereEqualTo(owner, uid)
+                .get(Source.SERVER).await()
+            val stale = remaining.documents.filter { doc ->
+                (doc.getString("_generation") ?: "legacy") == old
+            }
+            check(stale.isEmpty()) { "Remaining data in $collection; reset remains locked" }
         }
         fs.runTransaction { tx ->
             val current = tx.get(ref)

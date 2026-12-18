@@ -25,6 +25,11 @@ val signingProperties = Properties().apply {
 }
 
 android {
+    // Compila solo la implementación del canal seleccionado; Play no contiene el actualizador web.
+    sourceSets.getByName("main").java.srcDir("src/channel-$msChannel/java")
+    if (msChannel == "web") {
+        sourceSets.getByName("release").manifest.srcFile("src/channel-web/AndroidManifest.xml")
+    }
     // La firma release se conserva fuera del repositorio para no publicar contraseñas.
     signingConfigs {
         create("release") {
@@ -56,8 +61,8 @@ android {
         targetSdk = 36
         // El código numérico aumenta en cada entrega; la interfaz muestra VERSION_NAME.
         buildConfigField("boolean", "MS_PLAY", (msChannel == "play").toString())
-        versionCode = 29
-        versionName = "2.25"
+        versionCode = 30
+        versionName = "2.26"
         // Identificador público Microsoft Entra, no es una contraseña; vacío hasta registrar el cliente.
         val msMailClient = providers.gradleProperty("MS_MAIL_CLIENT_ID").orElse("").get()
         require(msMailClient.isEmpty() || msMailClient.matches(Regex("[0-9a-fA-F-]{36}")))

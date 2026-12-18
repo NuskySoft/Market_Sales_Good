@@ -266,6 +266,8 @@ fun NavigationSystem(configuracionViewModel: ConfiguracionViewModel) {
     }
 
     androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
+    es.nuskysoftware.marketsales.update.WebUpdateNotice(!showSplash && backStackEntry?.destination?.route == "mercadillos")
+
     androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
     DemoChrome(navController, ready = !showSplash) {
     if (showSplash) {

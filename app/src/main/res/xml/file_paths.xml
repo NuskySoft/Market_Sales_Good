@@ -4,4 +4,5 @@
     <external-files-path name="external_files" path="." />
     <!-- Se concede acceso temporal únicamente a los PDF compartidos explícitamente. -->
     <files-path name="receipt_files" path="receipts/" />
+    <cache-path name="verified_updates" path="updates/" />
 </paths>

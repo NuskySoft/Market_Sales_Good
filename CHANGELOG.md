@@ -1,3 +1,9 @@
+# 2.26 — 18-12-2026 — actualización segura web
+
+- Detección automática de versiones estables firmadas, descarga verificada e instalación asistida solo desde el calendario.
+- Canal Play separado sin descargador ni permiso de instalación; no cambia Room ni firma.
+- versionCode 30. Pendiente compilación Release y validación Android.
+
 # 2.25 — 18-12-2026 — identificador legible de recibos
 
 - Los nuevos recibos usan el formato compacto «RC» + hora local HHmmss + sufijo de idioma (por ejemplo, RC214735-ES), en lugar de exponer un UUID en el IdRecibo.

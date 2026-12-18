@@ -13,6 +13,10 @@ interface RecibosDao {
     @Query("SELECT COUNT(*) FROM recibos WHERE idUsuario = :uid")
     suspend fun contarDemo(uid: String): Int
 
+    // Comprueba la clave primaria completa para evitar repetir un código de recibo, incluso entre cuentas.
+    @Query("SELECT EXISTS(SELECT 1 FROM recibos WHERE idRecibo = :id)")
+    suspend fun existeIdRecibo(id: String): Boolean
+
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(items: List<ReciboEntity>)

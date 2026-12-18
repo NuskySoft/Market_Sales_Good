@@ -1,3 +1,10 @@
+# 2.25 — 18-12-2026 — identificador legible de recibos
+
+- Los nuevos recibos usan el formato compacto «RC» + hora local HHmmss + sufijo de idioma (por ejemplo, RC214735-ES), en lugar de exponer un UUID en el IdRecibo.
+- Se comprueba la clave primaria local y se avanza un segundo si el código ya existe. No se altera el historial ni los identificadores de recibos anteriores.
+- No cambia el esquema Room.
+- versionCode 29. Compilación y prueba de un recibo nuevo pendientes.
+
 # 2.24 — 18-12-2026 — corrección de recibos PDF
 
 - Identifica explícitamente el número como «IdRecibo» en el encabezado del PDF, conservando el identificador único completo.

@@ -142,8 +142,14 @@ class VentasRepository(
                     ?.uppercase(Locale.ROOT)
                     ?: "ES"
 
-                    // UUID evita colisiones de recibo entre ventas cercanas y entre dispositivos.
-                    val idRecibo = "RC${java.util.UUID.randomUUID()}-$idioma2Letras"
+                    // Formato legible de recibo: RC + hora local HHmmss + idioma (p. ej. RC214735-ES).
+                    // Si ya existe ese código, avanza un segundo hasta encontrar uno libre en la base local.
+                    var instanteId = now
+                    var idRecibo = "RC${SimpleDateFormat("HHmmss", Locale.ROOT).format(Date(instanteId))}-$idioma2Letras"
+                    while (recibosDao.existeIdRecibo(idRecibo)) {
+                        instanteId += 1_000L
+                        idRecibo = "RC${SimpleDateFormat("HHmmss", Locale.ROOT).format(Date(instanteId))}-$idioma2Letras"
+                    }
 
                 // Cálculo secuencial conservado en esta versión. La identidad persistida de cada línea es un UUID;
                 // numeroLinea representa su posición dentro del recibo, no una clave remota global.

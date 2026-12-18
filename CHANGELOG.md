@@ -1,3 +1,10 @@
+# 2.24 — 18-12-2026 — corrección de recibos PDF
+
+- Identifica explícitamente el número como «IdRecibo» en el encabezado del PDF, conservando el identificador único completo.
+- Muestra el nombre del mercadillo con la etiqueta «Mercadillo», separado de los datos de empresa.
+- versionCode 28. Room permanece sin cambios.
+- Compilación y prueba de impresión pendientes.
+
 # 2.19 — 14-12-2026 — avisos de vencimiento Premium
 
 - Al detectar en Firestore una suscripción cancelada al final del periodo y con Premium vigente, programa avisos locales tres días antes y el último día, a las 10:00 hora local cuando sea posible.

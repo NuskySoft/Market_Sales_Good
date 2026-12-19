@@ -1,0 +1,21 @@
+name: WordPress Founders checks
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'wordpress/market-sales-founders/**'
+      - 'wordpress/tests/test-founders.php'
+      - '.github/workflows/founders-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: php -v
+      - run: php -l wordpress/market-sales-founders/market-sales-founders.php
+      - run: php -l wordpress/tests/test-founders.php
+      - run: php wordpress/tests/test-founders.php

@@ -61,8 +61,8 @@ android {
         targetSdk = 36
         // El código numérico aumenta en cada entrega; la interfaz muestra VERSION_NAME.
         buildConfigField("boolean", "MS_PLAY", (msChannel == "play").toString())
-        versionCode = 30
-        versionName = "2.26"
+        versionCode = 31
+        versionName = "2.27"
         // Identificador público Microsoft Entra, no es una contraseña; vacío hasta registrar el cliente.
         val msMailClient = providers.gradleProperty("MS_MAIL_CLIENT_ID").orElse("").get()
         require(msMailClient.isEmpty() || msMailClient.matches(Regex("[0-9a-fA-F-]{36}")))

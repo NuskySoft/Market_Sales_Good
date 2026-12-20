@@ -1,3 +1,10 @@
+# 2.27 — 20-12-2026 — consulta de mercadillos cerrados
+
+- Restaura la apertura del arqueo y resultado de mercadillos cerrados desde el calendario: la reconciliación de ventas se omite sin excepción para estados finales de cuentas registradas.
+- Conserva la propiedad, las restricciones Free/Premium, los importes y datos históricos; no cambia Room ni Firebase.
+- Añade una prueba instrumentada de regresión de lectura y conservación de registro, recibo y líneas.
+- versionCode 31. Pendientes compilación Release y validación Android; no publicar antes de aceptación.
+
 # 2.26 — 18-12-2026 — actualización segura web
 
 - Detección automática de versiones estables firmadas, descarga verificada e instalación asistida solo desde el calendario.

@@ -501,7 +501,10 @@ class MercadilloRepository(
     suspend fun corregirTotalVentasSiIncongruente(mercadilloId: String): Boolean = withContext(Dispatchers.IO) {
             val ownedMarket = mercadilloDao.getMercadilloById(mercadilloId) ?: return@withContext false
             DemoAccess.requireOwner(ownedMarket.userId)
-            check(ownedMarket.estado !in 6..7 || DemoAccess.isDemo()) { "Final market" }
+            // La reconciliación es opcional: consultar un mercadillo finalizado no debe
+            // lanzar una excepción ni modificar su importe, versión o estado de sincronización.
+            // Se conserva la excepción Demo existente y la comprobación de propietario.
+            if (ownedMarket.estado in 6..7 && !DemoAccess.isDemo()) return@withContext false
 
         try {
             val m = mercadilloDao.getMercadilloById(mercadilloId) ?: return@withContext false
